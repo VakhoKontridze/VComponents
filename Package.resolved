@@ -1,5 +1,5 @@
 {
-  "originHash" : "47a5d2c137aedd923833d4c4a706242b3b0b71ff8aeda4b78f528966d0b301e8",
+  "originHash" : "64e1f3f8f283ea7a0790cfd5806192b7d31bd0175998684ec9b65452e59b5b92",
   "pins" : [
     {
       "identity" : "swift-syntax",
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/VakhoKontridze/VCore",
       "state" : {
-        "revision" : "451f4e635b76b733b39b67b27354a01280d071f1",
-        "version" : "8.0.1"
+        "branch" : "dev",
+        "revision" : "1785f82a03298495968b2eae4daf45a64505733f"
       }
     }
   ],
