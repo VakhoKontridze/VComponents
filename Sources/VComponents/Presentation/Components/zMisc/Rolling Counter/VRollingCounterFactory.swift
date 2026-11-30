@@ -104,11 +104,11 @@ struct VRollingCounterFactory {
             return []
         }
 
-        let firstChangedIndex: Int = oldString
+        let firstChangedIndex: Int = zip(oldString, newString)
             .enumerated()
-            .first { (i, char) in char != newString[i] }? // Unsafe
+            .first { (_, chars) in chars.0 != chars.1 }?
             .offset ??
-            newString.count - 1
+            min(oldString.count, newString.count)
 
         var components: [any VRollingCounterComponentProtocol] = []
         var hasPassedDecimalSeparator = false
@@ -129,7 +129,7 @@ struct VRollingCounterFactory {
 
                 components.append(
                     VRollingCounterGroupingSeparatorComponent(
-                        id: isHighlighted ? nil : oldComponents[i].id, // Unsafe
+                        id: isHighlighted ? nil : oldComponents[safe: i]?.id,
                         value: charStr,
                         isHighlighted: isHighlighted
                     )
@@ -153,7 +153,7 @@ struct VRollingCounterFactory {
 
                 components.append(
                     VRollingCounterDecimalSeparatorComponent(
-                        id: isHighlighted ? nil : oldComponents[i].id, // Unsafe
+                        id: isHighlighted ? nil : oldComponents[safe: i]?.id,
                         value: charStr,
                         isHighlighted: isHighlighted
                     )
@@ -173,7 +173,7 @@ struct VRollingCounterFactory {
                     }
                 }()
 
-                let id: String? = isHighlighted ? nil : oldComponents[i].id // Unsafe
+                let id: String? = isHighlighted ? nil : oldComponents[safe: i]?.id
 
                 if hasPassedDecimalSeparator {
                     components.append(
