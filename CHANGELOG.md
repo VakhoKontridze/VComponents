@@ -1,5 +1,24 @@
 # Change Log
 
+### 9.2.1(85)
+
+VCarousel
+
+- Issue where `VCarouselInfiniteScrollDataSourceManager.selectedIndex` crashes when `data` is empty is fixed
+- Issue where `VCarouselInfiniteScrollDataSourceManager.element(atInflatedIndex:)` crashes on a negative index is fixed, as it now wraps around `data`
+- `VCarouselInfiniteScrollDataSourceManager` now logs an error when `initialSelection` isn't contained in `data`
+
+VContinuousSpinner
+
+- Issue where spinner with `appearanceDelay` appears after being hidden, when its parameters change during the delay, is fixed
+
+VRollingCounter
+
+- Issue where component crashes when value's formatted string gets shorter while keeping its leading characters, such as `100` to `10`, is fixed
+- Issue where component crashes when value's formatted string grows by more than one character, such as `1` to `100`, is fixed
+- Issue where component crashes when a non-highlightable separator appears past the old value's length, such as `9` to `1,000`, is fixed
+- Last digit no longer rolls when value changes without changing its formatted string
+
 ### [9.2.0(84)](https://github.com/VakhoKontridze/VComponents/releases/tag/9.2.0) — 2026 11 23
 
 VStretchedButton
