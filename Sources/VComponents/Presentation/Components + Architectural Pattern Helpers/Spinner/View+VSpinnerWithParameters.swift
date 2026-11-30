@@ -66,8 +66,6 @@ private struct VContinuousSpinnerModifier: ViewModifier {
                 if newValue.isVisible {
                     if let delay: Duration = newValue.delay {
                         visibilityTask = Task {
-                            defer { visibilityTask = nil }
-                            
                             do {
                                 try await Task.sleep(for: delay)
                             } catch {
