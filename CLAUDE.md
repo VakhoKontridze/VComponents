@@ -2,7 +2,7 @@
 
 ## Resources
 
-Links to the related repos and their local paths are under Maintainer Resources, at the end of `README.md`. Read it when a task needs one. A path's `${KEY}` is defined in `README.local.md`.
+Projects that build against this library, such as its demo, are in the `projects` registry.
 
 ## Project Notes
 
