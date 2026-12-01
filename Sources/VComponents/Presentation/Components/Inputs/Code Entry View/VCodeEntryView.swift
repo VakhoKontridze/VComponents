@@ -160,10 +160,10 @@ public struct VCodeEntryView: View {
             )
 
             .frame(size: appearance.characterBackgroundSize)
+            .clipShape(.rect(cornerRadius: appearance.characterBackgroundCornerRadius))
 
             .background { characterBackgroundBorderView(internalState) }
             .background { characterBackgroundView(internalState) }
-            .clipShape(.rect(cornerRadius: appearance.characterBackgroundCornerRadius))
     }
 
     private func characterBackgroundView(

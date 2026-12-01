@@ -63,9 +63,9 @@ public struct VGroupBox<Content>: View where Content: View {
     // MARK: Body
     public var body: some View {
         contentView
+            .clipShape(.rect(cornerRadii: cornerRadii))
             .background { backgroundView }
             .overlay { borderView }
-            .clipShape(.rect(cornerRadii: cornerRadii))
     }
 
     private var contentView: some View {

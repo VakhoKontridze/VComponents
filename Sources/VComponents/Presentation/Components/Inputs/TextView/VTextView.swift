@@ -104,9 +104,9 @@ public struct VTextView: View {
         textField
             .padding(appearance.contentMargins)
             .frame(minHeight: appearance.minimumHeight, alignment: .top)
+            .clipShape(.rect(cornerRadius: appearance.cornerRadius))
             .background { borderView }
             .background { backgroundView }
-            .clipShape(.rect(cornerRadius: appearance.cornerRadius))
     }
 
     private var textField: some View {

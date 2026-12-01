@@ -156,9 +156,9 @@ public struct VTextField: View {
         }
         .frame(height: appearance.height)
         .padding(.horizontal, appearance.contentMarginHorizontal)
+        .clipShape(.rect(cornerRadius: appearance.cornerRadius))
         .background { borderView }
         .background { backgroundView }
-        .clipShape(.rect(cornerRadius: appearance.cornerRadius))
 
         .onChange(of: appearance.style) { (_, newValue) in // No need for initial checks, as secure field is always hidden by default
             if newValue != .secure {

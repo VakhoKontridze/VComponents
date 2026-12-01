@@ -43,6 +43,22 @@ VDynamicPagerTabView
 
 - Default `minimumScaleFactor` of `tabItemTextConfiguration` is removed, as tab item is laid out at its ideal width and never scales
 
+VGroupBox
+
+- Issue where Liquid Glass background has its edge clipped is fixed, as only content is now clipped
+
+VTextField
+
+- Issue where Liquid Glass background has its edge clipped is fixed, as only content is now clipped
+
+VTextView
+
+- Issue where Liquid Glass background has its edge clipped is fixed, as only content is now clipped
+
+VCodeEntryView
+
+- Issue where Liquid Glass background has its edge clipped is fixed, as only content is now clipped
+
 Core - Utilities
 
 - `TextConfiguration.StrikeThrough`, `ImageConfiguration.Resizable`, and `ImageConfiguration.AspectRatio` are now `nonisolated`
