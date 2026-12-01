@@ -105,8 +105,7 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
     private let tabItemLabel: VStretchedIndicatorStaticPagerTabViewTabItemLabel<Data.Element, CustomTabItemLabel>
 
     // MARK: Properties - Tab Indicator
-    // Used to disable animations when view appears for the first time
-    @State private var tabIndicatorAnimationIsEnabled: Bool = false
+    @State private var tabIndicatorAnimationIsEnabled: Bool = false // Used to disable animations when view appears for the first time
 
     // MARK: Properties - Content
     private let content: (Data.Element) -> Content
@@ -298,7 +297,8 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
                         .tag(element)
                         .frame(width: geometryProxy.size.width) // Ensures that small content doesn't break page indicator calculation
                         .frame(maxHeight: .infinity)
-                        .onGeometryChange(of: { $0.frame(in: .global) }) { [selection, selectedIndexInt] frame in // `selectedIndexInt` needs to be captured as well
+                        // `selectedIndexInt` needs to be captured as well
+                        .onGeometryChange(of: { $0.frame(in: .global) }) { [selection, selectedIndexInt] frame in
                             guard element == selection else { return }
 
                             Task {

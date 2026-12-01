@@ -246,7 +246,7 @@ public struct VLoadingStretchedButtonAppearance {
         /// Center placement will hide label.
         case center
 
-        /// Trailing
+        /// Trailing.
         case trailing
 
         // MARK: Initializers

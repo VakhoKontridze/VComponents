@@ -34,7 +34,7 @@ struct VToast: View {
     private let text: String
 
     // MARK: Properties - Swipe
-    // Prevents `dismissFromSwipe` being called multiples times during active drag, which can break the animation.
+    // Prevents `dismissFromSwipe` being called multiples times during active drag, which can break the animation
     @State private var isBeingDismissedFromSwipe: Bool = false
 
     // MARK: Properties - Sensory Feedback

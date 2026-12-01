@@ -173,7 +173,7 @@ public struct VCarousel<Data, ID, Content>: View
         element: Data.Element
     ) -> some View {
         // These properties cannot be extracted within `scrollTransition(transition:)`,
-        // as they are `MainActor`, while method is not.
+        // as they are `MainActor`, while method is not
         let cardState: VCarouselCardInternalState = cardInternalState(selection == element)
         let scaleEffect: CGFloat = appearance.cardHeightScales.value(for: cardState)
         let opacity: CGFloat = appearance.cardOpacities.value(for: cardState)

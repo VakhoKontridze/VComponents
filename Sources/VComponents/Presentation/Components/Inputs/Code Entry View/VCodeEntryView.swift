@@ -81,8 +81,7 @@ public struct VCodeEntryView: View {
 
     // MARK: Body
     public var body: some View {
-        // `bottomLeading` is required for hiding hidden `TextField` behind first character
-        ZStack(alignment: .bottomLeading) {
+        ZStack(alignment: .bottomLeading) { // `bottomLeading` is required for hiding hidden `TextField` behind first character
             textField
             charactersView
         }
@@ -90,22 +89,16 @@ public struct VCodeEntryView: View {
         .contentShape(.rect)
         .onTapGesture { isFocused = true }
 
-        // Ensures that hidden `TextField`'s frame doesn't overflow
-        .clipped()
+        .clipped() // Ensures that hidden `TextField`'s frame doesn't overflow
 
         .onChange(of: text, initial: true) { onChangeText($1) }
     }
 
     private var textField: some View {
         TextField("", text: $text)
-            // Removes all decoration
-            .textFieldStyle(.plain)
-
-            // Hides `TextField`
-            .opacity(0)
-
-            // Makes `TextField` as small as possible
-            .frame(dimension: 1)
+            .textFieldStyle(.plain) // Removes all decoration
+            .opacity(0) // Hides `TextField`
+            .frame(dimension: 1) // Makes `TextField` as small as possible
 
             // Positions `TextField` behind first character's center.
             // `1/4` for `y` helps maintain proper keyboard offset.
@@ -114,16 +107,13 @@ public struct VCodeEntryView: View {
                 y: -appearance.characterBackgroundSize.height/4
             )
 
-            // Makes text invisible
-            .foregroundStyle(.clear)
+            .foregroundStyle(.clear) // Makes text invisible
 
             // Makes highlighting invisible. Although, invisible highlight still maintains gray color,
             // it is only ever an issue on previews and simulators where `mac` keyboard can act as an input.
             //.tint(.clear) // Disabled, as it makes toolbar items invisible
 
-            // Blocks hit testing for gestures, to ensure that highlighting doesn't occur, and that menu isn't opened
-            .blocksHitTesting()
-
+            .blocksHitTesting() // Blocks hit testing for gestures, to ensure that highlighting doesn't occur, and that menu isn't opened
             .focused($isFocused)
 
 #if !(os(macOS) || os(watchOS))

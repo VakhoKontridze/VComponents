@@ -34,7 +34,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     private let content: VNotificationContent<CustomContent>
 
     // MARK: Properties - Swipe
-    // Prevents `dismissFromSwipe` being called multiples times during active drag, which can break the animation.
+    // Prevents `dismissFromSwipe` being called multiples times during active drag, which can break the animation
     @State private var isBeingDismissedFromSwipe: Bool = false
 
     // MARK: Properties - Sensory Feedback

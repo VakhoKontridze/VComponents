@@ -138,14 +138,17 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
             labelImageView(internalState: internalState)
         }
         .frame(size: appearance.rectangleSize)
-        .surfaceStyle( // Applied to content and not to a background sibling, so that the whole rectangle scales and casts shadow as one layer, and interactive Liquid Glass reacts to touches
+        // On the content rather than a background sibling, so the whole rectangle scales and casts shadow as one layer,
+        // and interactive Liquid Glass reacts to touches
+        .surfaceStyle(
             appearance.rectangleSurfaceStyle,
             state: internalState,
             in: .rect(cornerRadius: appearance.rectangleCornerRadius)
         )
         .overlay { rectangleBorderView(internalState: internalState) }
         .scaleEffect(internalState == .pressed ? appearance.rectanglePressedScale : 1)
-        .applyIf(!appearance.rectangleSurfaceStyle.isGlass) { $0.compositingGroup() } // Casts one shadow rather than one per label child, and skips Liquid Glass, which renders the content behind it
+        // One shadow rather than one per label child, and skipped for Liquid Glass, which renders the content behind it
+        .applyIf(!appearance.rectangleSurfaceStyle.isGlass) { $0.compositingGroup() }
         .shadow(
             color: appearance.shadowColors.value(for: internalState),
             radius: appearance.shadowRadius,

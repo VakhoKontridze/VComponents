@@ -99,7 +99,8 @@ struct VAlert<Content>: View where Content: View {
 
         .padding(.horizontal, currentWidth.margin.toAbsolute(dimension: modalPresenterContext.containerSize.width))
         .padding(.vertical, appearance.marginVertical)
-        .safeAreaPaddings(edges: .vertical, insets: modalPresenterContext.safeAreaInsets) // Since alert doesn't have an explicit height, prevents clipping into safe areas
+        // Since alert doesn't have an explicit height, prevents clipping into safe areas
+        .safeAreaPaddings(edges: .vertical, insets: modalPresenterContext.safeAreaInsets)
 
         .scaleEffect(isPresentedInternally ? 1 : appearance.scaleEffect)
     }

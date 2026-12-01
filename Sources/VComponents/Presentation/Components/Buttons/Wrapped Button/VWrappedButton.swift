@@ -112,14 +112,17 @@ public struct VWrappedButton<CustomLabel>: View where CustomLabel: View {
                 labelView(internalState: internalState)
                     .frame(height: appearance.height)
                     .contentShape(.rect) // Registers gestures even when clear
-                    .surfaceStyle( // Applied to content and not to a background sibling, so that the whole button scales and casts shadow as one layer, and interactive Liquid Glass reacts to touches
+                    // On the content rather than a background sibling, so the whole button scales and casts shadow as one layer,
+                    // and interactive Liquid Glass reacts to touches
+                    .surfaceStyle(
                         appearance.backgroundSurfaceStyle,
                         state: internalState,
                         in: .rect(cornerRadius: appearance.cornerRadius)
                     )
                     .overlay { borderView(internalState: internalState) }
                     .scaleEffect(internalState == .pressed ? appearance.pressedScale : 1)
-                    .applyIf(!appearance.backgroundSurfaceStyle.isGlass) { $0.compositingGroup() } // Casts one shadow rather than one per label child, and skips Liquid Glass, which renders the content behind it
+                    // One shadow rather than one per label child, and skipped for Liquid Glass, which renders the content behind it
+                    .applyIf(!appearance.backgroundSurfaceStyle.isGlass) { $0.compositingGroup() }
                     .shadow(
                         color: appearance.shadowColors.value(for: internalState),
                         radius: appearance.shadowRadius,

@@ -343,7 +343,8 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
                 }()
             )
             .foregroundStyle(appearance.selectedTabIndicatorColor)
-            .animation(appearance.selectedTabIndicatorAnimation, value: selection) // Needed alongside `withAnimation(_:completionCriteria:_:completion:)`
+            // Needed alongside `withAnimation(_:completionCriteria:_:completion:)`
+            .animation(appearance.selectedTabIndicatorAnimation, value: selection)
         }
         .frame(height: tabIndicatorContainerHeight) // Needed for `VStack`-like layout in `ZStack`
         .offset(y: tabIndicatorContainerHeight) // Needed for `VStack`-like layout in `ZStack`

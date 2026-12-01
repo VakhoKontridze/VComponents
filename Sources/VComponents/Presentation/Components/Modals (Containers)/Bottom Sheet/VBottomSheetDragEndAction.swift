@@ -17,7 +17,7 @@ enum VBottomSheetDragEndAction {
     case snap(CGFloat)
 
     // MARK: Initializers
-    // Velocity is always non-zero, and exceeds the threshold.
+    // Velocity is always non-zero, and exceeds the threshold
     static func dragEndedHighVelocityDragEndAction(
         containerHeight: CGFloat,
         heights: VBottomSheetAppearance.Heights,

@@ -216,9 +216,11 @@ public struct VSlider: View {
             return
         }
 
-        let isReversed: Bool = appearance.direction.isReversed != (appearance.direction.isHorizontal && layoutDirection.isRightToLeft) // Drag coordinates are physical, and only horizontal directions mirror in RTL
+        // Drag coordinates are physical, and only horizontal directions mirror in RTL
+        let isReversed: Bool = appearance.direction.isReversed != (appearance.direction.isHorizontal && layoutDirection.isRightToLeft)
 
-        let ratio: Double = (value / width).invertedFromMax(1, if: isReversed) // Ratio is inverted, as inverting value breaks a non-zero `range.lowerBound`
+        // Ratio is inverted, as inverting value breaks a non-zero `range.lowerBound`
+        let ratio: Double = (value / width).invertedFromMax(1, if: isReversed)
 
         let progress: Double = (ratio * range.boundRange + range.lowerBound)
             .clamped(to: range, step: step)

@@ -97,7 +97,7 @@ public struct VRangeSlider: View {
             },
             set: {
                 var lower: V = .init($0.lowerBound)
-                if Double(lower) > $0.lowerBound { lower = lower.nextDown } // Rounds outward, as conversion to a narrower type can reduce the difference
+                if Double(lower) > $0.lowerBound { lower = lower.nextDown } // Rounds outward, as a narrower type can shrink the difference
 
                 var upper: V = .init($0.upperBound)
                 if Double(upper) < $0.upperBound { upper = upper.nextUp }
@@ -229,9 +229,11 @@ public struct VRangeSlider: View {
             return
         }
 
-        let isReversed: Bool = appearance.direction.isReversed != (appearance.direction.isHorizontal && layoutDirection.isRightToLeft) // Drag coordinates are physical, and only horizontal directions mirror in RTL
+        // Drag coordinates are physical, and only horizontal directions mirror in RTL
+        let isReversed: Bool = appearance.direction.isReversed != (appearance.direction.isHorizontal && layoutDirection.isRightToLeft)
 
-        let ratio: Double = (dragValue / width).invertedFromMax(1, if: isReversed) // Ratio is inverted, as inverting value breaks a non-zero `range.lowerBound`
+        // Ratio is inverted, as inverting value breaks a non-zero `range.lowerBound`
+        let ratio: Double = (dragValue / width).invertedFromMax(1, if: isReversed)
 
         var progress: Double = range.lowerBound + ratio * range.boundRange
 

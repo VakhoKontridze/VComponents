@@ -35,7 +35,7 @@ struct VBottomSheet<Content>: View where Content: View {
 
     private var hasUnifiedDragGesture: Bool { appearance.contentIsDraggable }
 
-    @State private var _offset: CGFloat? // If `nil`, will be set from body render.
+    @State private var _offset: CGFloat? // If `nil`, will be set from body render
 
     private var offset: CGFloat {
         if let _offset {

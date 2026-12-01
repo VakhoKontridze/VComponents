@@ -68,7 +68,7 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
     private let cachedImage: ((Parameter) -> Image?)?
     private let fetch: (Parameter) async throws -> Image
 
-    @State private var parameterFetched: Parameter? // Needed for avoiding fetching an-already fetched image. Cleared on failure, so that the next appearance retries.
+    @State private var parameterFetched: Parameter? // Skips refetching a fetched image, and is cleared on failure so the next appearance retries
     @State private var result: Result<Image, any Error>?
 
     // MARK: Properties - Content
@@ -185,7 +185,8 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
                 }())
             }
         }
-        .onAppear { fetch(parameter: parameter) } // `onChange(of:initial:)` doesn't re-fire on re-appearance, which would leave the image empty after `removesImageOnDisappear`
+        // `onChange(of:initial:)` doesn't re-fire on re-appearance, which would leave the image empty after `removesImageOnDisappear`
+        .onAppear { fetch(parameter: parameter) }
         .onChange(of: parameter) { fetch(parameter: $1) }
         .onDisappear {
             if appearance.removesImageOnDisappear { reset() }

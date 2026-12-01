@@ -121,7 +121,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     public var body: some View {
         if isValid {
             // `VPageIndicator` is needed, because if total number of dots are not more that visible,
-            // `0`-sized dots would offset the page indicator.
+            // `0`-sized dots would offset the page indicator
             if total > visible {
                 compactBody
 

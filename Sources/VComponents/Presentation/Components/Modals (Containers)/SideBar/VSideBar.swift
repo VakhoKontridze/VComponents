@@ -44,7 +44,7 @@ struct VSideBar<Content>: View where Content: View {
     private let content: () -> Content
 
     // MARK: Properties - Swipe
-    // Prevents `dismissFromDrag` being called multiples times during active drag, which can break the animation.
+    // Prevents `dismissFromDrag` being called multiples times during active drag, which can break the animation
     @State private var isBeingDismissedFromSwipe: Bool = false
 
     // MARK: Initializers
