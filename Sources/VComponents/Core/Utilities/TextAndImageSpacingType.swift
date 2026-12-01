@@ -94,7 +94,7 @@ struct StretchedComponentTextAndImageContent<TextElement, ImageElement>: View
                 imageCompensatorView
 
             case .imageAndText:
-                _image
+                imageView
                 spacingView
             }
 
@@ -106,7 +106,7 @@ struct StretchedComponentTextAndImageContent<TextElement, ImageElement>: View
             switch textAndImagePlacement {
             case .textAndImage:
                 spacingView
-                _image
+                imageView
 
             case .imageAndText:
                 imageCompensatorView
@@ -118,7 +118,7 @@ struct StretchedComponentTextAndImageContent<TextElement, ImageElement>: View
         }
     }
 
-    private var _image: some View {
+    private var imageView: some View {
         ZStack {
             image()
         }

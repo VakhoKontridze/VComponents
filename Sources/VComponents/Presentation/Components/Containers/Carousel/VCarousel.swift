@@ -224,9 +224,9 @@ public struct VCarousel<Data, ID, Content>: View
             ) {
                 $0
                     .color
-                    .clipShape(.rect(cornerRadius: _cornerRadius))
+                    .clipShape(.rect(cornerRadius: itemCornerRadius))
             }
-            .frame(height: _height)
+            .frame(height: carouselHeight)
 
             VPageIndicator(
                 current: selectedIndex ?? 0,
@@ -246,9 +246,9 @@ public struct VCarousel<Data, ID, Content>: View
         ) {
             $0
                 .color
-                .clipShape(.rect(cornerRadius: _cornerRadius))
+                .clipShape(.rect(cornerRadius: itemCornerRadius))
         }
-        .frame(height: _height)
+        .frame(height: carouselHeight)
     }
 }
 
@@ -269,9 +269,9 @@ public struct VCarousel<Data, ID, Content>: View
             ) {
                 dataSourceManager.element(atInflatedIndex: $0)
                     .color
-                    .clipShape(.rect(cornerRadius: _cornerRadius))
+                    .clipShape(.rect(cornerRadius: itemCornerRadius))
             }
-            .frame(height: _height)
+            .frame(height: carouselHeight)
 
             VCompactPageIndicator(
                 current: dataSourceManager.selectedIndexInflated,
@@ -281,7 +281,7 @@ public struct VCarousel<Data, ID, Content>: View
     }
 }
 
-private var _height: CGFloat {
+private var carouselHeight: CGFloat {
 #if os(iOS)
     200
 #elseif os(macOS)
@@ -295,7 +295,7 @@ private var _height: CGFloat {
 #endif
 }
 
-private var _cornerRadius: CGFloat {
+private var itemCornerRadius: CGFloat {
 #if os(iOS)
     15
 #elseif os(macOS)

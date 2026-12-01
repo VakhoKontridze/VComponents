@@ -208,7 +208,7 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
 
     private var tabBar: some View {
         VStack(spacing: 0) {
-            _tabBar
+            tabItemsView
             tabIndicatorStripView
         }
         .clipped() // Prevents bouncing tab indicator from overflowing
@@ -222,7 +222,7 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
             .surfaceStyle(appearance.tabBarBackgroundSurfaceStyle, in: .rect)
     }
 
-    private var _tabBar: some View {
+    private var tabItemsView: some View {
         HStack(alignment: appearance.tabBarAlignment, spacing: 0) {
             ForEach(data, id: id) { element in
                 SwiftUIBaseButton(

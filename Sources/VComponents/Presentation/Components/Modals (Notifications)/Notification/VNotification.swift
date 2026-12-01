@@ -107,7 +107,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
             case .imageAndTitleAndMessage(let image, let title, let message):
                 HStack(spacing: appearance.imageAndTextsSpacing) {
                     imageView(image: image)
-                    titleAndMessageView(title: title, message: message)
+                    spaceReservingTitleAndMessageView(title: title, message: message)
                 }
 
             case .custom(let builder):
@@ -136,22 +136,22 @@ struct VNotification<CustomContent>: View where CustomContent: View {
         }
     }
 
-    private func titleAndMessageView(
+    private func spaceReservingTitleAndMessageView(
         title: String?,
         message: String?
     ) -> some View {
         // Space should still be reserved for both title and message, even if they are `nil`
-        _titleAndMessageView(
+        titleAndMessageView(
             title: title ?? "A",
             message: message ?? "A"
         )
         .opacity(0)
         .overlay {
-            _titleAndMessageView(title: title, message: message)
+            titleAndMessageView(title: title, message: message)
         }
     }
 
-    private func _titleAndMessageView(
+    private func titleAndMessageView(
         title: String?,
         message: String?
     ) -> some View {

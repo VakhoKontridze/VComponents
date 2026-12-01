@@ -203,7 +203,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
     }
 
     private var tabBar: some View {
-        _tabBarAndTabIndicatorStripView
+        tabItemsAndTabIndicatorStripView
             .background { tabBarBackgroundView }
     }
 
@@ -212,7 +212,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
             .surfaceStyle(appearance.tabBarBackgroundSurfaceStyle, in: .rect)
     }
 
-    private var _tabBarAndTabIndicatorStripView: some View {
+    private var tabItemsAndTabIndicatorStripView: some View {
         ZStack(alignment: .bottom) {
             tabIndicatorTrackView
 
