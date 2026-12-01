@@ -326,10 +326,12 @@ extension VSideBarAppearance {
         }()
     }
 
-    /// Draws background with untinted Liquid Glass.
+    /// Draws background with untinted Liquid Glass, and removes shadow.
     @available(anyAppleOS 26.0, *)
     public mutating func applyGlassBackgroundStyle() {
         backgroundSurfaceStyle = .glass(.regular) // Untinted, as opaque background color would turn glass into a solid slab
+
+        shadowColor = .clear
     }
 
     private mutating func applyCornerRadii(

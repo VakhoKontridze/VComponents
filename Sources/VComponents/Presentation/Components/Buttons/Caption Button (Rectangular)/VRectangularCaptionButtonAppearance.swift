@@ -252,7 +252,7 @@ extension VRectangularCaptionButtonAppearance {
                     StateColors(
                         enabled: color,
                         pressed: color,
-                        disabled: Color(128, 176, 240, 0.35)
+                        disabled: color.opacity(0.5)
                     )
                 )
                 .interactive()

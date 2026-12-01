@@ -314,34 +314,36 @@ extension VToastAppearance {
         sensoryFeedback = .error
     }
 
-    /// Draws background with untinted Liquid Glass.
+    /// Draws background with untinted Liquid Glass, and removes shadow.
     @available(anyAppleOS 26.0, *)
     public mutating func applyGlassBackgroundStyle() {
         backgroundSurfaceStyle = .glass(.regular)
+
+        shadowColor = .clear
     }
 
-    /// Applies info style, with background drawn with Liquid Glass.
+    /// Applies info style, with background drawn with Liquid Glass, and removes shadow.
     @available(anyAppleOS 26.0, *)
     public mutating func applyInfoGlassStyle() {
         applyInfoStyle()
         applyTintedGlassBackground()
     }
 
-    /// Applies success style, with background drawn with Liquid Glass.
+    /// Applies success style, with background drawn with Liquid Glass, and removes shadow.
     @available(anyAppleOS 26.0, *)
     public mutating func applySuccessGlassStyle() {
         applySuccessStyle()
         applyTintedGlassBackground()
     }
 
-    /// Applies warning style, with background drawn with Liquid Glass.
+    /// Applies warning style, with background drawn with Liquid Glass, and removes shadow.
     @available(anyAppleOS 26.0, *)
     public mutating func applyWarningGlassStyle() {
         applyWarningStyle()
         applyTintedGlassBackground()
     }
 
-    /// Applies error style, with background drawn with Liquid Glass.
+    /// Applies error style, with background drawn with Liquid Glass, and removes shadow.
     @available(anyAppleOS 26.0, *)
     public mutating func applyErrorGlassStyle() {
         applyErrorStyle()
@@ -351,6 +353,8 @@ extension VToastAppearance {
     @available(anyAppleOS 26.0, *)
     private mutating func applyTintedGlassBackground() {
         backgroundSurfaceStyle = .glass(.regular.tint(backgroundSurfaceStyle.color))
+
+        shadowColor = .clear
     }
 }
 

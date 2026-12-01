@@ -5,6 +5,7 @@
 VRectangularCaptionButton
 
 - Issue where rectangle's interactive Liquid Glass doesn't react to touches across its whole area is fixed
+- `applyGlassRectangleStyle()`'s disabled tint is now derived from the accent color at half opacity, and follows dark mode
 
 VCarousel
 
@@ -17,10 +18,20 @@ VNotification
 
 - Issue where timeout keeps running after notification is dismissed or disappears, and dismisses the next presentation, is fixed
 - Issue where info style's image background is green in dark mode is fixed
+- Liquid Glass presets no longer cast a shadow
 
 VToast
 
 - Issue where timeout keeps running after toast is dismissed or disappears, and dismisses the next presentation, is fixed
+- Liquid Glass presets no longer cast a shadow
+
+VSideBar
+
+- `applyGlassBackgroundStyle()` no longer casts a shadow
+
+VBottomSheet
+
+- `applyGlassBackgroundStyle()` no longer casts a shadow
 
 VContinuousSpinner
 
