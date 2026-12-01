@@ -64,8 +64,8 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
 
     // MARK: Properties - State - Tab Item
     private func tabItemInternalState(
-        _ baseButtonState: SwiftUIBaseButtonState,
-        _ element: Data.Element
+        baseButtonState: SwiftUIBaseButtonState,
+        element: Data.Element
     ) -> VDynamicPagerTabViewTabItemInternalState {
         .init(
             isEnabled: isEnabled,
@@ -227,7 +227,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
                                 SwiftUIBaseButton(
                                     action: { selection = element },
                                     label: { baseButtonState in
-                                        let tabItemInternalState: VDynamicPagerTabViewTabItemInternalState = tabItemInternalState(baseButtonState, element)
+                                        let tabItemInternalState: VDynamicPagerTabViewTabItemInternalState = tabItemInternalState(baseButtonState: baseButtonState, element: element)
 
                                         tabItemView(
                                             tabItemInternalState: tabItemInternalState,
@@ -236,7 +236,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
                                     }
                                 )
 
-                                selectedTabIndicatorViewSlice(element)
+                                selectedTabIndicatorViewSlice(element: element)
                             }
                             .padding(.bottom, tabIndicatorContainerHeight) // Needed for `VStack`-like layout in `ZStack`
                             .id(element)
@@ -308,7 +308,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
     }
 
     private func selectedTabIndicatorViewSlice(
-        _ element: Data.Element
+        element: Data.Element
     ) -> some View {
         ZStack {
             ZStack {
@@ -382,7 +382,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
         guard !didPositionSelectionIndicatorInitially else { return }
         didPositionSelectionIndicatorInitially = true
 
-        positionSelectedTabIndicator(selection, scrollViewProxy: scrollViewProxy)
+        positionSelectedTabIndicator(element: selection, scrollViewProxy: scrollViewProxy)
     }
 
     private func onChangeSelection(
@@ -391,15 +391,15 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
     ) {
         withAnimation( // Needed alongside `animation(_:value:)` to maintain proper `ScrollView` offset
             appearance.selectedTabIndicatorAnimation,
-            { positionSelectedTabIndicator(newElement, scrollViewProxy: scrollViewProxy) }
+            { positionSelectedTabIndicator(element: newElement, scrollViewProxy: scrollViewProxy) }
         )
     }
 
     private func positionSelectedTabIndicator(
-        _ newElement: Data.Element,
+        element: Data.Element,
         scrollViewProxy: ScrollViewProxy
     ) {
-        scrollViewProxy.scrollTo(newElement, anchor: appearance.selectedTabIndicatorScrollAnchor)
+        scrollViewProxy.scrollTo(element, anchor: appearance.selectedTabIndicatorScrollAnchor)
     }
 
     // MARK: Helpers
