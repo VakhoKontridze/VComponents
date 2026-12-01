@@ -64,7 +64,7 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
     private func tabItemInternalState(
         baseButtonState: SwiftUIBaseButtonState,
         element: Data.Element
-    ) -> VDynamicPagerTabViewTabItemInternalState {
+    ) -> VWrappedIndicatorStaticPagerTabViewTabItemInternalState {
         .init(
             isEnabled: isEnabled,
             isSelected: element == selection,

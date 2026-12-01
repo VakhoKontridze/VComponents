@@ -157,7 +157,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
     }
 
     private func labelImageView(
-        internalState: VPlainButtonInternalState
+        internalState: VRectangularCaptionButtonInternalState
     ) -> some View {
         labelImage
             .imageConfiguration(appearance.labelImageConfiguration, state: internalState)

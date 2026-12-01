@@ -58,7 +58,7 @@ public struct VStretchedToggleButton<CustomLabel>: View where CustomLabel: View 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
 
-    @Binding private var state: VRectangularToggleButtonState
+    @Binding private var state: VStretchedToggleButtonState
 
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState

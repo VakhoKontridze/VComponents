@@ -63,7 +63,7 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
     private func tabItemInternalState(
         baseButtonState: SwiftUIBaseButtonState,
         element: Data.Element
-    ) -> VDynamicPagerTabViewTabItemInternalState {
+    ) -> VStretchedIndicatorStaticPagerTabViewTabItemInternalState {
         .init(
             isEnabled: isEnabled,
             isSelected: element == selection,
