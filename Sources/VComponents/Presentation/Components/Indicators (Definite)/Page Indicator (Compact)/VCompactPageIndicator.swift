@@ -272,15 +272,21 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     private func startEdgeVisibleIndex(
         at index: Int
     ) -> Int? {
-        guard (0..<visible).contains(index) else { return nil }
-        return index
+        if (0..<visible).contains(index) {
+            index
+        } else {
+            nil
+        }
     }
 
     private func startEdgeEndSideIndex(
         at index: Int
     ) -> Int? {
-        guard (visible-side..<visible).contains(index) else { return nil }
-        return side + index - visible // Maps (5 6) to (0 1)
+        if (visible-side..<visible).contains(index) {
+            side + index - visible // Maps (5 6) to (0 1)
+        } else {
+            nil
+        }
     }
 
     private func startEdgeEndSideScale(
@@ -296,8 +302,12 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
         at index: Int
     ) -> Int? {
         let offset: Int = current - (side+1)
-        guard (offset..<visible+offset).contains(index) else { return nil }
-        return index - offset
+
+        if (offset..<visible+offset).contains(index) {
+            return index - offset
+        } else {
+            return nil
+        }
     }
 
     private func centerIndexAbsolute(
@@ -321,15 +331,21 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     private func endEdgeVisibleIndex(
         at index: Int
     ) -> Int? {
-        guard (total-visible..<total).contains(index) else { return nil }
-        return visible - total + index
+        if (total-visible..<total).contains(index) {
+            visible - total + index
+        } else {
+            nil
+        }
     }
 
     private func endEdgeStartSideIndex(
         at index: Int
     ) -> Int? {
-        guard (0..<side).contains(index) else { return nil }
-        return index // Maps (0 1) to (0 1)
+        if (0..<side).contains(index) {
+            index // Maps (0 1) to (0 1)
+        } else {
+            nil
+        }
     }
 
     private func endEdgeStartSideScale(
@@ -373,11 +389,13 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
             total: Int,
             middle: Int
         ) {
-            switch current {
-            case 0..<middle+1: self = .start
-            case total-middle-1..<total: self = .end
-            default: self = .center
-            }
+            self = {
+                switch current {
+                case 0..<middle+1: .start
+                case total-middle-1..<total: .end
+                default: .center
+                }
+            }()
         }
     }
 }

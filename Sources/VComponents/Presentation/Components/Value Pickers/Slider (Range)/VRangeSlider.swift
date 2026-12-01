@@ -168,8 +168,20 @@ public struct VRangeSlider: View {
                 }
                 .frame(size: appearance.thumbSize)
                 .offset(
-                    x: appearance.direction.isHorizontal ? thumbOffset(thumb).withOppositeSign(appearance.direction.isReversed) : 0,
-                    y: appearance.direction.isHorizontal ? 0 : thumbOffset(thumb).withOppositeSign(appearance.direction.isReversed)
+                    x: {
+                        if appearance.direction.isHorizontal {
+                            thumbOffset(thumb).withOppositeSign(appearance.direction.isReversed)
+                        } else {
+                            0
+                        }
+                    }(),
+                    y: {
+                        if appearance.direction.isHorizontal {
+                            0
+                        } else {
+                            thumbOffset(thumb).withOppositeSign(appearance.direction.isReversed)
+                        }
+                    }()
                 )
             }
             .frame( // Must be put into group, as content already has frame

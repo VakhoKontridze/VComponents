@@ -121,9 +121,11 @@ public struct VRollingCounter: View {
                 .padding(appearance.digitTextMargins)
                 .offset(y: appearance.digitTextOffsetY)
                 .transition({
-                    guard let digitTextRollingEdge else { return .identity }
-                    let edge: Edge = .init(verticalEdge: digitTextRollingEdge)
-                    return AnyTransition.push(from: edge)
+                    if let digitTextRollingEdge {
+                        AnyTransition.push(from: Edge(verticalEdge: digitTextRollingEdge))
+                    } else {
+                        .identity
+                    }
                 }())
 
         case let fractionDigit as VRollingCounterFractionDigitComponent:
@@ -136,9 +138,11 @@ public struct VRollingCounter: View {
                 .padding(appearance.fractionDigitTextMargins)
                 .offset(y: appearance.fractionDigitTextOffsetY)
                 .transition({
-                    guard let fractionDigitTextRollingEdge else { return .identity }
-                    let edge: Edge = .init(verticalEdge: fractionDigitTextRollingEdge)
-                    return AnyTransition.push(from: edge)
+                    if let fractionDigitTextRollingEdge {
+                        AnyTransition.push(from: Edge(verticalEdge: fractionDigitTextRollingEdge))
+                    } else {
+                        .identity
+                    }
                 }())
 
         case let groupingSeparator as VRollingCounterGroupingSeparatorComponent:
@@ -188,19 +192,13 @@ public struct VRollingCounter: View {
                     appearance: appearance
                 )
             {
-                return newComponents
-            }
-
-            if
-                let newComponents: [any VRollingCounterComponentProtocol] = VRollingCounterFactory.components(
+                newComponents
+            } else {
+                VRollingCounterFactory.components(
                     value: newValue,
                     appearance: appearance
                 )
-            {
-                return newComponents
             }
-
-            return nil
         }()
 
         withAnimation(

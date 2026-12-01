@@ -36,7 +36,14 @@ struct VBottomSheet<Content>: View where Content: View {
     private var hasUnifiedDragGesture: Bool { appearance.contentIsDraggable }
 
     @State private var _offset: CGFloat? // If `nil`, will be set from body render.
-    private var offset: CGFloat { _offset ?? getResetedHeight(from: currentHeights) }
+
+    private var offset: CGFloat {
+        if let _offset {
+            _offset
+        } else {
+            getResetedHeight(from: currentHeights)
+        }
+    }
 
     @State private var offsetBeforeDrag: CGFloat?
 
@@ -95,7 +102,14 @@ struct VBottomSheet<Content>: View where Content: View {
 
     private var bottomSheetView: some View {
         let height: CGFloat = currentHeights.max.toAbsolute(dimension: modalPresenterContext.containerSize.height)
-        let offset: CGFloat = isPresentedInternally ? offset : currentHeights.hiddenOffset(in: modalPresenterContext.containerSize.height)
+
+        let offset: CGFloat = {
+            if isPresentedInternally {
+                offset
+            } else {
+                currentHeights.hiddenOffset(in: modalPresenterContext.containerSize.height)
+            }
+        }()
 
         let dragGesture: some Gesture = DragGesture(minimumDistance: 0)
             .onChanged(dragChanged)
@@ -172,12 +186,14 @@ struct VBottomSheet<Content>: View where Content: View {
             }
             .frame(
                 height: { // Height 2 - Limits height to visible frame, if autoresizing is enabled
-                    guard autoresizesContent else { return nil }
-
-                    return max( // Autoresized content shouldn't get smaller that the `min` height
-                        modalPresenterContext.containerSize.height - offset - dragIndicatorHeight,
-                        currentHeights.min.toAbsolute(dimension: modalPresenterContext.containerSize.height) - dragIndicatorHeight
-                    )
+                    if autoresizesContent {
+                        max( // Autoresized content shouldn't get smaller that the `min` height
+                            modalPresenterContext.containerSize.height - offset - dragIndicatorHeight,
+                            currentHeights.min.toAbsolute(dimension: modalPresenterContext.containerSize.height) - dragIndicatorHeight
+                        )
+                    } else {
+                        nil
+                    }
                 }()
             )
             .clipped() // Clips off-bound content that might clip into header

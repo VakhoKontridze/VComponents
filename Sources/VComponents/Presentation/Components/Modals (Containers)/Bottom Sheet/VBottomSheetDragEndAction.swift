@@ -51,17 +51,10 @@ enum VBottomSheetDragEndAction {
         offsetBeforeDrag: CGFloat,
         translation: CGFloat
     ) -> Self? {
-        let shouldDismiss: Bool = {
-            guard canSwipeToDismiss else { return false }
-
-            let isDraggedDown: Bool = translation > 0
-            guard isDraggedDown else { return false }
-
-            let newOffset: CGFloat = offsetBeforeDrag + translation
-            guard newOffset - heights.minOffset(in: containerHeight) >= abs(swipeDismissDistance) else { return false }
-
-            return true
-        }()
+        let shouldDismiss: Bool =
+            canSwipeToDismiss &&
+            translation > 0 && // Dragged down
+            offsetBeforeDrag + translation - heights.minOffset(in: containerHeight) >= abs(swipeDismissDistance)
 
         if shouldDismiss {
             return .dismiss
@@ -77,7 +70,14 @@ enum VBottomSheetDragEndAction {
             case .idealToMax:
                 let idealDiff: CGFloat = abs(heights.idealOffset(in: containerHeight) - offset)
                 let maxDiff: CGFloat = abs(heights.maxOffset(in: containerHeight) - offset)
-                let newOffset: CGFloat = idealDiff < maxDiff ? heights.idealOffset(in: containerHeight) : heights.maxOffset(in: containerHeight)
+
+                let newOffset: CGFloat = {
+                    if idealDiff < maxDiff {
+                        heights.idealOffset(in: containerHeight)
+                    } else {
+                        heights.maxOffset(in: containerHeight)
+                    }
+                }()
 
                 return .snap(newOffset)
 
@@ -87,7 +87,14 @@ enum VBottomSheetDragEndAction {
 
                 let minDiff: CGFloat = abs(heights.minOffset(in: containerHeight) - offset)
                 let idealDiff: CGFloat = abs(heights.idealOffset(in: containerHeight) - offset)
-                let newOffset: CGFloat = minDiff < idealDiff ? heights.minOffset(in: containerHeight) : heights.idealOffset(in: containerHeight)
+
+                let newOffset: CGFloat = {
+                    if minDiff < idealDiff {
+                        heights.minOffset(in: containerHeight)
+                    } else {
+                        heights.idealOffset(in: containerHeight)
+                    }
+                }()
 
                 return .snap(newOffset)
             }

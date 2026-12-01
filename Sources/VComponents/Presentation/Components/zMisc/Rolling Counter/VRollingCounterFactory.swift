@@ -88,11 +88,18 @@ struct VRollingCounterFactory {
             return []
         }
 
-        let firstChangedIndex: Int = zip(oldString, newString)
-            .enumerated()
-            .first { (_, chars) in chars.0 != chars.1 }?
-            .offset ??
-            min(oldString.count, newString.count)
+        let firstChangedIndex: Int = {
+            if
+                let firstChangedIndex: Int = zip(oldString, newString)
+                    .enumerated()
+                    .first(where: { (_, chars) in chars.0 != chars.1 })?
+                    .offset
+            {
+                firstChangedIndex
+            } else {
+                min(oldString.count, newString.count)
+            }
+        }()
 
         var components: [any VRollingCounterComponentProtocol] = []
         var hasPassedDecimalSeparator = false
@@ -102,18 +109,24 @@ struct VRollingCounterFactory {
 
             if charStr == appearance.groupingSeparator {
                 let isHighlighted: Bool = {
-                    guard appearance.groupingSeparatorTextIsHighlightable else { return false }
-
-                    if appearance.highlightsOnlyTheAffectedCharacters {
-                        return i+1 >= firstChangedIndex
+                    if !appearance.groupingSeparatorTextIsHighlightable {
+                        false
+                    } else if appearance.highlightsOnlyTheAffectedCharacters {
+                        i+1 >= firstChangedIndex
                     } else {
-                        return true
+                        true
                     }
                 }()
 
                 components.append(
                     VRollingCounterGroupingSeparatorComponent(
-                        id: isHighlighted ? nil : oldComponents[safe: i]?.id,
+                        id: {
+                            if isHighlighted {
+                                nil
+                            } else {
+                                oldComponents[safe: i]?.id
+                            }
+                        }(),
                         value: charStr,
                         isHighlighted: isHighlighted
                     )
@@ -126,18 +139,24 @@ struct VRollingCounterFactory {
                 }
 
                 let isHighlighted: Bool = {
-                    guard appearance.decimalSeparatorTextIsHighlightable else { return false }
-
-                    if appearance.highlightsOnlyTheAffectedCharacters {
-                        return i+1 >= firstChangedIndex
+                    if !appearance.decimalSeparatorTextIsHighlightable {
+                        false
+                    } else if appearance.highlightsOnlyTheAffectedCharacters {
+                        i+1 >= firstChangedIndex
                     } else {
-                        return true
+                        true
                     }
                 }()
 
                 components.append(
                     VRollingCounterDecimalSeparatorComponent(
-                        id: isHighlighted ? nil : oldComponents[safe: i]?.id,
+                        id: {
+                            if isHighlighted {
+                                nil
+                            } else {
+                                oldComponents[safe: i]?.id
+                            }
+                        }(),
                         value: charStr,
                         isHighlighted: isHighlighted
                     )
@@ -151,13 +170,19 @@ struct VRollingCounterFactory {
             {
                 let isHighlighted: Bool = {
                     if appearance.highlightsOnlyTheAffectedCharacters {
-                        return i >= firstChangedIndex
+                        i >= firstChangedIndex
                     } else {
-                        return true
+                        true
                     }
                 }()
 
-                let id: String? = isHighlighted ? nil : oldComponents[safe: i]?.id
+                let id: String? = {
+                    if isHighlighted {
+                        nil
+                    } else {
+                        oldComponents[safe: i]?.id
+                    }
+                }()
 
                 if hasPassedDecimalSeparator {
                     components.append(

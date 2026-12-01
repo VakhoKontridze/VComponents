@@ -230,11 +230,13 @@ public struct VCodeEntryView: View {
     private func character(
         at index: Int
     ) -> String {
-        guard isPopulated(at: index) else {
-            return placeholder.map { String($0) } ?? ""
+        if isPopulated(at: index) {
+            String(text[index]) // Unsafe (checked above)
+        } else if let placeholder {
+            String(placeholder)
+        } else {
+            ""
         }
-
-        return String(text[index]) // Unsafe (checked above)
     }
 }
 

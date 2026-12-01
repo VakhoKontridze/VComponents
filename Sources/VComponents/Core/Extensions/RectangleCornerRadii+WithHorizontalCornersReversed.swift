@@ -11,13 +11,15 @@ nonisolated extension RectangleCornerRadii {
     func horizontalCornersReversed(
         if condition: Bool = true
     ) -> Self {
-        guard condition else { return self }
-
-        return RectangleCornerRadii(
-            topLeading: topTrailing,
-            bottomLeading: bottomTrailing,
-            bottomTrailing: bottomLeading,
-            topTrailing: topLeading
-        )
+        if condition {
+            RectangleCornerRadii(
+                topLeading: topTrailing,
+                bottomLeading: bottomTrailing,
+                bottomTrailing: bottomLeading,
+                topTrailing: topLeading
+            )
+        } else {
+            self
+        }
     }
 }

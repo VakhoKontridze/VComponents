@@ -269,8 +269,26 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
         }
         .fixedSize(horizontal: true, vertical: false)
         .padding(appearance.tabItemMargins)
-        .padding(.leading, isFirstElement(element) ? appearance.tabBarMarginHorizontal : 0)
-        .padding(.trailing, isLastElement(element) ? appearance.tabBarMarginHorizontal : 0)
+        .padding(
+            .leading,
+            {
+                if isFirstElement(element) {
+                    appearance.tabBarMarginHorizontal
+                } else {
+                    0
+                }
+            }()
+        )
+        .padding(
+            .trailing,
+            {
+                if isLastElement(element) {
+                    appearance.tabBarMarginHorizontal
+                } else {
+                    0
+                }
+            }()
+        )
         .contentShape(.rect)
     }
 
@@ -302,15 +320,27 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
             .frame(height: appearance.selectedTabIndicatorHeight)
             .padding(
                 .leading,
-                appearance.tabSelectionIndicatorWidthType.padsSelectionIndicator ?
-                appearance.tabItemMargins.leading + (isFirstElement(element) ? appearance.tabBarMarginHorizontal : 0) :
-                0
+                {
+                    if !appearance.tabSelectionIndicatorWidthType.padsSelectionIndicator {
+                        0
+                    } else if isFirstElement(element) {
+                        appearance.tabItemMargins.leading + appearance.tabBarMarginHorizontal
+                    } else {
+                        appearance.tabItemMargins.leading
+                    }
+                }()
             )
             .padding(
                 .trailing,
-                appearance.tabSelectionIndicatorWidthType.padsSelectionIndicator ?
-                appearance.tabItemMargins.trailing + (isLastElement(element) ? appearance.tabBarMarginHorizontal : 0) :
-                0
+                {
+                    if !appearance.tabSelectionIndicatorWidthType.padsSelectionIndicator {
+                        0
+                    } else if isLastElement(element) {
+                        appearance.tabItemMargins.trailing + appearance.tabBarMarginHorizontal
+                    } else {
+                        appearance.tabItemMargins.trailing
+                    }
+                }()
             )
             .foregroundStyle(appearance.selectedTabIndicatorColor)
             .animation(appearance.selectedTabIndicatorAnimation, value: selection) // Needed alongside `withAnimation(_:completionCriteria:_:completion:)`

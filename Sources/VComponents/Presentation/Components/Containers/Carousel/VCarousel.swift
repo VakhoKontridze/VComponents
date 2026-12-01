@@ -184,8 +184,12 @@ public struct VCarousel<Data, ID, Content>: View
         .frame(
             width: {
                 let width: CGFloat = geometryProxy.size.width - appearance.cardMarginHorizontal*2
-                guard width > 0 else { return nil }
-                return width
+
+                if width > 0 {
+                    return width
+                } else {
+                    return nil
+                }
             }()
         )
 

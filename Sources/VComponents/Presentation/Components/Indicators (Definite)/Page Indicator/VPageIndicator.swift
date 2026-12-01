@@ -198,14 +198,20 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
             }
         }
         .frame(
-            width:
-                appearance.direction.isHorizontal ?
-                appearance.dotWidths.value(for: internalState) :
-                appearance.dotHeights.value(for: internalState),
-            height:
-                appearance.direction.isHorizontal ?
-                appearance.dotHeights.value(for: internalState) :
-                appearance.dotWidths.value(for: internalState)
+            width: {
+                if appearance.direction.isHorizontal {
+                    appearance.dotWidths.value(for: internalState)
+                } else {
+                    appearance.dotHeights.value(for: internalState)
+                }
+            }(),
+            height: {
+                if appearance.direction.isHorizontal {
+                    appearance.dotHeights.value(for: internalState)
+                } else {
+                    appearance.dotWidths.value(for: internalState)
+                }
+            }()
         )
     }
 }

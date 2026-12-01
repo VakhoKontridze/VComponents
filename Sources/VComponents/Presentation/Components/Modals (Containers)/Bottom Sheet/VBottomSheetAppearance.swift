@@ -326,17 +326,17 @@ public struct VBottomSheetAppearance {
 
             let idealFixed: AbsoluteFractionMeasurement = {
                 if ideal.toAbsolute(dimension: containerHeight) <= maxFixed.toAbsolute(dimension: containerHeight) {
-                    return ideal
+                    ideal
                 } else {
-                    return maxFixed
+                    maxFixed
                 }
             }()
 
             let minFixed: AbsoluteFractionMeasurement = {
                 if min.toAbsolute(dimension: containerHeight) <= idealFixed.toAbsolute(dimension: containerHeight) {
-                    return min
+                    min
                 } else {
-                    return idealFixed
+                    idealFixed
                 }
             }()
 
@@ -377,8 +377,11 @@ extension VBottomSheetAppearance {
         safeAreaInsets: EdgeInsets
     ) -> CGFloat {
         let dragIndicatorHeight: CGFloat = {
-            guard dragIndicatorSize.height > 0 else { return 0 }
-            return dragIndicatorSize.height + dragIndicatorMargins.verticalSum
+            if dragIndicatorSize.height > 0 {
+                dragIndicatorSize.height + dragIndicatorMargins.verticalSum
+            } else {
+                0
+            }
         }()
 
         let contentSafeAreaEdgesVerticalSum: CGFloat = {
