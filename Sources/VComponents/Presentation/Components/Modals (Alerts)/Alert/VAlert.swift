@@ -69,7 +69,7 @@ struct VAlert<Content>: View where Content: View {
 
             .onReceive(modalPresenterContext.presentPublisher, perform: onPresent)
             .onReceive(modalPresenterContext.dismissPublisher, perform: onDismiss)
-            //.onReceive(modalPresenterContext.dimmingViewTapActionPublisher, perform: onTapDimmingView) // Not dismissible from dimming view
+            // Not dismissible from the dimming view
     }
 
     private var alertView: some View {

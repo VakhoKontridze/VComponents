@@ -109,9 +109,7 @@ public struct VCodeEntryView: View {
 
             .foregroundStyle(.clear) // Makes text invisible
 
-            // Makes highlighting invisible. Although, invisible highlight still maintains gray color,
-            // it is only ever an issue on previews and simulators where `mac` keyboard can act as an input.
-            //.tint(.clear) // Disabled, as it makes toolbar items invisible
+            // No clear tint to hide the highlight, as it hides toolbar items
 
             .blocksHitTesting() // Blocks hit testing for gestures, to ensure that highlighting doesn't occur, and that menu isn't opened
             .focused($isFocused)
