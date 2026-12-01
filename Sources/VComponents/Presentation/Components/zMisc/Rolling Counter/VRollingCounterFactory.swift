@@ -28,7 +28,7 @@ struct VRollingCounterFactory {
         }
 
         var components: [any VRollingCounterComponentProtocol] = []
-        var hasPassedDecimalSeparator = false
+        var hasPassedDecimalSeparator: Bool = false
 
         for char in valueString {
             let charStr: String = .init(char)
@@ -102,7 +102,7 @@ struct VRollingCounterFactory {
         }()
 
         var components: [any VRollingCounterComponentProtocol] = []
-        var hasPassedDecimalSeparator = false
+        var hasPassedDecimalSeparator: Bool = false
 
         for (i, char) in newString.enumerated() {
             let charStr: String = .init(char)
