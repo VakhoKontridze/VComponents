@@ -358,7 +358,7 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
         let tabViewWidth: CGFloat = geometryProxy.size.width
 
         selectedTabIndicatorWidth =
-            tabViewWidth / CGFloat(data.count) - // Division is safe, as non-emptiness is checked in `body`
+            tabViewWidth / CGFloat(data.count) -
             2 * appearance.selectedTabIndicatorMarginHorizontal
 
         selectedTabIndicatorOffset = {
@@ -382,7 +382,7 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
             }
 
             return
-                contentOffset / CGFloat(data.count) + // Division is safe, as non-emptiness is checked in `body`
+                contentOffset / CGFloat(data.count) +
                 appearance.selectedTabIndicatorMarginHorizontal
         }()
 

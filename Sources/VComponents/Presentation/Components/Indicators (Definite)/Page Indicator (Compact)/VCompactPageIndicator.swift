@@ -350,7 +350,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     private func endEdgeStartSideScale(
         index: Int
     ) -> CGFloat {
-        let scaleStep: CGFloat = appearance.edgeDotScale / CGFloat(side) // Division is safe
+        let scaleStep: CGFloat = appearance.edgeDotScale / CGFloat(side)
         return appearance.edgeDotScale + CGFloat(index) * scaleStep
     }
 

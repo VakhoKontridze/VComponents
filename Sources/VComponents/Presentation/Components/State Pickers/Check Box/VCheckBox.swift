@@ -273,8 +273,11 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
                 appearance: VCheckBoxAppearance {
                     $0.fillColors.indeterminate = $0.fillColors.pressedIndeterminate
                     $0.borderColors.indeterminate = $0.borderColors.pressedIndeterminate
-                    $0.checkmarkImageConfiguration.colors!.indeterminate = $0.checkmarkImageConfiguration.colors!.pressedIndeterminate // Unsafe (DEBUG)
-                    $0.labelTextConfiguration.colors!.indeterminate = $0.labelTextConfiguration.colors!.pressedIndeterminate  // Unsafe (DEBUG)
+
+                    $0.checkmarkImageConfiguration.colors!.indeterminate = // Unsafe (DEBUG)
+                        $0.checkmarkImageConfiguration.colors!.pressedIndeterminate // Unsafe (DEBUG)
+
+                    $0.labelTextConfiguration.colors!.indeterminate = $0.labelTextConfiguration.colors!.pressedIndeterminate // Unsafe (DEBUG)
                 },
                 state: .constant(.indeterminate),
                 title: "Lorem ipsum"

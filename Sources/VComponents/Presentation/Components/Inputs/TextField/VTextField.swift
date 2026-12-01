@@ -431,8 +431,12 @@ private struct StatesContentView: View {
                                 appearance.clearButtonAppearance.backgroundSurfaceStyle.colors!.pressed // Unsafe (DEBUG)
                             )
                         )
-                        $0.clearButtonAppearance.labelImageConfiguration.colors!.enabled = appearance.clearButtonAppearance.labelImageConfiguration.colors!.pressed // Unsafe (DEBUG)
-                        $0.visibilityButtonAppearance.labelTextConfiguration.colors!.enabled = appearance.visibilityButtonAppearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
+
+                        $0.clearButtonAppearance.labelImageConfiguration.colors!.enabled = // Unsafe (DEBUG)
+                            appearance.clearButtonAppearance.labelImageConfiguration.colors!.pressed // Unsafe (DEBUG)
+
+                        $0.visibilityButtonAppearance.labelTextConfiguration.colors!.enabled = // Unsafe (DEBUG)
+                            appearance.visibilityButtonAppearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
                     },
                     placeholder: "Lorem ipsum",
                     text: .constant("Lorem ipsum")

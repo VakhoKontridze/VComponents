@@ -566,21 +566,27 @@ struct VAlert<Content>: View where Content: View {
                             $0.primaryButtonAppearance.backgroundSurfaceStyle.colors!.pressed // Unsafe (DEBUG)
                         )
                     )
-                    $0.primaryButtonAppearance.labelTextConfiguration.colors!.enabled = $0.primaryButtonAppearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
+
+                    $0.primaryButtonAppearance.labelTextConfiguration.colors!.enabled = // Unsafe (DEBUG)
+                        $0.primaryButtonAppearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
 
                     $0.secondaryButtonAppearance.backgroundSurfaceStyle = .color(
                         VAlertAppearance.ButtonStateColors(
                             $0.secondaryButtonAppearance.backgroundSurfaceStyle.colors!.pressed // Unsafe (DEBUG)
                         )
                     )
-                    $0.secondaryButtonAppearance.labelTextConfiguration.colors!.enabled = $0.secondaryButtonAppearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
+
+                    $0.secondaryButtonAppearance.labelTextConfiguration.colors!.enabled = // Unsafe (DEBUG)
+                        $0.secondaryButtonAppearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
 
                     $0.destructiveButtonAppearance.backgroundSurfaceStyle = .color(
                         VAlertAppearance.ButtonStateColors(
                             $0.destructiveButtonAppearance.backgroundSurfaceStyle.colors!.pressed // Unsafe (DEBUG)
                         )
                     )
-                    $0.destructiveButtonAppearance.labelTextConfiguration.colors!.enabled = $0.destructiveButtonAppearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
+
+                    $0.destructiveButtonAppearance.labelTextConfiguration.colors!.enabled = // Unsafe (DEBUG)
+                        $0.destructiveButtonAppearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
                 },
                 isPresented: $isPresented,
                 title: "Lorem Ipsum Dolor Sit Amet",
@@ -608,21 +614,27 @@ struct VAlert<Content>: View where Content: View {
                             $0.primaryButtonAppearance.backgroundSurfaceStyle.colors!.disabled // Unsafe (DEBUG)
                         )
                     )
-                    $0.primaryButtonAppearance.labelTextConfiguration.colors!.enabled = $0.primaryButtonAppearance.labelTextConfiguration.colors!.disabled // Unsafe (DEBUG)
+
+                    $0.primaryButtonAppearance.labelTextConfiguration.colors!.enabled = // Unsafe (DEBUG)
+                        $0.primaryButtonAppearance.labelTextConfiguration.colors!.disabled // Unsafe (DEBUG)
 
                     $0.secondaryButtonAppearance.backgroundSurfaceStyle = .color(
                         VAlertAppearance.ButtonStateColors(
                             $0.secondaryButtonAppearance.backgroundSurfaceStyle.colors!.disabled // Unsafe (DEBUG)
                         )
                     )
-                    $0.secondaryButtonAppearance.labelTextConfiguration.colors!.enabled = $0.secondaryButtonAppearance.labelTextConfiguration.colors!.disabled // Unsafe (DEBUG)
+
+                    $0.secondaryButtonAppearance.labelTextConfiguration.colors!.enabled = // Unsafe (DEBUG)
+                        $0.secondaryButtonAppearance.labelTextConfiguration.colors!.disabled // Unsafe (DEBUG)
 
                     $0.destructiveButtonAppearance.backgroundSurfaceStyle = .color(
                         VAlertAppearance.ButtonStateColors(
                             $0.destructiveButtonAppearance.backgroundSurfaceStyle.colors!.disabled // Unsafe (DEBUG)
                         )
                     )
-                    $0.destructiveButtonAppearance.labelTextConfiguration.colors!.enabled = $0.destructiveButtonAppearance.labelTextConfiguration.colors!.disabled // Unsafe (DEBUG)
+
+                    $0.destructiveButtonAppearance.labelTextConfiguration.colors!.enabled = // Unsafe (DEBUG)
+                        $0.destructiveButtonAppearance.labelTextConfiguration.colors!.disabled // Unsafe (DEBUG)
                 },
                 isPresented: $isPresented,
                 title: "Lorem Ipsum Dolor Sit Amet",

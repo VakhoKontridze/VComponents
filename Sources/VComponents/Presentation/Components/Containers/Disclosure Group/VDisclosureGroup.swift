@@ -308,7 +308,9 @@ private struct StatesContentView: View {
                                 $0.disclosureButtonAppearance.backgroundSurfaceStyle.colors!.pressed // Unsafe (DEBUG)
                             )
                         )
-                        $0.disclosureButtonAppearance.labelImageConfiguration.colors!.enabled = $0.disclosureButtonAppearance.labelImageConfiguration.colors!.pressed // Unsafe (DEBUG)
+
+                        $0.disclosureButtonAppearance.labelImageConfiguration.colors!.enabled = // Unsafe (DEBUG)
+                            $0.disclosureButtonAppearance.labelImageConfiguration.colors!.pressed // Unsafe (DEBUG)
                     },
                     state: .constant(.collapsed),
                     headerTitle: "Lorem Ipsum"
@@ -326,7 +328,9 @@ private struct StatesContentView: View {
                                 $0.disclosureButtonAppearance.backgroundSurfaceStyle.colors!.disabled // Unsafe (DEBUG)
                             )
                         )
-                        $0.disclosureButtonAppearance.labelImageConfiguration.colors!.enabled = $0.disclosureButtonAppearance.labelImageConfiguration.colors!.disabled // Unsafe (DEBUG)
+
+                        $0.disclosureButtonAppearance.labelImageConfiguration.colors!.enabled = // Unsafe (DEBUG)
+                            $0.disclosureButtonAppearance.labelImageConfiguration.colors!.disabled // Unsafe (DEBUG)
                     },
                     state: .constant(.expanded),
                     headerTitle: "Lorem Ipsum"

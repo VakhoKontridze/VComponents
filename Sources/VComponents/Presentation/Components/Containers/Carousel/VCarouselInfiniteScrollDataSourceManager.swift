@@ -140,7 +140,7 @@ public final class VCarouselInfiniteScrollDataSourceManager<Element> where Eleme
 
         let index: Int = Self.index(count: count, indexInflated: indexInflated)
 
-        return data[index]
+        return data[index] // Unsafe (checked above)
     }
 
     // MARK: Helpers

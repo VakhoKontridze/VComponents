@@ -23,11 +23,14 @@ nonisolated enum Weekday: Int, Hashable, Identifiable, CaseIterable {
     var title: String { .init(describing: self).capitalized }
 
     var color: Color {
-        switch rawValue.quotientAndRemainder(dividingBy: 3).remainder {
-        case 0: .red
-        case 1: .green
-        case 2: .blue
-        default: fatalError()
+        switch self {
+        case .monday: .red
+        case .tuesday: .green
+        case .wednesday: .blue
+        case .thursday: .red
+        case .friday: .green
+        case .saturday: .blue
+        case .sunday: .red
         }
     }
 

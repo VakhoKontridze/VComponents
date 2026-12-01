@@ -30,7 +30,7 @@ extension [any VAlertButtonProtocol]: VAlertButtonConvertible {
 @available(visionOS, unavailable)
 extension Never: VAlertButtonConvertible {
     public func toButtons() -> [any VAlertButtonProtocol] {
-        fatalError()
+        switch self {}
     }
 }
 

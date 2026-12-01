@@ -437,7 +437,7 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
 
         } else if
             let index: Int = (1..<dataSource.count)
-                .first(where: { contentOffset < tabContentOffsets[$0] })
+                .first(where: { contentOffset < tabContentOffsets[$0] }) // Unsafe (checked above)
         {
             return contentOffset
                 .linearInterpolation(

@@ -345,7 +345,9 @@ private struct StatesContentView: View {
             PreviewRow("Focused (*)") {
                 VCodeEntryView(
                     appearance: VCodeEntryViewAppearance(appearance) {
-                        var characterBackgroundColors: VCodeEntryViewAppearance.StateColors = appearance.characterBackgroundSurfaceStyle.colors! // Unsafe (DEBUG)
+                        var characterBackgroundColors: VCodeEntryViewAppearance.StateColors =
+                            appearance.characterBackgroundSurfaceStyle.colors! // Unsafe (DEBUG)
+
                         characterBackgroundColors.enabledEmpty = characterBackgroundColors.focusedEmpty
                         characterBackgroundColors.enabledFilled = characterBackgroundColors.focusedFilled
                         $0.characterBackgroundSurfaceStyle = .color(characterBackgroundColors)
