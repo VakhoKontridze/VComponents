@@ -251,7 +251,7 @@ extension VNotificationAppearance {
     public mutating func applyInfoStyle() {
         backgroundSurfaceStyle = .color(Color.platformDynamic(Color(0, 150, 230), Color(0, 100, 190)))
 
-        imageBackgroundSurfaceStyle = .color(Color.platformDynamic(Color(0, 120, 200), Color(0, 75, 15)))
+        imageBackgroundSurfaceStyle = .color(Color.platformDynamic(Color(0, 120, 200), Color(0, 70, 160)))
 
         sensoryFeedback = .success
     }

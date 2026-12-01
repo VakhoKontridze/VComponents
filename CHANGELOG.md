@@ -11,6 +11,7 @@ VCarousel
 VNotification
 
 - Issue where timeout keeps running after notification is dismissed or disappears, and dismisses the next presentation, is fixed
+- Issue where info style's image background is green in dark mode is fixed
 
 VToast
 
