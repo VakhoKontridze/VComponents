@@ -52,11 +52,11 @@ public struct VProgressBarAppearance {
     /// Track color.
     public var trackColor: Color = {
 #if os(iOS)
-        Color.dynamic(Color(230, 230, 230), Color(45, 45, 45))
+        .dynamic(Color(230, 230, 230), Color(45, 45, 45))
 #elseif os(macOS)
-        Color.dynamic(Color.black.opacity(0.05), Color.white.opacity(0.125))
+        .dynamic(Color.black.opacity(0.05), Color.white.opacity(0.125))
 #elseif os(tvOS)
-        Color.dynamic(Color(135, 135, 135), Color(90, 90, 90))
+        .dynamic(Color(135, 135, 135), Color(90, 90, 90))
 #elseif os(watchOS)
         Color(90, 90, 90)
 #elseif os(visionOS)
@@ -68,15 +68,15 @@ public struct VProgressBarAppearance {
     /// Progress color.
     public var progressColor: Color = {
 #if os(iOS)
-        Color.blue
+        .blue
 #elseif os(macOS)
-        Color.blue
+        .blue
 #elseif os(tvOS)
-        Color.dynamic(Color(220, 220, 220), Color(220, 220, 220))
+        .dynamic(Color(220, 220, 220), Color(220, 220, 220))
 #elseif os(watchOS)
-        Color.white
+        .white
 #elseif os(visionOS)
-        Color.blue
+        .blue
 #endif
     }()
 
@@ -86,30 +86,30 @@ public struct VProgressBarAppearance {
     /// To hide border, set to `0`.
     public var borderWidth: PointPixelMeasurement = {
 #if os(iOS)
-        PointPixelMeasurement.points(0)
+        .points(0)
 #elseif os(macOS)
-        PointPixelMeasurement.pixels(1)
+        .pixels(1)
 #elseif os(tvOS)
-        PointPixelMeasurement.points(0)
+        .points(0)
 #elseif os(watchOS)
-        PointPixelMeasurement.points(0)
+        .points(0)
 #elseif os(visionOS)
-        PointPixelMeasurement.points(0)
+        .points(0)
 #endif
     }()
 
     /// Border color.
     public var borderColor: Color = {
 #if os(iOS)
-        Color.clear
+        .clear
 #elseif os(macOS)
-        Color.dynamic(Color.black.opacity(0.125), Color.clear)
+        .dynamic(Color.black.opacity(0.125), .clear)
 #elseif os(tvOS)
-        Color.clear
+        .clear
 #elseif os(watchOS)
-        Color.clear
+        .clear
 #elseif os(visionOS)
-        Color.clear
+        .clear
 #endif
     }()
 

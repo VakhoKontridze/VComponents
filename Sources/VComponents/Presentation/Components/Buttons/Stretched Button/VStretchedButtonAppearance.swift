@@ -54,8 +54,8 @@ public struct VStretchedButtonAppearance {
     /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
     public var backgroundSurfaceStyle: StateSurfaceStyle = .color(
         StateColors(
-            enabled: Color.platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
-            pressed: Color.platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
+            enabled: .platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
+            pressed: .platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
             disabled: Color(128, 176, 240)
         )
     )
@@ -84,12 +84,12 @@ public struct VStretchedButtonAppearance {
     // MARK: Properties - Label - Text
     /// Label text configuration.
     public var labelTextConfiguration: StateTextConfiguration = .init(
-        colors: StateColors(Color.white),
+        colors: StateColors(.white),
         font: {
 #if os(iOS)
             Font.callout.weight(.semibold)
 #elseif os(macOS)
-            Font.system(size: 16, weight: .semibold) // No dynamic type on `macOS`
+            .system(size: 16, weight: .semibold) // No dynamic type on `macOS`
 #elseif os(watchOS)
             Font.title3.weight(.semibold)
 #else
@@ -102,7 +102,7 @@ public struct VStretchedButtonAppearance {
     // MARK: Properties - Label - Image
     /// Label image configuration.
     public var labelImageConfiguration: StateImageConfiguration = .init(
-        colors: StateColors(Color.white),
+        colors: StateColors(.white),
         aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),
         size: {
@@ -153,11 +153,11 @@ public struct VStretchedButtonAppearance {
     /// Changing this property conditionally will cause view state to be reset.
     public var sensoryFeedback: SensoryFeedback? = {
 #if os(iOS)
-        SensoryFeedback.impact(weight: .light)
+        .impact(weight: .light)
 #elseif os(macOS)
         nil
 #elseif os(watchOS)
-        SensoryFeedback.impact(weight: .light)
+        .impact(weight: .light)
 #else
         fatalError()
 #endif

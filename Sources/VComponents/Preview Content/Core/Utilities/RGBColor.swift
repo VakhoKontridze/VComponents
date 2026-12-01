@@ -20,9 +20,9 @@ nonisolated enum RGBColor: Int, Hashable, Identifiable, CaseIterable {
 
     var color: Color {
         switch self {
-        case .red: Color.red
-        case .green: Color.green
-        case .blue: Color.blue
+        case .red: .red
+        case .green: .green
+        case .blue: .blue
         }
     }
 

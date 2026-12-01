@@ -27,7 +27,7 @@ public struct VWrappedIndicatorStaticPagerTabViewAppearance {
     /// To draw tab bar background with Liquid Glass, call `applyGlassTabBarBackgroundStyle()`.
     public var tabBarBackgroundSurfaceStyle: SurfaceStyle = {
 #if os(iOS)
-        .color(Color(uiColor: UIColor.systemBackground))
+        .color(Color(uiColor: .systemBackground))
 #else
         fatalError()
 #endif
@@ -41,13 +41,13 @@ public struct VWrappedIndicatorStaticPagerTabViewAppearance {
     /// Tab item text configuration.
     public var tabItemTextConfiguration: TabItemStateTextConfiguration = .init(
         colors: TabItemStateColors(
-            deselected: Color.primary,
-            selected: Color.blue,
+            deselected: .primary,
+            selected: .blue,
             pressedDeselected: Color.primary.opacity(0.3),
-            pressedSelected: Color.platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
+            pressedSelected: .platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
             disabled: Color.primary.opacity(0.3)
         ),
-        font: Font.body,
+        font: .body,
         minimumScaleFactor: 0.75
     )
 
@@ -82,7 +82,7 @@ public struct VWrappedIndicatorStaticPagerTabViewAppearance {
     /// Tab view background color.
     public var tabViewBackgroundColor: Color = {
 #if os(iOS)
-        Color(uiColor: UIColor.systemBackground)
+        Color(uiColor: .systemBackground)
 #else
         fatalError()
 #endif

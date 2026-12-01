@@ -324,7 +324,7 @@ struct VToast: View {
     .modalPresenterRoot(
         appearance: {
             var appearance: ModalPresenterRootAppearance = .init()
-            appearance.dimmingViewColor = Color.clear
+            appearance.dimmingViewColor = .clear
             appearance.dimmingViewTapAction = .passTapsThrough
             return appearance
         }()
@@ -349,7 +349,7 @@ struct VToast: View {
     .modalPresenterRoot(
         appearance: {
             var appearance: ModalPresenterRootAppearance = .init()
-            appearance.dimmingViewColor = Color.clear
+            appearance.dimmingViewColor = .clear
             appearance.dimmingViewTapAction = .passTapsThrough
             return appearance
         }()
@@ -374,7 +374,7 @@ struct VToast: View {
     .modalPresenterRoot(
         appearance: {
             var appearance: ModalPresenterRootAppearance = .init()
-            appearance.dimmingViewColor = Color.clear
+            appearance.dimmingViewColor = .clear
             appearance.dimmingViewTapAction = .passTapsThrough
             return appearance
         }()
@@ -488,7 +488,7 @@ struct VToast: View {
     .modalPresenterRoot(
         appearance: {
             var appearance: ModalPresenterRootAppearance = .init()
-            appearance.dimmingViewColor = Color.clear
+            appearance.dimmingViewColor = .clear
             appearance.dimmingViewTapAction = .passTapsThrough
             return appearance
         }()
@@ -554,7 +554,7 @@ struct VToast: View {
     .modalPresenterRoot(
         appearance: {
             var appearance: ModalPresenterRootAppearance = .init()
-            appearance.dimmingViewColor = Color.clear
+            appearance.dimmingViewColor = .clear
             appearance.dimmingViewTapAction = .passTapsThrough
             return appearance
         }()
@@ -627,7 +627,7 @@ struct VToast: View {
     .modalPresenterRoot(
         appearance: {
             var appearance: ModalPresenterRootAppearance = .init()
-            appearance.dimmingViewColor = Color.clear
+            appearance.dimmingViewColor = .clear
             appearance.dimmingViewTapAction = .passTapsThrough
             return appearance
         }()

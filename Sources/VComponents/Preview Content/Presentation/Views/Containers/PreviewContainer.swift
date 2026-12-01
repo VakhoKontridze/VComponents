@@ -52,14 +52,14 @@ struct PreviewContainer<Content>: View where Content: View {
         switch layer {
         case .primary:
 #if os(iOS)
-            Color(uiColor: UIColor.systemBackground)
+            Color(uiColor: .systemBackground)
 #else
             Color.clear
 #endif
 
         case .secondary:
 #if os(iOS)
-            Color(uiColor: UIColor.secondarySystemBackground)
+            Color(uiColor: .secondarySystemBackground)
 #else
             Color.clear
 #endif

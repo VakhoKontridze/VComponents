@@ -176,7 +176,7 @@ public struct VSlider: View {
             }
             .frame( // Must be put into group, as content already has frame
                 maxWidth: appearance.direction.isHorizontal ? CGFloat.infinity : nil,
-                maxHeight: appearance.direction.isHorizontal ? nil : CGFloat.infinity,
+                maxHeight: appearance.direction.isHorizontal ? nil : .infinity,
                 alignment: appearance.direction.toAlignment
             )
             .allowsHitTesting(appearance.bodyIsDraggable ? false : true) // `true` is default value

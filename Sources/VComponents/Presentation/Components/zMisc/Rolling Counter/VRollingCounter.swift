@@ -228,7 +228,7 @@ public struct VRollingCounter: View {
     // MARK: Helpers
     private var highlightedColor: Color? {
         switch operation {
-        case .none: Color.clear
+        case .none: .clear
         case .decrement: appearance.decrementHighlightColor
         case .increment: appearance.incrementHighlightColor
         }

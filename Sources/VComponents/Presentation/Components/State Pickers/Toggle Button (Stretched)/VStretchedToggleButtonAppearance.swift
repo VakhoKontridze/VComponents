@@ -55,21 +55,21 @@ public struct VStretchedToggleButtonAppearance {
 #if os(iOS)
         .color(
             StateColors(
-                off: Color.dynamic(Color(235, 235, 235), Color(60, 60, 60)),
-                on: Color.dynamic(Color(24, 126, 240), Color(25, 131, 255)),
-                pressedOff: Color.dynamic(Color(220, 220, 220), Color(90, 90, 90)),
-                pressedOn: Color.dynamic(Color(31, 104, 182), Color(36, 106, 186)),
-                disabled: Color.dynamic(Color(245, 245, 245), Color(50, 50, 50))
+                off: .dynamic(Color(235, 235, 235), Color(60, 60, 60)),
+                on: .dynamic(Color(24, 126, 240), Color(25, 131, 255)),
+                pressedOff: .dynamic(Color(220, 220, 220), Color(90, 90, 90)),
+                pressedOn: .dynamic(Color(31, 104, 182), Color(36, 106, 186)),
+                disabled: .dynamic(Color(245, 245, 245), Color(50, 50, 50))
             )
         )
 #elseif os(macOS)
         .color(
             StateColors(
-                off: Color.dynamic(Color.black.opacity(0.1), Color.black.opacity(0.15)),
-                on: Color.dynamic(Color(24, 126, 240), Color(25, 131, 255)),
-                pressedOff: Color.dynamic(Color.black.opacity(0.16), Color.black.opacity(0.3)),
-                pressedOn: Color.dynamic(Color(31, 104, 182), Color(36, 106, 186)),
-                disabled: Color.dynamic(Color.black.opacity(0.05), Color.black.opacity(0.1))
+                off: .dynamic(Color.black.opacity(0.1), Color.black.opacity(0.15)),
+                on: .dynamic(Color(24, 126, 240), Color(25, 131, 255)),
+                pressedOff: .dynamic(Color.black.opacity(0.16), Color.black.opacity(0.3)),
+                pressedOn: .dynamic(Color(31, 104, 182), Color(36, 106, 186)),
+                disabled: .dynamic(Color.black.opacity(0.05), Color.black.opacity(0.1))
             )
         )
 #else
@@ -102,17 +102,17 @@ public struct VStretchedToggleButtonAppearance {
     /// Label text configuration.
     public var labelTextConfiguration: StateTextConfiguration = .init(
         colors: StateColors(
-            off: Color.primary,
-            on: Color.white,
-            pressedOff: Color.primary,
-            pressedOn: Color.white,
+            off: .primary,
+            on: .white,
+            pressedOff: .primary,
+            pressedOn: .white,
             disabled: Color.primary.opacity(0.3)
         ),
         font: {
 #if os(iOS)
             Font.callout.weight(.semibold)
 #elseif os(macOS)
-            Font.system(size: 16, weight: .semibold) // No dynamic type on `macOS`
+            .system(size: 16, weight: .semibold) // No dynamic type on `macOS`
 #else
             fatalError()
 #endif
@@ -124,10 +124,10 @@ public struct VStretchedToggleButtonAppearance {
     /// Label image configuration.
     public var labelImageConfiguration: StateImageConfiguration = .init(
         colors: StateColors(
-            off: Color.primary,
-            on: Color.white,
-            pressedOff: Color.primary,
-            pressedOn: Color.white,
+            off: .primary,
+            on: .white,
+            pressedOff: .primary,
+            pressedOn: .white,
             disabled: Color.primary.opacity(0.3)
         ),
         aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
@@ -176,7 +176,7 @@ public struct VStretchedToggleButtonAppearance {
     /// Changing this property conditionally will cause view state to be reset.
     public var sensoryFeedback: SensoryFeedback? = {
 #if os(iOS)
-        SensoryFeedback.impact(weight: .light)
+        .impact(weight: .light)
 #elseif os(macOS)
         nil
 #else
@@ -227,11 +227,11 @@ extension VStretchedToggleButtonAppearance {
             .regular
                 .tint(
                     StateColors(
-                        off: Color.clear, // Untinted, as opaque tint would turn glass into a solid slab
+                        off: .clear, // Untinted, as opaque tint would turn glass into a solid slab
                         on: color,
-                        pressedOff: Color.clear,
+                        pressedOff: .clear,
                         pressedOn: color,
-                        disabled: Color.clear
+                        disabled: .clear
                     )
                 )
                 .interactive()

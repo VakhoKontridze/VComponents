@@ -47,11 +47,11 @@ public struct VPlainButtonAppearance {
     /// Label text configuration.
     public var labelTextConfiguration: StateTextConfiguration = .init(
         colors: StateColors(
-            enabled: Color.blue,
-            pressed: Color.platformDynamic(Color.blue.opacity(0.3), Color.blue.opacity(0.5)),
-            disabled: Color.platformDynamic(Color.blue.opacity(0.3), Color.blue.opacity(0.5))
+            enabled: .blue,
+            pressed: .platformDynamic(Color.blue.opacity(0.3), Color.blue.opacity(0.5)),
+            disabled: .platformDynamic(Color.blue.opacity(0.3), Color.blue.opacity(0.5))
         ),
-        font: Font.body,
+        font: .body,
         minimumScaleFactor: 0.75
     )
 
@@ -59,9 +59,9 @@ public struct VPlainButtonAppearance {
     /// Label image configuration.
     public var labelImageConfiguration: StateImageConfiguration = .init(
         colors: StateColors(
-            enabled: Color.blue,
-            pressed: Color.platformDynamic(Color.blue.opacity(0.3), Color.blue.opacity(0.5)),
-            disabled: Color.platformDynamic(Color.blue.opacity(0.3), Color.blue.opacity(0.5))
+            enabled: .blue,
+            pressed: .platformDynamic(Color.blue.opacity(0.3), Color.blue.opacity(0.5)),
+            disabled: .platformDynamic(Color.blue.opacity(0.3), Color.blue.opacity(0.5))
         ),
         aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),

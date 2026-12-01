@@ -24,9 +24,9 @@ nonisolated enum Weekday: Int, Hashable, Identifiable, CaseIterable {
 
     var color: Color {
         switch rawValue.quotientAndRemainder(dividingBy: 3).remainder {
-        case 0: Color.red
-        case 1: Color.green
-        case 2: Color.blue
+        case 0: .red
+        case 1: .green
+        case 2: .blue
         default: fatalError()
         }
     }

@@ -104,28 +104,28 @@ public struct VCompactPageIndicatorAppearance {
     public var dotColors: DotStateColors = {
 #if os(iOS)
         DotStateColors(
-            deselected: Color.dynamic(Color(190, 190, 190), Color(120, 120, 120)),
-            selected: Color.blue
+            deselected: .dynamic(Color(190, 190, 190), Color(120, 120, 120)),
+            selected: .blue
         )
 #elseif os(macOS)
         DotStateColors(
-            deselected: Color.dynamic(Color(190, 190, 190), Color(120, 120, 120)),
-            selected: Color.blue
+            deselected: .dynamic(Color(190, 190, 190), Color(120, 120, 120)),
+            selected: .blue
         )
 #elseif os(tvOS)
         DotStateColors(
-            deselected: Color.dynamic(Color(190, 190, 190), Color(120, 120, 120)),
-            selected: Color.blue
+            deselected: .dynamic(Color(190, 190, 190), Color(120, 120, 120)),
+            selected: .blue
         )
 #elseif os(watchOS)
         DotStateColors(
             deselected: Color(120, 120, 120),
-            selected: Color.blue
+            selected: .blue
         )
 #elseif os(visionOS)
         DotStateColors(
             deselected: Color.white.opacity(0.5),
-            selected: Color.white
+            selected: .white
         )
 #endif
     }()

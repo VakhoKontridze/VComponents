@@ -53,8 +53,8 @@ public struct VRectangularCaptionButtonAppearance {
     /// To draw rectangle with Liquid Glass, call `applyGlassRectangleStyle()`.
     public var rectangleSurfaceStyle: StateSurfaceStyle = .color(
         StateColors(
-            enabled: Color.platformDynamic(Color(24, 126, 240, 0.25), Color(25, 131, 255, 0.35)),
-            pressed: Color.platformDynamic(Color(31, 104, 182, 0.25), Color(36, 106, 186, 0.35)),
+            enabled: .platformDynamic(Color(24, 126, 240, 0.25), Color(25, 131, 255, 0.35)),
+            pressed: .platformDynamic(Color(31, 104, 182, 0.25), Color(36, 106, 186, 0.35)),
             disabled: Color(128, 176, 240, 0.35)
         )
     )
@@ -84,8 +84,8 @@ public struct VRectangularCaptionButtonAppearance {
     /// Label image configuration.
     public var labelImageConfiguration: StateImageConfiguration = .init(
         colors: StateColors(
-            enabled: Color.platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
-            pressed: Color.platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
+            enabled: .platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
+            pressed: .platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
             disabled: Color(128, 176, 240, 0.5)
         ),
         aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
@@ -146,15 +146,15 @@ public struct VRectangularCaptionButtonAppearance {
 #endif
         }(),
         colors: StateColors(
-            enabled: Color.primary,
+            enabled: .primary,
             pressed: Color.primary.opacity(0.3),
             disabled: Color.primary.opacity(0.3)
         ),
         font: {
 #if os(iOS)
-            Font.subheadline
+            .subheadline
 #elseif os(watchOS)
-            Font.body
+            .body
 #else
             fatalError()
 #endif
@@ -166,7 +166,7 @@ public struct VRectangularCaptionButtonAppearance {
     /// Caption image configuration.
     public var captionImageConfiguration: StateImageConfiguration = .init(
         colors: StateColors(
-            enabled: Color.primary,
+            enabled: .primary,
             pressed: Color.primary.opacity(0.3),
             disabled: Color.primary.opacity(0.3)
         ),

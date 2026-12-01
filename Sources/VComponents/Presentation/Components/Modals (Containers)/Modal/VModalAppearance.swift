@@ -76,13 +76,13 @@ public struct VModalAppearance {
     /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
     public var backgroundSurfaceStyle: SurfaceStyle = {
 #if os(iOS)
-        .color(Color(uiColor: UIColor.systemBackground))
+        .color(Color(uiColor: .systemBackground))
 #elseif os(macOS)
-        .color(Color(nsColor: NSColor.windowBackgroundColor))
+        .color(Color(nsColor: .windowBackgroundColor))
 #elseif os(tvOS)
-        .color(Color.dynamic(Color.white, Color.black))
+        .color(.dynamic(.white, .black))
 #elseif os(visionOS)
-        .color(Color.black)
+        .color(.black)
 #else
         fatalError()
 #endif
@@ -230,6 +230,6 @@ extension VModalAppearance {
     public mutating func applyGlassBackgroundStyle() {
         backgroundSurfaceStyle = .glass(.regular) // Untinted, as opaque background color would turn glass into a solid slab
 
-        shadowColor = Color.clear
+        shadowColor = .clear
     }
 }

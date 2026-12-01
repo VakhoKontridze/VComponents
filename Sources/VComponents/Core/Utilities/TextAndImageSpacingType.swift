@@ -47,7 +47,7 @@ nonisolated public enum TextAndImageSpacingType: Sendable {
 
     fileprivate var centeredElementMaxWidth: CGFloat? {
         if hasFlexibleSpacing {
-            CGFloat.infinity
+            .infinity
         } else {
             nil
         }

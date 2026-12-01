@@ -64,23 +64,23 @@ public struct VCheckBoxAppearance {
     public var fillColors: StateColors = {
 #if os(iOS)
         StateColors(
-            off: Color.primaryInverted,
-            on: Color.dynamic(Color(24, 126, 240), Color(25, 131, 255)),
-            indeterminate: Color.dynamic(Color(24, 126, 240), Color(25, 131, 255)),
-            pressedOff: Color.primaryInverted,
-            pressedOn: Color.dynamic(Color(31, 104, 182), Color(36, 106, 186)),
-            pressedIndeterminate: Color.dynamic(Color(31, 104, 182), Color(36, 106, 186)),
-            disabled: Color.primaryInverted
+            off: .primaryInverted,
+            on: .dynamic(Color(24, 126, 240), Color(25, 131, 255)),
+            indeterminate: .dynamic(Color(24, 126, 240), Color(25, 131, 255)),
+            pressedOff: .primaryInverted,
+            pressedOn: .dynamic(Color(31, 104, 182), Color(36, 106, 186)),
+            pressedIndeterminate: .dynamic(Color(31, 104, 182), Color(36, 106, 186)),
+            disabled: .primaryInverted
         )
 #elseif os(macOS)
         StateColors(
-            off: Color.dynamic(Color.white, Color.black.opacity(0.2)),
-            on: Color.dynamic(Color(24, 126, 240), Color(25, 131, 255)),
-            indeterminate: Color.dynamic(Color(24, 126, 240), Color(25, 131, 255)),
-            pressedOff: Color.dynamic(Color.white, Color.black.opacity(0.2)),
-            pressedOn: Color.dynamic(Color(31, 104, 182), Color(36, 106, 186)),
-            pressedIndeterminate: Color.dynamic(Color(31, 104, 182), Color(36, 106, 186)),
-            disabled: Color.dynamic(Color(250, 250, 250), Color.black.opacity(0.05))
+            off: .dynamic(.white, Color.black.opacity(0.2)),
+            on: .dynamic(Color(24, 126, 240), Color(25, 131, 255)),
+            indeterminate: .dynamic(Color(24, 126, 240), Color(25, 131, 255)),
+            pressedOff: .dynamic(.white, Color.black.opacity(0.2)),
+            pressedOn: .dynamic(Color(31, 104, 182), Color(36, 106, 186)),
+            pressedIndeterminate: .dynamic(Color(31, 104, 182), Color(36, 106, 186)),
+            disabled: .dynamic(Color(250, 250, 250), Color.black.opacity(0.05))
         )
 #else
         fatalError()
@@ -93,9 +93,9 @@ public struct VCheckBoxAppearance {
     /// To hide border, set to `0`.
     public var borderWidth: PointPixelMeasurement = {
 #if os(iOS)
-        PointPixelMeasurement.points(1.5)
+        .points(1.5)
 #elseif os(macOS)
-        PointPixelMeasurement.points(1)
+        .points(1)
 #else
         fatalError()
 #endif
@@ -103,26 +103,26 @@ public struct VCheckBoxAppearance {
 
     /// Border colors.
     public var borderColors: StateColors = .init(
-        off: Color.platformDynamic(Color(200, 200, 200), Color(100, 100, 100)),
-        on: Color.clear,
-        indeterminate: Color.clear,
-        pressedOff: Color.platformDynamic(Color(170, 170, 170), Color(130, 130, 130)),
-        pressedOn: Color.clear,
-        pressedIndeterminate: Color.clear,
-        disabled: Color.platformDynamic(Color(230, 230, 230), Color(70, 70, 70))
+        off: .platformDynamic(Color(200, 200, 200), Color(100, 100, 100)),
+        on: .clear,
+        indeterminate: .clear,
+        pressedOff: .platformDynamic(Color(170, 170, 170), Color(130, 130, 130)),
+        pressedOn: .clear,
+        pressedIndeterminate: .clear,
+        disabled: .platformDynamic(Color(230, 230, 230), Color(70, 70, 70))
     )
 
     // MARK: Properties - Checkmark
     /// Checkmark image configuration.
     public var checkmarkImageConfiguration: StateImageConfiguration = .init(
         colors: StateColors(
-            off: Color.clear,
-            on: Color.white,
-            indeterminate: Color.white,
-            pressedOff: Color.clear,
-            pressedOn: Color.white,
-            pressedIndeterminate: Color.white,
-            disabled: Color.clear
+            off: .clear,
+            on: .white,
+            indeterminate: .white,
+            pressedOff: .clear,
+            pressedOn: .white,
+            pressedIndeterminate: .white,
+            disabled: .clear
         ),
         aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),
@@ -157,12 +157,12 @@ public struct VCheckBoxAppearance {
         colors: {
 #if os(iOS)
             StateColors(
-                off: Color.primary,
-                on: Color.primary,
-                indeterminate: Color.primary,
-                pressedOff: Color.primary,
-                pressedOn: Color.primary,
-                pressedIndeterminate: Color.primary,
+                off: .primary,
+                on: .primary,
+                indeterminate: .primary,
+                pressedOff: .primary,
+                pressedOn: .primary,
+                pressedIndeterminate: .primary,
                 disabled: Color.primary.opacity(0.3)
             )
 #elseif os(macOS)
@@ -181,9 +181,9 @@ public struct VCheckBoxAppearance {
         }(),
         font: {
 #if os(iOS)
-            Font.subheadline
+            .subheadline
 #elseif os(macOS)
-            Font.body
+            .body
 #else
             fatalError()
 #endif
@@ -210,7 +210,7 @@ public struct VCheckBoxAppearance {
     /// Changing this property conditionally will cause view state to be reset.
     public var sensoryFeedback: SensoryFeedback? = {
 #if os(iOS)
-        SensoryFeedback.impact(weight: .light)
+        .impact(weight: .light)
 #elseif os(macOS)
         nil
 #else

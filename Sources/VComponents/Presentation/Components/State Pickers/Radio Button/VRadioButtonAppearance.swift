@@ -62,14 +62,14 @@ public struct VRadioButtonAppearance {
     /// Fill colors.
     public var fillColors: StateColors = {
 #if os(iOS)
-        StateColors(Color.primaryInverted)
+        StateColors(.primaryInverted)
 #elseif os(macOS)
         StateColors(
-            off: Color.dynamic(Color.white, Color.black.opacity(0.2)),
-            on: Color.dynamic(Color.white, Color.black.opacity(0.2)),
-            pressedOff: Color.dynamic(Color.white, Color.black.opacity(0.2)),
-            pressedOn: Color.dynamic(Color.white, Color.black.opacity(0.2)),
-            disabled: Color.dynamic(Color(250, 250, 250), Color.black.opacity(0.05))
+            off: .dynamic(.white, Color.black.opacity(0.2)),
+            on: .dynamic(.white, Color.black.opacity(0.2)),
+            pressedOff: .dynamic(.white, Color.black.opacity(0.2)),
+            pressedOn: .dynamic(.white, Color.black.opacity(0.2)),
+            disabled: .dynamic(Color(250, 250, 250), Color.black.opacity(0.05))
         )
 #else
         fatalError()
@@ -82,9 +82,9 @@ public struct VRadioButtonAppearance {
     /// To hide border, set to `0`.
     public var borderWidth: PointPixelMeasurement = {
 #if os(iOS)
-        PointPixelMeasurement.points(1.5)
+        .points(1.5)
 #elseif os(macOS)
-        PointPixelMeasurement.points(1)
+        .points(1)
 #else
         fatalError()
 #endif
@@ -92,11 +92,11 @@ public struct VRadioButtonAppearance {
 
     /// Border colors.
     public var borderColors: StateColors = .init(
-        off: Color.platformDynamic(Color(200, 200, 200), Color(100, 100, 100)),
-        on: Color.platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
-        pressedOff: Color.platformDynamic(Color(170, 170, 170), Color(130, 130, 130)),
-        pressedOn: Color.platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
-        disabled: Color.platformDynamic(Color(230, 230, 230), Color(70, 70, 70))
+        off: .platformDynamic(Color(200, 200, 200), Color(100, 100, 100)),
+        on: .platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
+        pressedOff: .platformDynamic(Color(170, 170, 170), Color(130, 130, 130)),
+        pressedOn: .platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
+        disabled: .platformDynamic(Color(230, 230, 230), Color(70, 70, 70))
     )
 
     // MARK: Properties - Bullet
@@ -124,11 +124,11 @@ public struct VRadioButtonAppearance {
 
     /// Bullet colors.
     public var bulletColors: StateColors = .init(
-        off: Color.clear,
-        on: Color.platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
-        pressedOff: Color.clear,
-        pressedOn: Color.platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
-        disabled: Color.clear
+        off: .clear,
+        on: .platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
+        pressedOff: .clear,
+        pressedOn: .platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
+        disabled: .clear
     )
 
     // MARK: Properties - Label
@@ -145,10 +145,10 @@ public struct VRadioButtonAppearance {
         colors: {
 #if os(iOS)
             StateColors(
-                off: Color.primary,
-                on: Color.primary,
-                pressedOff: Color.primary,
-                pressedOn: Color.primary,
+                off: .primary,
+                on: .primary,
+                pressedOff: .primary,
+                pressedOn: .primary,
                 disabled: Color.primary.opacity(0.3)
             )
 #elseif os(macOS)
@@ -165,9 +165,9 @@ public struct VRadioButtonAppearance {
         }(),
         font: {
 #if os(iOS)
-            Font.subheadline
+            .subheadline
 #elseif os(macOS)
-            Font.body
+            .body
 #else
             fatalError()
 #endif
@@ -194,7 +194,7 @@ public struct VRadioButtonAppearance {
     /// Changing this property conditionally will cause view state to be reset.
     public var sensoryFeedback: SensoryFeedback? = {
 #if os(iOS)
-        SensoryFeedback.impact(weight: .light)
+        .impact(weight: .light)
 #elseif os(macOS)
         nil
 #else

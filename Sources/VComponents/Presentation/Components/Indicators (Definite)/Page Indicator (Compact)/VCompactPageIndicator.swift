@@ -134,8 +134,8 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
                     total: total,
                     dotContent: {
                         switch dotContent {
-                        case .standard: VPageIndicatorDotContent.standard
-                        case .custom(let builder): VPageIndicatorDotContent.custom(builder: builder)
+                        case .standard: .standard
+                        case .custom(let builder): .custom(builder: builder)
                         }
                     }()
                 )

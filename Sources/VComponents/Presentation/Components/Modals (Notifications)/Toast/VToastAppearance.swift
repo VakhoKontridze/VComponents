@@ -53,7 +53,7 @@ public struct VToastAppearance {
     /// Background surface style.
     ///
     /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
-    public var backgroundSurfaceStyle: SurfaceStyle = .color(Color.dynamic(Color(235, 235, 235), Color(60, 60, 60)))
+    public var backgroundSurfaceStyle: SurfaceStyle = .color(.dynamic(Color(235, 235, 235), Color(60, 60, 60)))
 
     // MARK: Properties - Border
     /// Border width.
@@ -74,8 +74,8 @@ public struct VToastAppearance {
     // MARK: Properties - Toast Content - Text
     /// Text configuration.
     public var textConfiguration: TextConfiguration = .init(
-        color: Color.primary,
-        font: Font.headline,
+        color: .primary,
+        font: .headline,
         minimumScaleFactor: 0.75
     )
 
@@ -287,28 +287,28 @@ public struct VToastAppearance {
 extension VToastAppearance {
     /// Applies info style.
     public mutating func applyInfoStyle() {
-        backgroundSurfaceStyle = .color(Color.platformDynamic(Color(0, 150, 230), Color(0, 100, 190)))
+        backgroundSurfaceStyle = .color(.platformDynamic(Color(0, 150, 230), Color(0, 100, 190)))
 
         sensoryFeedback = .success
     }
 
     /// Applies success style.
     public mutating func applySuccessStyle() {
-        backgroundSurfaceStyle = .color(Color.platformDynamic(Color(70, 190, 125), Color(40, 135, 75)))
+        backgroundSurfaceStyle = .color(.platformDynamic(Color(70, 190, 125), Color(40, 135, 75)))
 
         sensoryFeedback = .success
     }
 
     /// Applies warning style.
     public mutating func applyWarningStyle() {
-        backgroundSurfaceStyle = .color(Color.platformDynamic(Color(255, 205, 95), Color(230, 160, 40)))
+        backgroundSurfaceStyle = .color(.platformDynamic(Color(255, 205, 95), Color(230, 160, 40)))
 
         sensoryFeedback = .warning
     }
 
     /// Applies error style.
     public mutating func applyErrorStyle() {
-        backgroundSurfaceStyle = .color(Color.platformDynamic(Color(235, 95, 90), Color(205, 50, 45)))
+        backgroundSurfaceStyle = .color(.platformDynamic(Color(235, 95, 90), Color(205, 50, 45)))
 
         sensoryFeedback = .error
     }

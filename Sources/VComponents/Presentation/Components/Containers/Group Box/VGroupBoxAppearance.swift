@@ -35,11 +35,11 @@ public struct VGroupBoxAppearance {
     /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
     public var backgroundSurfaceStyle: SurfaceStyle = {
 #if os(iOS)
-        .color(Color(uiColor: UIColor.secondarySystemBackground))
+        .color(Color(uiColor: .secondarySystemBackground))
 #elseif os(macOS)
-        .color(Color.dynamic(Color.black.opacity(0.03), Color.black.opacity(0.15)))
+        .color(.dynamic(Color.black.opacity(0.03), Color.black.opacity(0.15)))
 #elseif os(tvOS)
-        .color(Color.dynamic(Color.black.opacity(0.05), Color.white.opacity(0.1)))
+        .color(.dynamic(Color.black.opacity(0.05), Color.white.opacity(0.1)))
 #elseif os(watchOS)
         .color(Color.white.opacity(0.1))
 #elseif os(visionOS)
@@ -53,30 +53,30 @@ public struct VGroupBoxAppearance {
     /// To hide border, set to `0`.
     public var borderWidth: PointPixelMeasurement = {
 #if os(iOS)
-        PointPixelMeasurement.points(0)
+        .points(0)
 #elseif os(macOS)
-        PointPixelMeasurement.pixels(1)
+        .pixels(1)
 #elseif os(tvOS)
-        PointPixelMeasurement.points(0)
+        .points(0)
 #elseif os(watchOS)
-        PointPixelMeasurement.points(0)
+        .points(0)
 #elseif os(visionOS)
-        PointPixelMeasurement.points(0)
+        .points(0)
 #endif
     }()
 
     /// Border color.
     public var borderColor: Color = {
 #if os(iOS)
-        Color.clear
+        .clear
 #elseif os(macOS)
-        Color.dynamic(Color(200, 200, 200), Color(100, 100, 100))
+        .dynamic(Color(200, 200, 200), Color(100, 100, 100))
 #elseif os(tvOS)
-        Color.clear
+        .clear
 #elseif os(watchOS)
-        Color.clear
+        .clear
 #elseif os(visionOS)
-        Color.clear
+        .clear
 #endif
     }()
 
@@ -118,7 +118,7 @@ extension VGroupBoxAppearance {
     /// Applies `UIColor.systemBackground`, to be used on `UIColor.secondarySystemBackground`.
     public mutating func applySystemBackgroundColor() {
 #if os(iOS)
-        backgroundSurfaceStyle = .color(Color(uiColor: UIColor.systemBackground))
+        backgroundSurfaceStyle = .color(Color(uiColor: .systemBackground))
 #endif
     }
 }

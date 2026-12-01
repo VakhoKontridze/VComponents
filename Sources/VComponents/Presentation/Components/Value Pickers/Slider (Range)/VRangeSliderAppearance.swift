@@ -45,13 +45,13 @@ public struct VRangeSliderAppearance {
     public var trackColors: StateColors = {
 #if os(iOS)
         StateColors(
-            enabled: Color.dynamic(Color(230, 230, 230), Color(45, 45, 45)),
-            disabled: Color.dynamic(Color(245, 245, 245), Color(35, 35, 35))
+            enabled: .dynamic(Color(230, 230, 230), Color(45, 45, 45)),
+            disabled: .dynamic(Color(245, 245, 245), Color(35, 35, 35))
         )
 #elseif os(macOS)
         StateColors(
-            enabled: Color.dynamic(Color.black.opacity(0.05), Color.white.opacity(0.125)),
-            disabled: Color.dynamic(Color.black.opacity(0.03), Color.white.opacity(0.075))
+            enabled: .dynamic(Color.black.opacity(0.05), Color.white.opacity(0.125)),
+            disabled: .dynamic(Color.black.opacity(0.03), Color.white.opacity(0.075))
         )
 #else
         fatalError()
@@ -61,7 +61,7 @@ public struct VRangeSliderAppearance {
     // MARK: Properties - Progress
     /// Slider progress colors.
     public var progressColors: StateColors = .init(
-        enabled: Color.blue,
+        enabled: .blue,
         disabled: Color.blue.opacity(0.3)
     )
 
@@ -71,9 +71,9 @@ public struct VRangeSliderAppearance {
     /// To hide border, set to `0`.
     public var borderWidth: PointPixelMeasurement = {
 #if os(iOS)
-        PointPixelMeasurement.points(0)
+        .points(0)
 #elseif os(macOS)
-        PointPixelMeasurement.pixels(1)
+        .pixels(1)
 #else
         fatalError()
 #endif
@@ -82,11 +82,11 @@ public struct VRangeSliderAppearance {
     /// Border colors.
     public var borderColors: StateColors = {
 #if os(iOS)
-        StateColors(Color.clear)
+        StateColors(.clear)
 #elseif os(macOS)
         StateColors(
-            enabled: Color.dynamic(Color.black.opacity(0.125), Color.clear),
-            disabled: Color.dynamic(Color.black.opacity(0.05), Color.clear)
+            enabled: .dynamic(Color.black.opacity(0.125), .clear),
+            disabled: .dynamic(Color.black.opacity(0.05), .clear)
         )
 #else
         fatalError()
@@ -103,7 +103,7 @@ public struct VRangeSliderAppearance {
     public var thumbCornerRadius: CGFloat = 10
 
     /// Thumb colors.
-    public var thumbColors: StateColors = .init(Color.white)
+    public var thumbColors: StateColors = .init(.white)
 
     // MARK: Properties - Thumb Border
     /// Thumb border widths.
@@ -113,7 +113,7 @@ public struct VRangeSliderAppearance {
 #if os(iOS)
         PointPixelMeasurement .points(0)
 #elseif os(macOS)
-        PointPixelMeasurement.pixels(1)
+        .pixels(1)
 #else
         fatalError()
 #endif
@@ -122,11 +122,11 @@ public struct VRangeSliderAppearance {
     /// Thumb border colors.
     public var thumbBorderColors: StateColors = {
 #if os(iOS)
-        StateColors.clearColors
+        .clearColors
 #elseif os(macOS)
         StateColors(
-            enabled: Color.dynamic(Color(200, 200, 200), Color(100, 100, 100)),
-            disabled: Color.dynamic(Color(230, 230, 230), Color(70, 70, 70))
+            enabled: .dynamic(Color(200, 200, 200), Color(100, 100, 100)),
+            disabled: .dynamic(Color(230, 230, 230), Color(70, 70, 70))
         )
 #else
         fatalError()

@@ -53,9 +53,9 @@ public struct VTextViewAppearance {
     /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
     public var backgroundSurfaceStyle: StateSurfaceStyle = .color(
         StateColors(
-            enabled: Color.platformDynamic(Color(235, 235, 235), Color(60, 60, 60)),
-            focused: Color.platformDynamic(Color(220, 220, 220), Color(80, 80, 80)),
-            disabled: Color.platformDynamic(Color(245, 245, 245), Color(50, 50, 50))
+            enabled: .platformDynamic(Color(235, 235, 235), Color(60, 60, 60)),
+            focused: .platformDynamic(Color(220, 220, 220), Color(80, 80, 80)),
+            disabled: .platformDynamic(Color(245, 245, 245), Color(50, 50, 50))
         )
     )
 
@@ -73,18 +73,18 @@ public struct VTextViewAppearance {
     public var textConfiguration: StateTextConfiguration = .init(
         lineType: .multiLine(alignment: .leading, lineLimit: nil),
         colors: StateColors(
-            enabled: Color.primary,
-            focused: Color.primary,
+            enabled: .primary,
+            focused: .primary,
             disabled: Color.primary.opacity(0.3)
         ),
-        font: Font.body
+        font: .body
     )
 
     // MARK: Properties - Placeholder Text
     /// Placeholder text configuration.
     public var placeholderTextConfiguration: PlaceholderStateTextConfiguration = .init(
-        colors: StateColors(Color.secondary),
-        font: Font.body
+        colors: StateColors(.secondary),
+        font: .body
     )
 
     // MARK: Initializers
@@ -122,22 +122,22 @@ extension VTextViewAppearance {
     /// Applies success style.
     public mutating func applySuccessStyle() {
         applyBorder()
-        borderColors.enabled = Color.platformDynamic(Color(85, 195, 135), Color(45, 150, 75))
-        borderColors.focused = Color.platformDynamic(Color(85, 195, 135), Color(45, 150, 75))
+        borderColors.enabled = .platformDynamic(Color(85, 195, 135), Color(45, 150, 75))
+        borderColors.focused = .platformDynamic(Color(85, 195, 135), Color(45, 150, 75))
     }
 
     /// Applies warning style.
     public mutating func applyWarningStyle() {
         applyBorder()
-        borderColors.enabled = Color.platformDynamic(Color(255, 190, 35), Color(240, 150, 20))
-        borderColors.focused = Color.platformDynamic(Color(255, 190, 35), Color(240, 150, 20))
+        borderColors.enabled = .platformDynamic(Color(255, 190, 35), Color(240, 150, 20))
+        borderColors.focused = .platformDynamic(Color(255, 190, 35), Color(240, 150, 20))
     }
 
     /// Applies error style.
     public mutating func applyErrorStyle() {
         applyBorder()
-        borderColors.enabled = Color.platformDynamic(Color(235, 110, 105), Color(215, 60, 55))
-        borderColors.focused = Color.platformDynamic(Color(235, 110, 105), Color(215, 60, 55))
+        borderColors.enabled = .platformDynamic(Color(235, 110, 105), Color(215, 60, 55))
+        borderColors.focused = .platformDynamic(Color(235, 110, 105), Color(215, 60, 55))
     }
 
     /// Draws background with untinted Liquid Glass.
@@ -152,21 +152,21 @@ extension VTextViewAppearance {
     @available(anyAppleOS 26.0, *)
     public mutating func applySuccessGlassStyle() {
         applyGlassBackgroundStyle()
-        applyTintedGlassBackground(tintColor: Color.platformDynamic(Color(85, 195, 135), Color(45, 150, 75)))
+        applyTintedGlassBackground(tintColor: .platformDynamic(Color(85, 195, 135), Color(45, 150, 75)))
     }
 
     /// Applies warning style, with background drawn with Liquid Glass tinted with translucent warning color.
     @available(anyAppleOS 26.0, *)
     public mutating func applyWarningGlassStyle() {
         applyGlassBackgroundStyle()
-        applyTintedGlassBackground(tintColor: Color.platformDynamic(Color(255, 190, 35), Color(240, 150, 20)))
+        applyTintedGlassBackground(tintColor: .platformDynamic(Color(255, 190, 35), Color(240, 150, 20)))
     }
 
     /// Applies error style, with background drawn with Liquid Glass tinted with translucent error color.
     @available(anyAppleOS 26.0, *)
     public mutating func applyErrorGlassStyle() {
         applyGlassBackgroundStyle()
-        applyTintedGlassBackground(tintColor: Color.platformDynamic(Color(235, 110, 105), Color(215, 60, 55)))
+        applyTintedGlassBackground(tintColor: .platformDynamic(Color(235, 110, 105), Color(215, 60, 55)))
     }
 
     @available(anyAppleOS 26.0, *)
@@ -186,6 +186,6 @@ extension VTextViewAppearance {
     }
 
     private mutating func applyBorder() {
-        borderWidth = PointPixelMeasurement.points(1.5)
+        borderWidth = .points(1.5)
     }
 }

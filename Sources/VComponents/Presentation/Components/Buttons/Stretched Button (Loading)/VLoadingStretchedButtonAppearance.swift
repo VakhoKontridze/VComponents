@@ -56,8 +56,8 @@ public struct VLoadingStretchedButtonAppearance {
     /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
     public var backgroundSurfaceStyle: StateSurfaceStyle = .color(
         StateColors(
-            enabled: Color.platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
-            pressed: Color.platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
+            enabled: .platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
+            pressed: .platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
             loading: Color(128, 176, 240),
             disabled: Color(128, 176, 240)
         )
@@ -87,12 +87,12 @@ public struct VLoadingStretchedButtonAppearance {
     // MARK: Properties - Label - Text
     /// Label text configuration.
     public var labelTextConfiguration: StateTextConfiguration = .init(
-        colors: StateColors(Color.white),
+        colors: StateColors(.white),
         font: {
 #if os(iOS)
             Font.callout.weight(.semibold)
 #elseif os(macOS)
-            Font.system(size: 16, weight: .semibold) // No dynamic type on `macOS`
+            .system(size: 16, weight: .semibold) // No dynamic type on `macOS`
 #else
             fatalError()
 #endif
@@ -103,7 +103,7 @@ public struct VLoadingStretchedButtonAppearance {
     // MARK: Properties - Label - Image
     /// Label image configuration.
     public var labelImageConfiguration: StateImageConfiguration = .init(
-        colors: StateColors(Color.white),
+        colors: StateColors(.white),
         aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),
         size: {
@@ -125,7 +125,7 @@ public struct VLoadingStretchedButtonAppearance {
     public var spinnerAppearance: VContinuousSpinnerAppearance = .init {
         $0.dimension = 16
         $0.thickness = 2
-        $0.color = Color.white
+        $0.color = .white
     }
 
     // MARK: Properties - Transition - State Change
@@ -161,7 +161,7 @@ public struct VLoadingStretchedButtonAppearance {
     /// Changing this property conditionally will cause view state to be reset.
     public var sensoryFeedback: SensoryFeedback? = {
 #if os(iOS)
-        SensoryFeedback.impact(weight: .light)
+        .impact(weight: .light)
 #elseif os(macOS)
         nil
 #else
@@ -224,7 +224,7 @@ public struct VLoadingStretchedButtonAppearance {
 
         var centeredElementMaxWidth: CGFloat? {
             if hasFlexibleSpacing {
-                CGFloat.infinity
+                .infinity
             } else {
                 nil
             }

@@ -66,9 +66,9 @@ public struct VAlertAppearance {
     /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
     public var backgroundSurfaceStyle: SurfaceStyle = {
 #if os(iOS)
-        .color(Color(uiColor: UIColor.systemBackground))
+        .color(Color(uiColor: .systemBackground))
 #elseif os(macOS)
-        .color(Color(nsColor: NSColor.windowBackgroundColor))
+        .color(Color(nsColor: .windowBackgroundColor))
 #else
         fatalError()
 #endif
@@ -113,7 +113,7 @@ public struct VAlertAppearance {
             alignment: .center,
             lineLimit: 1...2
         ),
-        color: Color.primary,
+        color: .primary,
         font: Font.headline.weight(.bold)
     )
 
@@ -135,8 +135,8 @@ public struct VAlertAppearance {
             alignment: .center,
             lineLimit: 1...5
         ),
-        color: Color.primary,
-        font: Font.subheadline
+        color: .primary,
+        font: .subheadline
     )
 
     /// Message text frame alignment.
@@ -183,18 +183,18 @@ public struct VAlertAppearance {
 
         $0.backgroundSurfaceStyle = .color(
             ButtonStateColors(
-                enabled: Color.platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
-                pressed: Color.platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
+                enabled: .platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
+                pressed: .platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
                 disabled: Color(128, 176, 240)
             )
         )
 
-        $0.labelTextConfiguration.colors = ButtonStateColors(Color.white)
+        $0.labelTextConfiguration.colors = ButtonStateColors(.white)
         $0.labelTextConfiguration.font = {
 #if os(iOS)
             Font.callout.weight(.semibold)
 #elseif os(macOS)
-            Font.system(size: 13) // No dynamic type on `macOS`
+            .system(size: 13) // No dynamic type on `macOS`
 #else
             fatalError()
 #endif
@@ -226,22 +226,22 @@ public struct VAlertAppearance {
 
         $0.backgroundSurfaceStyle = .color(
             ButtonStateColors(
-                enabled: Color.clear,
-                pressed: Color.platformDynamic(Color(240, 240, 240), Color(70, 70, 70)),
-                disabled: Color.clear
+                enabled: .clear,
+                pressed: .platformDynamic(Color(240, 240, 240), Color(70, 70, 70)),
+                disabled: .clear
             )
         )
 
         $0.labelTextConfiguration.colors = ButtonStateColors(
-            enabled: Color.blue,
-            pressed: Color.blue,
-            disabled: Color.platformDynamic(Color.blue.opacity(0.3), Color.blue.opacity(0.5))
+            enabled: .blue,
+            pressed: .blue,
+            disabled: .platformDynamic(Color.blue.opacity(0.3), Color.blue.opacity(0.5))
         )
         $0.labelTextConfiguration.font = {
 #if os(iOS)
             Font.callout.weight(.semibold)
 #elseif os(macOS)
-            Font.system(size: 13) // No dynamic type on `macOS`
+            .system(size: 13) // No dynamic type on `macOS`
 #else
             fatalError()
 #endif
@@ -273,22 +273,22 @@ public struct VAlertAppearance {
 
         $0.backgroundSurfaceStyle = .color(
             ButtonStateColors(
-                enabled: Color.clear,
-                pressed: Color.platformDynamic(Color(240, 240, 240), Color(70, 70, 70)),
-                disabled: Color.clear
+                enabled: .clear,
+                pressed: .platformDynamic(Color(240, 240, 240), Color(70, 70, 70)),
+                disabled: .clear
             )
         )
 
         $0.labelTextConfiguration.colors = ButtonStateColors(
-            enabled: Color.red,
-            pressed: Color.red,
-            disabled: Color.platformDynamic(Color.red.opacity(0.3), Color.red.opacity(0.5))
+            enabled: .red,
+            pressed: .red,
+            disabled: .platformDynamic(Color.red.opacity(0.3), Color.red.opacity(0.5))
         )
         $0.labelTextConfiguration.font = {
 #if os(iOS)
             Font.callout.weight(.semibold)
 #elseif os(macOS)
-            Font.system(size: 13) // No dynamic type on `macOS`
+            .system(size: 13) // No dynamic type on `macOS`
 #else
             fatalError()
 #endif
@@ -401,13 +401,13 @@ extension VAlertAppearance {
         // Not glass, as nested glass is avoided on purpose
         secondaryButtonAppearance.backgroundSurfaceStyle = .color(
             ButtonStateColors(
-                enabled: Color.clear,
+                enabled: .clear,
                 pressed: Color.primary.opacity(0.1),
-                disabled: Color.clear
+                disabled: .clear
             )
         )
         destructiveButtonAppearance.backgroundSurfaceStyle = secondaryButtonAppearance.backgroundSurfaceStyle
 
-        shadowColor = Color.clear
+        shadowColor = .clear
     }
 }

@@ -52,7 +52,7 @@ public struct VNotificationAppearance {
     /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
     public var backgroundSurfaceStyle: SurfaceStyle = {
 #if os(iOS)
-        .color(Color(uiColor: UIColor.secondarySystemBackground))
+        .color(Color(uiColor: .secondarySystemBackground))
 #else
         fatalError()
 #endif
@@ -80,7 +80,7 @@ public struct VNotificationAppearance {
     // MARK: Properties - Notification Content - Image
     /// Image configuration.
     public var imageConfiguration: ImageConfiguration = .init(
-        color: Color.primary,
+        color: .primary,
         aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),
         size: CGSize(dimension: 22)
@@ -97,8 +97,8 @@ public struct VNotificationAppearance {
     public var imageBackgroundSurfaceStyle: SurfaceStyle = {
 #if os(iOS)
         .color(
-            Color.dynamic(
-                Color(uiColor: UIColor.secondarySystemBackground).darkened(by: 0.05),
+            .dynamic(
+                Color(uiColor: .secondarySystemBackground).darkened(by: 0.05),
                 Color(22, 22, 22)
             )
         )
@@ -114,7 +114,7 @@ public struct VNotificationAppearance {
             alignment: .leading,
             lineLimit: 1...2
         ),
-        color: Color.primary,
+        color: .primary,
         font: Font.callout.weight(.semibold),
         minimumScaleFactor: 0.75
     )
@@ -129,8 +129,8 @@ public struct VNotificationAppearance {
             alignment: .leading,
             lineLimit: 1...2
         ),
-        color: Color.primary,
-        font: Font.callout,
+        color: .primary,
+        font: .callout,
         minimumScaleFactor: 0.75
     )
 
@@ -253,36 +253,36 @@ public struct VNotificationAppearance {
 extension VNotificationAppearance {
     /// Applies info style.
     public mutating func applyInfoStyle() {
-        backgroundSurfaceStyle = .color(Color.platformDynamic(Color(0, 150, 230), Color(0, 100, 190)))
+        backgroundSurfaceStyle = .color(.platformDynamic(Color(0, 150, 230), Color(0, 100, 190)))
 
-        imageBackgroundSurfaceStyle = .color(Color.platformDynamic(Color(0, 120, 200), Color(0, 70, 160)))
+        imageBackgroundSurfaceStyle = .color(.platformDynamic(Color(0, 120, 200), Color(0, 70, 160)))
 
         sensoryFeedback = .success
     }
 
     /// Applies success style.
     public mutating func applySuccessStyle() {
-        backgroundSurfaceStyle = .color(Color.platformDynamic(Color(70, 190, 125), Color(40, 135, 75)))
+        backgroundSurfaceStyle = .color(.platformDynamic(Color(70, 190, 125), Color(40, 135, 75)))
 
-        imageBackgroundSurfaceStyle = .color(Color.platformDynamic(Color(40, 160, 95), Color(10, 105, 45)))
+        imageBackgroundSurfaceStyle = .color(.platformDynamic(Color(40, 160, 95), Color(10, 105, 45)))
 
         sensoryFeedback = .success
     }
 
     /// Applies warning style.
     public mutating func applyWarningStyle() {
-        backgroundSurfaceStyle = .color(Color.platformDynamic(Color(255, 205, 95), Color(230, 160, 40)))
+        backgroundSurfaceStyle = .color(.platformDynamic(Color(255, 205, 95), Color(230, 160, 40)))
 
-        imageBackgroundSurfaceStyle = .color(Color.platformDynamic(Color(225, 175, 65), Color(200, 130, 10)))
+        imageBackgroundSurfaceStyle = .color(.platformDynamic(Color(225, 175, 65), Color(200, 130, 10)))
 
         sensoryFeedback = .warning
     }
 
     /// Applies error style.
     public mutating func applyErrorStyle() {
-        backgroundSurfaceStyle = .color(Color.platformDynamic(Color(235, 95, 90), Color(205, 50, 45)))
+        backgroundSurfaceStyle = .color(.platformDynamic(Color(235, 95, 90), Color(205, 50, 45)))
 
-        imageBackgroundSurfaceStyle = .color(Color.platformDynamic(Color(205, 65, 60), Color(175, 20, 15)))
+        imageBackgroundSurfaceStyle = .color(.platformDynamic(Color(205, 65, 60), Color(175, 20, 15)))
 
         sensoryFeedback = .error
     }

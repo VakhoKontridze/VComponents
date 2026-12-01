@@ -46,15 +46,15 @@ public struct VContinuousSpinnerAppearance {
     /// Color.
     public var color: Color = {
 #if os(iOS)
-        Color.blue
+        .blue
 #elseif os(macOS)
-        Color.gray
+        .gray
 #elseif os(tvOS)
-        Color.gray
+        .gray
 #elseif os(watchOS)
-        Color.gray
+        .gray
 #elseif os(visionOS)
-        Color.gray
+        .gray
 #endif
     }()
 

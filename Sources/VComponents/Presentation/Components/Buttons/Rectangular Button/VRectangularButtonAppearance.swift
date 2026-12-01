@@ -54,8 +54,8 @@ public struct VRectangularButtonAppearance {
     /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
     public var backgroundSurfaceStyle: StateSurfaceStyle = .color(
         StateColors(
-            enabled: Color.platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
-            pressed: Color.platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
+            enabled: .platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
+            pressed: .platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
             disabled: Color(128, 176, 240)
         )
     )
@@ -76,12 +76,12 @@ public struct VRectangularButtonAppearance {
     // MARK: Properties - Label - Text
     /// Label text configuration.
     public var labelTextConfiguration: StateTextConfiguration = .init(
-        colors: StateColors(Color.white),
+        colors: StateColors(.white),
         font: {
 #if os(iOS)
             Font.subheadline.weight(.semibold)
 #elseif os(macOS)
-            Font.body
+            .body
 #elseif os(watchOS)
             Font.body.weight(.semibold)
 #else
@@ -94,7 +94,7 @@ public struct VRectangularButtonAppearance {
     // MARK: Properties - Label - Image
     /// Label image configuration.
     public var labelImageConfiguration: StateImageConfiguration = .init(
-        colors: StateColors(Color.white),
+        colors: StateColors(.white),
         aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),
         size: {

@@ -17,7 +17,7 @@ public struct VDisclosureGroupAppearance {
     var plainDisclosureGroupAppearance: PlainDisclosureGroupAppearance {
         var appearance: PlainDisclosureGroupAppearance = .init()
 
-        appearance.backgroundColor = Color.clear // Color is handled in `groupBoxAppearance`
+        appearance.backgroundColor = .clear // Color is handled in `groupBoxAppearance`
 
         appearance.expandCollapseAnimation = expandCollapseAnimation
 
@@ -37,9 +37,9 @@ public struct VDisclosureGroupAppearance {
     /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
     public var backgroundSurfaceStyle: SurfaceStyle = {
 #if os(iOS)
-        .color(Color(uiColor: UIColor.secondarySystemBackground))
+        .color(Color(uiColor: .secondarySystemBackground))
 #elseif os(macOS)
-        .color(Color.dynamic(Color.black.opacity(0.03), Color.black.opacity(0.15)))
+        .color(.dynamic(Color.black.opacity(0.03), Color.black.opacity(0.15)))
 #else
         fatalError()
 #endif
@@ -67,9 +67,9 @@ public struct VDisclosureGroupAppearance {
     /// To hide border, set to `0`.
     public var borderWidth: PointPixelMeasurement = {
 #if os(iOS)
-        PointPixelMeasurement.points(0)
+        .points(0)
 #elseif os(macOS)
-        PointPixelMeasurement.pixels(1)
+        .pixels(1)
 #else
         fatalError()
 #endif
@@ -78,12 +78,12 @@ public struct VDisclosureGroupAppearance {
     /// Border colors.
     public var borderColors: StateColors = {
 #if os(iOS)
-        StateColors.clearColors
+        .clearColors
 #elseif os(macOS)
         StateColors(
-            collapsed: Color.dynamic(Color(200, 200, 200), Color(100, 100, 100)),
-            expanded: Color.dynamic(Color(200, 200, 200), Color(100, 100, 100)),
-            disabled: Color.dynamic(Color(230, 230, 230), Color(70, 70, 70))
+            collapsed: .dynamic(Color(200, 200, 200), Color(100, 100, 100)),
+            expanded: .dynamic(Color(200, 200, 200), Color(100, 100, 100)),
+            disabled: .dynamic(Color(230, 230, 230), Color(70, 70, 70))
         )
 #else
         fatalError()
@@ -101,8 +101,8 @@ public struct VDisclosureGroupAppearance {
     /// Header text configuration.
     public var headerTextConfiguration: StateTextConfiguration = .init(
         colors: StateColors(
-            collapsed: Color.primary,
-            expanded: Color.primary,
+            collapsed: .primary,
+            expanded: .primary,
             disabled: Color.primary.opacity(0.3)
         ),
         font: Font.headline.weight(.bold)
@@ -121,17 +121,17 @@ public struct VDisclosureGroupAppearance {
 #if os(iOS)
             .color(
                 VRectangularButtonAppearance.StateColors(
-                    enabled: Color.dynamic(Color(220, 220, 220), Color(60, 60, 60)),
-                    pressed: Color.dynamic(Color(200, 200, 200), Color(40, 40, 40)),
-                    disabled: Color.dynamic(Color(230, 230, 230), Color(40, 40, 40))
+                    enabled: .dynamic(Color(220, 220, 220), Color(60, 60, 60)),
+                    pressed: .dynamic(Color(200, 200, 200), Color(40, 40, 40)),
+                    disabled: .dynamic(Color(230, 230, 230), Color(40, 40, 40))
                 )
             )
 #elseif os(macOS)
             .color(
                 VRectangularButtonAppearance.StateColors(
-                    enabled: Color.dynamic(Color.black.opacity(0.1), Color(60, 60, 60)),
-                    pressed: Color.dynamic(Color.black.opacity(0.15), Color(40, 40, 40)),
-                    disabled: Color.dynamic(Color.black.opacity(0.05), Color(40, 40, 40))
+                    enabled: .dynamic(Color.black.opacity(0.1), Color(60, 60, 60)),
+                    pressed: .dynamic(Color.black.opacity(0.15), Color(40, 40, 40)),
+                    disabled: .dynamic(Color.black.opacity(0.05), Color(40, 40, 40))
                 )
             )
 #else
@@ -141,8 +141,8 @@ public struct VDisclosureGroupAppearance {
 
         $0.labelImageConfiguration = VRectangularButtonAppearance.StateImageConfiguration(
             colors: VRectangularButtonAppearance.StateColors(
-                enabled: Color.primary,
-                pressed: Color.primary,
+                enabled: .primary,
+                pressed: .primary,
                 disabled: Color.primary.opacity(0.3)
             ),
             aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
@@ -156,7 +156,7 @@ public struct VDisclosureGroupAppearance {
     /// Disclosure button angles in radians.
     public var disclosureButtonAngles: StateAngles = .init(
         collapsed: CGFloat.pi/2,
-        expanded: CGFloat.pi,
+        expanded: .pi,
         disabled: CGFloat.pi/2
     )
 
@@ -226,14 +226,14 @@ extension VDisclosureGroupAppearance {
     /// Applies `UIColor.systemBackground`, to be used on `UIColor.secondarySystemBackground`.
     public mutating func applySystemBackgroundColor() {
 #if os(iOS)
-        backgroundSurfaceStyle = .color(Color(uiColor: UIColor.systemBackground))
+        backgroundSurfaceStyle = .color(Color(uiColor: .systemBackground))
 #endif
 
         disclosureButtonAppearance.backgroundSurfaceStyle = .color(
             VRectangularButtonAppearance.StateColors(
-                enabled: Color.platformDynamic(Color(230, 230, 230), Color(60, 60, 60)),
-                pressed: Color.platformDynamic(Color(210, 210, 210), Color(40, 40, 40)),
-                disabled: Color.platformDynamic(Color(240, 240, 240), Color(40, 40, 40))
+                enabled: .platformDynamic(Color(230, 230, 230), Color(60, 60, 60)),
+                pressed: .platformDynamic(Color(210, 210, 210), Color(40, 40, 40)),
+                disabled: .platformDynamic(Color(240, 240, 240), Color(40, 40, 40))
             )
         )
     }

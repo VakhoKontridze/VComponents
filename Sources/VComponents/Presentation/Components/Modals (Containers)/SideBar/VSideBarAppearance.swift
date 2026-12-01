@@ -77,9 +77,9 @@ public struct VSideBarAppearance {
     /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
     public var backgroundSurfaceStyle: SurfaceStyle = {
 #if os(iOS)
-        .color(Color(uiColor: UIColor.systemBackground))
+        .color(Color(uiColor: .systemBackground))
 #elseif os(macOS)
-        .color(Color(nsColor: NSColor.windowBackgroundColor))
+        .color(Color(nsColor: .windowBackgroundColor))
 #else
         fatalError()
 #endif

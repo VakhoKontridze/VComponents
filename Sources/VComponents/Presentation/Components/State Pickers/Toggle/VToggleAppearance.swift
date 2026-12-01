@@ -58,18 +58,18 @@ public struct VToggleAppearance {
     public var fillColors: StateColors = {
 #if os(iOS)
         StateColors(
-            off: Color.dynamic(Color(235, 235, 235), Color(60, 60, 60)),
-            on: Color.dynamic(Color(24, 126, 240), Color(25, 131, 255)),
-            pressedOff: Color.dynamic(Color(220, 220, 220), Color(90, 90, 90)),
-            pressedOn: Color.dynamic(Color(31, 104, 182), Color(36, 106, 186)),
-            disabled: Color.dynamic(Color(240, 240, 240), Color(50, 50, 50))
+            off: .dynamic(Color(235, 235, 235), Color(60, 60, 60)),
+            on: .dynamic(Color(24, 126, 240), Color(25, 131, 255)),
+            pressedOff: .dynamic(Color(220, 220, 220), Color(90, 90, 90)),
+            pressedOn: .dynamic(Color(31, 104, 182), Color(36, 106, 186)),
+            disabled: .dynamic(Color(240, 240, 240), Color(50, 50, 50))
         )
 #elseif os(macOS)
         StateColors(
             off: Color.primary.opacity(0.1),
-            on: Color.dynamic(Color(24, 126, 240), Color(25, 131, 255)),
+            on: .dynamic(Color(24, 126, 240), Color(25, 131, 255)),
             pressedOff: Color.primary.opacity(0.16),
-            pressedOn: Color.dynamic(Color(31, 104, 182), Color(36, 106, 186)),
+            pressedOn: .dynamic(Color(31, 104, 182), Color(36, 106, 186)),
             disabled: Color.primary.opacity(0.03)
         )
 #elseif os(watchOS)
@@ -91,11 +91,11 @@ public struct VToggleAppearance {
     /// To hide border, set to `0`.
     public var borderWidth: PointPixelMeasurement = {
 #if os(iOS)
-        PointPixelMeasurement.points(0)
+        .points(0)
 #elseif os(macOS)
-        PointPixelMeasurement.pixels(1)
+        .pixels(1)
 #elseif os(watchOS)
-        PointPixelMeasurement.points(0)
+        .points(0)
 #else
         fatalError()
 #endif
@@ -104,17 +104,17 @@ public struct VToggleAppearance {
     /// Border colors.
     public var borderColors: StateColors = {
 #if os(iOS)
-        StateColors.clearColors
+        .clearColors
 #elseif os(macOS)
         StateColors(
-            off: Color.dynamic(Color(200, 200, 200), Color(80, 80, 80)),
-            on: Color.clear,
-            pressedOff: Color.dynamic(Color(170, 170, 170), Color(110, 110, 110)),
-            pressedOn: Color.clear,
-            disabled: Color.dynamic(Color(220, 220, 220), Color(70, 70, 70))
+            off: .dynamic(Color(200, 200, 200), Color(80, 80, 80)),
+            on: .clear,
+            pressedOff: .dynamic(Color(170, 170, 170), Color(110, 110, 110)),
+            pressedOn: .clear,
+            disabled: .dynamic(Color(220, 220, 220), Color(70, 70, 70))
         )
 #elseif os(watchOS)
-        StateColors.clearColors
+        .clearColors
 #else
         fatalError()
 #endif
@@ -149,11 +149,11 @@ public struct VToggleAppearance {
 
     /// Thumb colors.
     public var thumbColors: StateColors = .init(
-        off: Color.white,
-        on: Color.white,
-        pressedOff: Color.white,
-        pressedOn: Color.white,
-        disabled: Color.platformDynamic(Color.white, Color.white.opacity(0.75))
+        off: .white,
+        on: .white,
+        pressedOff: .white,
+        pressedOn: .white,
+        disabled: .platformDynamic(.white, Color.white.opacity(0.75))
     )
 
     // MARK: Properties - Label
@@ -170,10 +170,10 @@ public struct VToggleAppearance {
         colors: {
 #if os(iOS)
             StateColors(
-                off: Color.primary,
-                on: Color.primary,
-                pressedOff: Color.primary,
-                pressedOn: Color.primary,
+                off: .primary,
+                on: .primary,
+                pressedOff: .primary,
+                pressedOn: .primary,
                 disabled: Color.primary.opacity(0.3)
             )
 #elseif os(macOS)
@@ -186,10 +186,10 @@ public struct VToggleAppearance {
             )
 #elseif os(watchOS)
             StateColors(
-                off: Color.white,
-                on: Color.white,
-                pressedOff: Color.white,
-                pressedOn: Color.white,
+                off: .white,
+                on: .white,
+                pressedOff: .white,
+                pressedOn: .white,
                 disabled: Color.white.opacity(0.3)
             )
 #else
@@ -198,11 +198,11 @@ public struct VToggleAppearance {
         }(),
         font: {
 #if os(iOS)
-            Font.subheadline
+            .subheadline
 #elseif os(macOS)
-            Font.body
+            .body
 #elseif os(watchOS)
-            Font.body
+            .body
 #else
             fatalError()
 #endif
@@ -229,11 +229,11 @@ public struct VToggleAppearance {
     /// Changing this property conditionally will cause view state to be reset.
     public var sensoryFeedback: SensoryFeedback? = {
 #if os(iOS)
-        SensoryFeedback.impact(weight: .light)
+        .impact(weight: .light)
 #elseif os(macOS)
         nil
 #elseif os(watchOS)
-        SensoryFeedback.impact(weight: .light)
+        .impact(weight: .light)
 #else
         fatalError()
 #endif

@@ -335,7 +335,7 @@ private struct ContentView: View {
             appearance: {
                 var appearance: ModalPresenterRootAppearance = .init()
 #if os(macOS)
-                appearance.dimmingViewColor = Color.clear
+                appearance.dimmingViewColor = .clear
                 appearance.dimmingViewTapAction = .passTapsThrough
 #endif
                 return appearance
@@ -380,7 +380,7 @@ private struct SafeAreaContentView: View {
             appearance: {
                 var appearance: ModalPresenterRootAppearance = .init()
 #if os(macOS)
-                appearance.dimmingViewColor = Color.clear
+                appearance.dimmingViewColor = .clear
                 appearance.dimmingViewTapAction = .passTapsThrough
 #endif
                 return appearance
