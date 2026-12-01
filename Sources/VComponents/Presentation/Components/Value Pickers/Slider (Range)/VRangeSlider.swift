@@ -237,25 +237,25 @@ public struct VRangeSlider: View {
 
         switch thumb {
         case .low:
-            let maxProgress: Double = Swift::min(
+            let maxProgress: Double = min(
                 (self.progress.upperBound - difference).roundedDownWithStep(step, from: range.lowerBound),
                 range.upperBound
             )
 
             progress.clamp(
                 min: range.lowerBound,
-                max: Swift::max(maxProgress, range.lowerBound), // Guards against an inverted clamping range
+                max: max(maxProgress, range.lowerBound), // Guards against an inverted clamping range
                 step: step
             )
 
         case .high:
-            let minProgress: Double = Swift::max(
+            let minProgress: Double = max(
                 (self.progress.lowerBound + difference).roundedUpWithStep(step, from: range.lowerBound),
                 range.lowerBound
             )
 
             progress.clamp(
-                min: Swift::min(minProgress, range.upperBound), // Guards against an inverted clamping range
+                min: min(minProgress, range.upperBound), // Guards against an inverted clamping range
                 max: range.upperBound,
                 step: step
             )

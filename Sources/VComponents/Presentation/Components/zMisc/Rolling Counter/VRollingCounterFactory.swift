@@ -9,10 +9,8 @@ import Foundation
 import OSLog
 import VCore
 
+@Uninitializable
 struct VRollingCounterFactory {
-    // MARK: Initializers
-    private init() {}
-
     // MARK: Components
     static func components(
         value: Double,

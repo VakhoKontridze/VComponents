@@ -103,7 +103,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
 
     // MARK: Properties - Tab Indicator
     @Namespace private var selectedTabIndicatorNamespace: Namespace.ID
-    private var selectedTabIndicatorNamespaceName: String { "VDynamicPagerTabView.SelectedTabIndicator" }
+    private let selectedTabIndicatorNamespaceName: String = "VDynamicPagerTabView.SelectedTabIndicator"
 
     @State private var didPositionSelectionIndicatorInitially: Bool = false
 

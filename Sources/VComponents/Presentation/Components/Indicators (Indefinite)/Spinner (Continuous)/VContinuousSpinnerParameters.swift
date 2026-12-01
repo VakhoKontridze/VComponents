@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import VCore
 
 /// Parameters for presenting an `VContinuousSpinner`.
 ///
@@ -16,8 +17,15 @@ import SwiftUI
 ///             .vContinuousSpinner(parameters: parameters)
 ///     }
 ///
+@MemberwiseInitializable(
+    parameterDefaultValues: [
+        "appearance": .value(VContinuousSpinnerAppearance()),
+        "isInteractionEnabled": .value(true),
+        "attributes": .value([String: Any]())
+    ],
+    comment: "/// Initializes `VContinuousSpinnerParameters`."
+)
 public struct VContinuousSpinnerParameters {
-    // MARK: Properties
     /// Appearance.
     public var appearance: VContinuousSpinnerAppearance
 
@@ -29,18 +37,4 @@ public struct VContinuousSpinnerParameters {
 
     /// Attributes.
     public var attributes: [String: Any]
-
-    // MARK: Initializers
-    /// Initializes `VContinuousSpinnerParameters`.
-    public init(
-        appearance: VContinuousSpinnerAppearance = .init(),
-        appearanceDelay: Duration? = nil,
-        isInteractionEnabled: Bool = true,
-        attributes: [String: Any] = [:]
-    ) {
-        self.appearance = appearance
-        self.appearanceDelay = appearanceDelay
-        self.isInteractionEnabled = isInteractionEnabled
-        self.attributes = attributes
-    }
 }

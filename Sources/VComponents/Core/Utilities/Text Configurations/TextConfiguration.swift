@@ -12,6 +12,7 @@ public import VCore
 ///
 /// `fontWeight`, `italic`, `bold`, `monospaced`, `monospacedDigit`, and `fontDesign` are omitted.
 /// Instead, configure them via `font`.
+@MemberwiseInitializable(comment: "/// Initializes `TextConfiguration`.")
 public struct TextConfiguration {
     // MARK: Properties - Line Type
     /// Line type.
@@ -60,64 +61,18 @@ public struct TextConfiguration {
     /// Underline.
     public var underline: Underline?
 
-    // MARK: Initializers
-    /// Initializes `TextConfiguration`.
-    public init(
-        lineType: TextLineType? = nil,
-        color: Color? = nil,
-        font: Font? = nil,
-        textCase: Text.Case? = nil,
-        dynamicTypeSizeType: DynamicTypeSizeType? = nil,
-        lineSpacing: CGFloat? = nil,
-        truncationMode: Text.TruncationMode? = nil,
-        minimumScaleFactor: CGFloat? = nil,
-        allowsTightening: Bool? = nil,
-        kerning: CGFloat? = nil,
-        tracking: CGFloat? = nil,
-        baselineOffset: CGFloat? = nil,
-        strikeThrough: StrikeThrough? = nil,
-        underline: Underline? = nil
-    ) {
-        self.lineType = lineType
-
-        self.color = color
-
-        self.font = font
-        self.textCase = textCase
-        self.dynamicTypeSizeType = dynamicTypeSizeType
-
-        self.lineSpacing = lineSpacing
-        self.truncationMode = truncationMode
-        self.minimumScaleFactor = minimumScaleFactor
-        self.allowsTightening = allowsTightening
-        self.kerning = kerning
-        self.tracking = tracking
-        self.baselineOffset = baselineOffset
-
-        self.strikeThrough = strikeThrough
-
-        self.underline = underline
-    }
-
     // MARK: Types
     /// Model that describes strike-through.
+    @MemberwiseInitializable(
+        parameterDefaultValues: ["pattern": .value(Text.LineStyle.Pattern.solid)],
+        comment: "/// Initializes `StrikeThrough`."
+    )
     public struct StrikeThrough {
-        // MARK: Properties
         /// Pattern.
         public var pattern: Text.LineStyle.Pattern
 
         /// Color.
         public var color: Color?
-
-        // MARK: Initializers
-        /// Initializes `StrikeThrough`.
-        public init(
-            pattern: Text.LineStyle.Pattern = .solid,
-            color: Color? = nil
-        ) {
-            self.pattern = pattern
-            self.color = color
-        }
     }
 
     /// Model that describes underline.

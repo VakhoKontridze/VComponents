@@ -6,11 +6,13 @@
 //
 
 public import SwiftUI
+import VCore
 
 /// Model that describes text configuration.
 ///
 /// `fontWeight`, `italic`, `bold`, `monospaced`, `monospacedDigit`, and `fontDesign` are omitted.
 /// Instead, configure them via `font`.
+@MemberwiseInitializable(comment: "/// Initializes `TextConfiguration`.")
 public struct BasicTextConfiguration {
     // MARK: Properties - Color
     /// Color.
@@ -36,30 +38,6 @@ public struct BasicTextConfiguration {
 
     /// Underline.
     public var underline: Underline?
-
-    // MARK: Initializers
-    /// Initializes `TextConfiguration`.
-    public init(
-        color: Color? = nil,
-        font: Font? = nil,
-        kerning: CGFloat? = nil,
-        tracking: CGFloat? = nil,
-        baselineOffset: CGFloat? = nil,
-        strikeThrough: StrikeThrough? = nil,
-        underline: Underline? = nil
-    ) {
-        self.color = color
-
-        self.font = font
-
-        self.kerning = kerning
-        self.tracking = tracking
-        self.baselineOffset = baselineOffset
-
-        self.strikeThrough = strikeThrough
-
-        self.underline = underline
-    }
 
     // MARK: Types
     /// Model that describes strike-through.

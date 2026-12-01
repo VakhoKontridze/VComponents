@@ -18,6 +18,7 @@ public import VCore
 ///
 /// `symbolVariant` is omitted.
 /// Instead, configure it directly within the `Image` as SF symbol name.
+@MemberwiseInitializable(comment: "/// Initializes `ImageConfiguration`.")
 public struct ImageConfiguration {
     // MARK: Properties - Rendering
     /// Interpolation.
@@ -52,71 +53,31 @@ public struct ImageConfiguration {
     /// Dynamic type size type.
     public var dynamicTypeSizeType: DynamicTypeSizeType?
 
-    // MARK: Initializers
-    /// Initializes `ImageConfiguration`.
-    public init(
-        interpolation: Image.Interpolation? = nil,
-        isAntialiased: Bool? = nil,
-        color: Color? = nil,
-        opacity: CGFloat? = nil,
-        aspectRatio: AspectRatio? = nil,
-        resizable: Resizable? = nil,
-        size: CGSize? = nil,
-        font: Font? = nil,
-        scale: Image.Scale? = nil,
-        dynamicTypeSizeType: DynamicTypeSizeType? = nil
-    ) {
-        self.interpolation = interpolation
-        self.isAntialiased = isAntialiased
-        self.color = color
-        self.opacity = opacity
-        self.aspectRatio = aspectRatio
-        self.resizable = resizable
-        self.size = size
-        self.font = font
-        self.scale = scale
-        self.dynamicTypeSizeType = dynamicTypeSizeType
-    }
-
     // MARK: Types
     /// Model that describes resizability.
+    @MemberwiseInitializable(
+        parameterDefaultValues: [
+            "capInsets": .value(EdgeInsets()),
+            "resizingMode": .value(Image.ResizingMode.stretch)
+        ],
+        comment: "/// Initializes `Resizable`."
+    )
     public struct Resizable: Equatable {
-        // MARK: Properties
         /// Cap insets.
         public var capInsets: EdgeInsets
 
         /// Resizing mode.
         public var resizingMode: Image.ResizingMode
-
-        // MARK: Initializers
-        /// Initializes `Resizable`.
-        public init(
-            capInsets: EdgeInsets = .init(),
-            resizingMode: Image.ResizingMode = .stretch
-        ) {
-            self.capInsets = capInsets
-            self.resizingMode = resizingMode
-        }
     }
 
     /// Model that describes aspect ratio.
+    @MemberwiseInitializable(comment: "/// Initializes `AspectRatio`.")
     public struct AspectRatio {
-        // MARK: Properties
         /// Aspect ratio.
         public var aspectRatio: CGFloat?
 
         /// Content mode.
         public var contentMode: ContentMode
-
-        // MARK: Initializers
-        /// Initializes `AspectRatio`.
-        public init(
-            aspectRatio: CGFloat? = nil,
-            contentMode: ContentMode
-        ) {
-            self.aspectRatio = aspectRatio
-            self.contentMode = contentMode
-        }
     }
 }
 

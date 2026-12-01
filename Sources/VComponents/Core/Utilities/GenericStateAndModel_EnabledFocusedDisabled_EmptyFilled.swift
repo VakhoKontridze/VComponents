@@ -6,11 +6,6 @@
 //
 
 public import SwiftUI
-#if canImport(UIKit)
-public import UIKit
-#elseif canImport(AppKit)
-public import AppKit
-#endif
 import VCore
 
 /// Enumeration that represents state.

@@ -111,7 +111,7 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
     private let tabItemLabel: VWrappedIndicatorStaticPagerTabViewTabItemLabel<Data.Element, CustomTabItemLabel>
 
     // MARK: Properties - Tab Indicator
-    private var tabBarCoordinateSpaceName: String { "VWrappedIndicatorStaticPagerTabView.TabBar" }
+    private let tabBarCoordinateSpaceName: String = "VWrappedIndicatorStaticPagerTabView.TabBar"
 
     // Used to disable animations when view appears for the first time
     @State private var tabIndicatorAnimationIsEnabled: Bool = false
