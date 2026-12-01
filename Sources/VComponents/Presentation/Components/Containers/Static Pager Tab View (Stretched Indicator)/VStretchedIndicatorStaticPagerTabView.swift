@@ -104,8 +104,8 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
     // MARK: Properties - Tab Indicator
     @State private var tabIndicatorAnimationIsEnabled: Bool = false // Used to disable animations when view appears for the first time
 
-    @State private var selectedTabIndicatorWidth: CGFloat = 0
-    @State private var selectedTabIndicatorOffset: CGFloat = 0
+    // Never read in `body`, as it changes every frame of a swipe
+    @State private var selectedTabIndicatorGeometry: VStretchedIndicatorStaticPagerTabViewSelectedTabIndicatorGeometry = .init()
 
     // MARK: Properties - Content
     private let content: (Data.Element) -> Content
@@ -263,7 +263,12 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
             )
         ) {
             tabIndicatorTrackView
-            selectedTabIndicatorView
+
+            VStretchedIndicatorStaticPagerTabViewSelectedTabIndicator(
+                appearance: appearance,
+                geometry: selectedTabIndicatorGeometry,
+                isAnimationEnabled: tabIndicatorAnimationIsEnabled
+            )
         }
     }
 
@@ -271,19 +276,6 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
         Rectangle()
             .frame(height: appearance.tabIndicatorTrackHeight)
             .foregroundStyle(appearance.tabIndicatorTrackColor)
-    }
-
-    private var selectedTabIndicatorView: some View {
-        RoundedRectangle(cornerRadius: appearance.selectedTabIndicatorCornerRadius)
-            .frame(width: selectedTabIndicatorWidth)
-            .frame(height: appearance.selectedTabIndicatorHeight)
-
-            .offset(x: selectedTabIndicatorOffset)
-
-            .foregroundStyle(appearance.selectedTabIndicatorColor)
-
-            .animation(tabIndicatorAnimationIsEnabled ? appearance.selectedTabIndicatorAnimation : nil, value: selectedTabIndicatorWidth)
-            .animation(tabIndicatorAnimationIsEnabled ? appearance.selectedTabIndicatorAnimation : nil, value: selectedTabIndicatorOffset)
     }
 
     private var tabView: some View {
@@ -357,11 +349,11 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
         let tabViewMinX: CGFloat = geometryProxy.frame(in: .global).minX // Accounts for `TabView` padding
         let tabViewWidth: CGFloat = geometryProxy.size.width
 
-        selectedTabIndicatorWidth =
+        selectedTabIndicatorGeometry.width =
             tabViewWidth / CGFloat(data.count) -
             2 * appearance.selectedTabIndicatorMarginHorizontal
 
-        selectedTabIndicatorOffset = {
+        selectedTabIndicatorGeometry.offset = {
             guard let selectedIndexInt else { return 0 }
 
             var contentOffset: CGFloat = {

@@ -111,8 +111,8 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
     @State private var tabBarItemWidths: [Int: CGFloat] = [:]
     @State private var tabBarItemPositions: [Int: CGFloat] = [:]
 
-    @State private var selectedTabIndicatorWidth: CGFloat = 0
-    @State private var selectedTabIndicatorOffset: CGFloat = 0
+    // Never read in `body`, as it changes every frame of a swipe
+    @State private var selectedTabIndicatorGeometry: VWrappedIndicatorStaticPagerTabViewSelectedTabIndicatorGeometry = .init()
 
     // MARK: Properties - Content
     private let content: (Data.Element) -> Content
@@ -288,7 +288,12 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
             )
         ) {
             tabIndicatorTrackView
-            selectedTabIndicatorView
+
+            VWrappedIndicatorStaticPagerTabViewSelectedTabIndicator(
+                appearance: appearance,
+                geometry: selectedTabIndicatorGeometry,
+                isAnimationEnabled: tabIndicatorAnimationIsEnabled
+            )
         }
     }
 
@@ -296,19 +301,6 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
         Rectangle()
             .frame(height: appearance.tabIndicatorTrackHeight)
             .foregroundStyle(appearance.tabIndicatorTrackColor)
-    }
-
-    private var selectedTabIndicatorView: some View {
-        RoundedRectangle(cornerRadius: appearance.selectedTabIndicatorCornerRadius)
-            .frame(width: selectedTabIndicatorWidth)
-            .frame(height: appearance.selectedTabIndicatorHeight)
-
-            .offset(x: selectedTabIndicatorOffset)
-
-            .foregroundStyle(appearance.selectedTabIndicatorColor)
-
-            .animation(tabIndicatorAnimationIsEnabled ? appearance.selectedTabIndicatorAnimation : nil, value: selectedTabIndicatorWidth)
-            .animation(tabIndicatorAnimationIsEnabled ? appearance.selectedTabIndicatorAnimation : nil, value: selectedTabIndicatorOffset)
     }
 
     private var tabView: some View {
@@ -402,7 +394,7 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
             contentOffset: contentOffset,
             tabContentOffsets: tabContentOffsets
         ) {
-            selectedTabIndicatorWidth = value
+            selectedTabIndicatorGeometry.width = value
         }
 
         if let value: CGFloat = linearInterpolation(
@@ -410,7 +402,7 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
             contentOffset: contentOffset,
             tabContentOffsets: tabContentOffsets
         ) {
-            selectedTabIndicatorOffset = value
+            selectedTabIndicatorGeometry.offset = value
         }
 
         if !tabIndicatorAnimationIsEnabled {

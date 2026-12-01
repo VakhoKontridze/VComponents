@@ -54,6 +54,14 @@ VDynamicPagerTabView
 
 - Default `minimumScaleFactor` of `tabItemTextConfiguration` is removed, as tab item is laid out at its ideal width and never scales
 
+VWrappedIndicatorStaticPagerTabView
+
+- Swiping between pages no longer re-evaluates tab items and page content on every frame, as only the selected tab indicator now updates
+
+VStretchedIndicatorStaticPagerTabView
+
+- Swiping between pages no longer re-evaluates tab items and page content on every frame, as only the selected tab indicator now updates
+
 VGroupBox
 
 - Issue where Liquid Glass background has its edge clipped is fixed, as only content is now clipped
