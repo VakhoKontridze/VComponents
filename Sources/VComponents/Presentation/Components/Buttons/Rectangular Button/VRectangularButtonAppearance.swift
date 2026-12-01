@@ -14,11 +14,9 @@ public import VCore
 public struct VRectangularButtonAppearance {
     // MARK: Properties - Global
     var baseButtonAppearance: SwiftUIBaseButtonAppearance {
-        var appearance: SwiftUIBaseButtonAppearance = .init()
-
-        appearance.animatesStateChange = animatesStateChange
-
-        return appearance
+        .init {
+            $0.animatesStateChange = animatesStateChange
+        }
     }
 
     /// Size.

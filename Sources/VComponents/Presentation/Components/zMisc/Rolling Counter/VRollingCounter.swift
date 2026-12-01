@@ -45,11 +45,9 @@ import VCore
 ///     var body: some View {
 ///         ZStack {
 ///             VRollingCounter(
-///                 appearance: {
-///                     var appearance: VRollingCounterAppearance = .init()
-///                     appearance.hasFractionDigits = false
-///                     return appearance
-///                 }(),
+///                 appearance: VRollingCounterAppearance {
+///                     $0.hasFractionDigits = false
+///                 },
 ///                 value: Double(value)
 ///             )
 ///         }

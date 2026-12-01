@@ -51,12 +51,10 @@ public import VCore
 /// Dots can be fully customized. For instance, we can get a "bullet" shape.
 /// `frame()` modifier shouldn't be applied to the dot itself.
 ///
-///     private let pageIndicatorAppearance: VPageIndicatorAppearance = {
-///         var appearance: VPageIndicatorAppearance = .init()
-///         appearance.dotWidths = VPageIndicatorAppearance.DotStateOptionalDimensions(16)
-///         appearance.dotHeights = VPageIndicatorAppearance.DotStateDimensions(16)
-///         return appearance
-///     }()
+///     private let pageIndicatorAppearance: VPageIndicatorAppearance = .init {
+///         $0.dotWidths = VPageIndicatorAppearance.DotStateOptionalDimensions(16)
+///         $0.dotHeights = VPageIndicatorAppearance.DotStateDimensions(16)
+///     }
 ///
 ///     var body: some View {
 ///         VPageIndicator(
@@ -79,12 +77,10 @@ public import VCore
 /// Component can be stretched on its primary axis by removing primary dimension.
 /// Standard circular shape doesn't support stretching.
 ///
-///     private let pageIndicatorAppearance: VPageIndicatorAppearance = {
-///         var appearance: VPageIndicatorAppearance = .init()
-///         appearance.dotWidths = VPageIndicatorAppearance.DotStateOptionalDimensions(nil)
-///         appearance.dotHeights = VPageIndicatorAppearance.DotStateDimensions(4)
-///         return appearance
-///     }()
+///     private let pageIndicatorAppearance: VPageIndicatorAppearance = .init {
+///         $0.dotWidths = VPageIndicatorAppearance.DotStateOptionalDimensions(nil)
+///         $0.dotHeights = VPageIndicatorAppearance.DotStateDimensions(4)
+///     }
 ///
 ///     var body: some View {
 ///         VPageIndicator(

@@ -24,11 +24,9 @@ extension View {
     ///             )
     ///             .vBottomSheet(
     ///                 link: ModalPresenterLink(linkID: "bottom_sheet"),
-    ///                 appearance: {
-    ///                     var appearance: VBottomSheetAppearance = .init()
-    ///                     appearance.autoresizesContent = true // For wrapping content
-    ///                     return appearance
-    ///                 }(),
+    ///                 appearance: VBottomSheetAppearance {
+    ///                     $0.autoresizesContent = true // For wrapping content
+    ///                 },
     ///                 isPresented: $isPresented
     ///             ) {
     ///                 ScrollView {
@@ -65,10 +63,8 @@ extension View {
     ///             .getSafeAreaInsets { safeAreaInsets = $0 }
     ///             .vBottomSheet(
     ///                 link: ModalPresenterLink(linkID: "bottom_sheet"),
-    ///                 appearance: {
-    ///                     var appearance: VBottomSheetAppearance = .init()
-    ///
-    ///                     appearance.contentMargins = EdgeInsets(
+    ///                 appearance: VBottomSheetAppearance {
+    ///                     $0.contentMargins = EdgeInsets(
     ///                         leading: 15,
     ///                         trailing: 15,
     ///                         top: 5,
@@ -76,17 +72,15 @@ extension View {
     ///                     )
     ///
     ///                     if let contentHeight {
-    ///                         let height: CGFloat = appearance.contentWrappingHeight(
+    ///                         let height: CGFloat = $0.contentWrappingHeight(
     ///                             contentHeight: contentHeight,
     ///                             safeAreaInsets: safeAreaInsets
     ///                         )
     ///
-    ///                         appearance.sizeGroup.portrait.heights = .absolute(height)
-    ///                         appearance.sizeGroup.portrait.heights = .absolute(height)
+    ///                         $0.sizeGroup.portrait.heights = .absolute(height)
+    ///                         $0.sizeGroup.portrait.heights = .absolute(height)
     ///                     }
-    ///
-    ///                     return appearance
-    ///                 }(),
+    ///                 },
     ///                 isPresented: $isPresented
     ///             ) {
     ///                 Text("...")

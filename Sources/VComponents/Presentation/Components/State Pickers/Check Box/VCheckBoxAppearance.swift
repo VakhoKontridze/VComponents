@@ -15,14 +15,12 @@ public import VCore
 public struct VCheckBoxAppearance {
     // MARK: Properties - Global
     var baseButtonAppearance: SwiftUIBaseButtonAppearance {
-        var appearance: SwiftUIBaseButtonAppearance = .init()
-
-        // This flag is what makes the component possible.
-        // Animation can be handled within the component,
-        // at a cost of sacrificing tap animation.
-        appearance.animatesStateChange = false
-
-        return appearance
+        .init {
+            // This flag is what makes the component possible.
+            // Animation can be handled within the component,
+            // at a cost of sacrificing tap animation.
+            $0.animatesStateChange = false
+        }
     }
 
     /// Checkbox dimension.

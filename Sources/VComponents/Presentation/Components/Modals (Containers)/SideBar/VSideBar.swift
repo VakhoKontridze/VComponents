@@ -332,14 +332,12 @@ private struct ContentView: View {
                 }
         }
         .modalPresenterRoot(
-            appearance: {
-                var appearance: ModalPresenterRootAppearance = .init()
+            appearance: ModalPresenterRootAppearance {
 #if os(macOS)
-                appearance.dimmingViewColor = .clear
-                appearance.dimmingViewTapAction = .passTapsThrough
+                $0.dimmingViewColor = .clear
+                $0.dimmingViewTapAction = .passTapsThrough
 #endif
-                return appearance
-            }()
+            }
         )
     }
 }
@@ -366,25 +364,21 @@ private struct SafeAreaContentView: View {
                 .onInterfaceOrientationChange { interfaceOrientation = $0 }
                 .vSideBar(
                     link: ModalPresenterLink(linkID: "preview"),
-                    appearance: {
-                        var appearance = appearance
-                        appearance.contentSafeAreaEdges = appearance.defaultContentSafeAreaEdges(interfaceOrientation: interfaceOrientation)
-                        return appearance
-                    }(),
+                    appearance: VSideBarAppearance(appearance) {
+                        $0.contentSafeAreaEdges = $0.defaultContentSafeAreaEdges(interfaceOrientation: interfaceOrientation)
+                    },
                     isPresented: $isPresented
                 ) {
                     Color.blue
                 }
         }
         .modalPresenterRoot(
-            appearance: {
-                var appearance: ModalPresenterRootAppearance = .init()
+            appearance: ModalPresenterRootAppearance {
 #if os(macOS)
-                appearance.dimmingViewColor = .clear
-                appearance.dimmingViewTapAction = .passTapsThrough
+                $0.dimmingViewColor = .clear
+                $0.dimmingViewTapAction = .passTapsThrough
 #endif
-                return appearance
-            }()
+            }
         )
     }
 }

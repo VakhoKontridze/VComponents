@@ -15,11 +15,9 @@ public import VCore
 public struct VRectangularCaptionButtonAppearance {
     // MARK: Properties - Global
     var baseButtonAppearance: SwiftUIBaseButtonAppearance {
-        var appearance: SwiftUIBaseButtonAppearance = .init()
-
-        appearance.animatesStateChange = animatesStateChange
-
-        return appearance
+        .init {
+            $0.animatesStateChange = animatesStateChange
+        }
     }
 
     /// Spacing between rectangle and caption.

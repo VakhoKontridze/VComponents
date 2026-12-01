@@ -15,11 +15,9 @@ import VCore
 ///
 ///     var body: some View {
 ///         VCodeEntryView(
-///             appearance: {
-///                 var appearance: VCodeEntryViewAppearance = .init()
-///                 appearance.keyboardType = .numberPad
-///                 return appearance
-///             }(),
+///             appearance: VCodeEntryViewAppearance {
+///                 $0.keyboardType = .numberPad
+///             },
 ///             text: $text
 ///         )
 ///         .focused($isFocused)

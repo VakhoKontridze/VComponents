@@ -36,12 +36,10 @@ public import VCore
 /// Dots can be fully customized. For instance, we can get a "bullet" shape.
 /// `frame()` modifier shouldn't be applied to the dot itself.
 ///
-///     private let pageIndicatorAppearance: VCompactPageIndicatorAppearance = {
-///         var appearance: VCompactPageIndicatorAppearance = .init()
-///         appearance.dotWidth *= 2
-///         appearance.dotHeight *= 2
-///         return appearance
-///     }()
+///     private let pageIndicatorAppearance: VCompactPageIndicatorAppearance = .init {
+///         $0.dotWidth *= 2
+///         $0.dotHeight *= 2
+///     }
 ///
 ///     var body: some View {
 ///         VCompactPageIndicator(

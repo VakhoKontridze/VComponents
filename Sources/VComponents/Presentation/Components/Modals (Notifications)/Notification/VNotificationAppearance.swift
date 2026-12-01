@@ -16,10 +16,10 @@ public import VCore
 public struct VNotificationAppearance {
     // MARK: Properties - Global
     var modalPresenterLinkAppearance: ModalPresenterLinkAppearance {
-        var appearance: ModalPresenterLinkAppearance = .init()
-        appearance.alignment = presentationEdge.toAlignment
-        appearance.preferredDimmingViewColor = preferredDimmingViewColor
-        return appearance
+        .init {
+            $0.alignment = presentationEdge.toAlignment
+            $0.preferredDimmingViewColor = preferredDimmingViewColor
+        }
     }
 
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.

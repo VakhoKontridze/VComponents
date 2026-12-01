@@ -30,11 +30,9 @@ import VCore
 ///
 ///     var body: some View {
 ///         VWrappingMarquee(
-///             appearance: {
-///                 var appearance: VWrappingMarqueeAppearance = .init()
-///                 appearance.wrappedContentSpacing = 16
-///                 return appearance
-///             }()
+///             appearance: VWrappingMarqueeAppearance {
+///                 $0.wrappedContentSpacing = 16
+///             }
 ///         ) {
 ///             HStack(spacing: 16) {
 ///                 ForEach(0..<5, id: \.self) { number in

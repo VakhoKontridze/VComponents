@@ -32,12 +32,10 @@ extension View {
     ///         .frame(maxWidth: .infinity, maxHeight: .infinity) // For `overlay` configuration
     ///         .modalPresenterRoot( // Or declare in `App` on a `WindowScene`-level
     ///             root: .window(rootID: "notifications"),
-    ///             appearance: {
-    ///                 var appearance: ModalPresenterRootAppearance = .init()
-    ///                 appearance.dimmingViewColor = Color.clear
-    ///                 appearance.dimmingViewTapAction = .passTapsThrough
-    ///                 return appearance
-    ///             }()
+    ///             appearance: ModalPresenterRootAppearance {
+    ///                 $0.dimmingViewColor = Color.clear
+    ///                 $0.dimmingViewTapAction = .passTapsThrough
+    ///             }
     ///         )
     ///     }
     ///

@@ -26,15 +26,13 @@ import VCore
 ///
 ///     var body: some View {
 ///         VTextView(
-///             appearance: {
-///                 var appearance: VTextViewAppearance = .init()
-///                 appearance.textLineType = .multiLine(
+///             appearance: VTextViewAppearance {
+///                 $0.textLineType = .multiLine(
 ///                     alignment: .leading,
 ///                     lineLimit: 7,
 ///                     reservesSpace: true
 ///                 )
-///                 return appearance
-///             }(),
+///             },
 ///             placeholder: "Lorem ipsum",
 ///             text: $text
 ///         )

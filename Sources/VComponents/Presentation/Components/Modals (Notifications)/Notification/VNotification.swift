@@ -395,12 +395,10 @@ struct VNotification<CustomContent>: View where CustomContent: View {
             )
     }
     .modalPresenterRoot(
-        appearance: {
-            var appearance: ModalPresenterRootAppearance = .init()
-            appearance.dimmingViewColor = .clear
-            appearance.dimmingViewTapAction = .passTapsThrough
-            return appearance
-        }()
+        appearance: ModalPresenterRootAppearance {
+            $0.dimmingViewColor = .clear
+            $0.dimmingViewTapAction = .passTapsThrough
+        }
     )
 }
 
@@ -447,12 +445,10 @@ struct VNotification<CustomContent>: View where CustomContent: View {
             }
     }
     .modalPresenterRoot(
-        appearance: {
-            var appearance: ModalPresenterRootAppearance = .init()
-            appearance.dimmingViewColor = .clear
-            appearance.dimmingViewTapAction = .passTapsThrough
-            return appearance
-        }()
+        appearance: ModalPresenterRootAppearance {
+            $0.dimmingViewColor = .clear
+            $0.dimmingViewTapAction = .passTapsThrough
+        }
     )
 }
 
@@ -513,12 +509,10 @@ struct VNotification<CustomContent>: View where CustomContent: View {
             }
     }
     .modalPresenterRoot(
-        appearance: {
-            var appearance: ModalPresenterRootAppearance = .init()
-            appearance.dimmingViewColor = .clear
-            appearance.dimmingViewTapAction = .passTapsThrough
-            return appearance
-        }()
+        appearance: ModalPresenterRootAppearance {
+            $0.dimmingViewColor = .clear
+            $0.dimmingViewTapAction = .passTapsThrough
+        }
     )
 }
 
@@ -588,12 +582,10 @@ struct VNotification<CustomContent>: View where CustomContent: View {
             }
     }
     .modalPresenterRoot(
-        appearance: {
-            var appearance: ModalPresenterRootAppearance = .init()
-            appearance.dimmingViewColor = .clear
-            appearance.dimmingViewTapAction = .passTapsThrough
-            return appearance
-        }()
+        appearance: ModalPresenterRootAppearance {
+            $0.dimmingViewColor = .clear
+            $0.dimmingViewTapAction = .passTapsThrough
+        }
     )
 }
 
@@ -632,12 +624,10 @@ private struct ContentView: View {
                 )
         }
         .modalPresenterRoot(
-            appearance: {
-                var appearance: ModalPresenterRootAppearance = .init()
-                appearance.dimmingViewColor = .clear
-                appearance.dimmingViewTapAction = .passTapsThrough
-                return appearance
-            }()
+            appearance: ModalPresenterRootAppearance {
+                $0.dimmingViewColor = .clear
+                $0.dimmingViewTapAction = .passTapsThrough
+            }
         )
     }
 }

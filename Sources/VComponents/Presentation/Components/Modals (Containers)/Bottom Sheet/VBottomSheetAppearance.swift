@@ -15,10 +15,10 @@ public import VCore
 public struct VBottomSheetAppearance {
     // MARK: Properties - Global
     var modalPresenterLinkAppearance: ModalPresenterLinkAppearance {
-        var appearance: ModalPresenterLinkAppearance = .init()
-        appearance.alignment = .top
-        appearance.preferredDimmingViewColor = preferredDimmingViewColor
-        return appearance
+        .init {
+            $0.alignment = .top
+            $0.preferredDimmingViewColor = preferredDimmingViewColor
+        }
     }
 
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.

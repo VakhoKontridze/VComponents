@@ -13,9 +13,9 @@ public import VCore
 public struct VModalAppearance {
     // MARK: Properties - Global
     var modalPresenterLinkAppearance: ModalPresenterLinkAppearance {
-        var appearance: ModalPresenterLinkAppearance = .init()
-        appearance.preferredDimmingViewColor = preferredDimmingViewColor
-        return appearance
+        .init {
+            $0.preferredDimmingViewColor = preferredDimmingViewColor
+        }
     }
 
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.

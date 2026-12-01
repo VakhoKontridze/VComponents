@@ -15,13 +15,11 @@ public import VCore
 public struct VDisclosureGroupAppearance {
     // MARK: Properties - Global
     var plainDisclosureGroupAppearance: PlainDisclosureGroupAppearance {
-        var appearance: PlainDisclosureGroupAppearance = .init()
+        .init {
+            $0.backgroundColor = .clear // Color is handled in `groupBoxAppearance`
 
-        appearance.backgroundColor = .clear // Color is handled in `groupBoxAppearance`
-
-        appearance.expandCollapseAnimation = expandCollapseAnimation
-
-        return appearance
+            $0.expandCollapseAnimation = expandCollapseAnimation
+        }
     }
 
     // MARK: Properties - Corners

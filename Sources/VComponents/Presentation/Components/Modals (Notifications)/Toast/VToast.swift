@@ -322,12 +322,10 @@ struct VToast: View {
             )
     }
     .modalPresenterRoot(
-        appearance: {
-            var appearance: ModalPresenterRootAppearance = .init()
-            appearance.dimmingViewColor = .clear
-            appearance.dimmingViewTapAction = .passTapsThrough
-            return appearance
-        }()
+        appearance: ModalPresenterRootAppearance {
+            $0.dimmingViewColor = .clear
+            $0.dimmingViewTapAction = .passTapsThrough
+        }
     )
 }
 
@@ -347,12 +345,10 @@ struct VToast: View {
             )
     }
     .modalPresenterRoot(
-        appearance: {
-            var appearance: ModalPresenterRootAppearance = .init()
-            appearance.dimmingViewColor = .clear
-            appearance.dimmingViewTapAction = .passTapsThrough
-            return appearance
-        }()
+        appearance: ModalPresenterRootAppearance {
+            $0.dimmingViewColor = .clear
+            $0.dimmingViewTapAction = .passTapsThrough
+        }
     )
 }
 
@@ -372,12 +368,10 @@ struct VToast: View {
             )
     }
     .modalPresenterRoot(
-        appearance: {
-            var appearance: ModalPresenterRootAppearance = .init()
-            appearance.dimmingViewColor = .clear
-            appearance.dimmingViewTapAction = .passTapsThrough
-            return appearance
-        }()
+        appearance: ModalPresenterRootAppearance {
+            $0.dimmingViewColor = .clear
+            $0.dimmingViewTapAction = .passTapsThrough
+        }
     )
 }
 
@@ -486,12 +480,10 @@ struct VToast: View {
             }
     }
     .modalPresenterRoot(
-        appearance: {
-            var appearance: ModalPresenterRootAppearance = .init()
-            appearance.dimmingViewColor = .clear
-            appearance.dimmingViewTapAction = .passTapsThrough
-            return appearance
-        }()
+        appearance: ModalPresenterRootAppearance {
+            $0.dimmingViewColor = .clear
+            $0.dimmingViewTapAction = .passTapsThrough
+        }
     )
 }
 
@@ -503,11 +495,9 @@ struct VToast: View {
         ModalLauncherView(isPresented: $isPresented)
             .vToast(
                 link: ModalPresenterLink(linkID: "preview"),
-                appearance: {
-                    var appearance = appearance
-                    appearance.timeoutDuration = 60
-                    return appearance
-                }(),
+                appearance: VToastAppearance(appearance) {
+                    $0.timeoutDuration = 60
+                },
                 isPresented: $isPresented,
                 text: "Lorem ipsum dolor sit amet"
             )
@@ -552,12 +542,10 @@ struct VToast: View {
             }
     }
     .modalPresenterRoot(
-        appearance: {
-            var appearance: ModalPresenterRootAppearance = .init()
-            appearance.dimmingViewColor = .clear
-            appearance.dimmingViewTapAction = .passTapsThrough
-            return appearance
-        }()
+        appearance: ModalPresenterRootAppearance {
+            $0.dimmingViewColor = .clear
+            $0.dimmingViewTapAction = .passTapsThrough
+        }
     )
 }
 
@@ -625,12 +613,10 @@ struct VToast: View {
             }
     }
     .modalPresenterRoot(
-        appearance: {
-            var appearance: ModalPresenterRootAppearance = .init()
-            appearance.dimmingViewColor = .clear
-            appearance.dimmingViewTapAction = .passTapsThrough
-            return appearance
-        }()
+        appearance: ModalPresenterRootAppearance {
+            $0.dimmingViewColor = .clear
+            $0.dimmingViewTapAction = .passTapsThrough
+        }
     )
 }
 

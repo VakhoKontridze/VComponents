@@ -53,13 +53,9 @@ extension View {
     ///             .getInterfaceOrientation { interfaceOrientation = $0 }
     ///             .vSideBar(
     ///                 link: ModalPresenterLink(linkID: "side_bar"),
-    ///                 appearance: {
-    ///                     var appearance: VSideBarAppearance = .leading
-    ///
-    ///                     appearance.contentSafeAreaEdges = appearance.defaultContentSafeAreaEdges(interfaceOrientation: interfaceOrientation)
-    ///
-    ///                     return appearance
-    ///                 }(),
+    ///                 appearance: VSideBarAppearance {
+    ///                     $0.contentSafeAreaEdges = $0.defaultContentSafeAreaEdges(interfaceOrientation: interfaceOrientation)
+    ///                 },
     ///                 isPresented: $isPresented
     ///             ) {
     ///                 Color.blue
