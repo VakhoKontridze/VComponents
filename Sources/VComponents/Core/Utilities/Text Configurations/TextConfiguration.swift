@@ -67,7 +67,7 @@ public struct TextConfiguration {
         parameterDefaultValues: ["pattern": .value(Text.LineStyle.Pattern.solid)],
         comment: "/// Initializes `StrikeThrough`."
     )
-    public struct StrikeThrough {
+    nonisolated public struct StrikeThrough {
         /// Pattern.
         public var pattern: Text.LineStyle.Pattern
 

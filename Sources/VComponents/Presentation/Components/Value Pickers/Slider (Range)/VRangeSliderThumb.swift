@@ -10,7 +10,7 @@ import Foundation
 @available(tvOS, unavailable)
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
-enum VRangeSliderThumb {
+nonisolated enum VRangeSliderThumb {
     case low
     case high
 }

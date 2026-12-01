@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct VRollingCounterDigitComponent: VRollingCounterComponentProtocol {
+nonisolated struct VRollingCounterDigitComponent: VRollingCounterComponentProtocol {
     // MARK: Properties
     let id: String
 
@@ -28,7 +28,7 @@ struct VRollingCounterDigitComponent: VRollingCounterComponentProtocol {
     }
 }
 
-struct VRollingCounterFractionDigitComponent: VRollingCounterComponentProtocol {
+nonisolated struct VRollingCounterFractionDigitComponent: VRollingCounterComponentProtocol {
     // MARK: Properties
     let id: String
 
@@ -49,7 +49,7 @@ struct VRollingCounterFractionDigitComponent: VRollingCounterComponentProtocol {
     }
 }
 
-struct VRollingCounterGroupingSeparatorComponent: VRollingCounterComponentProtocol {
+nonisolated struct VRollingCounterGroupingSeparatorComponent: VRollingCounterComponentProtocol {
     // MARK: Properties
     let id: String
 
@@ -70,7 +70,7 @@ struct VRollingCounterGroupingSeparatorComponent: VRollingCounterComponentProtoc
     }
 }
 
-struct VRollingCounterDecimalSeparatorComponent: VRollingCounterComponentProtocol {
+nonisolated struct VRollingCounterDecimalSeparatorComponent: VRollingCounterComponentProtocol {
     // MARK: Properties
     let id: String
 

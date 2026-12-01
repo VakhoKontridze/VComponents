@@ -62,7 +62,7 @@ public struct ImageConfiguration {
         ],
         comment: "/// Initializes `Resizable`."
     )
-    public struct Resizable: Equatable {
+    nonisolated public struct Resizable: Equatable {
         /// Cap insets.
         public var capInsets: EdgeInsets
 
@@ -72,7 +72,7 @@ public struct ImageConfiguration {
 
     /// Model that describes aspect ratio.
     @MemberwiseInitializable(comment: "/// Initializes `AspectRatio`.")
-    public struct AspectRatio {
+    nonisolated public struct AspectRatio {
         /// Aspect ratio.
         public var aspectRatio: CGFloat?
 

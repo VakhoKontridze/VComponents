@@ -11,7 +11,7 @@ import SwiftUI
 @available(tvOS, unavailable)
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
-enum VBottomSheetDragEndAction {
+nonisolated enum VBottomSheetDragEndAction {
     // MARK: Cases
     case dismiss
     case snap(CGFloat)
@@ -111,7 +111,7 @@ enum VBottomSheetDragEndAction {
 @available(tvOS, unavailable)
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
-private enum VBottomSheetRegion {
+nonisolated private enum VBottomSheetRegion {
     // MARK: Cases
     case idealToMax
     case minToIdeal

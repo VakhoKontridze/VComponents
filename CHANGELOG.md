@@ -43,6 +43,10 @@ VDynamicPagerTabView
 
 - Default `minimumScaleFactor` of `tabItemTextConfiguration` is removed, as tab item is laid out at its ideal width and never scales
 
+Core - Utilities
+
+- `TextConfiguration.StrikeThrough`, `ImageConfiguration.Resizable`, and `ImageConfiguration.AspectRatio` are now `nonisolated`
+
 ### [9.2.0(84)](https://github.com/VakhoKontridze/VComponents/releases/tag/9.2.0) — 2026 11 23
 
 VStretchedButton
