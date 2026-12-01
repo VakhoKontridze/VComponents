@@ -215,6 +215,7 @@ private struct ContentView: View {
                             while true {
                                 do {
                                     try await Task.sleep(for: .seconds(1))
+                                    try Task.checkCancellation()
                                 } catch {
                                     return
                                 }
@@ -226,6 +227,7 @@ private struct ContentView: View {
 
                                 do {
                                     try await Task.sleep(for: .seconds(1))
+                                    try Task.checkCancellation()
                                 } catch {
                                     return
                                 }
@@ -237,6 +239,7 @@ private struct ContentView: View {
 
                                 do {
                                     try await Task.sleep(for: .seconds(1))
+                                    try Task.checkCancellation()
                                 } catch {
                                     return
                                 }

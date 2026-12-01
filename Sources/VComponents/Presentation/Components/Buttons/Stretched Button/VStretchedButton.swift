@@ -275,6 +275,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
                     while true {
                         do {
                             try await Task.sleep(for: .seconds(1))
+                            try Task.checkCancellation()
                         } catch {
                             return
                         }
@@ -284,6 +285,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
 
                         do {
                             try await Task.sleep(for: .seconds(1))
+                            try Task.checkCancellation()
                         } catch {
                             return
                         }
@@ -293,6 +295,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
 
                         do {
                             try await Task.sleep(for: .seconds(1))
+                            try Task.checkCancellation()
                         } catch {
                             return
                         }
@@ -302,6 +305,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
 
                         do {
                             try await Task.sleep(for: .seconds(1))
+                            try Task.checkCancellation()
                         } catch {
                             return
                         }
@@ -311,6 +315,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
 
                         do {
                             try await Task.sleep(for: .seconds(1))
+                            try Task.checkCancellation()
                         } catch {
                             return
                         }
@@ -320,6 +325,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
 
                         do {
                             try await Task.sleep(for: .seconds(1))
+                            try Task.checkCancellation()
                         } catch {
                             return
                         }

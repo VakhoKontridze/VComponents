@@ -35,6 +35,7 @@ import VCore
 ///                     Task {
 ///                         do {
 ///                             try await Task.sleep(for: .seconds(1))
+///                             try Task.checkCancellation()
 ///                         } catch {
 ///                             return
 ///                         }

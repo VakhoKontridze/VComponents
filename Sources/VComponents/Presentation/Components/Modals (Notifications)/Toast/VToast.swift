@@ -403,6 +403,7 @@ struct VToast: View {
                         while true {
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
@@ -412,6 +413,7 @@ struct VToast: View {
 
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
@@ -421,6 +423,7 @@ struct VToast: View {
 
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
@@ -430,6 +433,7 @@ struct VToast: View {
 
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
@@ -439,6 +443,7 @@ struct VToast: View {
 
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
@@ -452,6 +457,7 @@ struct VToast: View {
 
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
@@ -461,6 +467,7 @@ struct VToast: View {
 
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
@@ -470,6 +477,7 @@ struct VToast: View {
 
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
@@ -509,6 +517,7 @@ struct VToast: View {
                         while true {
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
@@ -517,6 +526,7 @@ struct VToast: View {
 
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
@@ -525,6 +535,7 @@ struct VToast: View {
 
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
@@ -533,6 +544,7 @@ struct VToast: View {
 
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
@@ -572,6 +584,7 @@ struct VToast: View {
                         while true {
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
@@ -580,6 +593,7 @@ struct VToast: View {
 
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
@@ -588,6 +602,7 @@ struct VToast: View {
 
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
@@ -596,6 +611,7 @@ struct VToast: View {
 
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
@@ -604,6 +620,7 @@ struct VToast: View {
 
                             do {
                                 try await Task.sleep(for: .seconds(1))
+                                try Task.checkCancellation()
                             } catch {
                                 return
                             }
