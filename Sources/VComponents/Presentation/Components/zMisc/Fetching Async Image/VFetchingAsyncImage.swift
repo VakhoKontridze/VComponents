@@ -5,16 +5,37 @@
 //  Created by Vakhtang Kontridze on 10.03.23.
 //
 
-import SwiftUI
+public import SwiftUI
+import VCore
 
 /// `View` that asynchronously loads and displays an `Image` with a fetch action.
 ///
 /// Request can be customized with access token and headers, implement custom caching, and more.
 ///
+/// When `cachedImage` returns an `Image`, it's displayed immediately, and `fetch` isn't called.
+/// This avoids a placeholder flash when the component is recreated, or when parameter changes to an already-cached value.
+///
+///     private let imageDimension: CGFloat = 200
+///
+///     @Environment(\.displayScale) private var displayScale: CGFloat
+///
+///     private let imageStore: ImageStore = DIContainer.shared.imageStore.resolve()
+///
 ///     var body: some View {
 ///         VFetchingAsyncImage(
 ///             from: #URL("https://website.com/content/image.jpg"),
-///             fetch: fetchImage,
+///             cachedImage: {
+///                 imageStore.resizedImageFromMemoryCache(
+///                     parameter: .remote(url: $0),
+///                     size: CGSize(dimension: imageDimension * displayScale)
+///                 )
+///             },
+///             fetch: {
+///                 try await imageStore.fetchResizedImage(
+///                     parameter: .remote(url: $0),
+///                     size: CGSize(dimension: imageDimension * displayScale)
+///                 )
+///             },
 ///             contentWithPhase: { phase in
 ///                 if let image: Image = phase.image {
 ///                     image
@@ -30,28 +51,7 @@ import SwiftUI
 ///                 }
 ///             }
 ///         )
-///         .frame(dimension: 200)
-///     }
-///
-///     ...
-///
-///     private let cache: NSCache<NSString, UIImage> = .init()
-///
-///     private func fetchImage(url: URL) async throws -> Image {
-///         let key: NSString = .init(string: url.absoluteString)
-///
-///         switch cache.object(forKey: key) {
-///         case nil:
-///             let data: Data = try await URLSession.shared.data(from: url).0
-///             guard let uiImage: UIImage = .init(data: data) else { throw URLError(.cannotDecodeContentData) }
-///
-///             cache.setObject(uiImage, forKey: key)
-///
-///             return Image(uiImage: uiImage)
-///
-///         case let uiImage?:
-///             return Image(uiImage: uiImage)
-///         }
+///         .frame(dimension: imageDimension)
 ///     }
 ///
 public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderContent>: View
@@ -65,22 +65,24 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
 
     // MARK: Properties - Fetching
     private let parameter: Parameter?
+    private let cachedImage: ((Parameter) -> Image?)?
     private let fetch: (Parameter) async throws -> Image
-    
-    @State private var parameterFetched: Parameter? // Needed for avoiding fetching an-already fetched image
+
+    @State private var parameterFetched: Parameter? // Needed for avoiding fetching an-already fetched image. Cleared on failure, so that the next appearance retries.
     @State private var result: Result<Image, any Error>?
-    
+
     // MARK: Properties - Content
     private let content: VFetchingAsyncImageContent<CustomContent, CustomPlaceholderContent>
 
-    // MARK: Properties - Cancellables
+    // MARK: Properties - Subscriptions
     @State private var task: Task<Void, Never>?
 
     // MARK: Initializers
-    /// Initializes `VFetchingAsyncImage` with parameter and fetch method.
+    /// Initializes `VFetchingAsyncImage` with parameter, cached image, and fetch method.
     public init(
         appearance: VFetchingAsyncImageAppearance = .init(),
         from parameter: Parameter?,
+        cachedImage: ((Parameter) -> Image?)? = nil,
         fetch: @escaping (Parameter) async throws -> Image
     )
         where
@@ -89,14 +91,16 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
     {
         self.appearance = appearance
         self.parameter = parameter
+        self.cachedImage = cachedImage
         self.fetch = fetch
         self.content = .auto
     }
-    
-    /// Initializes `VFetchingAsyncImage` with parameter, fetch method, and content.
+
+    /// Initializes `VFetchingAsyncImage` with parameter, cached image, fetch method, and content.
     public init(
         appearance: VFetchingAsyncImageAppearance = .init(),
         from parameter: Parameter?,
+        cachedImage: ((Parameter) -> Image?)? = nil,
         fetch: @escaping (Parameter) async throws -> Image,
         @ViewBuilder content customContent: @escaping (Image) -> CustomContent
     )
@@ -105,33 +109,37 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
     {
         self.appearance = appearance
         self.parameter = parameter
+        self.cachedImage = cachedImage
         self.fetch = fetch
         self.content = .content(
             contentBuilder: customContent
         )
     }
-    
+
     /// Initializes `VFetchingAsyncImage` with parameter, fetch method, content, and placeholder content.
     public init(
         appearance: VFetchingAsyncImageAppearance = .init(),
         from parameter: Parameter?,
+        cachedImage: ((Parameter) -> Image?)? = nil,
         fetch: @escaping (Parameter) async throws -> Image,
         @ViewBuilder content customContent: @escaping (Image) -> CustomContent,
         @ViewBuilder placeholder customPlaceholderContent: @escaping () -> CustomPlaceholderContent
     ) {
         self.appearance = appearance
         self.parameter = parameter
+        self.cachedImage = cachedImage
         self.fetch = fetch
         self.content = .contentAndPlaceholder(
             contentBuilder: customContent,
             placeholderBuilder: customPlaceholderContent
         )
     }
-    
-    /// Initializes `VFetchingAsyncImage` with parameter, fetch method, and phase-dependent content.
+
+    /// Initializes `VFetchingAsyncImage` with parameter, cached image, fetch method, and phase-dependent content.
     public init(
         appearance: VFetchingAsyncImageAppearance = .init(),
         from parameter: Parameter?,
+        cachedImage: ((Parameter) -> Image?)? = nil,
         fetch: @escaping (Parameter) async throws -> Image,
         @ViewBuilder contentWithPhase customContentWithPhase: @escaping (AsyncImagePhase) -> CustomContent
     )
@@ -139,12 +147,13 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
     {
         self.appearance = appearance
         self.parameter = parameter
+        self.cachedImage = cachedImage
         self.fetch = fetch
         self.content = .contentWithPhase(
             contentBuilder: customContentWithPhase
         )
     }
-    
+
     // MARK: Body
     public var body: some View {
         ZStack {
@@ -155,21 +164,21 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
                 } else {
                     defaultPlaceholderView
                 }
-                
+
             case .content(let contentBuilder):
                 if case .success(let image) = result {
                     contentBuilder(image)
                 } else {
                     defaultPlaceholderView
                 }
-                
+
             case .contentAndPlaceholder(let contentBuilder, let placeholderBuilder):
                 if case .success(let image) = result {
                     contentBuilder(image)
                 } else {
                     placeholderBuilder()
                 }
-                
+
             case .contentWithPhase(let contentBuilder):
                 contentBuilder({
                     switch result {
@@ -180,12 +189,13 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
                 }())
             }
         }
-        .onChange(of: parameter, initial: true) { fetch(from: $1) }
+        .onAppear { fetch(from: parameter) } // `onChange(of:initial:)` doesn't re-fire on re-appearance, which would leave the image empty after `removesImageOnDisappear`
+        .onChange(of: parameter) { fetch(from: $1) }
         .onDisappear {
             if appearance.removesImageOnDisappear { reset() }
         }
     }
-    
+
     private var defaultPlaceholderView: some View {
         appearance.placeholderColor
     }
@@ -195,40 +205,49 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
         from parameter: Parameter?
     ) {
         guard let parameter else {
-            zeroData()
+            reset()
             return
         }
 
         guard parameter != parameterFetched else { return }
-        
+
         parameterFetched = parameter
-        if appearance.removesImageOnParameterChange { result = nil }
 
         task?.cancel()
+        task = nil
+
+        // Assigned synchronously, so the placeholder isn't rendered for a frame while a `Task` is scheduled
+        if let image: Image = cachedImage?(parameter) {
+            result = .success(image)
+            return
+        }
+
+        if appearance.removesImageOnParameterChange { result = nil }
+
         task = Task {
             let image: Image
             do {
                 image = try await fetch(parameter)
-                
+                try Task.checkCancellation() // `fetch` may ignore cancellation, and return an image for a stale parameter
+
             } catch is CancellationError {
                 return
-                
+
             } catch {
+                do { try Task.checkCancellation() } catch { return } // `fetch` may throw another error once cancelled, which shouldn't override state of a newer parameter
+
                 result = .failure(error)
+                parameterFetched = nil
                 return
             }
-            
+
             result = .success(image)
         }
     }
-    
-    private func zeroData() {
-        parameterFetched = nil
-        result = nil
-    }
 
     private func reset() {
-        zeroData()
+        parameterFetched = nil
+        result = nil
 
         task?.cancel()
         task = nil

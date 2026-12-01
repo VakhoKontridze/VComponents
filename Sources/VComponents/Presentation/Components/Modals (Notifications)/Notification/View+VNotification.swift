@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 15.07.24.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 @available(macOS, unavailable)
 @available(tvOS, unavailable)
@@ -43,7 +43,7 @@ extension View {
     ///         )
     ///     }
     ///
-    /// Highlights can be applied using `info`, `success`, `warning`, and `error` instances of `VNotificationAppearance`.
+    /// Highlights can be applied with `applyInfoStyle()`, `applySuccessStyle()`, `applyWarningStyle()`, and `applyErrorStyle()` on `VNotificationAppearance`, or their Liquid Glass counterparts.
     public func vNotification(
         link: ModalPresenterLink,
         appearance: VNotificationAppearance = .init(),
@@ -123,7 +123,9 @@ extension View {
         image: @escaping (Item) -> Image?,
         title: @escaping (Item) -> String?,
         message: @escaping (Item) -> String?
-    ) -> some View {
+    ) -> some View
+        where Item: Identifiable
+    {
         let isPresented: Binding<Bool> = .init(
             get: { item.wrappedValue != nil },
             set: { if !$0 { item.wrappedValue = nil } }
@@ -135,7 +137,7 @@ extension View {
                 let image: Image? = item.flatMap(image)
                 let title: String? = item.flatMap(title)
                 let message: String? = item.flatMap(message)
-                
+
                 view
                     .modalPresenterLink(
                         link: link,
@@ -168,7 +170,9 @@ extension View {
         onDismiss: (() -> Void)? = nil,
         @ViewBuilder content customContent: @escaping (Item) -> CustomContent
     ) -> some View
-        where CustomContent: View
+        where
+            Item: Identifiable,
+            CustomContent: View
     {
         let isPresented: Binding<Bool> = .init(
             get: { item.wrappedValue != nil },
@@ -179,7 +183,7 @@ extension View {
             .withLastNonNil(item.wrappedValue) { (view, item) in
                 let appearance: VNotificationAppearance = item.map(appearance) ?? VNotificationAppearance()
                 let content: VNotificationContent = .custom(builder: { Group { item.map { customContent($0) } } })
-                
+
                 view
                     .modalPresenterLink(
                         link: link,

@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 12/24/20.
 //
 
-import SwiftUI
 import OSLog
+import SwiftUI
 import VCore
 
 @available(tvOS, unavailable) // Doesn't follow HIG
@@ -23,7 +23,7 @@ struct VSideBar<Content>: View where Content: View {
             .width
             .toAbsolute(dimension: modalPresenterContext.containerSize.width)
     }
-    
+
     private var currentHeight: CGFloat {
         appearance.sizeGroup.current(orientation: modalPresenterContext.interfaceOrientation)
             .height
@@ -53,7 +53,7 @@ struct VSideBar<Content>: View where Content: View {
         self._isPresented = isPresented
         self.content = content
     }
-    
+
     // MARK: Body
     var body: some View {
         sideBarView
@@ -72,7 +72,7 @@ struct VSideBar<Content>: View where Content: View {
             .onReceive(modalPresenterContext.dismissPublisher, perform: onDismiss)
             .onReceive(modalPresenterContext.dimmingViewTapActionPublisher, perform: onTapDimmingView)
     }
-    
+
     private var sideBarView: some View {
         VGroupBox(appearance: appearance.groupBoxAppearance) {
             contentView
@@ -86,7 +86,7 @@ struct VSideBar<Content>: View where Content: View {
             radius: appearance.shadowRadius,
             offset: appearance.shadowOffset
         )
-        
+
         .offset(isPresentedInternally ? .zero : initialOffset)
 
         .gesture(
@@ -135,7 +135,7 @@ struct VSideBar<Content>: View where Content: View {
             { isPresentedInternally = true }
         )
     }
-    
+
     private func onDismiss(
         completion: @escaping () -> Void
     ) {
@@ -153,7 +153,7 @@ struct VSideBar<Content>: View where Content: View {
             completion: completion
         )
     }
-    
+
     // MARK: Presentation Edge Offsets
     private var initialOffset: CGSize {
         let x: CGFloat = {
@@ -164,7 +164,7 @@ struct VSideBar<Content>: View where Content: View {
             case .bottom: 0
             }
         }()
-        
+
         let y: CGFloat = {
             switch appearance.presentationEdge {
             case .leading: 0
@@ -173,10 +173,10 @@ struct VSideBar<Content>: View where Content: View {
             case .bottom: currentHeight + modalPresenterContext.safeAreaInsets.bottom
             }
         }()
-        
+
         return CGSize(width: x, height: y)
     }
-    
+
     // MARK: Presentation Edge Dismiss
     private func isDraggedInCorrectDirection(_ dragValue: DragGesture.Value) -> Bool {
         switch appearance.presentationEdge {
@@ -184,41 +184,41 @@ struct VSideBar<Content>: View where Content: View {
             switch layoutDirection {
             case .leftToRight:
                 return dragValue.translation.width <= 0
-            
+
             case .rightToLeft:
                 return dragValue.translation.width >= 0
-            
+
             @unknown default:
-                Logger.sideBar.fault("Unhandled 'LayoutDirection' '\(String(describing: layoutDirection))' in 'VSideBar'")
+                Logger.default.fault("Unhandled 'LayoutDirection' '\(String(describing: layoutDirection))' in 'VSideBar'")
                 return false
             }
-            
+
         case .trailing:
             switch layoutDirection {
             case .leftToRight:
                 return dragValue.translation.width >= 0
-            
+
             case .rightToLeft:
                 return dragValue.translation.width <= 0
-            
+
             @unknown default:
-                Logger.sideBar.fault("Unhandled 'LayoutDirection' '\(String(describing: layoutDirection))' in 'VSideBar'")
+                Logger.default.fault("Unhandled 'LayoutDirection' '\(String(describing: layoutDirection))' in 'VSideBar'")
                 return false
             }
-            
+
         case .top:
             return dragValue.translation.height <= 0
-            
+
         case .bottom:
             return dragValue.translation.height >= 0
         }
     }
-    
+
     private func didExceedSwipeDismissDistance(_ dragValue: DragGesture.Value) -> Bool {
         switch appearance.presentationEdge {
         case .leading, .trailing:
             abs(dragValue.translation.width) >= appearance.swipeDismissDistance(in: currentWidth)
-            
+
         case .top, .bottom:
             abs(dragValue.translation.height) >= appearance.swipeDismissDistance(in: currentHeight)
         }
@@ -234,15 +234,32 @@ struct VSideBar<Content>: View where Content: View {
 }
 
 #Preview("Trailing") {
-    ContentView(appearance: .trailing)
+    ContentView(appearance: VSideBarAppearance { $0.applyPresentationEdge(.trailing) })
 }
 
 #Preview("Top") {
-    ContentView(appearance: .top)
+    ContentView(appearance: VSideBarAppearance { $0.applyPresentationEdge(.top) })
 }
 
 #Preview("Bottom") {
-    ContentView(appearance: .bottom)
+    ContentView(appearance: VSideBarAppearance { $0.applyPresentationEdge(.bottom) })
+}
+
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    @Previewable @State var isPresented: Bool = true
+
+    PreviewContainer(layer: .checkered) {
+        ModalLauncherView(isPresented: $isPresented)
+            .vSideBar(
+                link: ModalPresenterLink(linkID: "preview"),
+                appearance: VSideBarAppearance { $0.applyGlassBackgroundStyle() },
+                isPresented: $isPresented
+            ) {
+                Text("Lorem ipsum dolor sit amet")
+            }
+    }
+    .modalPresenterRoot()
 }
 
 #if !os(macOS) // No `UIEdgeInsets`
@@ -256,7 +273,7 @@ struct VSideBar<Content>: View where Content: View {
 #if !os(macOS) // No `UIEdgeInsets`
 
 #Preview("Safe Area Trailing") {
-    SafeAreaContentView(appearance: .trailing)
+    SafeAreaContentView(appearance: VSideBarAppearance { $0.applyPresentationEdge(.trailing) })
 }
 
 #endif
@@ -264,7 +281,7 @@ struct VSideBar<Content>: View where Content: View {
 #if !os(macOS) // No `UIEdgeInsets`
 
 #Preview("Safe Area Top") {
-    SafeAreaContentView(appearance: .top)
+    SafeAreaContentView(appearance: VSideBarAppearance { $0.applyPresentationEdge(.top) })
 }
 
 #endif
@@ -272,7 +289,7 @@ struct VSideBar<Content>: View where Content: View {
 #if !os(macOS) // No `UIEdgeInsets`
 
 #Preview("Safe Area Bottom") {
-    SafeAreaContentView(appearance: .bottom)
+    SafeAreaContentView(appearance: VSideBarAppearance { $0.applyPresentationEdge(.bottom) })
 }
 
 #endif

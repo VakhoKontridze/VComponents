@@ -5,7 +5,7 @@
 //  Created by Vakhtang Kontridze on 19.09.22.
 //
 
-import SwiftUI
+public import SwiftUI
 import VCore
 
 /// Input component that displays an editable multiline text interface.
@@ -66,7 +66,7 @@ import VCore
 ///             }
 ///     }
 ///
-/// Highlights can be applied using `success`, `warning`, and `secure` instances of `VTextViewAppearance`.
+/// Highlights can be applied with `applySuccessStyle()`, `applyWarningStyle()`, and `applyErrorStyle()` on `VTextViewAppearance`, or their Liquid Glass counterparts.
 @available(macOS, unavailable) // Doesn't follow HIG
 @available(tvOS, unavailable) // Doesn't follow HIG
 @available(watchOS, unavailable) // Doesn't follow HIG
@@ -74,7 +74,7 @@ import VCore
 public struct VTextView: View {
     // MARK: Properties - Appearance
     private let appearance: VTextViewAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     // MARK: Properties - State
@@ -105,7 +105,7 @@ public struct VTextView: View {
 
     // MARK: Body
     public var body: some View {
-        _textField
+        textField
             .padding(appearance.contentMargins)
             .frame(
                 minHeight: appearance.minimumHeight,
@@ -116,7 +116,7 @@ public struct VTextView: View {
             .clipShape(.rect(cornerRadius: appearance.cornerRadius))
     }
 
-    private var _textField: some View {
+    private var textField: some View {
         TextField(
             text: $text,
             prompt: placeholder.map {
@@ -127,7 +127,7 @@ public struct VTextView: View {
             label: EmptyView.init
         )
         .focused($isFocused)
-        
+
         .textFieldStyle(.plain)
         .textConfiguration(appearance.textConfiguration, state: internalState)
 #if !(os(macOS) || os(watchOS))
@@ -144,12 +144,17 @@ public struct VTextView: View {
     }
 
     private var backgroundView: some View {
-        Rectangle()
-            .foregroundStyle(appearance.backgroundColors.value(for: internalState))
+        Color.clear
+            .surfaceStyle(
+                appearance.backgroundSurfaceStyle,
+                state: internalState,
+                in: .rect(cornerRadius: appearance.cornerRadius)
+            )
+            .contentShape(.rect)
             .onTapGesture { isFocused = true } // Detects gestures even on background
     }
 
-    @ViewBuilder 
+    @ViewBuilder
     private var borderView: some View {
         let borderWidth: CGFloat = appearance.borderWidth.toPoints(scale: displayScale)
 
@@ -164,7 +169,7 @@ public struct VTextView: View {
 
 #if !(os(macOS) || os(tvOS) || os(watchOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var text: String = "Lorem ipsum"
 
     PreviewContainer {
@@ -181,15 +186,58 @@ public struct VTextView: View {
 }
 
 #Preview("Success") {
-    StatesContentView(appearance: .success)
+    StatesContentView(appearance: VTextViewAppearance { $0.applySuccessStyle() })
 }
 
 #Preview("Warning") {
-    StatesContentView(appearance: .warning)
+    StatesContentView(appearance: VTextViewAppearance { $0.applyWarningStyle() })
 }
 
 #Preview("Error") {
-    StatesContentView(appearance: .error)
+    StatesContentView(appearance: VTextViewAppearance { $0.applyErrorStyle() })
+}
+
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    @Previewable @State var text: String = "Lorem ipsum"
+
+    PreviewContainer(layer: .checkered) {
+        PreviewRow("Enabled") {
+            VTextView(
+                appearance: VTextViewAppearance { $0.applyGlassBackgroundStyle() },
+                placeholder: "Lorem ipsum",
+                text: $text
+            )
+            .padding(.horizontal)
+        }
+
+        PreviewRow("Success") {
+            VTextView(
+                appearance: VTextViewAppearance { $0.applySuccessGlassStyle() },
+                placeholder: "Lorem ipsum",
+                text: .constant("Lorem ipsum")
+            )
+            .padding(.horizontal)
+        }
+
+        PreviewRow("Warning") {
+            VTextView(
+                appearance: VTextViewAppearance { $0.applyWarningGlassStyle() },
+                placeholder: "Lorem ipsum",
+                text: .constant("Lorem ipsum")
+            )
+            .padding(.horizontal)
+        }
+
+        PreviewRow("Error") {
+            VTextView(
+                appearance: VTextViewAppearance { $0.applyErrorGlassStyle() },
+                placeholder: "Lorem ipsum",
+                text: .constant("Lorem ipsum")
+            )
+            .padding(.horizontal)
+        }
+    }
 }
 
 private struct StatesContentView: View {
@@ -217,13 +265,15 @@ private struct StatesContentView: View {
 
             PreviewRow("Focused") {
                 VTextView(
-                    appearance: {
-                        var mappedAppearance: VTextViewAppearance = appearance
-                        mappedAppearance.backgroundColors.enabled = appearance.backgroundColors.focused
-                        mappedAppearance.borderColors.enabled = appearance.borderColors.focused
-                        mappedAppearance.textConfiguration.colors!.enabled = appearance.textConfiguration.colors!.focused // Unsafe (DEBUG)
-                        return mappedAppearance
-                    }(),
+                    appearance: VTextViewAppearance(appearance) {
+                        $0.backgroundSurfaceStyle = .color(
+                            VTextViewAppearance.StateColors(
+                                appearance.backgroundSurfaceStyle.colors!.focused // Unsafe (DEBUG)
+                            )
+                        )
+                        $0.borderColors.enabled = appearance.borderColors.focused
+                        $0.textConfiguration.colors!.enabled = appearance.textConfiguration.colors!.focused // Unsafe (DEBUG)
+                    },
                     placeholder: "Lorem ipsum",
                     text: .constant("Lorem ipsum")
                 )

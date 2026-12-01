@@ -5,7 +5,7 @@
 //  Created by Vakhtang Kontridze on 1/19/21.
 //
 
-import SwiftUI
+public import SwiftUI
 import VCore
 
 /// Input component that displays an editable text interface.
@@ -72,7 +72,9 @@ import VCore
 ///
 ///     var body: some View {
 ///         VTextField(
-///             appearance: .secure,
+///             appearance: VTextFieldAppearance {
+///                 $0.applySecureStyle()
+///             },
 ///             text: $text
 ///         )
 ///         .padding()
@@ -84,13 +86,15 @@ import VCore
 ///
 ///     var body: some View {
 ///         VTextField(
-///             appearance: .search,
+///             appearance: VTextFieldAppearance {
+///                 $0.applySearchStyle()
+///             },
 ///             text: $text
 ///         )
 ///         .padding()
 ///     }
 ///
-/// Highlights can be applied using `success`, `warning`, and `secure` instances of `VTextFieldAppearance`.
+/// Highlights can be applied with `applySuccessStyle()`, `applyWarningStyle()`, and `applyErrorStyle()` on `VTextFieldAppearance`, or their Liquid Glass counterparts.
 @available(macOS, unavailable) // Doesn't follow HIG
 @available(tvOS, unavailable) // Doesn't follow HIG
 @available(watchOS, unavailable) // Doesn't follow HIG
@@ -98,7 +102,7 @@ import VCore
 public struct VTextField: View {
     // MARK: Properties - Appearance
     private let appearance: VTextFieldAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     // MARK: Properties - State
@@ -117,7 +121,7 @@ public struct VTextField: View {
 
     // MARK: Properties - Clear Button
     @State private var _isClearButtonVisible: Bool = false
-    
+
     private var isClearButtonVisible: Bool {
         appearance.hasClearButton &&
         internalState == .focused &&
@@ -126,7 +130,7 @@ public struct VTextField: View {
 
     // MARK: Properties - Secure Field
     @State private var isSecureTextFieldContentRevealed: Bool = false
-    
+
     private var isTextFieldSecure: Bool {
         appearance.style == .secure &&
         !isSecureTextFieldContentRevealed
@@ -143,12 +147,12 @@ public struct VTextField: View {
         self.placeholder = placeholder
         self._text = text
     }
-    
+
     // MARK: Body
     public var body: some View {
         HStack(spacing: appearance.contentSpacingHorizontal) {
             searchImage
-            _textField
+            textField
             clearButton
             visibilityButton
         }
@@ -157,7 +161,7 @@ public struct VTextField: View {
         .background { borderView }
         .background { backgroundView }
         .clipShape(.rect(cornerRadius: appearance.cornerRadius))
-        
+
         .onChange(of: appearance.style) { (_, newValue) in // No need for initial checks, as secure field is always hidden by default
             if newValue != .secure {
                 isSecureTextFieldContentRevealed = false
@@ -166,7 +170,7 @@ public struct VTextField: View {
         .onChange(of: text, initial: true) { setClearButtonVisibility($1) }
     }
 
-    private var _textField: some View {
+    private var textField: some View {
         SecurableTextField(
             isSecure: isTextFieldSecure,
             placeholder: placeholder.map {
@@ -176,7 +180,7 @@ public struct VTextField: View {
             text: $text
         )
         .focused($isFocused)
-        
+
         .textFieldStyle(.plain)
         .textConfiguration(appearance.textConfiguration, state: internalState)
 #if !(os(macOS) || os(watchOS))
@@ -199,7 +203,7 @@ public struct VTextField: View {
                 .imageConfiguration(appearance.searchImageConfiguration, state: internalState)
         }
     }
-    
+
     @ViewBuilder
     private var clearButton: some View {
         if appearance.style.hasClearButton {
@@ -216,8 +220,8 @@ public struct VTextField: View {
             .background { Color.clear.contentShape(.rect) }
         }
     }
-    
-    @ViewBuilder 
+
+    @ViewBuilder
     private var visibilityButton: some View {
         if appearance.style.hasVisibilityButton {
             ZStack {
@@ -234,8 +238,13 @@ public struct VTextField: View {
     }
 
     private var backgroundView: some View {
-        Rectangle()
-            .foregroundStyle(appearance.backgroundColors.value(for: internalState))
+        Color.clear
+            .surfaceStyle(
+                appearance.backgroundSurfaceStyle,
+                state: internalState,
+                in: .rect(cornerRadius: appearance.cornerRadius)
+            )
+            .contentShape(.rect)
             .onTapGesture { isFocused = true } // Detects gestures even on background
     }
 
@@ -274,7 +283,7 @@ public struct VTextField: View {
 
 #if !(os(macOS) || os(tvOS) || os(watchOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var text: String = "Lorem ipsum"
 
     PreviewContainer {
@@ -298,11 +307,9 @@ public struct VTextField: View {
 
             PreviewRow(title) {
                 VTextField(
-                    appearance: {
-                        var appearance: VTextFieldAppearance = .init()
-                        appearance.style = style
-                        return appearance
-                    }(),
+                    appearance: VTextFieldAppearance {
+                        $0.style = style
+                    },
                     placeholder: "Lorem ipsum",
                     text: $text
                 )
@@ -318,23 +325,64 @@ public struct VTextField: View {
 
 #Preview("Success") {
     StatesContentView(
-        appearance: .success,
+        appearance: VTextFieldAppearance { $0.applySuccessStyle() },
         showsNative: false
     )
 }
 
 #Preview("Warning") {
     StatesContentView(
-        appearance: .warning,
+        appearance: VTextFieldAppearance { $0.applyWarningStyle() },
         showsNative: false
     )
 }
 
 #Preview("Error") {
     StatesContentView(
-        appearance: .error,
+        appearance: VTextFieldAppearance { $0.applyErrorStyle() },
         showsNative: false
     )
+}
+
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    PreviewContainer(layer: .checkered) {
+        PreviewRow("Enabled") {
+            VTextField(
+                appearance: VTextFieldAppearance { $0.applyGlassBackgroundStyle() },
+                placeholder: "Lorem ipsum",
+                text: .constant("Lorem ipsum")
+            )
+            .padding(.horizontal)
+        }
+
+        PreviewRow("Success") {
+            VTextField(
+                appearance: VTextFieldAppearance { $0.applySuccessGlassStyle() },
+                placeholder: "Lorem ipsum",
+                text: .constant("Lorem ipsum")
+            )
+            .padding(.horizontal)
+        }
+
+        PreviewRow("Warning") {
+            VTextField(
+                appearance: VTextFieldAppearance { $0.applyWarningGlassStyle() },
+                placeholder: "Lorem ipsum",
+                text: .constant("Lorem ipsum")
+            )
+            .padding(.horizontal)
+        }
+
+        PreviewRow("Error") {
+            VTextField(
+                appearance: VTextFieldAppearance { $0.applyErrorGlassStyle() },
+                placeholder: "Lorem ipsum",
+                text: .constant("Lorem ipsum")
+            )
+            .padding(.horizontal)
+        }
+    }
 }
 
 private struct StatesContentView: View {
@@ -365,13 +413,15 @@ private struct StatesContentView: View {
 
             PreviewRow("Focused") {
                 VTextField(
-                    appearance: {
-                        var mappedAppearance: VTextFieldAppearance = appearance
-                        mappedAppearance.backgroundColors.enabled = appearance.backgroundColors.focused
-                        mappedAppearance.borderColors.enabled = appearance.borderColors.focused
-                        mappedAppearance.textConfiguration.colors!.enabled = appearance.textConfiguration.colors!.focused // Unsafe (DEBUG)
-                        return mappedAppearance
-                    }(),
+                    appearance: VTextFieldAppearance(appearance) {
+                        $0.backgroundSurfaceStyle = .color(
+                            VTextFieldAppearance.StateColors(
+                                appearance.backgroundSurfaceStyle.colors!.focused // Unsafe (DEBUG)
+                            )
+                        )
+                        $0.borderColors.enabled = appearance.borderColors.focused
+                        $0.textConfiguration.colors!.enabled = appearance.textConfiguration.colors!.focused // Unsafe (DEBUG)
+                    },
                     placeholder: "Lorem ipsum",
                     text: .constant("Lorem ipsum")
                 )
@@ -380,13 +430,15 @@ private struct StatesContentView: View {
 
             PreviewRow("Pressed (Button) (*)") {
                 VTextField(
-                    appearance: {
-                        var mappedAppearance: VTextFieldAppearance = appearance
-                        mappedAppearance.clearButtonAppearance.backgroundColors.enabled = appearance.clearButtonAppearance.backgroundColors.pressed
-                        mappedAppearance.clearButtonAppearance.labelImageConfiguration.colors!.enabled = appearance.clearButtonAppearance.labelImageConfiguration.colors!.pressed // Unsafe (DEBUG)
-                        mappedAppearance.visibilityButtonAppearance.labelTextConfiguration.colors!.enabled = appearance.visibilityButtonAppearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
-                        return mappedAppearance
-                    }(),
+                    appearance: VTextFieldAppearance(appearance) {
+                        $0.clearButtonAppearance.backgroundSurfaceStyle = .color(
+                            VRectangularButtonAppearance.StateColors(
+                                appearance.clearButtonAppearance.backgroundSurfaceStyle.colors!.pressed // Unsafe (DEBUG)
+                            )
+                        )
+                        $0.clearButtonAppearance.labelImageConfiguration.colors!.enabled = appearance.clearButtonAppearance.labelImageConfiguration.colors!.pressed // Unsafe (DEBUG)
+                        $0.visibilityButtonAppearance.labelTextConfiguration.colors!.enabled = appearance.visibilityButtonAppearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
+                    },
                     placeholder: "Lorem ipsum",
                     text: .constant("Lorem ipsum")
                 )

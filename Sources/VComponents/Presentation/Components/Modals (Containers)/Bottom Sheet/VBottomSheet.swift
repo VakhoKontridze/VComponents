@@ -22,15 +22,15 @@ struct VBottomSheet<Content>: View
             .width
             .toAbsolute(dimension: modalPresenterContext.containerSize.width)
     }
-    
+
     private var currentHeights: VBottomSheetAppearance.Heights {
         appearance.sizeGroup.current(orientation: modalPresenterContext.interfaceOrientation)
             .heights
             .withFixedValues(in: modalPresenterContext.containerSize.height)
     }
-    
+
     @State private var dragIndicatorHeight: CGFloat = 0
-    
+
     private var hasUnifiedDragGesture: Bool { appearance.contentIsDraggable }
 
     @State private var _offset: CGFloat? // If `nil`, will be set from body render.
@@ -40,10 +40,10 @@ struct VBottomSheet<Content>: View
 
     // MARK: Properties - Presentation API
     @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext
-    
+
     @Binding private var isPresented: Bool
     @State private var isPresentedInternally: Bool = false
-    
+
     // MARK: Properties - Content
     private let content: () -> Content
 
@@ -60,7 +60,7 @@ struct VBottomSheet<Content>: View
         self._isPresented = isPresented
         self.content = content
     }
-    
+
     // MARK: Body
     var body: some View {
         bottomSheetView
@@ -73,7 +73,7 @@ struct VBottomSheet<Content>: View
                     UIApplication.shared.sendResignFirstResponderAction()
 #endif
                 }
-                
+
                 resetHeightFromEnvironmentOrAppearanceChange(from: currentHeights)
             }
             .onChange(of: appearance.sizeGroup) { (_, newValue) in
@@ -91,11 +91,11 @@ struct VBottomSheet<Content>: View
     private var bottomSheetView: some View {
         let height: CGFloat = currentHeights.max.toAbsolute(dimension: modalPresenterContext.containerSize.height)
         let offset: CGFloat = isPresentedInternally ? offset : currentHeights.hiddenOffset(in: modalPresenterContext.containerSize.height)
-        
+
         let dragGesture: some Gesture = DragGesture(minimumDistance: 0)
             .onChanged(dragChanged)
             .onEnded(dragEnded)
-        
+
         return ZStack {
             VGroupBox(appearance: appearance.groupBoxAppearance)
                 .frame(height: hasUnifiedDragGesture ? nil : height)
@@ -115,7 +115,7 @@ struct VBottomSheet<Content>: View
                     //
                     // `compositingGroup` helps fix glitches within subviews.
                     .compositingGroup()
-                
+
                     .clipShape(.rect(cornerRadii: appearance.cornerRadii))
             }
             .frame(height: hasUnifiedDragGesture ? nil : height)
@@ -145,12 +145,12 @@ struct VBottomSheet<Content>: View
         }
         .onGeometryChange(of: { $0.size.height }) { dragIndicatorHeight = $0 } // If it's not rendered, `0` will be returned
     }
-    
+
     private var contentView: some View {
         let autoresizesContent: Bool =
             appearance.autoresizesContent &&
         currentHeights.isResizable(in: modalPresenterContext.containerSize.height)
-        
+
         return ZStack {
             ZStack {
                 ZStack {
@@ -158,7 +158,7 @@ struct VBottomSheet<Content>: View
                         Color.clear
                             .contentShape(.rect)
                     }
-                    
+
                     content()
                         .padding(appearance.contentMargins)
                 }
@@ -168,7 +168,7 @@ struct VBottomSheet<Content>: View
             .frame(
                 height: { // Height 2 - Limits height to visible frame, if autoresizing is enabled
                     guard autoresizesContent else { return nil }
-                    
+
                     return max( // Autoresized content shouldn't get smaller that the `min` height
                         modalPresenterContext.containerSize.height - offset - dragIndicatorHeight,
                         currentHeights.min.toAbsolute(dimension: modalPresenterContext.containerSize.height) - dragIndicatorHeight
@@ -196,7 +196,7 @@ struct VBottomSheet<Content>: View
         let offsetBeforeDrag: CGFloat = {
             if let offsetBeforeDrag: CGFloat = self.offsetBeforeDrag { // swiftlint:disable:this redundant_self
                 return offsetBeforeDrag
-                
+
             } else {
                 let newValue: CGFloat = offset
                 self.offsetBeforeDrag = newValue // swiftlint:disable:this redundant_self
@@ -232,7 +232,7 @@ struct VBottomSheet<Content>: View
         let velocityExceedsNextAreaSnapThreshold: Bool =
             abs(dragValue.velocity.height) >=
             abs(appearance.velocityToSnapToNextHeight)
-        
+
         if velocityExceedsNextAreaSnapThreshold {
             animateOffsetOrPullDismissFromDragEndAction(
                 .dragEndedHighVelocityDragEndAction(
@@ -242,7 +242,7 @@ struct VBottomSheet<Content>: View
                     velocity: dragValue.velocity.height
                 )
             )
-            
+
         } else {
             guard let offsetBeforeDrag else { return }
 
@@ -264,7 +264,7 @@ struct VBottomSheet<Content>: View
         _ dragEndAction: VBottomSheetDragEndAction?
     ) {
         guard let dragEndAction else { return }
-        
+
         switch dragEndAction {
         case .dismiss:
             isBeingDismissedFromSwipe = true
@@ -319,7 +319,7 @@ struct VBottomSheet<Content>: View
 
 #if !(os(tvOS) || os(watchOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var isPresented: Bool = true
 
     PreviewContainer {
@@ -334,14 +334,31 @@ struct VBottomSheet<Content>: View
     .modalPresenterRoot()
 }
 
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    @Previewable @State var isPresented: Bool = true
+
+    PreviewContainer(layer: .checkered) {
+        ModalLauncherView(isPresented: $isPresented)
+            .vBottomSheet(
+                link: ModalPresenterLink(linkID: "preview"),
+                appearance: VBottomSheetAppearance { $0.applyGlassBackgroundStyle() },
+                isPresented: $isPresented
+            ) {
+                Text("Lorem ipsum dolor sit amet")
+            }
+    }
+    .modalPresenterRoot()
+}
+
 #if !os(macOS) // Doesn't follow HIG
 
 #Preview("Min & Ideal & Max") {
-    ContentView_MinIdealMax()
+    MinIdealMaxContentView()
 }
 
 // Macros aren't allowed in Preview macro
-private struct ContentView_MinIdealMax: View {
+private struct MinIdealMaxContentView: View {
     // MARK: Properties
     @State private var isPresented: Bool = true
 
@@ -351,10 +368,8 @@ private struct ContentView_MinIdealMax: View {
             ModalLauncherView(isPresented: $isPresented)
                 .vBottomSheet(
                     link: ModalPresenterLink(linkID: "preview"),
-                    appearance: {
-                        var appearance: VBottomSheetAppearance = .init()
-
-                        appearance.sizeGroup = VBottomSheetAppearance.SizeGroup(
+                    appearance: VBottomSheetAppearance {
+                        $0.sizeGroup = VBottomSheetAppearance.SizeGroup(
                             portrait: VBottomSheetAppearance.Size(
                                 width: .fraction(1),
                                 heights: .fraction(min: 0.3, ideal: 0.6, max: 0.9)
@@ -364,9 +379,7 @@ private struct ContentView_MinIdealMax: View {
                                 heights: .fraction(min: 0.3, ideal: 0.6, max: 0.9)
                             )
                         )
-
-                        return appearance
-                    }(),
+                    },
                     isPresented: $isPresented
                 ) {
                     Color.blue
@@ -381,11 +394,11 @@ private struct ContentView_MinIdealMax: View {
 #if !os(macOS) // Doesn't follow HIG
 
 #Preview("Min & Ideal") {
-    ContentView_MinIdeal()
+    MinIdealContentView()
 }
 
 // Macros aren't allowed in Preview macro
-private struct ContentView_MinIdeal: View {
+private struct MinIdealContentView: View {
     // MARK: Properties
     @State private var isPresented: Bool = true
 
@@ -395,10 +408,8 @@ private struct ContentView_MinIdeal: View {
             ModalLauncherView(isPresented: $isPresented)
                 .vBottomSheet(
                     link: ModalPresenterLink(linkID: "preview"),
-                    appearance: {
-                        var appearance: VBottomSheetAppearance = .init()
-
-                        appearance.sizeGroup = VBottomSheetAppearance.SizeGroup(
+                    appearance: VBottomSheetAppearance {
+                        $0.sizeGroup = VBottomSheetAppearance.SizeGroup(
                             portrait: VBottomSheetAppearance.Size(
                                 width: .fraction(1),
                                 heights: .fraction(min: 0.6, ideal: 0.9, max: 0.9)
@@ -408,9 +419,7 @@ private struct ContentView_MinIdeal: View {
                                 heights: .fraction(min: 0.6, ideal: 0.9, max: 0.9)
                             )
                         )
-
-                        return appearance
-                    }(),
+                    },
                     isPresented: $isPresented
                 ) {
                     Color.blue
@@ -425,11 +434,11 @@ private struct ContentView_MinIdeal: View {
 #if !os(macOS) // Doesn't follow HIG
 
 #Preview("Ideal & Max") {
-    ContentView_IdealMax()
+    IdealMaxContentView()
 }
 
 // Macros aren't allowed in Preview macro
-private struct ContentView_IdealMax: View {
+private struct IdealMaxContentView: View {
     // MARK: Properties
     @State private var isPresented: Bool = true
 
@@ -439,10 +448,8 @@ private struct ContentView_IdealMax: View {
             ModalLauncherView(isPresented: $isPresented)
                 .vBottomSheet(
                     link: ModalPresenterLink(linkID: "preview"),
-                    appearance: {
-                        var appearance: VBottomSheetAppearance = .init()
-
-                        appearance.sizeGroup = VBottomSheetAppearance.SizeGroup(
+                    appearance: VBottomSheetAppearance {
+                        $0.sizeGroup = VBottomSheetAppearance.SizeGroup(
                             portrait: VBottomSheetAppearance.Size(
                                 width: .fraction(1),
                                 heights: .fraction(min: 0.6, ideal: 0.6, max: 0.9)
@@ -452,9 +459,7 @@ private struct ContentView_IdealMax: View {
                                 heights: .fraction(min: 0.6, ideal: 0.6, max: 0.9)
                             )
                         )
-
-                        return appearance
-                    }(),
+                    },
                     isPresented: $isPresented
                 ) {
                     Color.blue
@@ -469,11 +474,11 @@ private struct ContentView_IdealMax: View {
 #if !os(macOS) // Doesn't follow HIG
 
 #Preview("Ideal (Small)") {
-    ContentView_IdealSmall()
+    IdealSmallContentView()
 }
 
 // Macros aren't allowed in Preview macro
-private struct ContentView_IdealSmall: View {
+private struct IdealSmallContentView: View {
     // MARK: Properties
     @State private var isPresented: Bool = true
 
@@ -483,10 +488,8 @@ private struct ContentView_IdealSmall: View {
             ModalLauncherView(isPresented: $isPresented)
                 .vBottomSheet(
                     link: ModalPresenterLink(linkID: "preview"),
-                    appearance: {
-                        var appearance: VBottomSheetAppearance = .init()
-
-                        appearance.sizeGroup = VBottomSheetAppearance.SizeGroup(
+                    appearance: VBottomSheetAppearance {
+                        $0.sizeGroup = VBottomSheetAppearance.SizeGroup(
                             portrait: VBottomSheetAppearance.Size(
                                 width: .fraction(1),
                                 heights: .fraction(0.2)
@@ -496,9 +499,7 @@ private struct ContentView_IdealSmall: View {
                                 heights: .fraction(0.2)
                             )
                         )
-
-                        return appearance
-                    }(),
+                    },
                     isPresented: $isPresented
                 ) {
                     Color.blue
@@ -513,11 +514,11 @@ private struct ContentView_IdealSmall: View {
 #if !os(macOS) // Doesn't follow HIG
 
 #Preview("Ideal (Large)") {
-    ContentView_IdealLarge()
+    IdealLargeContentView()
 }
 
 // Macros aren't allowed in Preview macro
-private struct ContentView_IdealLarge: View {
+private struct IdealLargeContentView: View {
     // MARK: Properties
     @State private var isPresented: Bool = true
 
@@ -527,10 +528,8 @@ private struct ContentView_IdealLarge: View {
             ModalLauncherView(isPresented: $isPresented)
                 .vBottomSheet(
                     link: ModalPresenterLink(linkID: "preview"),
-                    appearance: {
-                        var appearance: VBottomSheetAppearance = .init()
-
-                        appearance.sizeGroup = VBottomSheetAppearance.SizeGroup(
+                    appearance: VBottomSheetAppearance {
+                        $0.sizeGroup = VBottomSheetAppearance.SizeGroup(
                             portrait: VBottomSheetAppearance.Size(
                                 width: .fraction(1),
                                 heights: .fraction(0.9)
@@ -540,9 +539,7 @@ private struct ContentView_IdealLarge: View {
                                 heights: .fraction(0.9)
                             )
                         )
-
-                        return appearance
-                    }(),
+                    },
                     isPresented: $isPresented
                 ) {
                     Color.blue
@@ -555,11 +552,11 @@ private struct ContentView_IdealLarge: View {
 #endif
 
 #Preview("Content Autoresizing") {
-    ContentView_ContentAutoresizing()
+    ContentAutoresizingContentView()
 }
 
 // Macros aren't allowed in Preview macro
-private struct ContentView_ContentAutoresizing: View {
+private struct ContentAutoresizingContentView: View {
     // MARK: Properties
     @State private var isPresented: Bool = true
 
@@ -569,10 +566,8 @@ private struct ContentView_ContentAutoresizing: View {
             ModalLauncherView(isPresented: $isPresented)
                 .vBottomSheet(
                     link: ModalPresenterLink(linkID: "preview"),
-                    appearance: {
-                        var appearance: VBottomSheetAppearance = .init()
-                        
-                        appearance.sizeGroup = VBottomSheetAppearance.SizeGroup(
+                    appearance: VBottomSheetAppearance {
+                        $0.sizeGroup = VBottomSheetAppearance.SizeGroup(
                             portrait: VBottomSheetAppearance.Size(
                                 width: .fraction(1),
                                 heights: .fraction(min: 0.3, ideal: 0.6, max: 0.9)
@@ -582,10 +577,8 @@ private struct ContentView_ContentAutoresizing: View {
                                 heights: .fraction(min: 0.3, ideal: 0.6, max: 0.9)
                             )
                         )
-                        appearance.autoresizesContent = true
-                        
-                        return appearance
-                    }(),
+                        $0.autoresizesContent = true
+                    },
                     isPresented: $isPresented
                 ) {
                     VStack(spacing: 0) {
@@ -616,35 +609,31 @@ private struct ContentView_ContentAutoresizing: View {
             ModalLauncherView(isPresented: $isPresented)
                 .vBottomSheet(
                     link: ModalPresenterLink(linkID: "preview"),
-                    appearance: {
-                        var appearance: VBottomSheetAppearance = .init()
-                        
-                        appearance.contentMargins = EdgeInsets(
+                    appearance: VBottomSheetAppearance {
+                        $0.contentMargins = EdgeInsets(
                             leading: 15,
                             trailing: 15,
                             top: 5,
                             bottom: max(15, safeAreaInsets.bottom)
                         )
-                        
+
                         if let contentHeight {
-                            let height: CGFloat = appearance.contentWrappingHeight(
+                            let height: CGFloat = $0.contentWrappingHeight(
                                 contentHeight: contentHeight,
                                 safeAreaInsets: safeAreaInsets
                             )
-                            
-                            appearance.sizeGroup.portrait.heights = .absolute(height)
-                            appearance.sizeGroup.portrait.heights = .absolute(height)
+
+                            $0.sizeGroup.portrait.heights = .absolute(height)
+                            $0.sizeGroup.portrait.heights = .absolute(height)
                         }
-                        
-                        return appearance
-                    }(),
+                    },
                     isPresented: $isPresented
                 ) {
                     VStack(spacing: 20) {
                         ForEach(0..<count, id: \.self) { _ in
                             Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce posuere sem consequat felis imperdiet, eu ornare velit tincidunt. Praesent viverra sem lacus, sed gravida dui cursus sit amet.")
                         }
-                        
+
                         Button("Toggle") {
                             count = count == 1 ? 2 : 1
                         }
@@ -679,11 +668,9 @@ private struct ContentView_ContentAutoresizing: View {
             ModalLauncherView(isPresented: $isPresented)
                 .vBottomSheet(
                     link: ModalPresenterLink(linkID: "preview"),
-                    appearance: {
-                        var appearance: VBottomSheetAppearance = .init()
-                        appearance.autoresizesContent = true
-                        return appearance
-                    }(),
+                    appearance: VBottomSheetAppearance {
+                        $0.autoresizesContent = true
+                    },
                     isPresented: $isPresented
                 ) {
                     ScrollView {
@@ -710,7 +697,9 @@ private struct ContentView_ContentAutoresizing: View {
         ModalLauncherView(isPresented: $isPresented)
             .vBottomSheet(
                 link: ModalPresenterLink(linkID: "preview"),
-                appearance: .insettedContent,
+                appearance: VBottomSheetAppearance {
+                    $0.contentMargins = EdgeInsets(15)
+                },
                 isPresented: $isPresented
             ) {
                 Color.blue
@@ -726,11 +715,10 @@ private struct ContentView_ContentAutoresizing: View {
         ModalLauncherView(isPresented: $isPresented)
             .vBottomSheet(
                 link: ModalPresenterLink(linkID: "preview"),
-                appearance: {
-                    var appearance: VBottomSheetAppearance = .noDragIndicator
-                    appearance.contentIsDraggable = true
-                    return appearance
-                }(),
+                appearance: VBottomSheetAppearance {
+                    $0.hideDragIndicator()
+                    $0.contentIsDraggable = true
+                },
                 isPresented: $isPresented
             ) {
                 Color.blue

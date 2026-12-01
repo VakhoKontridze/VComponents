@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 01.09.23.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Container component that switches between child views and is attributed with dynamic pager with rectangular indicator.
 ///
@@ -18,7 +18,7 @@ import VCore
 ///         var id: Int { rawValue }
 ///
 ///         var title: String { .init(describing: self).capitalized }
-///         
+///
 ///         var color: Color {
 ///             switch rawValue.quotientAndRemainder(dividingBy: 3).remainder {
 ///             case 0: Color.red
@@ -54,7 +54,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
 {
     // MARK: Properties - Appearance
     private let appearance: VDynamicPagerTabViewAppearance
-    
+
     private var tabIndicatorContainerHeight: CGFloat {
         max(appearance.tabIndicatorTrackHeight, appearance.selectedTabIndicatorHeight)
     }
@@ -68,7 +68,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
         _ element: Data.Element
     ) -> VDynamicPagerTabViewTabItemInternalState {
         .init(
-            isEnabled: isEnabled, 
+            isEnabled: isEnabled,
             isSelected: element == selection,
             isPressed: baseButtonState == .pressed
         )
@@ -76,7 +76,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
 
     // MARK: Properties - Selection
     @Binding private var selection: Data.Element
-    
+
     private var selectionIDBinding: Binding<ID?> {
         .init(
             get: {
@@ -92,16 +92,16 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
     // MARK: Properties - Parameters
     private let data: Data
     private let id: KeyPath<Data.Element, ID>
-    
+
     // MARK: Properties - Tab Item
     private let tabItemLabel: VDynamicPagerTabViewTabItemLabel<Data.Element, CustomTabItemLabel>
-    
+
     // MARK: Properties - Tab Indicator
     @Namespace private var selectedTabIndicatorNamespace: Namespace.ID
     private var selectedTabIndicatorNamespaceName: String { "VDynamicPagerTabView.SelectedTabIndicator" }
-    
+
     @State private var didPositionSelectionIndicatorInitially: Bool = false
-    
+
     // MARK: Properties - Content
     private let content: (Data.Element) -> Content
 
@@ -199,7 +199,15 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
 
     private var tabBar: some View {
         _tabBarAndTabIndicatorStripView
-            .background(appearance.tabBarBackgroundColor)
+            .background { tabBarBackgroundView }
+    }
+
+    private var tabBarBackgroundView: some View {
+        Color.clear
+            .surfaceStyle(
+                appearance.tabBarBackgroundSurfaceStyle,
+                in: .rect
+            )
     }
 
     private var _tabBarAndTabIndicatorStripView: some View {
@@ -234,9 +242,9 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
                     }
                 }
                 .scrollIndicators(.hidden)
-                
+
                 .scrollDisabled(!appearance.isTabBarScrollingEnabled)
-                
+
                 .onAppear { positionSelectedTabIndicatorInitially(scrollViewProxy: scrollViewProxy) }
                 .onChange(of: selection) { positionSelectedTabIndicator($1, scrollViewProxy: scrollViewProxy) }
             }
@@ -291,7 +299,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
             }
             .frame(height: appearance.selectedTabIndicatorHeight)
             .padding(
-                .leading, 
+                .leading,
                 appearance.tabSelectionIndicatorWidthType.padsSelectionIndicator ?
                 appearance.tabItemMargins.leading + (isFirstElement(element) ? appearance.tabBarMarginHorizontal : 0) :
                 0
@@ -326,11 +334,11 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
             }
             .scrollTargetBehavior(.paging)
             .scrollPosition(id: selectionIDBinding)
-            
+
             .background(appearance.tabViewBackgroundColor)
-            
+
             .scrollIndicators(.hidden)
-            
+
             .scrollDisabled(!appearance.isTabViewScrollingEnabled)
         }
     }
@@ -388,11 +396,9 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
             id: \.self
         ) { widthType in
             VDynamicPagerTabView(
-                appearance: {
-                    var appearance: VDynamicPagerTabViewAppearance = .init()
-                    appearance.tabSelectionIndicatorWidthType = widthType
-                    return appearance
-                }(),
+                appearance: VDynamicPagerTabViewAppearance {
+                    $0.tabSelectionIndicatorWidthType = widthType
+                },
                 selection: $selection,
                 data: Weekday.allCases,
                 tabItemTitle: { $0.title },
@@ -413,11 +419,9 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
             id: \.self
         ) { widthType in
             VDynamicPagerTabView(
-                appearance: {
-                    var appearance: VDynamicPagerTabViewAppearance = .init()
-                    appearance.tabSelectionIndicatorWidthType = widthType
-                    return appearance
-                }(),
+                appearance: VDynamicPagerTabViewAppearance {
+                    $0.tabSelectionIndicatorWidthType = widthType
+                },
                 selection: $selection,
                 data: Weekday.allCases.prefix(3),
                 tabItemTitle: { $0.title },
@@ -438,11 +442,9 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
             id: \.self
         ) { widthType in
             VDynamicPagerTabView(
-                appearance: {
-                    var appearance: VDynamicPagerTabViewAppearance = .init()
-                    appearance.tabSelectionIndicatorWidthType = widthType
-                    return appearance
-                }(),
+                appearance: VDynamicPagerTabViewAppearance {
+                    $0.tabSelectionIndicatorWidthType = widthType
+                },
                 selection: $selection,
                 data: [],
                 tabItemTitle: { $0.title },
@@ -451,6 +453,23 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
             .padding(.horizontal)
             .frame(height: 150)
         }
+    }
+}
+
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    @Previewable @State var selection: Weekday = .thursday
+
+    PreviewContainer(layer: .checkered) {
+        VDynamicPagerTabView(
+            appearance: VDynamicPagerTabViewAppearance { $0.applyGlassTabBarBackgroundStyle() },
+            selection: $selection,
+            data: Weekday.allCases,
+            tabItemTitle: { $0.title },
+            content: { $0.color }
+        )
+        .padding(.horizontal)
+        .frame(height: 150)
     }
 }
 

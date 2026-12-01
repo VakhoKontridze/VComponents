@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 26.07.24.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes appearance.
 @available(tvOS, unavailable)
@@ -91,6 +91,15 @@ public struct VCarouselAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
+
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
 
     // MARK: Types
     /// State-bound dimensions.

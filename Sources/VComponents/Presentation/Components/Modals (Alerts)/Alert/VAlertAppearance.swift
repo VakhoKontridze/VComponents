@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 12/26/20.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes appearance.
 @available(tvOS, unavailable)
@@ -19,7 +19,7 @@ public struct VAlertAppearance {
         appearance.preferredDimmingViewColor = preferredDimmingViewColor
         return appearance
     }
-    
+
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
 
@@ -61,31 +61,31 @@ public struct VAlertAppearance {
     public var reversesHorizontalCornersForRTLLanguages: Bool = true
 
     // MARK: Properties - Background
-    /// Background color.
-    public var backgroundColor: Color = {
+    /// Background surface style.
+    ///
+    /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
+    public var backgroundSurfaceStyle: SurfaceStyle = {
 #if os(iOS)
-        Color(uiColor: UIColor.systemBackground)
+        .color(Color(uiColor: UIColor.systemBackground))
 #elseif os(macOS)
-        Color(nsColor: NSColor.windowBackgroundColor)
+        .color(Color(nsColor: NSColor.windowBackgroundColor))
 #else
         fatalError()
 #endif
     }()
 
     var groupBoxAppearance: VGroupBoxAppearance {
-        var appearance: VGroupBoxAppearance = .init()
+        .init {
+            $0.cornerRadii = cornerRadii
+            $0.reversesHorizontalCornersForRTLLanguages = reversesHorizontalCornersForRTLLanguages
 
-        appearance.cornerRadii = cornerRadii
-        appearance.reversesHorizontalCornersForRTLLanguages = reversesHorizontalCornersForRTLLanguages
+            $0.backgroundSurfaceStyle = backgroundSurfaceStyle
 
-        appearance.backgroundColor = backgroundColor
+            $0.borderWidth = borderWidth
+            $0.borderColor = borderColor
 
-        appearance.borderWidth = borderWidth
-        appearance.borderColor = borderColor
-
-        appearance.contentMargins = EdgeInsets()
-
-        return appearance
+            $0.contentMargins = EdgeInsets()
+        }
     }
 
     // MARK: Properties - Border
@@ -116,7 +116,7 @@ public struct VAlertAppearance {
         color: Color.primary,
         font: Font.headline.weight(.bold)
     )
-    
+
     /// Title text frame alignment.
     public var titleTextFrameAlignment: HorizontalAlignment = .center
 
@@ -138,7 +138,7 @@ public struct VAlertAppearance {
         color: Color.primary,
         font: Font.subheadline
     )
-    
+
     /// Message text frame alignment.
     public var messageTextFrameAlignment: HorizontalAlignment = .center
 
@@ -161,10 +161,8 @@ public struct VAlertAppearance {
 
     // MARK: Properties - Alert Content - Buttons
     /// Primary button appearance.
-    public var primaryButtonAppearance: VStretchedButtonAppearance = {
-        var appearance: VStretchedButtonAppearance = .init()
-
-        appearance.height = {
+    public var primaryButtonAppearance: VStretchedButtonAppearance = .init {
+        $0.height = {
 #if os(iOS)
             40
 #elseif os(macOS)
@@ -173,7 +171,7 @@ public struct VAlertAppearance {
             fatalError()
 #endif
         }()
-        appearance.cornerRadius = {
+        $0.cornerRadius = {
 #if os(iOS)
             10
 #elseif os(macOS)
@@ -183,14 +181,16 @@ public struct VAlertAppearance {
 #endif
         }()
 
-        appearance.backgroundColors = ButtonStateColors(
-            enabled: Color.platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
-            pressed: Color.platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
-            disabled: Color(128, 176, 240)
+        $0.backgroundSurfaceStyle = .color(
+            ButtonStateColors(
+                enabled: Color.platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
+                pressed: Color.platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
+                disabled: Color(128, 176, 240)
+            )
         )
 
-        appearance.labelTextConfiguration.colors = ButtonStateColors(Color.white)
-        appearance.labelTextConfiguration.font = {
+        $0.labelTextConfiguration.colors = ButtonStateColors(Color.white)
+        $0.labelTextConfiguration.font = {
 #if os(iOS)
             Font.callout.weight(.semibold)
 #elseif os(macOS)
@@ -200,16 +200,12 @@ public struct VAlertAppearance {
 #endif
         }()
 
-        appearance.sensoryFeedback = nil
+        $0.sensoryFeedback = nil
+    }
 
-        return appearance
-    }()
-    
     /// Secondary button appearance.
-    public var secondaryButtonAppearance: VStretchedButtonAppearance = {
-        var appearance: VStretchedButtonAppearance = .init()
-
-        appearance.height = {
+    public var secondaryButtonAppearance: VStretchedButtonAppearance = .init {
+        $0.height = {
 #if os(iOS)
             40
 #elseif os(macOS)
@@ -218,7 +214,7 @@ public struct VAlertAppearance {
             fatalError()
 #endif
         }()
-        appearance.cornerRadius = {
+        $0.cornerRadius = {
 #if os(iOS)
             10
 #elseif os(macOS)
@@ -228,18 +224,20 @@ public struct VAlertAppearance {
 #endif
         }()
 
-        appearance.backgroundColors = ButtonStateColors(
-            enabled: Color.clear,
-            pressed: Color.platformDynamic(Color(240, 240, 240), Color(70, 70, 70)),
-            disabled: Color.clear
+        $0.backgroundSurfaceStyle = .color(
+            ButtonStateColors(
+                enabled: Color.clear,
+                pressed: Color.platformDynamic(Color(240, 240, 240), Color(70, 70, 70)),
+                disabled: Color.clear
+            )
         )
 
-        appearance.labelTextConfiguration.colors = ButtonStateColors(
+        $0.labelTextConfiguration.colors = ButtonStateColors(
             enabled: Color.blue,
             pressed: Color.blue,
             disabled: Color.platformDynamic(Color.blue.opacity(0.3), Color.blue.opacity(0.5))
         )
-        appearance.labelTextConfiguration.font = {
+        $0.labelTextConfiguration.font = {
 #if os(iOS)
             Font.callout.weight(.semibold)
 #elseif os(macOS)
@@ -249,16 +247,12 @@ public struct VAlertAppearance {
 #endif
         }()
 
-        appearance.sensoryFeedback = nil
+        $0.sensoryFeedback = nil
+    }
 
-        return appearance
-    }()
-    
     /// Destructive button appearance.
-    public var destructiveButtonAppearance: VStretchedButtonAppearance = {
-        var appearance: VStretchedButtonAppearance = .init()
-
-        appearance.height = {
+    public var destructiveButtonAppearance: VStretchedButtonAppearance = .init {
+        $0.height = {
 #if os(iOS)
             40
 #elseif os(macOS)
@@ -267,7 +261,7 @@ public struct VAlertAppearance {
             fatalError()
 #endif
         }()
-        appearance.cornerRadius = {
+        $0.cornerRadius = {
 #if os(iOS)
             10
 #elseif os(macOS)
@@ -277,18 +271,20 @@ public struct VAlertAppearance {
 #endif
         }()
 
-        appearance.backgroundColors = ButtonStateColors(
-            enabled: Color.clear,
-            pressed: Color.platformDynamic(Color(240, 240, 240), Color(70, 70, 70)),
-            disabled: Color.clear
+        $0.backgroundSurfaceStyle = .color(
+            ButtonStateColors(
+                enabled: Color.clear,
+                pressed: Color.platformDynamic(Color(240, 240, 240), Color(70, 70, 70)),
+                disabled: Color.clear
+            )
         )
 
-        appearance.labelTextConfiguration.colors = ButtonStateColors(
+        $0.labelTextConfiguration.colors = ButtonStateColors(
             enabled: Color.red,
             pressed: Color.red,
             disabled: Color.platformDynamic(Color.red.opacity(0.3), Color.red.opacity(0.5))
         )
-        appearance.labelTextConfiguration.font = {
+        $0.labelTextConfiguration.font = {
 #if os(iOS)
             Font.callout.weight(.semibold)
 #elseif os(macOS)
@@ -298,10 +294,8 @@ public struct VAlertAppearance {
 #endif
         }()
 
-        appearance.sensoryFeedback = nil
-
-        return appearance
-    }()
+        $0.sensoryFeedback = nil
+    }
 
     /// Button margins.
     public var buttonMargins: EdgeInsets = .init(
@@ -355,6 +349,15 @@ public struct VAlertAppearance {
     /// Initializes appearance with default values.
     public init() {}
 
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
+
     // MARK: Types
     /// Width group.
     public typealias WidthGroup = ModalComponentSizeGroup<Width>
@@ -384,4 +387,27 @@ public struct VAlertAppearance {
 
     /// State-bound colors.
     public typealias ButtonStateColors = GenericStateModel_EnabledPressedDisabled<Color>
+}
+
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension VAlertAppearance {
+    /// Draws background with untinted Liquid Glass, gives secondary and destructive buttons a translucent pressed color, and removes shadow.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applyGlassBackgroundStyle() {
+        backgroundSurfaceStyle = .glass(.regular) // Untinted, as opaque background color would turn glass into a solid slab
+
+        // Not glass, as nested glass is avoided on purpose
+        secondaryButtonAppearance.backgroundSurfaceStyle = .color(
+            ButtonStateColors(
+                enabled: Color.clear,
+                pressed: Color.primary.opacity(0.1),
+                disabled: Color.clear
+            )
+        )
+        destructiveButtonAppearance.backgroundSurfaceStyle = secondaryButtonAppearance.backgroundSurfaceStyle
+
+        shadowColor = Color.clear
+    }
 }

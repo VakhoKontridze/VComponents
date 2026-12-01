@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 1/21/21.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes appearance.
 @available(tvOS, unavailable)
@@ -20,7 +20,7 @@ public struct VBottomSheetAppearance {
         appearance.preferredDimmingViewColor = preferredDimmingViewColor
         return appearance
     }
-    
+
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
 
@@ -64,28 +64,28 @@ public struct VBottomSheetAppearance {
     }
 
     // MARK: Properties - Background
-    /// Background color.
-    public var backgroundColor: Color = {
+    /// Background surface style.
+    ///
+    /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
+    public var backgroundSurfaceStyle: SurfaceStyle = {
 #if os(iOS)
-        Color(uiColor: UIColor.systemBackground)
+        .color(Color(uiColor: UIColor.systemBackground))
 #elseif os(macOS)
-        Color(nsColor: NSColor.windowBackgroundColor)
+        .color(Color(nsColor: NSColor.windowBackgroundColor))
 #else
         fatalError()
 #endif
     }()
 
     var groupBoxAppearance: VGroupBoxAppearance {
-        var appearance: VGroupBoxAppearance = .init()
+        .init {
+            $0.cornerRadii = cornerRadii
+            $0.reversesHorizontalCornersForRTLLanguages = false // No need
 
-        appearance.cornerRadii = cornerRadii
-        appearance.reversesHorizontalCornersForRTLLanguages = false // No need
+            $0.backgroundSurfaceStyle = backgroundSurfaceStyle
 
-        appearance.backgroundColor = backgroundColor
-
-        appearance.contentMargins = EdgeInsets()
-
-        return appearance
+            $0.contentMargins = EdgeInsets()
+        }
     }
 
     // MARK: Properties - Drag Indicator
@@ -180,6 +180,15 @@ public struct VBottomSheetAppearance {
     /// Initializes appearance with default values.
     public init() {}
 
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
+
     // MARK: Types
     /// Size group.
     public typealias SizeGroup = ModalComponentSizeGroup<Size>
@@ -223,7 +232,7 @@ public struct VBottomSheetAppearance {
             self.ideal = ideal
             self.max = max
         }
-        
+
         /// Initializes `Heights` with absolute values.
         public static func absolute(
             min: CGFloat,
@@ -275,7 +284,7 @@ public struct VBottomSheetAppearance {
         static var zero: Self {
             .absolute(0)
         }
-        
+
         // MARK: Flags
         func isResizable(
             in containerHeight: CGFloat
@@ -315,13 +324,13 @@ public struct VBottomSheetAppearance {
         ) -> CGFloat {
             containerHeight
         }
-        
+
         // MARK: Value Fixing
         func withFixedValues(
             in containerHeight: CGFloat
         ) -> Self {
             let maxFixed: AbsoluteFractionMeasurement = max
-            
+
             let idealFixed: AbsoluteFractionMeasurement = {
                 if ideal.toAbsolute(dimension: containerHeight) <= maxFixed.toAbsolute(dimension: containerHeight) {
                     return ideal
@@ -329,7 +338,7 @@ public struct VBottomSheetAppearance {
                     return maxFixed
                 }
             }()
-            
+
             let minFixed: AbsoluteFractionMeasurement = {
                 if min.toAbsolute(dimension: containerHeight) <= idealFixed.toAbsolute(dimension: containerHeight) {
                     return min
@@ -337,7 +346,7 @@ public struct VBottomSheetAppearance {
                     return idealFixed
                 }
             }()
-            
+
             return Self(
                 min: minFixed,
                 ideal: idealFixed,
@@ -350,7 +359,7 @@ public struct VBottomSheetAppearance {
     public typealias StateColors = GenericStateModel_EnabledPressedDisabled<Color>
 
     /// Dismiss type.
-    @OptionSetRepresentation<Int>
+    @OptionSetRepresentation
     nonisolated public struct DismissType: Sendable {
         // MARK: Options
         nonisolated private enum Options: Int {
@@ -400,23 +409,16 @@ extension VBottomSheetAppearance {
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
 extension VBottomSheetAppearance {
-    /// `VBottomSheetAppearance` that insets content.
-    public static var insettedContent: Self {
-        var appearance: Self = .init()
-        
-        appearance.contentMargins = EdgeInsets(15)
-        
-        return appearance
-    }
-
-    /// `VBottomSheetAppearance` that hides drag indicator.
+    /// Hides drag indicator.
     ///
     /// It's worth considering setting `contentIsDraggable` to `true`.
-    public static var noDragIndicator: Self {
-        var appearance: Self = .init()
+    public mutating func hideDragIndicator() {
+        dragIndicatorSize.height = 0
+    }
 
-        appearance.dragIndicatorSize.height = 0
-
-        return appearance
+    /// Draws background with untinted Liquid Glass.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applyGlassBackgroundStyle() {
+        backgroundSurfaceStyle = .glass(.regular) // Untinted, as opaque background color would turn glass into a solid slab
     }
 }

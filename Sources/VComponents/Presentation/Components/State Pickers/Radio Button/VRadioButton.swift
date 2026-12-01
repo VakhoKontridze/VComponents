@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 1/19/21.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// State picker component that toggles between `off` and `on` states, and displays label.
 ///
@@ -41,9 +41,9 @@ public struct VRadioButton<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     @Binding private var state: VRadioButtonState
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VRadioButtonInternalState {
@@ -56,7 +56,7 @@ public struct VRadioButton<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - Label
     private let label: VRadioButtonLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -72,20 +72,26 @@ public struct VRadioButton<CustomLabel>: View where CustomLabel: View {
         self._state = state
         self.label = .empty
     }
-    
+
     /// Initializes `VRadioButton` with state and title.
     public init(
         appearance: VRadioButtonAppearance = .init(),
         state: Binding<VRadioButtonState>,
-        title: String
+        title: String?
     )
         where CustomLabel == Never
     {
         self.appearance = appearance
         self._state = state
-        self.label = .title(title: title)
+        self.label = {
+            if let title {
+                .title(title: title)
+            } else {
+                .empty
+            }
+        }()
     }
-    
+
     /// Initializes `VRadioButton` with state and custom label.
     public init(
         appearance: VRadioButtonAppearance = .init(),
@@ -96,14 +102,14 @@ public struct VRadioButton<CustomLabel>: View where CustomLabel: View {
         self._state = state
         self.label = .custom(builder: customLabel)
     }
-    
+
     // MARK: Body
     public var body: some View {
         Group {
             switch label {
             case .empty:
                 radioButton
-                
+
             case .title(let title):
                 labeledRadioButton {
                     baseButtonView { internalState in
@@ -198,7 +204,7 @@ nonisolated extension VRadioButtonState {
 
 #if !(os(tvOS) || os(watchOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var state: VRadioButtonState = .on
 
     PreviewContainer {
@@ -225,14 +231,12 @@ nonisolated extension VRadioButtonState {
 
         PreviewRow("Pressed Off") {
             VRadioButton(
-                appearance: {
-                    var appearance: VRadioButtonAppearance = .init()
-                    appearance.fillColors.off = appearance.fillColors.pressedOff
-                    appearance.borderColors.off = appearance.borderColors.pressedOff
-                    appearance.bulletColors.off = appearance.bulletColors.pressedOff
-                    appearance.labelTextConfiguration.colors!.off = appearance.labelTextConfiguration.colors!.pressedOff  // Unsafe (DEBUG)
-                    return appearance
-                }(),
+                appearance: VRadioButtonAppearance {
+                    $0.fillColors.off = $0.fillColors.pressedOff
+                    $0.borderColors.off = $0.borderColors.pressedOff
+                    $0.bulletColors.off = $0.bulletColors.pressedOff
+                    $0.labelTextConfiguration.colors!.off = $0.labelTextConfiguration.colors!.pressedOff  // Unsafe (DEBUG)
+                },
                 state: .constant(.off),
                 title: "Lorem ipsum"
             )
@@ -247,14 +251,12 @@ nonisolated extension VRadioButtonState {
 
         PreviewRow("Pressed On") {
             VRadioButton(
-                appearance: {
-                    var appearance: VRadioButtonAppearance = .init()
-                    appearance.fillColors.on = appearance.fillColors.pressedOn
-                    appearance.borderColors.on = appearance.borderColors.pressedOn
-                    appearance.bulletColors.on = appearance.bulletColors.pressedOn
-                    appearance.labelTextConfiguration.colors!.on = appearance.labelTextConfiguration.colors!.pressedOn  // Unsafe (DEBUG)
-                    return appearance
-                }(),
+                appearance: VRadioButtonAppearance {
+                    $0.fillColors.on = $0.fillColors.pressedOn
+                    $0.borderColors.on = $0.borderColors.pressedOn
+                    $0.bulletColors.on = $0.bulletColors.pressedOn
+                    $0.labelTextConfiguration.colors!.on = $0.labelTextConfiguration.colors!.pressedOn  // Unsafe (DEBUG)
+                },
                 state: .constant(.on),
                 title: "Lorem ipsum"
             )

@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 25.08.23.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Rectangular state picker component that toggles between `off` and `on` states, and displays label.
 ///
@@ -54,9 +54,9 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     @Binding private var state: VRectangularToggleButtonState
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VRectangularToggleButtonInternalState {
@@ -69,7 +69,7 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
 
     // MARK: Properties - Label
     private let label: VRectangularToggleButtonLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -123,11 +123,21 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
                 let internalState: VRectangularToggleButtonInternalState = internalState(baseButtonState)
 
                 labelView(internalState: internalState)
-                    .contentShape(.rect) // Registers gestures even when clear
                     .frame(size: appearance.size)
-                    .background { backgroundView(internalState: internalState) }
+                    .contentShape(.rect) // Registers gestures even when clear
+                    .surfaceStyle( // Applied to content and not to a background sibling, so that the whole button scales and casts shadow as one layer, and interactive Liquid Glass reacts to touches
+                        appearance.backgroundSurfaceStyle,
+                        state: internalState,
+                        in: .rect(cornerRadius: appearance.cornerRadius)
+                    )
                     .overlay { borderView(internalState: internalState) }
-                    .clipShape(.rect(cornerRadius: appearance.cornerRadius))
+                    .scaleEffect(internalState.isPressedOffPressedOn ? appearance.pressedScale : 1)
+                    .applyIf(!appearance.backgroundSurfaceStyle.isGlass) { $0.compositingGroup() } // Casts one shadow rather than one per label child, and skips Liquid Glass, which renders the content behind it
+                    .shadow(
+                        color: appearance.shadowColors.value(for: internalState),
+                        radius: appearance.shadowRadius,
+                        offset: appearance.shadowOffset
+                    )
                     .applyIf(appearance.appliesStateChangeAnimation) {
                         $0
                             .animation(appearance.stateChangeAnimation, value: state)
@@ -153,7 +163,6 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
                 builder(internalState)
             }
         }
-        .scaleEffect(internalState.isPressedOffPressedOn ? appearance.labelPressedScale : 1)
         .padding(appearance.labelMargins)
     }
 
@@ -173,20 +182,7 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
             .imageConfiguration(appearance.labelImageConfiguration, state: internalState)
     }
 
-    private func backgroundView(
-        internalState: VRectangularToggleButtonInternalState
-    ) -> some View {
-        Rectangle()
-            .scaleEffect(internalState.isPressedOffPressedOn ? appearance.backgroundPressedScale : 1)
-            .foregroundStyle(appearance.backgroundColors.value(for: internalState))
-            .shadow(
-                color: appearance.shadowColors.value(for: internalState),
-                radius: appearance.shadowRadius,
-                offset: appearance.shadowOffset
-            )
-    }
-
-    @ViewBuilder 
+    @ViewBuilder
     private func borderView(
         internalState: VRectangularToggleButtonInternalState
     ) -> some View {
@@ -195,7 +191,6 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
         if borderWidth > 0 {
             RoundedRectangle(cornerRadius: appearance.cornerRadius)
                 .strokeBorder(appearance.borderColors.value(for: internalState), lineWidth: borderWidth)
-                .scaleEffect(internalState.isPressedOffPressedOn ? appearance.backgroundPressedScale : 1)
         }
     }
 }
@@ -218,7 +213,7 @@ nonisolated extension VRectangularToggleButtonInternalState {
 
 #if !(os(tvOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var state: VRectangularToggleButtonState = .on
 
     PreviewContainer {
@@ -245,12 +240,14 @@ nonisolated extension VRectangularToggleButtonInternalState {
 
         PreviewRow("Pressed Off") {
             VRectangularToggleButton(
-                appearance: {
-                    var appearance: VRectangularToggleButtonAppearance = .init()
-                    appearance.backgroundColors.off = appearance.backgroundColors.pressedOff
-                    appearance.labelImageConfiguration.colors!.off = appearance.labelImageConfiguration.colors!.pressedOff // Unsafe (DEBUG)
-                    return appearance
-                }(),
+                appearance: VRectangularToggleButtonAppearance {
+                    $0.backgroundSurfaceStyle = .color(
+                        VRectangularToggleButtonAppearance.StateColors(
+                            $0.backgroundSurfaceStyle.colors!.pressedOff // Unsafe (DEBUG)
+                        )
+                    )
+                    $0.labelImageConfiguration.colors!.off = $0.labelImageConfiguration.colors!.pressedOff // Unsafe (DEBUG)
+                },
                 state: .constant(.off),
                 image: Image(systemName: "swift")
             )
@@ -265,12 +262,14 @@ nonisolated extension VRectangularToggleButtonInternalState {
 
         PreviewRow("Pressed On") {
             VRectangularToggleButton(
-                appearance: {
-                    var appearance: VRectangularToggleButtonAppearance = .init()
-                    appearance.backgroundColors.on = appearance.backgroundColors.pressedOn
-                    appearance.labelImageConfiguration.colors!.on = appearance.labelImageConfiguration.colors!.pressedOn // Unsafe (DEBUG)
-                    return appearance
-                }(),
+                appearance: VRectangularToggleButtonAppearance {
+                    $0.backgroundSurfaceStyle = .color(
+                        VRectangularToggleButtonAppearance.StateColors(
+                            $0.backgroundSurfaceStyle.colors!.pressedOn // Unsafe (DEBUG)
+                        )
+                    )
+                    $0.labelImageConfiguration.colors!.on = $0.labelImageConfiguration.colors!.pressedOn // Unsafe (DEBUG)
+                },
                 state: .constant(.on),
                 image: Image(systemName: "swift")
             )
@@ -283,6 +282,19 @@ nonisolated extension VRectangularToggleButtonInternalState {
             )
             .disabled(true)
         }
+    }
+}
+
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    @Previewable @State var state: VRectangularToggleButtonState = .off
+
+    PreviewContainer(layer: .checkered) {
+        VRectangularToggleButton(
+            appearance: VRectangularToggleButtonAppearance { $0.applyGlassBackgroundStyle() },
+            state: $state,
+            image: Image(systemName: "swift")
+        )
     }
 }
 

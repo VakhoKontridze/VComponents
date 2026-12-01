@@ -5,7 +5,8 @@
 //  Created by Vakhtang Kontridze on 26.07.24.
 //
 
-import Foundation
+public import Foundation
+import OSLog
 
 /// Object that inflates data source to create an illusion of infinite scroll when using `VCarousel`.
 ///
@@ -15,6 +16,8 @@ import Foundation
 /// If, with the same data, `initialSelection` is `2`, and `initialGroupIndex` equals `1`,
 /// `selectedIndexInflated` will be calculated from the group at index `1`, plus the index of `2` in original `data`, which is `1`.
 /// As a result, `selectedIndexInflated` will be `4`, which is in the middle of the `dataInflated`.
+///
+/// `selection` and `element(atInflatedIndex:)` require `data` to be non-empty.
 ///
 ///     nonisolated private enum RGBColor: Int, Hashable, Identifiable, CaseIterable {
 ///         case red, green, blue
@@ -118,17 +121,25 @@ public final class VCarouselInfiniteScrollDataSourceManager<Element> where Eleme
         self.selectedIndexInflated = Self.indexInflated(
             count: data.count,
             groupIndex: initialGroupIndex,
-            index: data.firstIndex(of: initialSelection) ?? 0
+            index: {
+                guard let index: Int = data.firstIndex(of: initialSelection) else {
+                    Logger.default.error("Initial selection isn't contained in data in 'VCarouselInfiniteScrollDataSourceManager'")
+                    return 0
+                }
+
+                return index
+            }()
         )
     }
-    
-    // Fixes compiler crash in `Swift` `6.3`
-    @_optimize(none)
-    deinit {}
 
     // MARK: Subscript
     /// Retrieves element at an inflated index.
     public func element(atInflatedIndex indexInflated: Int) -> Element {
+        guard !data.isEmpty else {
+            Logger.default.critical("Element retrieved from empty data in 'VCarouselInfiniteScrollDataSourceManager'")
+            fatalError()
+        }
+
         let index: Int = Self.index(
             count: count,
             indexInflated: indexInflated
@@ -149,7 +160,9 @@ public final class VCarouselInfiniteScrollDataSourceManager<Element> where Eleme
         count: Int,
         indexInflated: Int
     ) -> Int {
-        indexInflated % count
+        guard count > 0 else { return 0 }
+
+        return (indexInflated % count + count) % count // Wraps a negative index too
     }
 
     private static func indexInflated(

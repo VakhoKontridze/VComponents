@@ -1,18 +1,18 @@
-// swift-tools-version: 6.3
+// swift-tools-version: 6.4
 
 import PackageDescription
 
 let package: Package = .init(
     name: "VComponents",
-    
+
     platforms: [
-        .iOS(.v17),
-        .macOS(.v14),
-        .tvOS(.v17),
-        .watchOS(.v10),
-        .visionOS(.v1)
+        .iOS(.v18),
+        .macOS(.v15),
+        .tvOS(.v18),
+        .watchOS(.v11),
+        .visionOS(.v2)
     ],
-    
+
     products: [
         .library(
             name: "VComponents",
@@ -21,11 +21,11 @@ let package: Package = .init(
             ]
         )
     ],
-    
+
     dependencies: [
         .package(url: "https://github.com/VakhoKontridze/VCore", branch: "dev")
     ],
-    
+
     targets: [
         .target(
             name: "VComponents",
@@ -41,8 +41,12 @@ let package: Package = .init(
             swiftSettings: [
                 .defaultIsolation(MainActor.self),
                 .enableUpcomingFeature("ApproachableConcurrency"),
-                .enableUpcomingFeature("NonIsolatedNonSendingByDefault")
+                .enableUpcomingFeature("ExistentialAny"),
+                .enableUpcomingFeature("InternalImportsByDefault"),
+                .enableUpcomingFeature("MemberImportVisibility")
             ]
         )
-    ]
+    ],
+
+    swiftLanguageModes: [.v6]
 )

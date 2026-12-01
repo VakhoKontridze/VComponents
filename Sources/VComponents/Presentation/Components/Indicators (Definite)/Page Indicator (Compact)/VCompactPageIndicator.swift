@@ -5,9 +5,9 @@
 //  Created by Vakhtang Kontridze on 2/6/21.
 //
 
-import SwiftUI
 import OSLog
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Indicator component that represents selection in page control in compact fashion.
 ///
@@ -21,11 +21,13 @@ import VCore
 ///         )
 ///     }
 ///
-/// Direction can be changed via `direction` in Appearance, or passing `vertical` instance.
+/// Direction can be changed via `direction` in Appearance.
 ///
 ///     var body: some View {
 ///         VCompactPageIndicator(
-///             appearance: .vertical,
+///             appearance: VCompactPageIndicatorAppearance {
+///                 $0.direction = .topToBottom
+///             },
 ///             current: current,
 ///             total: total
 ///         )
@@ -76,12 +78,12 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     // MARK: Properties - Parameters
     private let current: Int
     private let total: Int
-    
+
     private var visible: Int { appearance.visibleDots }
     private var center: Int { appearance.centerDots }
     private var side: Int { appearance.sideDots }
     private var middle: Int { appearance.middleDots }
-    
+
     private var region: Region {
         .init(
             current: current,
@@ -92,7 +94,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
 
     // MARK: Properties - Dot Content
     private let dotContent: VCompactPageIndicatorDotContent<CustomDotContent>
-    
+
     // MARK: Initializers
     /// Initializes `VCompactPageIndicator` with total and current index.
     public init(
@@ -107,7 +109,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
         self.total = total
         self.dotContent = .standard
     }
-    
+
     /// Initializes `VCompactPageIndicator` with current index, total number, and custom dot content.
     public init(
         appearance: VCompactPageIndicatorAppearance = .init(),
@@ -120,7 +122,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
         self.total = total
         self.dotContent = .custom(builder: customDotContent)
     }
-    
+
     // MARK: Body
     public var body: some View {
         if isValid {
@@ -128,7 +130,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
             // `0`-sized dots would offset the page indicator.
             if total > visible {
                 compactBody
-                
+
             } else {
                 VPageIndicator<CustomDotContent>(
                     appearance: appearance.standardPageIndicatorAppearance,
@@ -151,10 +153,10 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
             height: appearance.dotHeight
         )
             .withReversedDimensions(appearance.direction.isVertical)
-        
+
         let range: [Int] = (0..<total)
             .reversedArray(appearance.direction.isReversed)
-        
+
         let layout: AnyLayout = appearance.direction
             .stackLayout(spacing: appearance.spacing)
 
@@ -199,42 +201,42 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
         )
         .scaleEffect(scale(at: index))
     }
-    
+
     // MARK: Widths
     private var visibleWidth: CGFloat {
         let dots: CGFloat = CGFloat(visible) * appearance.dotWidth
         let spacings: CGFloat = CGFloat(visible - 1) * appearance.spacing
         return dots + spacings
     }
-    
+
     private var totalWidth: CGFloat {
         let dots: CGFloat = CGFloat(total) * appearance.dotWidth
         let spacings: CGFloat = CGFloat(total - 1) * appearance.spacing
         return dots + spacings
     }
-    
+
     // MARK: Offset
     private var offset: CGFloat {
         let rawOffset: CGFloat = (totalWidth - visibleWidth) / 2
-        
+
         let directionalOffset: CGFloat = {
             switch region {
             case .start:
                 return rawOffset
-                
+
             case .center:
                 let incrementalOffset: CGFloat = -CGFloat(current - middle) * (appearance.dotWidth + appearance.spacing)
                 return rawOffset + incrementalOffset
-                
+
             case .end:
                 return -rawOffset
             }
         }()
-        
+
         return directionalOffset
             .withOppositeSign(appearance.direction.isReversed)
     }
-    
+
     // MARK: Scale
     private func scale(at index: Int) -> CGFloat {
         switch region {
@@ -245,9 +247,9 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
             else {
                 return 1
             }
-            
+
             return startEdgeEndSideScale(at: startEdgeEndSideIndex)
-            
+
         case .center:
             guard
                 let visibleIndex: Int = centerVisibleIndex(at: index),
@@ -255,9 +257,9 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
             else {
                 return 1
             }
-            
+
             return centerScale(at: centerIndexAbsolute)
-            
+
         case .end:
             guard
                 let endEdgeVisibleIndex: Int = endEdgeVisibleIndex(at: index),
@@ -265,92 +267,92 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
             else {
                 return 1
             }
-            
+
             return endEdgeStartSideScale(at: endEdgeStartSideIndex)
         }
     }
-    
+
     // START
     private func startEdgeVisibleIndex(at index: Int) -> Int? {
         guard (0..<visible).contains(index) else { return nil }
         return index
     }
-    
+
     private func startEdgeEndSideIndex(at index: Int) -> Int? {
         guard (visible-side..<visible).contains(index) else { return nil }
-        return side + index - visible // (5 6) -> (0 1)
+        return side + index - visible // Maps (5 6) to (0 1)
     }
-    
+
     private func startEdgeEndSideScale(at index: Int) -> CGFloat {
         let scaleStep: CGFloat = appearance.edgeDotScale / CGFloat(side)
         let incrementalScale: CGFloat = CGFloat(index + 1) * scaleStep
         return 1 - incrementalScale
     }
-    
+
     // CENTER
     private func centerVisibleIndex(at index: Int) -> Int? {
         let offset: Int = current - (side+1)
         guard (offset..<visible+offset).contains(index) else { return nil }
         return index - offset
     }
-    
+
     private func centerIndexAbsolute(at index: Int) -> Int? {
-        // (0 1 2 3 4 5 6) -> (0 1 _ _ _ 1 0)
+        // Maps (0 1 2 3 4 5 6) to (0 1 _ _ _ 1 0)
         switch index {
         case 0..<side: index
         case visible-side..<visible: visible - index - 1
         default: nil
         }
     }
-    
+
     private func centerScale(at index: Int) -> CGFloat {
         endEdgeStartSideScale(at: index)
     }
-    
+
     // END
     private func endEdgeVisibleIndex(at index: Int) -> Int? {
         guard (total-visible..<total).contains(index) else { return nil }
         return visible - total + index
     }
-    
+
     private func endEdgeStartSideIndex(at index: Int) -> Int? {
         guard (0..<side).contains(index) else { return nil }
-        return index // (0 1) -> (0 1)
+        return index // Maps (0 1) to (0 1)
     }
-    
+
     private func endEdgeStartSideScale(at index: Int) -> CGFloat {
         let scaleStep: CGFloat = appearance.edgeDotScale / CGFloat(side) // Division is safe
         let incrementalScale: CGFloat = appearance.edgeDotScale + CGFloat(index) * scaleStep
         return incrementalScale
     }
-    
+
     // MARK: Validation
     private var isValid: Bool {
         guard appearance.visibleDots.isOdd else {
-            Logger.compactPageIndicator.critical("'visible' count must be odd in 'VCompactPageIndicator'")
+            Logger.default.critical("'visible' count must be odd in 'VCompactPageIndicator'")
             return false
         }
-        
+
         guard appearance.centerDots.isOdd else {
-            Logger.compactPageIndicator.critical("'center' count must be odd in 'VCompactPageIndicator'")
+            Logger.default.critical("'center' count must be odd in 'VCompactPageIndicator'")
             return false
         }
-        
+
         guard appearance.visibleDots > appearance.centerDots else {
-            Logger.compactPageIndicator.critical("'visible' must be greater than 'center' in 'VCompactPageIndicator'")
+            Logger.default.critical("'visible' must be greater than 'center' in 'VCompactPageIndicator'")
             return false
         }
-        
+
         return true
     }
-    
+
     // MARK: Types
     nonisolated private enum Region {
         // MARK: Cases
         case start
         case center
         case end
-        
+
         // MARK: Initializers
         init(current: Int, total: Int, middle: Int) {
             switch current {
@@ -369,8 +371,8 @@ nonisolated extension Int {
 
 #if DEBUG
 
-#Preview("*") {
-    @Previewable @State var current: Int = 0 // '@Previewable' items must be at the beginning of the preview block
+#Preview("Default") {
+    @Previewable @State var current: Int = 0
     let total: Int = 10
 
     PreviewContainer {
@@ -383,17 +385,15 @@ nonisolated extension Int {
 }
 
 #Preview("Layout Directions") {
-    @Previewable @State var current: Int = 0 // '@Previewable' items must be at the beginning of the preview block
+    @Previewable @State var current: Int = 0
     let total: Int = 10
-    
+
     PreviewContainer {
         PreviewRow("Left-to-Right") {
             VCompactPageIndicator(
-                appearance: {
-                    var appearance: VCompactPageIndicatorAppearance = .init()
-                    appearance.direction = .leftToRight
-                    return appearance
-                }(),
+                appearance: VCompactPageIndicatorAppearance {
+                    $0.direction = .leftToRight
+                },
                 current: current,
                 total: total
             )
@@ -401,11 +401,9 @@ nonisolated extension Int {
 
         PreviewRow("Right-to-Left") {
             VCompactPageIndicator(
-                appearance: {
-                    var appearance: VCompactPageIndicatorAppearance = .init()
-                    appearance.direction = .rightToLeft
-                    return appearance
-                }(),
+                appearance: VCompactPageIndicatorAppearance {
+                    $0.direction = .rightToLeft
+                },
                 current: current,
                 total: total
             )
@@ -414,11 +412,9 @@ nonisolated extension Int {
         HStack(spacing: 20) {
             PreviewRow("Top-to-Bottom") {
                 VCompactPageIndicator(
-                    appearance: {
-                        var appearance: VCompactPageIndicatorAppearance = .init()
-                        appearance.direction = .topToBottom
-                        return appearance
-                    }(),
+                    appearance: VCompactPageIndicatorAppearance {
+                        $0.direction = .topToBottom
+                    },
                     current: current,
                     total: total
                 )
@@ -426,11 +422,9 @@ nonisolated extension Int {
 
             PreviewRow("Bottom-to-Top") {
                 VCompactPageIndicator(
-                    appearance: {
-                        var appearance: VCompactPageIndicatorAppearance = .init()
-                        appearance.direction = .bottomToTop
-                        return appearance
-                    }(),
+                    appearance: VCompactPageIndicatorAppearance {
+                        $0.direction = .bottomToTop
+                    },
                     current: current,
                     total: total
                 )

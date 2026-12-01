@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 25.08.23.
 //
 
-import SwiftUI
 import OSLog
+public import SwiftUI
 import VCore
 
 /// Text component that highlights change in a floating-absolute number.
@@ -67,7 +67,7 @@ public struct VRollingCounter: View {
     // MARK: Properties - Value
     private let value: Double
     @State private var components: [any VRollingCounterComponentProtocol]?
-    
+
     // MARK: Properties - Operation
     @State private var operation: Operation = .none
 
@@ -82,7 +82,9 @@ public struct VRollingCounter: View {
         let value: Double = .init(value)
 
         self.appearance = appearance
+
         self.value = value
+
         self._components = State(
             wrappedValue: VRollingCounterFactory.components(
                 value: value,
@@ -168,7 +170,7 @@ public struct VRollingCounter: View {
             EmptyView()
                 .onAppear { isFirst in
                     if isFirst {
-                        Logger.rollingCounter.critical("Unsupported 'VRollingCounterComponentProtocol' '\(String(describing: type(of: component)))' in 'VRollingCounter'")
+                        Logger.default.critical("Unsupported 'VRollingCounterComponentProtocol' '\(String(describing: type(of: component)))' in 'VRollingCounter'")
                     }
                 }
         }
@@ -191,7 +193,7 @@ public struct VRollingCounter: View {
             {
                 return newComponents
             }
-                
+
             if
                 let newComponents: [any VRollingCounterComponentProtocol] = VRollingCounterFactory.components(
                     value: newValue,
@@ -200,7 +202,7 @@ public struct VRollingCounter: View {
             {
                 return newComponents
             }
-                
+
             return nil
         }()
 
@@ -208,7 +210,7 @@ public struct VRollingCounter: View {
             appearance.highlightAnimation,
             {
                 components = newComponents
-                
+
                 operation = Operation(oldValue: oldValue, newValue: newValue)
             },
             completion: {
@@ -252,7 +254,7 @@ public struct VRollingCounter: View {
         case .increment: appearance.fractionDigitTextIncrementRollingEdge
         }
     }
-    
+
     // MARK: Types
     nonisolated private enum Operation {
         // MARK: Cases
@@ -290,7 +292,7 @@ nonisolated extension TextConfiguration {
             var copy: Self = self
             copy.color = color
             return copy
-            
+
         } else {
             return self
         }
@@ -301,13 +303,13 @@ nonisolated extension TextConfiguration {
 
 #Preview {
     @Previewable @State var value: Double = 10_000
-    
+
     PreviewContainer {
         HStack(spacing: 20) {
             Button("-") { // No `VPlainButton` on all platforms
                 value -= .random(in: 1...10)
             }
-            
+
             Button("+") { // No `VPlainButton` on all platforms
                 value += .random(in: 1...10)
             }
@@ -320,78 +322,64 @@ nonisolated extension TextConfiguration {
 
         PreviewRow("No Fractions") {
             VRollingCounter(
-                appearance: {
-                    var appearance: VRollingCounterAppearance = .init()
-                    appearance.hasFractionDigits = false
-                    return appearance
-                }(),
+                appearance: VRollingCounterAppearance {
+                    $0.hasFractionDigits = false
+                },
                 value: value
             )
         }
 
         PreviewRow("No Grouping & No Fractions") {
             VRollingCounter(
-                appearance: {
-                    var appearance: VRollingCounterAppearance = .init()
-                    appearance.hasGroupingSeparator = false
-                    appearance.hasFractionDigits = false
-                    return appearance
-                }(),
+                appearance: VRollingCounterAppearance {
+                    $0.hasGroupingSeparator = false
+                    $0.hasFractionDigits = false
+                },
                 value: value
             )
         }
 
         PreviewRow("No Highlight") {
             VRollingCounter(
-                appearance: {
-                    var appearance: VRollingCounterAppearance = .init()
-                    appearance.incrementHighlightColor = nil
-                    appearance.decrementHighlightColor = nil
-                    return appearance
-                }(),
+                appearance: VRollingCounterAppearance {
+                    $0.incrementHighlightColor = nil
+                    $0.decrementHighlightColor = nil
+                },
                 value: value
             )
         }
 
         PreviewRow("Highlighted Symbols") {
             VRollingCounter(
-                appearance: {
-                    var appearance: VRollingCounterAppearance = .init()
-                    appearance.groupingSeparatorTextIsHighlightable = true
-                    appearance.decimalSeparatorTextIsHighlightable = true
-                    return appearance
-                }(),
+                appearance: VRollingCounterAppearance {
+                    $0.groupingSeparatorTextIsHighlightable = true
+                    $0.decimalSeparatorTextIsHighlightable = true
+                },
                 value: value
             )
         }
 
         PreviewRow("Full Highlight") {
             VRollingCounter(
-                appearance: {
-                    var appearance: VRollingCounterAppearance = .init()
-                    appearance.highlightsOnlyTheAffectedCharacters = false
-                    appearance.groupingSeparatorTextIsHighlightable = true
-                    appearance.decimalSeparatorTextIsHighlightable = true
-                    return appearance
-                }(),
+                appearance: VRollingCounterAppearance {
+                    $0.highlightsOnlyTheAffectedCharacters = false
+                    $0.groupingSeparatorTextIsHighlightable = true
+                    $0.decimalSeparatorTextIsHighlightable = true
+                },
                 value: value
             )
         }
 
         PreviewRow("Custom") {
             VRollingCounter(
-                appearance: {
-                    var appearance: VRollingCounterAppearance = .init()
+                appearance: VRollingCounterAppearance {
+                    $0.decimalSeparatorTextConfiguration.color = .secondary
+                    $0.decimalSeparatorTextOffsetY = -10
 
-                    appearance.decimalSeparatorTextConfiguration.color = .secondary
-                    appearance.decimalSeparatorTextOffsetY = -10
-
-                    appearance.fractionDigitTextConfiguration.color = .secondary
-                    appearance.fractionDigitTextConfiguration.font = Font.footnote.bold()
-                    appearance.fractionDigitTextOffsetY = -2
-
-                    return appearance
-                }(),
+                    $0.fractionDigitTextConfiguration.color = .secondary
+                    $0.fractionDigitTextConfiguration.font = Font.footnote.bold()
+                    $0.fractionDigitTextOffsetY = -2
+                },
                 value: value
             )
         }

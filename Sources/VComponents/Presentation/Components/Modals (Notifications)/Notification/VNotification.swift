@@ -15,13 +15,13 @@ import VCore
 struct VNotification<CustomContent>: View where CustomContent: View {
     // MARK: Properties - Appearance
     private let appearance: VNotificationAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     private var currentWidth: VNotificationAppearance.Width {
         appearance.widthGroup.current(orientation: modalPresenterContext.interfaceOrientation)
     }
-    
+
     @State private var height: CGFloat = 0
 
     // MARK: Properties - Presentation API
@@ -36,10 +36,10 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     // MARK: Properties - Swipe
     // Prevents `dismissFromSwipe` being called multiples times during active drag, which can break the animation.
     @State private var isBeingDismissedFromSwipe: Bool = false
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
-    
+
     // MARK: Properties - Subscriptions
     @State private var dismissFromTimeoutTask: Task<Void, Never>?
 
@@ -60,7 +60,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
             .onReceive(modalPresenterContext.presentPublisher, perform: onPresent)
             .onReceive(modalPresenterContext.dismissPublisher, perform: onDismiss)
             //.onReceive(modalPresenterContext.dimmingViewTapActionPublisher, perform: onTapDimmingView) // Not dismissible from dimming view
-        
+
             .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
 
@@ -79,26 +79,17 @@ struct VNotification<CustomContent>: View where CustomContent: View {
                     }
                 }
 
-                .background { backgroundView }
                 .overlay { borderView }
-
                 .clipShape(.rect(cornerRadius: appearance.cornerRadius))
+                .background { backgroundView } // Outside of clip, so that shadow isn't clipped
 
                 .onGeometryChange(of: { $0.size.height }) { height = $0 }
 
                 .padding(.horizontal, currentWidth.margin.toAbsolute(dimension: modalPresenterContext.containerSize.width))
         }
-        // Prevents UI from breaking in some scenarios, such as previews
-        .drawingGroup()
-        
-        // Shadow cannot be applied in `backgroundView` because of `drawingGroup` modifier written above
-        .shadow(
-            color: appearance.shadowColor,
-            radius: appearance.shadowRadius,
-            offset: appearance.shadowOffset
-        )
 
         .offset(y: isPresentedInternally ? presentedOffset : initialOffset)
+        .animation(modalPresenterContext.keyboardAnimation, value: keyboardInset) // Follows keyboard
 
         .gesture(
             DragGesture(minimumDistance: 0)
@@ -128,9 +119,12 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     ) -> some View {
         if let image {
             ZStack {
-                RoundedRectangle(cornerRadius: appearance.imageBackgroundCornerRadius)
+                Color.clear
                     .frame(size: appearance.imageBackgroundSize)
-                    .foregroundStyle(appearance.imageBackgroundColor)
+                    .surfaceStyle(
+                        appearance.imageBackgroundSurfaceStyle,
+                        in: .rect(cornerRadius: appearance.imageBackgroundCornerRadius)
+                    )
 
                 image
                     .imageConfiguration(appearance.imageConfiguration)
@@ -208,8 +202,16 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     }
 
     private var backgroundView: some View {
-        Rectangle()
-            .foregroundStyle(appearance.backgroundColor)
+        Color.clear
+            .surfaceStyle(
+                appearance.backgroundSurfaceStyle,
+                in: .rect(cornerRadius: appearance.cornerRadius)
+            )
+            .shadow(
+                color: appearance.shadowColor,
+                radius: appearance.shadowRadius,
+                offset: appearance.shadowOffset
+            )
     }
 
     @ViewBuilder
@@ -229,13 +231,13 @@ struct VNotification<CustomContent>: View where CustomContent: View {
         guard dismissFromTimeoutTask == nil else { return }
         dismissFromTimeoutTask = Task {
             defer { dismissFromTimeoutTask = nil }
-            
+
             do {
                 try await Task.sleep(for: .seconds(appearance.timeoutDuration))
             } catch {
                 return
             }
-            
+
             isPresented = false
         }
     }
@@ -267,7 +269,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
             { isPresentedInternally = true },
             completion: dismissFromTimeout
         )
-        
+
         Task {
             sensoryFeedbackTrigger()
         }
@@ -302,7 +304,14 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     private var presentedOffset: CGFloat {
         switch appearance.presentationEdge {
         case .top: modalPresenterContext.safeAreaInsets.top + appearance.marginPresentedEdge
-        case .bottom: -(modalPresenterContext.safeAreaInsets.bottom + appearance.marginPresentedEdge)
+        case .bottom: -(modalPresenterContext.safeAreaInsets.bottom + keyboardInset + appearance.marginPresentedEdge)
+        }
+    }
+
+    private var keyboardInset: CGFloat {
+        switch appearance.presentationEdge {
+        case .top: 0
+        case .bottom: appearance.avoidsKeyboard ? modalPresenterContext.keyboardInset : 0
         }
     }
 
@@ -370,12 +379,10 @@ struct VNotification<CustomContent>: View where CustomContent: View {
         ModalLauncherView(isPresented: $isPresented)
             .vNotification(
                 link: ModalPresenterLink(linkID: "preview"),
-                appearance: {
-                    var appearance: VNotificationAppearance = .init()
-                    appearance.presentationEdge = .bottom
-                    appearance.timeoutDuration = 60
-                    return appearance
-                }(),
+                appearance: VNotificationAppearance {
+                    $0.presentationEdge = .bottom
+                    $0.timeoutDuration = 60
+                },
                 isPresented: $isPresented,
                 image: Image(systemName: "swift"),
                 title: "Lorem Ipsum Dolor Sit Amet",
@@ -400,15 +407,11 @@ struct VNotification<CustomContent>: View where CustomContent: View {
         ModalLauncherView(isPresented: $isPresented)
             .vNotification(
                 link: ModalPresenterLink(linkID: "preview"),
-                appearance: {
-                    var appearance: VNotificationAppearance = .init()
-
+                appearance: VNotificationAppearance { appearance in
                     width.map { appearance.widthGroup = VNotificationAppearance.WidthGroup($0) }
-                    
-                    appearance.timeoutDuration = 60
 
-                    return appearance
-                }(),
+                    appearance.timeoutDuration = 60
+                },
                 isPresented: $isPresented,
                 image: Image(systemName: "swift"),
                 title: "Lorem Ipsum Dolor Sit Amet",
@@ -425,7 +428,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
                             }
 
                             width = .fixed(width: .fraction(0.75))
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
@@ -451,16 +454,14 @@ struct VNotification<CustomContent>: View where CustomContent: View {
 #Preview("Highlights") {
     @Previewable @State var isPresented: Bool = true
     @Previewable @State var appearance: VNotificationAppearance = .init()
-    
+
     PreviewContainer {
         ModalLauncherView(isPresented: $isPresented)
             .vNotification(
                 link: ModalPresenterLink(linkID: "preview"),
-                appearance: {
-                    var appearance: VNotificationAppearance = appearance
-                    appearance.timeoutDuration = 60
-                    return appearance
-                }(),
+                appearance: VNotificationAppearance(appearance) {
+                    $0.timeoutDuration = 60
+                },
                 isPresented: $isPresented,
                 image: Image(systemName: "swift"),
                 title: "Lorem Ipsum Dolor Sit Amet",
@@ -476,31 +477,106 @@ struct VNotification<CustomContent>: View where CustomContent: View {
                                 return
                             }
 
-                            appearance = .info
-                            
+                            appearance = VNotificationAppearance { $0.applyInfoStyle() }
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
-                            appearance = .success
-                            
+
+                            appearance = VNotificationAppearance { $0.applySuccessStyle() }
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
-                            appearance = .warning
-                            
+
+                            appearance = VNotificationAppearance { $0.applyWarningStyle() }
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
-                            appearance = .error
+
+                            appearance = VNotificationAppearance { $0.applyErrorStyle() }
+                        }
+                    }
+                }
+            }
+    }
+    .modalPresenterRoot(
+        appearance: {
+            var appearance: ModalPresenterRootAppearance = .init()
+            appearance.dimmingViewColor = Color.clear
+            appearance.dimmingViewTapAction = .passTapsThrough
+            return appearance
+        }()
+    )
+}
+
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    @Previewable @State var isPresented: Bool = true
+    @Previewable @State var appearance: VNotificationAppearance = .init { $0.applyGlassBackgroundStyle() }
+
+    PreviewContainer(layer: .checkered) {
+        ModalLauncherView(isPresented: $isPresented)
+            .vNotification(
+                link: ModalPresenterLink(linkID: "preview"),
+                appearance: VNotificationAppearance(appearance) {
+                    $0.timeoutDuration = 60
+                },
+                isPresented: $isPresented,
+                image: Image(systemName: "swift"),
+                title: "Lorem Ipsum Dolor Sit Amet",
+                message: "Lorem ipsum dolor sit amet"
+            )
+            .onAppear { isFirst in
+                if isFirst {
+                    Task {
+                        while true {
+                            do {
+                                try await Task.sleep(for: .seconds(1))
+                            } catch {
+                                return
+                            }
+
+                            appearance = VNotificationAppearance { $0.applyInfoGlassStyle() }
+
+                            do {
+                                try await Task.sleep(for: .seconds(1))
+                            } catch {
+                                return
+                            }
+
+                            appearance = VNotificationAppearance { $0.applySuccessGlassStyle() }
+
+                            do {
+                                try await Task.sleep(for: .seconds(1))
+                            } catch {
+                                return
+                            }
+
+                            appearance = VNotificationAppearance { $0.applyWarningGlassStyle() }
+
+                            do {
+                                try await Task.sleep(for: .seconds(1))
+                            } catch {
+                                return
+                            }
+
+                            appearance = VNotificationAppearance { $0.applyErrorGlassStyle() }
+
+                            do {
+                                try await Task.sleep(for: .seconds(1))
+                            } catch {
+                                return
+                            }
+
+                            appearance = VNotificationAppearance { $0.applyGlassBackgroundStyle() }
                         }
                     }
                 }
@@ -541,11 +617,9 @@ private struct ContentView: View {
             ModalLauncherView(isPresented: $isPresented)
                 .vNotification(
                     link: ModalPresenterLink(linkID: "preview"),
-                    appearance: {
-                        var appearance: VNotificationAppearance = .init()
-                        appearance.timeoutDuration = 60
-                        return appearance
-                    }(),
+                    appearance: VNotificationAppearance {
+                        $0.timeoutDuration = 60
+                    },
                     isPresented: $isPresented,
                     image: image,
                     title: title,

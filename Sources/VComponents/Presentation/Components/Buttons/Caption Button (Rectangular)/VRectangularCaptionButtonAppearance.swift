@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 17.08.22.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes appearance.
 @available(macOS, unavailable)
@@ -48,14 +48,20 @@ public struct VRectangularCaptionButtonAppearance {
     /// Rectangle corner radius.
     public var rectangleCornerRadius: CGFloat = 24
 
-    /// Rectangle colors.
-    public var rectangleColors: StateColors = .init(
-        enabled: Color.platformDynamic(Color(24, 126, 240, 0.25), Color(25, 131, 255, 0.35)),
-        pressed: Color.platformDynamic(Color(31, 104, 182, 0.25), Color(36, 106, 186, 0.35)),
-        disabled: Color(128, 176, 240, 0.35)
+    /// Rectangle surface style.
+    ///
+    /// To draw rectangle with Liquid Glass, call `applyGlassRectangleStyle()`.
+    public var rectangleSurfaceStyle: StateSurfaceStyle = .color(
+        StateColors(
+            enabled: Color.platformDynamic(Color(24, 126, 240, 0.25), Color(25, 131, 255, 0.35)),
+            pressed: Color.platformDynamic(Color(31, 104, 182, 0.25), Color(36, 106, 186, 0.35)),
+            disabled: Color(128, 176, 240, 0.35)
+        )
     )
 
     /// Rectangle pressed scale.
+    ///
+    /// Rectangle is drawn in the same layer as label image, so label image is scaled as well.
     public var rectanglePressedScale: CGFloat = {
 #if os(iOS)
         1
@@ -97,17 +103,6 @@ public struct VRectangularCaptionButtonAppearance {
         }()
     )
 
-    /// Label image pressed scale.
-    public var labelImagePressedScale: CGFloat = {
-#if os(iOS)
-        1
-#elseif os(watchOS)
-        0.98
-#else
-        fatalError()
-#endif
-    }()
-
     /// Label image margins.
     public var labelImageMargins: EdgeInsets = .init(3)
 
@@ -136,7 +131,7 @@ public struct VRectangularCaptionButtonAppearance {
         fatalError()
 #endif
     }()
-    
+
     // MARK: Properties - Caption - Text
     /// Caption text configuration.
     public var captionTextConfiguration: StateTextConfiguration = .init(
@@ -216,10 +211,19 @@ public struct VRectangularCaptionButtonAppearance {
     ///
     /// Changing this property conditionally will cause view state to be reset.
     public var sensoryFeedback: SensoryFeedback?
-    
+
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
+
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
 
     // MARK: Types
     /// State-bound colors.
@@ -227,10 +231,36 @@ public struct VRectangularCaptionButtonAppearance {
 
     /// State-bound opacities.
     public typealias StateOpacities = GenericStateModel_EnabledPressedDisabled<CGFloat>
-    
+
+    /// State-bound surface style.
+    public typealias StateSurfaceStyle = GenericStateSurfaceStyle<StateColors>
+
     /// State-bound text configuration.
     public typealias StateTextConfiguration = GenericStateTextConfiguration<StateColors>
-    
+
     /// State-bound image configuration.
     public typealias StateImageConfiguration = GenericStateImageConfiguration<StateColors, StateOpacities>
+}
+
+@available(macOS, unavailable)
+@available(tvOS, unavailable)
+@available(visionOS, unavailable)
+extension VRectangularCaptionButtonAppearance {
+    /// Draws rectangle with Liquid Glass tinted with accent color, with pressed feedback from interactive glass.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applyGlassRectangleStyle() {
+        let color: Color = .platformDynamic(Color(24, 126, 240, 0.25), Color(25, 131, 255, 0.35))
+
+        rectangleSurfaceStyle = .glass(
+            .regular
+                .tint(
+                    StateColors(
+                        enabled: color,
+                        pressed: color,
+                        disabled: Color(128, 176, 240, 0.35)
+                    )
+                )
+                .interactive()
+        )
+    }
 }

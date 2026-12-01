@@ -25,7 +25,7 @@ struct VRollingCounterFactory {
         guard
             let valueString: String = numberFormatter.string(fromDouble: value)
         else {
-            Logger.rollingCounter.critical("Failed to convert '\(String(describing: type(of: value)))' to 'String' in 'VRollingCounter'")
+            Logger.default.critical("Failed to convert '\(String(describing: type(of: value)))' to 'String' in 'VRollingCounter'")
             return nil
         }
 
@@ -45,7 +45,7 @@ struct VRollingCounterFactory {
 
             } else if charStr == appearance.decimalSeparator {
                 guard !hasPassedDecimalSeparator else {
-                    Logger.rollingCounter.critical("Multiple decimal separators used in 'VRollingCounter'")
+                    Logger.default.critical("Multiple decimal separators used in 'VRollingCounter'")
                     return nil
                 }
 
@@ -68,6 +68,7 @@ struct VRollingCounterFactory {
                             digit: digit
                         )
                     )
+
                 } else {
                     components.append(
                         VRollingCounterDigitComponent(
@@ -78,7 +79,7 @@ struct VRollingCounterFactory {
                 }
 
             } else {
-                Logger.rollingCounter.critical("Invalid 'Character' '\(char)' used in 'VRollingCounter'")
+                Logger.default.critical("Invalid 'Character' '\(char)' used in 'VRollingCounter'")
                 return nil
             }
         }
@@ -103,11 +104,11 @@ struct VRollingCounterFactory {
             return []
         }
 
-        let firstChangedIndex: Int = oldString
+        let firstChangedIndex: Int = zip(oldString, newString)
             .enumerated()
-            .first { (i, char) in char != newString[i] }?
+            .first { (_, chars) in chars.0 != chars.1 }?
             .offset ??
-            newString.count - 1
+            min(oldString.count, newString.count)
 
         var components: [any VRollingCounterComponentProtocol] = []
         var hasPassedDecimalSeparator = false
@@ -128,7 +129,7 @@ struct VRollingCounterFactory {
 
                 components.append(
                     VRollingCounterGroupingSeparatorComponent(
-                        id: isHighlighted ? nil : oldComponents[i].id,
+                        id: isHighlighted ? nil : oldComponents[safe: i]?.id,
                         value: charStr,
                         isHighlighted: isHighlighted
                     )
@@ -136,7 +137,7 @@ struct VRollingCounterFactory {
 
             } else if charStr == appearance.decimalSeparator {
                 guard !hasPassedDecimalSeparator else {
-                    Logger.rollingCounter.critical("Multiple decimal separators used in 'VRollingCounter'")
+                    Logger.default.critical("Multiple decimal separators used in 'VRollingCounter'")
                     return nil
                 }
 
@@ -152,7 +153,7 @@ struct VRollingCounterFactory {
 
                 components.append(
                     VRollingCounterDecimalSeparatorComponent(
-                        id: isHighlighted ? nil : oldComponents[i].id,
+                        id: isHighlighted ? nil : oldComponents[safe: i]?.id,
                         value: charStr,
                         isHighlighted: isHighlighted
                     )
@@ -172,7 +173,7 @@ struct VRollingCounterFactory {
                     }
                 }()
 
-                let id: String? = isHighlighted ? nil : oldComponents[i].id
+                let id: String? = isHighlighted ? nil : oldComponents[safe: i]?.id
 
                 if hasPassedDecimalSeparator {
                     components.append(
@@ -182,6 +183,7 @@ struct VRollingCounterFactory {
                             isHighlighted: isHighlighted
                         )
                     )
+
                 } else {
                     components.append(
                         VRollingCounterDigitComponent(
@@ -193,7 +195,7 @@ struct VRollingCounterFactory {
                 }
 
             } else {
-                Logger.rollingCounter.critical("Invalid 'Character' '\(char)' used in 'VRollingCounter'")
+                Logger.default.critical("Invalid 'Character' '\(char)' used in 'VRollingCounter'")
                 return nil
             }
         }

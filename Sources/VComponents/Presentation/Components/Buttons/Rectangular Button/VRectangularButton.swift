@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 19.12.20.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Rectangular button component that performs action when triggered.
 ///
@@ -22,12 +22,12 @@ import VCore
 public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
     // MARK: Properties - Appearance
     private let appearance: VRectangularButtonAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VRectangularButtonInternalState {
@@ -42,7 +42,7 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - Label
     private let label: VRectangularButtonLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -59,7 +59,7 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
         self.action = action
         self.label = .title(title: title)
     }
-    
+
     /// Initializes `VRectangularButton` with action and image.
     public init(
         appearance: VRectangularButtonAppearance = .init(),
@@ -72,7 +72,7 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
         self.action = action
         self.label = .image(image: image)
     }
-    
+
     /// Initializes `VRectangularButton` with action and custom label.
     public init(
         appearance: VRectangularButtonAppearance = .init(),
@@ -83,7 +83,7 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
         self.action = action
         self.label = .custom(builder: customLabel)
     }
-    
+
     // MARK: Body
     public var body: some View {
         SwiftUIBaseButton(
@@ -94,18 +94,28 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
             },
             label: { baseButtonState in
                 let internalState: VRectangularButtonInternalState = internalState(baseButtonState)
-                
+
                 labelView(internalState: internalState)
-                    .contentShape(.rect) // Registers gestures even when clear
                     .frame(size: appearance.size)
-                    .background { backgroundView(internalState: internalState) }
+                    .contentShape(.rect) // Registers gestures even when clear
+                    .surfaceStyle( // Applied to content and not to a background sibling, so that the whole button scales and casts shadow as one layer, and interactive Liquid Glass reacts to touches
+                        appearance.backgroundSurfaceStyle,
+                        state: internalState,
+                        in: .rect(cornerRadius: appearance.cornerRadius)
+                    )
                     .overlay { borderView(internalState: internalState) }
-                    .clipShape(.rect(cornerRadius: appearance.cornerRadius))
+                    .scaleEffect(internalState == .pressed ? appearance.pressedScale : 1)
+                    .applyIf(!appearance.backgroundSurfaceStyle.isGlass) { $0.compositingGroup() } // Casts one shadow rather than one per label child, and skips Liquid Glass, which renders the content behind it
+                    .shadow(
+                        color: appearance.shadowColors.value(for: internalState),
+                        radius: appearance.shadowRadius,
+                        offset: appearance.shadowOffset
+                    )
             }
         )
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
-    
+
     private func labelView(
         internalState: VRectangularButtonInternalState
     ) -> some View {
@@ -113,18 +123,17 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
             switch label {
             case .title(let title):
                 labelTextElement(internalState: internalState, title: title)
-                
+
             case .image(let image):
                 labelImageElement(internalState: internalState, image: image)
-                
+
             case .custom(let builder):
                 builder(internalState)
             }
         }
-        .scaleEffect(internalState == .pressed ? appearance.labelPressedScale : 1)
         .padding(appearance.labelMargins)
     }
-    
+
     private func labelTextElement(
         internalState: VRectangularButtonInternalState,
         title: String
@@ -132,7 +141,7 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
         Text(title)
             .textConfiguration(appearance.labelTextConfiguration, state: internalState)
     }
-    
+
     private func labelImageElement(
         internalState: VRectangularButtonInternalState,
         image: Image
@@ -140,21 +149,8 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
         image
             .imageConfiguration(appearance.labelImageConfiguration, state: internalState)
     }
-    
-    private func backgroundView(
-        internalState: VRectangularButtonInternalState
-    ) -> some View {
-        Rectangle()
-            .scaleEffect(internalState == .pressed ? appearance.backgroundPressedScale : 1)
-            .foregroundStyle(appearance.backgroundColors.value(for: internalState))
-            .shadow(
-                color: appearance.shadowColors.value(for: internalState),
-                radius: appearance.shadowRadius,
-                offset: appearance.shadowOffset
-            )
-    }
-    
-    @ViewBuilder 
+
+    @ViewBuilder
     private func borderView(
         internalState: VRectangularButtonInternalState
     ) -> some View {
@@ -163,7 +159,6 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
         if borderWidth > 0 {
             RoundedRectangle(cornerRadius: appearance.cornerRadius)
                 .strokeBorder(appearance.borderColors.value(for: internalState), lineWidth: borderWidth)
-                .scaleEffect(internalState == .pressed ? appearance.backgroundPressedScale : 1)
         }
     }
 }
@@ -172,7 +167,7 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
 
 #if !(os(tvOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     PreviewContainer {
         VRectangularButton(
             action: {},
@@ -197,12 +192,14 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
 
         PreviewRow("Pressed") {
             VRectangularButton(
-                appearance: {
-                    var appearance: VRectangularButtonAppearance = .init()
-                    appearance.backgroundColors.enabled = appearance.backgroundColors.pressed
-                    appearance.labelImageConfiguration.colors!.enabled = appearance.labelImageConfiguration.colors!.pressed // Unsafe (DEBUG)
-                    return appearance
-                }(),
+                appearance: VRectangularButtonAppearance {
+                    $0.backgroundSurfaceStyle = .color(
+                        VRectangularButtonAppearance.StateColors(
+                            $0.backgroundSurfaceStyle.colors!.pressed // Unsafe (DEBUG)
+                        )
+                    )
+                    $0.labelImageConfiguration.colors!.enabled = $0.labelImageConfiguration.colors!.pressed // Unsafe (DEBUG)
+                },
                 action: {},
                 image: Image(systemName: "swift")
             )
@@ -215,6 +212,17 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
             )
             .disabled(true)
         }
+    }
+}
+
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    PreviewContainer(layer: .checkered) {
+        VRectangularButton(
+            appearance: VRectangularButtonAppearance { $0.applyGlassBackgroundStyle() },
+            action: {},
+            image: Image(systemName: "swift")
+        )
     }
 }
 

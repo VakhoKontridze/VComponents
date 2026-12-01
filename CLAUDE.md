@@ -1,0 +1,12 @@
+# VComponents
+
+## Resources
+
+Projects that build against this library, such as its demo, are in the `projects` registry.
+
+## Project Notes
+
+Rules specific to this project, beyond the shared skills.
+
+- **Changelog updates.** A change a library user would notice, such as a fix, a new or changed API, or a changed behavior, adds its `CHANGELOG.md` entry in the same change, without asking. It goes under the open version at the top, the one with no release date or link. When none is open, its version is agreed with the user first: a fix or a small improvement bumps the patch, a new feature or property the minor, and each version takes the next build number. A new major is prepared from July and released in September or October.
+- **Changelog.** Every bullet for one Utilities concept, its type and its `View+` overloads alike, goes under one `Core - Utilities` section.

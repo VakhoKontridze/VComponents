@@ -1,12 +1,15 @@
 {
   "images" : [
     {
-      "filename" : "Checkmark.Indeterminate.svg",
+      "filename" : "Xmark.svg",
       "idiom" : "universal"
     }
   ],
   "info" : {
     "author" : "xcode",
     "version" : 1
+  },
+  "properties" : {
+    "preserves-vector-representation" : true
   }
 }

@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 25.08.23.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Stretched state picker component that toggles between `off` and `on` states, and displays label.
 ///
@@ -57,9 +57,9 @@ public struct VStretchedToggleButton<CustomLabel>: View where CustomLabel: View 
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     @Binding private var state: VRectangularToggleButtonState
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VStretchedToggleButtonInternalState {
@@ -71,7 +71,7 @@ public struct VStretchedToggleButton<CustomLabel>: View where CustomLabel: View 
     }
     // MARK: Properties - Label
     private let label: VStretchedToggleButtonLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -139,11 +139,21 @@ public struct VStretchedToggleButton<CustomLabel>: View where CustomLabel: View 
                 let internalState: VStretchedToggleButtonInternalState = internalState(baseButtonState)
 
                 labelView(internalState: internalState)
-                    .contentShape(.rect) // Registers gestures even when clear
                     .frame(height: appearance.height)
-                    .background { backgroundView(internalState: internalState) }
+                    .contentShape(.rect) // Registers gestures even when clear
+                    .surfaceStyle( // Applied to content and not to a background sibling, so that the whole button scales and casts shadow as one layer, and interactive Liquid Glass reacts to touches
+                        appearance.backgroundSurfaceStyle,
+                        state: internalState,
+                        in: .rect(cornerRadius: appearance.cornerRadius)
+                    )
                     .overlay { borderView(internalState: internalState) }
-                    .clipShape(.rect(cornerRadius: appearance.cornerRadius))
+                    .scaleEffect(internalState.isPressedOffPressedOn ? appearance.pressedScale : 1)
+                    .applyIf(!appearance.backgroundSurfaceStyle.isGlass) { $0.compositingGroup() } // Casts one shadow rather than one per label child, and skips Liquid Glass, which renders the content behind it
+                    .shadow(
+                        color: appearance.shadowColors.value(for: internalState),
+                        radius: appearance.shadowRadius,
+                        offset: appearance.shadowOffset
+                    )
                     .applyIf(appearance.appliesStateChangeAnimation) {
                         $0
                             .animation(appearance.stateChangeAnimation, value: state)
@@ -178,7 +188,6 @@ public struct VStretchedToggleButton<CustomLabel>: View where CustomLabel: View 
             }
         }
         .frame(maxWidth: .infinity)
-        .scaleEffect(internalState.isPressedOffPressedOn ? appearance.labelPressedScale : 1)
         .padding(appearance.labelMargins)
     }
 
@@ -198,20 +207,7 @@ public struct VStretchedToggleButton<CustomLabel>: View where CustomLabel: View 
             .imageConfiguration(appearance.labelImageConfiguration, state: internalState)
     }
 
-    private func backgroundView(
-        internalState: VStretchedToggleButtonInternalState
-    ) -> some View {
-        Rectangle()
-            .scaleEffect(internalState.isPressedOffPressedOn ? appearance.backgroundPressedScale : 1)
-            .foregroundStyle(appearance.backgroundColors.value(for: internalState))
-            .shadow(
-                color: appearance.shadowColors.value(for: internalState),
-                radius: appearance.shadowRadius,
-                offset: appearance.shadowOffset
-            )
-    }
-
-    @ViewBuilder 
+    @ViewBuilder
     private func borderView(
         internalState: VStretchedToggleButtonInternalState
     ) -> some View {
@@ -220,7 +216,6 @@ public struct VStretchedToggleButton<CustomLabel>: View where CustomLabel: View 
         if borderWidth > 0 {
             RoundedRectangle(cornerRadius: appearance.cornerRadius)
                 .strokeBorder(appearance.borderColors.value(for: internalState), lineWidth: borderWidth)
-                .scaleEffect(internalState.isPressedOffPressedOn ? appearance.backgroundPressedScale : 1)
         }
     }
 }
@@ -244,7 +239,7 @@ nonisolated extension VStretchedToggleButtonInternalState {
 
 #if !(os(tvOS) || os(watchOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var state: VStretchedToggleButtonState = .on
 
     PreviewContainer {
@@ -268,12 +263,14 @@ nonisolated extension VStretchedToggleButtonInternalState {
 
         PreviewRow("Pressed Off") {
             VStretchedToggleButton(
-                appearance: {
-                    var appearance: VStretchedToggleButtonAppearance = .init()
-                    appearance.backgroundColors.off = appearance.backgroundColors.pressedOff
-                    appearance.labelTextConfiguration.colors!.off = appearance.labelTextConfiguration.colors!.pressedOff  // Unsafe (DEBUG)
-                    return appearance
-                }(),
+                appearance: VStretchedToggleButtonAppearance {
+                    $0.backgroundSurfaceStyle = .color(
+                        VStretchedToggleButtonAppearance.StateColors(
+                            $0.backgroundSurfaceStyle.colors!.pressedOff // Unsafe (DEBUG)
+                        )
+                    )
+                    $0.labelTextConfiguration.colors!.off = $0.labelTextConfiguration.colors!.pressedOff  // Unsafe (DEBUG)
+                },
                 state: .constant(.off),
                 title: "Lorem Ipsum"
             )
@@ -290,12 +287,14 @@ nonisolated extension VStretchedToggleButtonInternalState {
 
         PreviewRow("Pressed On") {
             VStretchedToggleButton(
-                appearance: {
-                    var appearance: VStretchedToggleButtonAppearance = .init()
-                    appearance.backgroundColors.on = appearance.backgroundColors.pressedOn
-                    appearance.labelTextConfiguration.colors!.on = appearance.labelTextConfiguration.colors!.pressedOn  // Unsafe (DEBUG)
-                    return appearance
-                }(),
+                appearance: VStretchedToggleButtonAppearance {
+                    $0.backgroundSurfaceStyle = .color(
+                        VStretchedToggleButtonAppearance.StateColors(
+                            $0.backgroundSurfaceStyle.colors!.pressedOn // Unsafe (DEBUG)
+                        )
+                    )
+                    $0.labelTextConfiguration.colors!.on = $0.labelTextConfiguration.colors!.pressedOn  // Unsafe (DEBUG)
+                },
                 state: .constant(.on),
                 title: "Lorem Ipsum"
             )
@@ -313,18 +312,30 @@ nonisolated extension VStretchedToggleButtonInternalState {
     }
 }
 
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    @Previewable @State var state: VStretchedToggleButtonState = .off
+
+    PreviewContainer(layer: .checkered) {
+        VStretchedToggleButton(
+            appearance: VStretchedToggleButtonAppearance { $0.applyGlassBackgroundStyle() },
+            state: $state,
+            title: "Lorem Ipsum"
+        )
+        .modifier(StretchedButtonFrameModifier())
+    }
+}
+
 #Preview("Label Configurations") {
     @Previewable @State var labelSpacingType: TextAndImageSpacingType = .stretched(spacing: 20)
     @Previewable @State var placement: TextAndImagePlacement = .imageAndText
 
     PreviewContainer {
         VStretchedToggleButton(
-            appearance: {
-                var appearance: VStretchedToggleButtonAppearance = .init()
-                appearance.labelSpacingType = labelSpacingType
-                appearance.labelTextAndLabelImagePlacement = placement
-                return appearance
-            }(),
+            appearance: VStretchedToggleButtonAppearance {
+                $0.labelSpacingType = labelSpacingType
+                $0.labelTextAndLabelImagePlacement = placement
+            },
             state: .constant(.on),
             title: "Lorem Ipsum",
             image: Image(systemName: "swift")
@@ -339,16 +350,16 @@ nonisolated extension VStretchedToggleButtonInternalState {
                         } catch {
                             return
                         }
-                        
+
                         labelSpacingType = .stretched(spacing: 20)
                         placement = .imageAndText
-                        
+
                         do {
                             try await Task.sleep(for: .seconds(1))
                         } catch {
                             return
                         }
-                        
+
                         labelSpacingType = .fixed(spacing: 20)
                         placement = .imageAndText
 
@@ -357,16 +368,34 @@ nonisolated extension VStretchedToggleButtonInternalState {
                         } catch {
                             return
                         }
-                        
-                        labelSpacingType = .fixed(spacing: 20)
-                        placement = .textAndImage
-                        
+
+                        labelSpacingType = .grouped(spacing: 20)
+                        placement = .imageAndText
+
                         do {
                             try await Task.sleep(for: .seconds(1))
                         } catch {
                             return
                         }
-                        
+
+                        labelSpacingType = .grouped(spacing: 20)
+                        placement = .textAndImage
+
+                        do {
+                            try await Task.sleep(for: .seconds(1))
+                        } catch {
+                            return
+                        }
+
+                        labelSpacingType = .fixed(spacing: 20)
+                        placement = .textAndImage
+
+                        do {
+                            try await Task.sleep(for: .seconds(1))
+                        } catch {
+                            return
+                        }
+
                         labelSpacingType = .stretched(spacing: 20)
                         placement = .textAndImage
                     }

@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 12/26/20.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 @available(tvOS, unavailable)
 @available(watchOS, unavailable)
@@ -70,7 +70,7 @@ extension View {
                 )
             }
     }
-    
+
     /// Modal component that presents alert with actions and hosts content.
     ///
     /// For additional info, refer to method with `Bool` presentation flag.
@@ -123,7 +123,9 @@ extension View {
         title: @escaping (Item) -> String?,
         message: @escaping (Item) -> String?,
         @VAlertButtonBuilder actions buttons: @escaping (Item) -> [any VAlertButtonProtocol]
-    ) -> some View {
+    ) -> some View
+        where Item: Identifiable
+    {
         let isPresented: Binding<Bool> = .init(
             get: { item.wrappedValue != nil },
             set: { if !$0 { item.wrappedValue = nil } }
@@ -135,7 +137,7 @@ extension View {
                 let title: String = item.flatMap(title) ?? ""
                 let message: String = item.flatMap(message) ?? ""
                 let buttons: [any VAlertButtonProtocol] = item.map(buttons) ?? []
-                
+
                 view
                     .modalPresenterLink(
                         link: link,
@@ -155,7 +157,7 @@ extension View {
                     }
             }
     }
-    
+
     /// Modal component that presents alert with actions and hosts content.
     ///
     /// For additional info, refer to method with `Bool` presentation flag.
@@ -170,7 +172,9 @@ extension View {
         @ViewBuilder content: @escaping (Item) -> Content,
         @VAlertButtonBuilder actions buttons: @escaping (Item) -> [any VAlertButtonProtocol]
     ) -> some View
-        where Content: View
+        where
+            Item: Identifiable,
+            Content: View
     {
         let isPresented: Binding<Bool> = .init(
             get: { item.wrappedValue != nil },
@@ -184,7 +188,7 @@ extension View {
                 let message: String = item.flatMap(message) ?? ""
                 let content: VAlertContent = item.map { item in .content(content: { content(item) }) } ?? .empty
                 let buttons: [any VAlertButtonProtocol] = item.map(buttons) ?? []
-                
+
                 view
                     .modalPresenterLink(
                         link: link,
@@ -237,7 +241,7 @@ extension View {
                 let title: String = error.flatMap(title) ?? ""
                 let message: String = error.flatMap(message) ?? ""
                 let buttons: [any VAlertButtonProtocol] = error.map(buttons) ?? []
-                
+
                 view
                     .modalPresenterLink(
                         link: link,
@@ -257,7 +261,7 @@ extension View {
                     }
             }
     }
-    
+
     /// Modal component that presents alert with actions and hosts content.
     ///
     /// For additional info, refer to method with `Bool` presentation flag.
@@ -289,7 +293,7 @@ extension View {
                 let message: String = error.flatMap(message) ?? ""
                 let content: VAlertContent = error.map { error in .content(content: { content(error) }) } ?? .empty
                 let buttons: [any VAlertButtonProtocol] = error.map(buttons) ?? []
-                
+
                 view
                     .modalPresenterLink(
                         link: link,

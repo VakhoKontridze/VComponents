@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 8/4/26.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes image configuration.
 ///
@@ -22,36 +22,36 @@ public struct GenericStateImageConfiguration<Colors, Opacities> {
     // MARK: Properties - Rendering
     /// Interpolation.
     public var interpolation: Image.Interpolation?
-    
+
     /// Antialiasing.
     public var isAntialiased: Bool?
-    
+
     // MARK: Properties - Color & Opacity
     /// Colors.
     public var colors: Colors?
-    
+
     /// Opacities.
     public var opacities: Opacities?
-    
+
     // MARK: Properties - Layout
     /// Aspect ratio.
     public var aspectRatio: AspectRatio?
-    
+
     /// Resizability.
     public var resizable: Resizable?
-    
+
     /// Size.
     public var size: CGSize?
-    
+
     /// Font.
     public var font: Font?
-    
+
     /// Scale.
     public var scale: Image.Scale?
-    
+
     /// Dynamic type size type.
     public var dynamicTypeSizeType: DynamicTypeSizeType?
-    
+
     // MARK: Initializers
     /// Initializes `ImageConfiguration`.
     public init(
@@ -77,23 +77,24 @@ public struct GenericStateImageConfiguration<Colors, Opacities> {
         self.scale = scale
         self.dynamicTypeSizeType = dynamicTypeSizeType
     }
-    
+
     // MARK: Mapping
-    fileprivate func toImageConfiguration(
+    /// Maps `GenericImageConfiguration` to `ImageConfiguration`.
+    public func toImageConfiguration(
         color: Color?,
         opacity: CGFloat?
     ) -> ImageConfiguration {
         .init(
             interpolation: interpolation,
             isAntialiased: isAntialiased,
-            
+
             color: color,
             opacity: opacity,
-            
+
             aspectRatio: aspectRatio,
             resizable: resizable,
             size: size,
-            
+
             font: font,
             scale: scale,
             dynamicTypeSizeType: dynamicTypeSizeType
@@ -103,142 +104,7 @@ public struct GenericStateImageConfiguration<Colors, Opacities> {
     // MARK: Types
     /// Model that describes resizability.
     public typealias Resizable = ImageConfiguration.Resizable
-    
+
     /// Model that describes aspect ratio.
     public typealias AspectRatio = ImageConfiguration.AspectRatio
-}
-
-// Needs to be extended on `Image` for several modifiers to work
-
-extension Image {
-    /// Applies `GenericStateImageConfiguration`.
-    ///
-    ///     let configuration: GenericStateImageConfiguration<...> = ...
-    ///
-    ///     var body: some View {
-    ///         Image(...)
-    ///             .imageConfiguration(configuration)
-    ///     }
-    ///
-    public func imageConfiguration(
-        _ configuration: GenericStateImageConfiguration<
-            GenericStateModel_EnabledPressedDisabled<Color>,
-            GenericStateModel_EnabledPressedDisabled<CGFloat>
-        >,
-        state: GenericState_EnabledPressedDisabled
-    ) -> some View {
-        self
-            .imageConfiguration(
-                configuration.toImageConfiguration(
-                    color: configuration.colors?.value(for: state),
-                    opacity: configuration.opacities?.value(for: state)
-                )
-            )
-    }
-    
-    /// Applies `GenericStateImageConfiguration`.
-    ///
-    ///     let configuration: GenericStateImageConfiguration<...> = ...
-    ///
-    ///     var body: some View {
-    ///         Image(...)
-    ///             .imageConfiguration(configuration)
-    ///     }
-    ///
-    public func imageConfiguration(
-        _ configuration: GenericStateImageConfiguration<
-            GenericStateModel_EnabledPressedLoadingDisabled<Color>,
-            GenericStateModel_EnabledPressedLoadingDisabled<CGFloat>
-        >,
-        state: GenericState_EnabledPressedLoadingDisabled
-    ) -> some View {
-        self
-            .imageConfiguration(
-                configuration.toImageConfiguration(
-                    color: configuration.colors?.value(for: state),
-                    opacity: configuration.opacities?.value(for: state)
-                )
-            )
-    }
-}
-
-extension Image {
-    /// Applies `GenericStateImageConfiguration`.
-    ///
-    ///     let configuration: GenericStateImageConfiguration<...> = ...
-    ///
-    ///     var body: some View {
-    ///         Image(...)
-    ///             .imageConfiguration(configuration)
-    ///     }
-    ///
-    public func imageConfiguration(
-        _ configuration: GenericStateImageConfiguration<
-            GenericStateModel_EnabledFocusedDisabled<Color>,
-            GenericStateModel_EnabledFocusedDisabled<CGFloat>
-        >,
-        state: GenericState_EnabledFocusedDisabled
-    ) -> some View {
-        self
-            .imageConfiguration(
-                configuration.toImageConfiguration(
-                    color: configuration.colors?.value(for: state),
-                    opacity: configuration.opacities?.value(for: state)
-                )
-            )
-    }
-}
-
-extension Image {
-    /// Applies `GenericStateImageConfiguration`.
-    ///
-    ///     let configuration: GenericStateImageConfiguration<...> = ...
-    ///
-    ///     var body: some View {
-    ///         Image(...)
-    ///             .imageConfiguration(configuration)
-    ///     }
-    ///
-    public func imageConfiguration(
-        _ configuration: GenericStateImageConfiguration<
-            GenericStateModel_OffOnIndeterminatePressedDisabled<Color>,
-            GenericStateModel_OffOnIndeterminatePressedDisabled<CGFloat>
-        >,
-        state: GenericState_OffOnIndeterminatePressedDisabled
-    ) -> some View {
-        self
-            .imageConfiguration(
-                configuration.toImageConfiguration(
-                    color: configuration.colors?.value(for: state),
-                    opacity: configuration.opacities?.value(for: state)
-                )
-            )
-    }
-}
-
-extension Image {
-    /// Applies `GenericStateImageConfiguration`.
-    ///
-    ///     let configuration: GenericStateImageConfiguration<...> = ...
-    ///
-    ///     var body: some View {
-    ///         Image(...)
-    ///             .imageConfiguration(configuration)
-    ///     }
-    ///
-    public func imageConfiguration(
-        _ configuration: GenericStateImageConfiguration<
-            GenericStateModel_OffOnPressedDisabled<Color>,
-            GenericStateModel_OffOnPressedDisabled<CGFloat>
-        >,
-        state: GenericState_OffOnPressedDisabled
-    ) -> some View {
-        self
-            .imageConfiguration(
-                configuration.toImageConfiguration(
-                    color: configuration.colors?.value(for: state),
-                    opacity: configuration.opacities?.value(for: state)
-                )
-            )
-    }
 }

@@ -15,13 +15,13 @@ import VCore
 struct VToast: View {
     // MARK: Properties - Appearance
     private let appearance: VToastAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     private var currentWidth: VToastAppearance.Width {
         appearance.widthGroup.current(orientation: modalPresenterContext.interfaceOrientation)
     }
-    
+
     @State private var height: CGFloat = 0
 
     // MARK: Properties - Presentation API
@@ -36,10 +36,10 @@ struct VToast: View {
     // MARK: Properties - Swipe
     // Prevents `dismissFromSwipe` being called multiples times during active drag, which can break the animation.
     @State private var isBeingDismissedFromSwipe: Bool = false
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
-    
+
     // MARK: Properties - Subscriptions
     @State private var dismissFromTimeoutTask: Task<Void, Never>?
 
@@ -53,17 +53,17 @@ struct VToast: View {
         self._isPresented = isPresented
         self.text = text
     }
-    
+
     // MARK: Body
     var body: some View {
         toastView
             .onReceive(modalPresenterContext.presentPublisher, perform: onPresent)
             .onReceive(modalPresenterContext.dismissPublisher, perform: onDismiss)
             //.onReceive(modalPresenterContext.dimmingViewTapActionPublisher, perform: onTapDimmingView) // Not dismissible from dimming view
-        
+
             .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
-    
+
     private var toastView: some View {
         ZStack {
             contentView
@@ -97,10 +97,15 @@ struct VToast: View {
                     }
                 }
 
-                .background { backgroundView }
-                .overlay { borderView }
+                .apply {
+                    switch appearance.cornerRadiusType {
+                    case .capsule:
+                        shapedView(content: $0, shape: Capsule())
 
-                .clipShape(.rect(cornerRadius: cornerRadius))
+                    case .rounded(let cornerRadius):
+                        shapedView(content: $0, shape: RoundedRectangle(cornerRadius: cornerRadius))
+                    }
+                }
 
                 .apply {
                     switch currentWidth.storage {
@@ -123,17 +128,9 @@ struct VToast: View {
 
                 .padding(.horizontal, currentWidth.margin.toAbsolute(dimension: modalPresenterContext.containerSize.width))
         }
-        // Prevents UI from breaking in some scenarios, such as previews
-        .drawingGroup()
-        
-        // Shadow cannot be applied in `backgroundView` because of `drawingGroup` modifier written above
-        .shadow(
-            color: appearance.shadowColor,
-            radius: appearance.shadowRadius,
-            offset: appearance.shadowOffset
-        )
 
         .offset(y: isPresentedInternally ? presentedOffset : initialOffset)
+        .animation(modalPresenterContext.keyboardAnimation, value: keyboardInset) // Follows keyboard
 
         .gesture(
             DragGesture(minimumDistance: 0)
@@ -147,17 +144,39 @@ struct VToast: View {
             .padding(appearance.bodyMargins)
     }
 
-    private var backgroundView: some View {
-        Rectangle()
-            .foregroundStyle(appearance.backgroundColor)
+    private func shapedView(
+        content: some View,
+        shape: some InsettableShape
+    ) -> some View {
+        content
+            .overlay { borderView(shape: shape) }
+            .clipShape(shape)
+            .background { backgroundView(shape: shape) } // Outside of clip, so that shadow isn't clipped
+    }
+
+    private func backgroundView(
+        shape: some Shape
+    ) -> some View {
+        Color.clear
+            .surfaceStyle(
+                appearance.backgroundSurfaceStyle,
+                in: shape
+            )
+            .shadow(
+                color: appearance.shadowColor,
+                radius: appearance.shadowRadius,
+                offset: appearance.shadowOffset
+            )
     }
 
     @ViewBuilder
-    private var borderView: some View {
+    private func borderView(
+        shape: some InsettableShape
+    ) -> some View {
         let borderWidth: CGFloat = appearance.borderWidth.toPoints(scale: displayScale)
 
         if borderWidth > 0 {
-            RoundedRectangle(cornerRadius: cornerRadius)
+            shape
                 .strokeBorder(appearance.borderColor, lineWidth: borderWidth)
         }
     }
@@ -169,13 +188,13 @@ struct VToast: View {
         guard dismissFromTimeoutTask == nil else { return }
         dismissFromTimeoutTask = Task {
             defer { dismissFromTimeoutTask = nil }
-            
+
             do {
                 try await Task.sleep(for: .seconds(appearance.timeoutDuration))
             } catch {
                 return
             }
-            
+
             isPresented = false
         }
     }
@@ -207,7 +226,7 @@ struct VToast: View {
             { isPresentedInternally = true },
             completion: dismissFromTimeout
         )
-        
+
         Task {
             sensoryFeedbackTrigger()
         }
@@ -242,15 +261,14 @@ struct VToast: View {
     private var presentedOffset: CGFloat {
         switch appearance.presentationEdge {
         case .top: modalPresenterContext.safeAreaInsets.top + appearance.marginPresentedEdge
-        case .bottom: -(modalPresenterContext.safeAreaInsets.bottom + appearance.marginPresentedEdge)
+        case .bottom: -(modalPresenterContext.safeAreaInsets.bottom + keyboardInset + appearance.marginPresentedEdge)
         }
     }
 
-    // MARK: Corner Radius
-    private var cornerRadius: CGFloat {
-        switch appearance.cornerRadiusType {
-        case .capsule: height / 2
-        case .rounded(let cornerRadius): cornerRadius
+    private var keyboardInset: CGFloat {
+        switch appearance.presentationEdge {
+        case .top: 0
+        case .bottom: appearance.avoidsKeyboard ? modalPresenterContext.keyboardInset : 0
         }
     }
 
@@ -278,11 +296,9 @@ struct VToast: View {
         ModalLauncherView(isPresented: $isPresented)
             .vToast(
                 link: ModalPresenterLink(linkID: "preview"),
-                appearance: {
-                    var appearance: VToastAppearance = .init()
-                    appearance.timeoutDuration = 60
-                    return appearance
-                }(),
+                appearance: VToastAppearance {
+                    $0.timeoutDuration = 60
+                },
                 isPresented: $isPresented,
                 text: "Lorem ipsum dolor sit amet"
             )
@@ -304,12 +320,10 @@ struct VToast: View {
         ModalLauncherView(isPresented: $isPresented)
             .vToast(
                 link: ModalPresenterLink(linkID: "preview"),
-                appearance: {
-                    var appearance: VToastAppearance = .init()
-                    appearance.textConfiguration.lineType = .multiLine(alignment: .leading, lineLimit: 10)
-                    appearance.timeoutDuration = 60
-                    return appearance
-                }(),
+                appearance: VToastAppearance {
+                    $0.textConfiguration.lineType = .multiLine(alignment: .leading, lineLimit: 10)
+                    $0.timeoutDuration = 60
+                },
                 isPresented: $isPresented,
                 text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit"
             )
@@ -331,12 +345,10 @@ struct VToast: View {
         ModalLauncherView(isPresented: $isPresented)
             .vToast(
                 link: ModalPresenterLink(linkID: "preview"),
-                appearance: {
-                    var appearance: VToastAppearance = .init()
-                    appearance.presentationEdge = .top
-                    appearance.timeoutDuration = 60
-                    return appearance
-                }(),
+                appearance: VToastAppearance {
+                    $0.presentationEdge = .top
+                    $0.timeoutDuration = 60
+                },
                 isPresented: $isPresented,
                 text: "Lorem ipsum dolor sit amet"
             )
@@ -353,7 +365,7 @@ struct VToast: View {
 
 #Preview("Width Types") {
     @Previewable @State var isPresented: Bool = true
-    
+
     @Previewable @State var width: VToastAppearance.Width?
     @Previewable @State var alignment: HorizontalAlignment?
 
@@ -361,17 +373,13 @@ struct VToast: View {
         ModalLauncherView(isPresented: $isPresented)
             .vToast(
                 link: ModalPresenterLink(linkID: "preview"),
-                appearance: {
-                    var appearance: VToastAppearance = .init()
-
+                appearance: VToastAppearance { appearance in
                     width.map { appearance.widthGroup = VToastAppearance.WidthGroup($0) }
 
                     alignment.map { appearance.bodyHorizontalAlignment = $0 }
 
                     appearance.timeoutDuration = 60
-
-                    return appearance
-                }(),
+                },
                 isPresented: $isPresented,
                 text: "Lorem ipsum dolor sit amet"
             )
@@ -384,70 +392,70 @@ struct VToast: View {
                             } catch {
                                 return
                             }
-                            
+
                             width = .fixed(width: .fraction(0.75))
                             alignment = .leading
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             width = .fixed(width: .fraction(0.75))
                             alignment = .center
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             width = .fixed(width: .fraction(0.75))
                             alignment = .trailing
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             width = .wrapped(margin: .absolute(15))
                             alignment = .center
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             width = .wrapped(maxWidth: .fraction(0.75), margin: .absolute(15))
                             alignment = .center
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             width = .stretched(margin: .absolute(15))
                             alignment = .leading
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             width = .stretched(margin: .absolute(15))
                             alignment = .center
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             width = .stretched(margin: .absolute(15))
                             alignment = .trailing
                         }
@@ -490,32 +498,105 @@ struct VToast: View {
                             } catch {
                                 return
                             }
-                            
-                            appearance = .info
-                            
+
+                            appearance = VToastAppearance { $0.applyInfoStyle() }
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
-                            appearance = .success
-                            
+
+                            appearance = VToastAppearance { $0.applySuccessStyle() }
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
-                            appearance = .warning
-                            
+
+                            appearance = VToastAppearance { $0.applyWarningStyle() }
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
-                            appearance = .error
+
+                            appearance = VToastAppearance { $0.applyErrorStyle() }
+                        }
+                    }
+                }
+            }
+    }
+    .modalPresenterRoot(
+        appearance: {
+            var appearance: ModalPresenterRootAppearance = .init()
+            appearance.dimmingViewColor = Color.clear
+            appearance.dimmingViewTapAction = .passTapsThrough
+            return appearance
+        }()
+    )
+}
+
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    @Previewable @State var isPresented: Bool = true
+    @Previewable @State var appearance: VToastAppearance = .init { $0.applyGlassBackgroundStyle() }
+
+    PreviewContainer(layer: .checkered) {
+        ModalLauncherView(isPresented: $isPresented)
+            .vToast(
+                link: ModalPresenterLink(linkID: "preview"),
+                appearance: VToastAppearance(appearance) {
+                    $0.timeoutDuration = 60
+                },
+                isPresented: $isPresented,
+                text: "Lorem ipsum dolor sit amet"
+            )
+            .onAppear { isFirst in
+                if isFirst {
+                    Task {
+                        while true {
+                            do {
+                                try await Task.sleep(for: .seconds(1))
+                            } catch {
+                                return
+                            }
+
+                            appearance = VToastAppearance { $0.applyInfoGlassStyle() }
+
+                            do {
+                                try await Task.sleep(for: .seconds(1))
+                            } catch {
+                                return
+                            }
+
+                            appearance = VToastAppearance { $0.applySuccessGlassStyle() }
+
+                            do {
+                                try await Task.sleep(for: .seconds(1))
+                            } catch {
+                                return
+                            }
+
+                            appearance = VToastAppearance { $0.applyWarningGlassStyle() }
+
+                            do {
+                                try await Task.sleep(for: .seconds(1))
+                            } catch {
+                                return
+                            }
+
+                            appearance = VToastAppearance { $0.applyErrorGlassStyle() }
+
+                            do {
+                                try await Task.sleep(for: .seconds(1))
+                            } catch {
+                                return
+                            }
+
+                            appearance = VToastAppearance { $0.applyGlassBackgroundStyle() }
                         }
                     }
                 }

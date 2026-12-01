@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 15.07.24.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes appearance.
 @available(macOS, unavailable)
@@ -21,7 +21,7 @@ public struct VNotificationAppearance {
         appearance.preferredDimmingViewColor = preferredDimmingViewColor
         return appearance
     }
-    
+
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
 
@@ -37,15 +37,22 @@ public struct VNotificationAppearance {
     /// Margin from presented edge.
     public var marginPresentedEdge: CGFloat = 5
 
+    /// Indicates if notification stays above keyboard, by `ModalPresenterContext.keyboardInset`.
+    ///
+    /// Has no effect, unless `presentationEdge` is `bottom`.
+    public var avoidsKeyboard: Bool = true
+
     // MARK: Properties - Corners
     /// Corner radius.
     public var cornerRadius: CGFloat = 12
 
     // MARK: Properties - Background
-    /// Background color.
-    public var backgroundColor: Color = {
+    /// Background surface style.
+    ///
+    /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
+    public var backgroundSurfaceStyle: SurfaceStyle = {
 #if os(iOS)
-        Color(uiColor: UIColor.secondarySystemBackground)
+        .color(Color(uiColor: UIColor.secondarySystemBackground))
 #else
         fatalError()
 #endif
@@ -88,12 +95,14 @@ public struct VNotificationAppearance {
     /// Image background corner radius.
     public var imageBackgroundCornerRadius: CGFloat = 10
 
-    /// Image background color.
-    public var imageBackgroundColor: Color = {
+    /// Image background surface style.
+    public var imageBackgroundSurfaceStyle: SurfaceStyle = {
 #if os(iOS)
-        Color.dynamic(
-            Color(uiColor: UIColor.secondarySystemBackground).darken(by: 0.05),
-            Color(22, 22, 22)
+        .color(
+            Color.dynamic(
+                Color(uiColor: UIColor.secondarySystemBackground).darkened(by: 0.05),
+                Color(22, 22, 22)
+            )
         )
 #else
         fatalError()
@@ -111,7 +120,7 @@ public struct VNotificationAppearance {
         font: Font.callout.weight(.semibold),
         minimumScaleFactor: 0.75
     )
-    
+
     /// Title text frame alignment.
     public var titleTextFrameAlignment: HorizontalAlignment = .leading
 
@@ -126,7 +135,7 @@ public struct VNotificationAppearance {
         font: Font.callout,
         minimumScaleFactor: 0.75
     )
-    
+
     /// Message text frame alignment.
     public var messageTextFrameAlignment: HorizontalAlignment = .leading
 
@@ -187,6 +196,15 @@ public struct VNotificationAppearance {
     /// Initializes appearance with default values.
     public init() {}
 
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
+
     // MARK: Types
     /// Width group.
     public typealias WidthGroup = ModalComponentSizeGroup<Width>
@@ -210,7 +228,7 @@ public struct VNotificationAppearance {
     }
 
     /// Dismiss type.
-    @OptionSetRepresentation<Int>
+    @OptionSetRepresentation
     nonisolated public struct DismissType: Equatable, Sendable {
         // MARK: Options
         nonisolated private enum Options: Int {
@@ -229,78 +247,85 @@ public struct VNotificationAppearance {
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
 extension VNotificationAppearance {
-    /// `VNotificationAppearance` that applies blue color scheme.
-    public static var info: Self {
-        var appearance: Self = .init()
+    /// Applies info style.
+    public mutating func applyInfoStyle() {
+        backgroundSurfaceStyle = .color(Color.platformDynamic(Color(0, 150, 230), Color(0, 100, 190)))
 
-        appearance.applyInfoColorScheme()
-        appearance.sensoryFeedback = .success
+        imageBackgroundSurfaceStyle = .color(Color.platformDynamic(Color(0, 120, 200), Color(0, 75, 15)))
 
-        return appearance
+        sensoryFeedback = .success
     }
 
-    /// `VNotificationAppearance` that applies green color scheme.
-    public static var success: Self {
-        var appearance: Self = .init()
+    /// Applies success style.
+    public mutating func applySuccessStyle() {
+        backgroundSurfaceStyle = .color(Color.platformDynamic(Color(70, 190, 125), Color(40, 135, 75)))
 
-        appearance.applySuccessColorScheme()
-        appearance.sensoryFeedback = .success
+        imageBackgroundSurfaceStyle = .color(Color.platformDynamic(Color(40, 160, 95), Color(10, 105, 45)))
 
-        return appearance
+        sensoryFeedback = .success
     }
 
-    /// `VNotificationAppearance` that applies yellow color scheme.
-    public static var warning: Self {
-        var appearance: Self = .init()
+    /// Applies warning style.
+    public mutating func applyWarningStyle() {
+        backgroundSurfaceStyle = .color(Color.platformDynamic(Color(255, 205, 95), Color(230, 160, 40)))
 
-        appearance.applyWarningColorScheme()
-        appearance.sensoryFeedback = .warning
+        imageBackgroundSurfaceStyle = .color(Color.platformDynamic(Color(225, 175, 65), Color(200, 130, 10)))
 
-        return appearance
+        sensoryFeedback = .warning
     }
 
-    /// `VNotificationAppearance` that applies error color scheme.
-    public static var error: Self {
-        var appearance: Self = .init()
+    /// Applies error style.
+    public mutating func applyErrorStyle() {
+        backgroundSurfaceStyle = .color(Color.platformDynamic(Color(235, 95, 90), Color(205, 50, 45)))
 
-        appearance.applyErrorColorScheme()
-        appearance.sensoryFeedback = .error
+        imageBackgroundSurfaceStyle = .color(Color.platformDynamic(Color(205, 65, 60), Color(175, 20, 15)))
 
-        return appearance
-    }
-}
-
-@available(macOS, unavailable)
-@available(tvOS, unavailable)
-@available(watchOS, unavailable)
-@available(visionOS, unavailable)
-extension VNotificationAppearance {
-    /// Applies blue color scheme to `VNotificationAppearance`.
-    public mutating func applyInfoColorScheme() {
-        backgroundColor = Color.platformDynamic(Color(0, 150, 230), Color(0, 100, 190))
-
-        imageBackgroundColor = Color.platformDynamic(Color(0, 120, 200), Color(0, 75, 15))
+        sensoryFeedback = .error
     }
 
-    /// Applies green color scheme to `VNotificationAppearance`.
-    public mutating func applySuccessColorScheme() {
-        backgroundColor = Color.platformDynamic(Color(70, 190, 125), Color(40, 135, 75))
+    /// Draws background with untinted Liquid Glass.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applyGlassBackgroundStyle() {
+        backgroundSurfaceStyle = .glass(.regular)
 
-        imageBackgroundColor = Color.platformDynamic(Color(40, 160, 95), Color(10, 105, 45))
+        imageBackgroundSurfaceStyle = .color(Color.primary.opacity(0.1)) // Not glass, as nested glass is avoided on purpose
     }
 
-    /// Applies yellow color scheme to `VNotificationAppearance`.
-    public mutating func applyWarningColorScheme() {
-        backgroundColor = Color.platformDynamic(Color(255, 205, 95), Color(230, 160, 40))
-
-        imageBackgroundColor = Color.platformDynamic(Color(225, 175, 65), Color(200, 130, 10))
+    /// Applies info style, with background drawn with Liquid Glass.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applyInfoGlassStyle() {
+        applyInfoStyle()
+        applyTintedGlassBackground()
     }
 
-    /// Applies red color scheme to `VNotificationAppearance`.
-    public mutating func applyErrorColorScheme() {
-        backgroundColor = Color.platformDynamic(Color(235, 95, 90), Color(205, 50, 45))
+    /// Applies success style, with background drawn with Liquid Glass.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applySuccessGlassStyle() {
+        applySuccessStyle()
+        applyTintedGlassBackground()
+    }
 
-        imageBackgroundColor = Color.platformDynamic(Color(205, 65, 60), Color(175, 20, 15))
+    /// Applies warning style, with background drawn with Liquid Glass.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applyWarningGlassStyle() {
+        applyWarningStyle()
+        applyTintedGlassBackground()
+    }
+
+    /// Applies error style, with background drawn with Liquid Glass.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applyErrorGlassStyle() {
+        applyErrorStyle()
+        applyTintedGlassBackground()
+    }
+
+    @available(anyAppleOS 26.0, *)
+    private mutating func applyTintedGlassBackground() {
+        backgroundSurfaceStyle = .glass(.regular.tint(backgroundSurfaceStyle.color))
+
+        if let imageBackgroundColor: Color = imageBackgroundSurfaceStyle.color {
+            imageBackgroundSurfaceStyle = .color(imageBackgroundColor.opacity(0.35)) // Not glass, as nested glass is avoided on purpose
+        }
     }
 }
 

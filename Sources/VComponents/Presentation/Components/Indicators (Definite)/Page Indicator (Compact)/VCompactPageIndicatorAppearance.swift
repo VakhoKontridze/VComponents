@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 25.02.23.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes appearance.
 public struct VCompactPageIndicatorAppearance {
@@ -175,21 +175,19 @@ public struct VCompactPageIndicatorAppearance {
     /// Initializes appearance with default values.
     public init() {}
 
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
+
     // MARK: Types
     /// State-bound dimensions .
     public typealias DotStateDimensions = GenericStateModel_DeselectedSelected<CGFloat>
 
     /// State-bound colors.
     public typealias DotStateColors = GenericStateModel_DeselectedSelected<Color>
-}
-
-extension VCompactPageIndicatorAppearance {
-    /// `VCompactPageIndicatorAppearance` with vertical layout.
-    public static var vertical: Self {
-        var appearance: Self = .init()
-
-        appearance.direction = .topToBottom
-
-        return appearance
-    }
 }

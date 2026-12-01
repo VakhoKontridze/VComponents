@@ -1,16 +1,16 @@
-### macOS
-## General
+## macOS
+#### General
 .DS_Store
 .AppleDouble
 .LSOverride
 
-## Icon must end with two \r
+#### Icon must end with two \r
 Icon
 
-## Thumbnails
+#### Thumbnails
 ._*
 
-## Files that might appear in the root of a volume
+#### Files that might appear in the root of a volume
 .DocumentRevisions-V100
 .fseventsd
 .Spotlight-V100
@@ -19,45 +19,51 @@ Icon
 .VolumeIcon.icns
 .com.apple.timemachine.donotpresent
 
-## Directories potentially created on remote AFP share
+#### Directories potentially created on remote AFP share
 .AppleDB
 .AppleDesktop
 Network Trash Folder
 Temporary Items
 .apdisk
 
-## iCloud generated files
+#### iCloud generated files
 *.icloud
 
-
-### XCode
-## Project
-*.xcodeproj/*
-!*.xcodeproj/project.pbxproj
-!*.xcodeproj/xcshareddata/
-!*.xcworkspace/contents.xcworkspacedata
+## Xcode
+#### Project
+**/*.xcodeproj/*
+!**/*.xcodeproj/project.pbxproj
+!**/*.xcodeproj/project.xcproj
+!**/*.xcodeproj/xcshareddata/
+!**/*.xcodeproj/project.xcworkspace/
+**/*.xcodeproj/project.xcworkspace/*
+!**/*.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+!**/*.xcodeproj/project.xcworkspace/xcshareddata/
+**/*.xcodeproj/project.xcworkspace/xcshareddata/*
+!**/*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+**/*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/*
+!**/*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
 /*.gcno
 **/xcshareddata/WorkspaceSettings.xcsettings
-
-## User settings
+#### User settings
 xcuserdata/
 
-## Obj-C/Swift specific
+#### Obj-C/Swift specific
 *.hmap
 
-## App packaging
+#### App packaging
 *.ipa
 *.dSYM.zip
 *.dSYM
 
-## Playgrounds
+#### Playgrounds
 timeline.xctimeline
 playground.xcworkspace
 
-
-### Swift Package Manager
-/.build
+## Swift Package Manager
+.build/
 /Packages
-/*.xcodeproj
-xcuserdata/
 DerivedData/
+
+## Local
+README.local.md

@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 1/18/21.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes appearance.
 @available(tvOS, unavailable)
@@ -24,7 +24,7 @@ public struct VCheckBoxAppearance {
 
         return appearance
     }
-    
+
     /// Checkbox dimension.
     public var size: CGSize = {
 #if os(iOS)
@@ -138,12 +138,12 @@ public struct VCheckBoxAppearance {
 #endif
         }()
     )
-    
+
     /// Checkmark image (on).
-    public var checkmarkImageOn: Image = ImageBook.checkmarkOn.renderingMode(.template)
+    public var checkmarkImageOn: Image = ImageBook.Symbols.checkmark
 
     /// Checkmark image (indeterminate).
-    public var checkmarkImageIndeterminate: Image = ImageBook.checkmarkIndeterminate.renderingMode(.template)
+    public var checkmarkImageIndeterminate: Image = ImageBook.Symbols.line
 
     // MARK: Properties - Label
     /// Indicates if label is clickable.
@@ -224,16 +224,25 @@ public struct VCheckBoxAppearance {
     /// Initializes appearance with default values.
     public init() {}
 
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
+
     // MARK: Types
     /// State-bound colors.
     public typealias StateColors = GenericStateModel_OffOnIndeterminatePressedDisabled<Color>
 
     /// State-bound opacities.
     public typealias StateOpacities = GenericStateModel_OffOnIndeterminatePressedDisabled<CGFloat>
-    
+
     /// State-bound text configuration.
     public typealias StateTextConfiguration = GenericStateTextConfiguration<StateColors>
-    
+
     /// State-bound image configuration.
     public typealias StateImageConfiguration = GenericStateImageConfiguration<StateColors, StateOpacities>
 }

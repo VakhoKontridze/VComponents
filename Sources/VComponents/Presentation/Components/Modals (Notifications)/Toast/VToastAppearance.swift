@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 2/7/21.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes appearance.
 @available(macOS, unavailable)
@@ -21,7 +21,7 @@ public struct VToastAppearance {
         appearance.preferredDimmingViewColor = preferredDimmingViewColor
         return appearance
     }
-    
+
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
 
@@ -37,13 +37,20 @@ public struct VToastAppearance {
     /// Edge from which toast appears, and to which it disappears.
     public var presentationEdge: VerticalEdge = .bottom
 
+    /// Indicates if toast stays above keyboard, by `ModalPresenterContext.keyboardInset`.
+    ///
+    /// Has no effect, unless `presentationEdge` is `bottom`.
+    public var avoidsKeyboard: Bool = true
+
     // MARK: Properties - Corners
     /// Corner radius type.
     public var cornerRadiusType: CornerRadiusType = .default
 
     // MARK: Properties - Background
-    /// Background color.
-    public var backgroundColor: Color = .dynamic(Color(235, 235, 235), Color(60, 60, 60))
+    /// Background surface style.
+    ///
+    /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
+    public var backgroundSurfaceStyle: SurfaceStyle = .color(Color.dynamic(Color(235, 235, 235), Color(60, 60, 60)))
 
     // MARK: Properties - Border
     /// Border width.
@@ -128,6 +135,15 @@ public struct VToastAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
+
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
 
     // MARK: Types
     /// Width group.
@@ -255,7 +271,7 @@ public struct VToastAppearance {
     }
 
     /// Dismiss type.
-    @OptionSetRepresentation<Int>
+    @OptionSetRepresentation
     nonisolated public struct DismissType: Equatable, Sendable {
         // MARK: Options
         nonisolated private enum Options: Int {
@@ -274,70 +290,71 @@ public struct VToastAppearance {
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
 extension VToastAppearance {
-    /// `VToastAppearance` that applies blue color scheme.
-    public static var info: Self {
-        var appearance: Self = .init()
-        
-        appearance.applyInfoColorScheme()
-        appearance.sensoryFeedback = .success
-        
-        return appearance
+    /// Applies info style.
+    public mutating func applyInfoStyle() {
+        backgroundSurfaceStyle = .color(Color.platformDynamic(Color(0, 150, 230), Color(0, 100, 190)))
+
+        sensoryFeedback = .success
     }
 
-    /// `VToastAppearance` that applies green color scheme.
-    public static var success: Self {
-        var appearance: Self = .init()
-        
-        appearance.applySuccessColorScheme()
-        appearance.sensoryFeedback = .success
-        
-        return appearance
-    }
-    
-    /// `VToastAppearance` that applies yellow color scheme.
-    public static var warning: Self {
-        var appearance: Self = .init()
-        
-        appearance.applyWarningColorScheme()
-        appearance.sensoryFeedback = .warning
-        
-        return appearance
-    }
-    
-    /// `VToastAppearance` that applies error color scheme.
-    public static var error: Self {
-        var appearance: Self = .init()
-        
-        appearance.applyErrorColorScheme()
-        appearance.sensoryFeedback = .error
-        
-        return appearance
-    }
-}
+    /// Applies success style.
+    public mutating func applySuccessStyle() {
+        backgroundSurfaceStyle = .color(Color.platformDynamic(Color(70, 190, 125), Color(40, 135, 75)))
 
-@available(macOS, unavailable)
-@available(tvOS, unavailable)
-@available(watchOS, unavailable)
-@available(visionOS, unavailable)
-extension VToastAppearance {
-    /// Applies blue color scheme to `VToastAppearance`.
-    public mutating func applyInfoColorScheme() {
-        backgroundColor = Color.platformDynamic(Color(0, 150, 230), Color(0, 100, 190))
+        sensoryFeedback = .success
     }
 
-    /// Applies green color scheme to `VToastAppearance`.
-    public mutating func applySuccessColorScheme() {
-        backgroundColor = Color.platformDynamic(Color(70, 190, 125), Color(40, 135, 75))
+    /// Applies warning style.
+    public mutating func applyWarningStyle() {
+        backgroundSurfaceStyle = .color(Color.platformDynamic(Color(255, 205, 95), Color(230, 160, 40)))
+
+        sensoryFeedback = .warning
     }
-    
-    /// Applies yellow color scheme to `VToastAppearance`.
-    public mutating func applyWarningColorScheme() {
-        backgroundColor = Color.platformDynamic(Color(255, 205, 95), Color(230, 160, 40))
+
+    /// Applies error style.
+    public mutating func applyErrorStyle() {
+        backgroundSurfaceStyle = .color(Color.platformDynamic(Color(235, 95, 90), Color(205, 50, 45)))
+
+        sensoryFeedback = .error
     }
-    
-    /// Applies red color scheme to `VToastAppearance`.
-    public mutating func applyErrorColorScheme() {
-        backgroundColor = Color.platformDynamic(Color(235, 95, 90), Color(205, 50, 45))
+
+    /// Draws background with untinted Liquid Glass.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applyGlassBackgroundStyle() {
+        backgroundSurfaceStyle = .glass(.regular)
+    }
+
+    /// Applies info style, with background drawn with Liquid Glass.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applyInfoGlassStyle() {
+        applyInfoStyle()
+        applyTintedGlassBackground()
+    }
+
+    /// Applies success style, with background drawn with Liquid Glass.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applySuccessGlassStyle() {
+        applySuccessStyle()
+        applyTintedGlassBackground()
+    }
+
+    /// Applies warning style, with background drawn with Liquid Glass.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applyWarningGlassStyle() {
+        applyWarningStyle()
+        applyTintedGlassBackground()
+    }
+
+    /// Applies error style, with background drawn with Liquid Glass.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applyErrorGlassStyle() {
+        applyErrorStyle()
+        applyTintedGlassBackground()
+    }
+
+    @available(anyAppleOS 26.0, *)
+    private mutating func applyTintedGlassBackground() {
+        backgroundSurfaceStyle = .glass(.regular.tint(backgroundSurfaceStyle.color))
     }
 }
 

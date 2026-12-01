@@ -5,7 +5,7 @@
 //  Created by Vakhtang Kontridze on 19.12.20.
 //
 
-import SwiftUI
+public import SwiftUI
 import VCore
 
 /// Value picker component that selects value from a bounded linear range of values.
@@ -23,16 +23,16 @@ import VCore
 public struct VSlider: View {
     // MARK: Properties - Appearance
     private let appearance: VSliderAppearance
-    
+
     @Environment(\.layoutDirection) private var layoutDirection: LayoutDirection
     @Environment(\.displayScale) private var displayScale: CGFloat
-    
+
     @State private var sliderSize: CGSize = .zero
-    
+
     private var dragGesture: some Gesture {
         DragGesture(minimumDistance: 0)
             .onChanged(dragChanged)
-            .onEnded(dragEnded)
+            .onEnded { _ in dragEnded() }
     }
 
     // MARK: Properties - State
@@ -43,16 +43,14 @@ public struct VSlider: View {
         )
     }
 
-    // MARK: Properties - Value Range
+    // MARK: Properties - Values
     private let range: ClosedRange<Double>
     private let step: Double?
-    
-    // MARK: Properties - Value
-    @Binding private var value: Double
+    @Binding private var progress: Double
 
     // MARK: Properties - Actions
     private let onChange: ((Bool) -> Void)?
-    
+
     // MARK: Initializers
     /// Initializes `VSlider` with value.
     public init<V>(
@@ -68,46 +66,63 @@ public struct VSlider: View {
     {
         self.appearance = appearance
 
-        self.range = ClosedRange(
+        let range: ClosedRange = .init(
             lower: Double(range.lowerBound),
             upper: Double(range.upperBound)
         )
-        self.step = step.map { Double($0) }
+        self.range = range
 
-        self._value = Binding( // Like native `Slider`, clamps initial value, but not subsequent ones
-            get: { Double(value.wrappedValue.clamped(to: range, step: step)) },
-            set: { value.wrappedValue = V($0) }
+        let step: Double? = step.map { Double($0) }
+        self.step = step
+
+        self._progress = Binding(
+            get: {
+                let value: Double = .init(value.wrappedValue)
+
+                guard
+                    value.isFinite,
+                    range.lowerBound.isFinite,
+                    range.upperBound.isFinite,
+                    range.upperBound > range.lowerBound
+                else {
+                    return range.lowerBound
+                }
+
+                return value.clamped(to: range, step: step)
+            },
+            set: {
+                value.wrappedValue = V($0)
+            }
         )
 
         self.onChange = onChange
     }
-    
+
     // MARK: Body
     public var body: some View {
         ZStack(alignment: appearance.direction.toAlignment) {
-            ZStack(alignment: appearance.direction.toAlignment) {
-                trackView
-                progressView
-                borderView
-            }
-            .clipShape(.rect(cornerRadius: appearance.cornerRadius))
-            .frame(
-                width: appearance.direction.isHorizontal ? nil : appearance.height,
-                height: appearance.direction.isHorizontal ? appearance.height : nil
-            )
-            
+            trackView
+                .overlay(alignment: appearance.direction.toAlignment) { progressView }
+                .overlay { borderView }
+                .compositingGroup() // Prevents `iOS` `27.0` from resolving `progressView`'s corner mask as the final clip
+                .clipShape(.rect(cornerRadius: appearance.cornerRadius))
+                .frame(
+                    width: appearance.direction.isHorizontal ? nil : appearance.height,
+                    height: appearance.direction.isHorizontal ? appearance.height : nil
+                )
+
             thumbView
         }
         .onGeometryChange(of: { $0.size }) { sliderSize = $0 }
         .gesture(dragGesture, isEnabled: appearance.bodyIsDraggable)
-        .applyIf(appearance.appliesProgressAnimation) { $0.animation(appearance.progressAnimation, value: value) }
+        .applyIf(appearance.appliesProgressAnimation) { $0.animation(appearance.progressAnimation, value: progress) }
     }
-    
+
     private var trackView: some View {
         Rectangle()
             .foregroundStyle(appearance.trackColors.value(for: internalState))
     }
-    
+
     private var progressView: some View {
         UnevenRoundedRectangle(
             cornerRadii: RectangleCornerRadii(
@@ -121,8 +136,8 @@ public struct VSlider: View {
         )
         .foregroundStyle(appearance.progressColors.value(for: internalState))
     }
-    
-    @ViewBuilder 
+
+    @ViewBuilder
     private var borderView: some View {
         let borderWidth: CGFloat = appearance.borderWidth.toPoints(scale: displayScale)
 
@@ -131,12 +146,12 @@ public struct VSlider: View {
                 .strokeBorder(appearance.borderColors.value(for: internalState), lineWidth: borderWidth)
         }
     }
-    
-    @ViewBuilder 
+
+    @ViewBuilder
     private var thumbView: some View {
-        if 
+        if
             appearance.thumbSize.width > 0,
-            appearance.thumbSize.height > 0 
+            appearance.thumbSize.height > 0
         {
             ZStack { // Used for additional frame
                 ZStack {
@@ -167,7 +182,6 @@ public struct VSlider: View {
                 radius: appearance.thumbShadowRadius,
                 offset: appearance.thumbShadowOffset // No need to reverse coordinates on shadow
             )
-
     }
 
     @ViewBuilder
@@ -179,44 +193,45 @@ public struct VSlider: View {
                 .strokeBorder(appearance.thumbBorderColors.value(for: internalState), lineWidth: borderWidth)
         }
     }
-    
+
     // MARK: Drag
     private func dragChanged(dragValue: DragGesture.Value) {
         let value: Double = dragValue.location.coordinate(isX: appearance.direction.isHorizontal)
-        let boundRange: Double = range.boundRange
         guard let width: CGFloat = sliderSize.dimension(isWidth: appearance.direction.isHorizontal).nonZero else { return }
 
-        let rawValue: Double = ((value / width) * boundRange + range.lowerBound)
-            .invertedFromMax(
-                range.upperBound,
-                if: layoutDirection.isRightToLeft || appearance.direction.isReversed
-            )
+        let isReversed: Bool = appearance.direction.isReversed != (appearance.direction.isHorizontal && layoutDirection.isRightToLeft) // Drag coordinates are physical, and only horizontal directions mirror in RTL
 
-        let valueFixed: Double = rawValue.clamped(to: range, step: step)
-        
-        setValue(to: valueFixed)
-        
+        let ratio: Double = (value / width).invertedFromMax(1, if: isReversed) // Ratio is inverted, as inverting value breaks a non-zero `range.lowerBound`
+
+        let progress: Double = (ratio * range.boundRange + range.lowerBound)
+            .clamped(to: range, step: step)
+
+        setProgress(to: progress)
+
         onChange?(true)
     }
-    
-    private func dragEnded(dragValue: DragGesture.Value) {
+
+    private func dragEnded() {
         onChange?(false)
     }
-    
+
     // MARK: Actions
-    private func setValue(to value: Double) {
-        self.value = value
+    private func setProgress(to progress: Double) {
+        self.progress = progress
     }
-    
+
     // MARK: Progress Width
     private var progressWidth: CGFloat {
-        let value: CGFloat = value - range.lowerBound
+        let progress: CGFloat = progress - range.lowerBound
         guard let boundRange: Double = range.boundRange.nonZero else { return 0 }
         let width: CGFloat = sliderSize.dimension(isWidth: appearance.direction.isHorizontal)
-        
-        return (value / boundRange) * width
+
+        let value: CGFloat = (progress / boundRange) * width
+        guard value.isFinite else { return 0 } // Guards against a non-finite `range`
+
+        return value
     }
-    
+
     // MARK: Thumb Offset
     private var thumbOffset: CGFloat {
         let thumbWidth: CGFloat = appearance.thumbSize.dimension(isWidth: appearance.direction.isHorizontal)
@@ -229,7 +244,7 @@ public struct VSlider: View {
 
 #if !(os(tvOS) || os(watchOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var value: Double = 0.5
 
     PreviewContainer {
@@ -267,8 +282,8 @@ public struct VSlider: View {
 }
 
 #Preview("Layout Directions") {
-    @Previewable @State var value: Double = 0.5 // '@Previewable' items must be at the beginning of the preview block
-    
+    @Previewable @State var value: Double = 0.5
+
     let length: CGFloat = {
 #if os(iOS)
         250
@@ -282,48 +297,40 @@ public struct VSlider: View {
     PreviewContainer {
         PreviewRow("Left-to-Right") {
             VSlider(
-                appearance: {
-                    var appearance: VSliderAppearance = .init()
-                    appearance.direction = .leftToRight
-                    return appearance
-                }(),
+                appearance: VSliderAppearance {
+                    $0.direction = .leftToRight
+                },
                 value: $value
             )
             .frame(width: length)
         }
-        
+
         PreviewRow("Right-to-Left") {
             VSlider(
-                appearance: {
-                    var appearance: VSliderAppearance = .init()
-                    appearance.direction = .rightToLeft
-                    return appearance
-                }(),
+                appearance: VSliderAppearance {
+                    $0.direction = .rightToLeft
+                },
                 value: $value
             )
             .frame(width: length)
         }
-        
+
         HStack(spacing: 20) {
             PreviewRow("Top-to-Bottom") {
                 VSlider(
-                    appearance: {
-                        var appearance: VSliderAppearance = .init()
-                        appearance.direction = .topToBottom
-                        return appearance
-                    }(),
+                    appearance: VSliderAppearance {
+                        $0.direction = .topToBottom
+                    },
                     value: $value
                 )
                 .frame(height: length)
             }
-            
+
             PreviewRow("Bottom-to-Top") {
                 VSlider(
-                    appearance: {
-                        var appearance: VSliderAppearance = .init()
-                        appearance.direction = .bottomToTop
-                        return appearance
-                    }(),
+                    appearance: VSliderAppearance {
+                        $0.direction = .bottomToTop
+                    },
                     value: $value
                 )
                 .frame(height: length)
@@ -344,16 +351,30 @@ public struct VSlider: View {
     }
 }
 
+#Preview("Custom Range") {
+    @Previewable @State var value: Double = 15
+
+    PreviewContainer {
+        PreviewRow("VSlider") {
+            VSlider(range: 10...20, value: $value)
+                .padding(.horizontal)
+        }
+
+        PreviewRow("Native") {
+            Slider(value: $value, in: 10...20)
+                .padding(.horizontal)
+        }
+    }
+}
+
 #Preview("Draggable Body") {
     @Previewable @State var value: Double = 0.5
 
     PreviewContainer {
         VSlider(
-            appearance: {
-                var appearance: VSliderAppearance = .init()
-                appearance.bodyIsDraggable = true
-                return appearance
-            }(),
+            appearance: VSliderAppearance {
+                $0.bodyIsDraggable = true
+            },
             value: $value
         )
         .padding(.horizontal)

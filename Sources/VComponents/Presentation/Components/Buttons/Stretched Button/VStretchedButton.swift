@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 03.04.23.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Stretched button component that performs action when triggered.
 ///
@@ -24,12 +24,12 @@ import VCore
 public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
     // MARK: Properties - Appearance
     private let appearance: VStretchedButtonAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VStretchedButtonInternalState {
@@ -44,7 +44,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - Label
     private let label: VStretchedButtonLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -88,7 +88,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
         self.action = action
         self.label = .titleAndImage(title: title, image: image)
     }
-    
+
     /// Initializes `VStretchedButton` with action and custom label.
     public init(
         appearance: VStretchedButtonAppearance = .init(),
@@ -99,7 +99,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
         self.action = action
         self.label = .custom(builder: customLabel)
     }
-    
+
     // MARK: Body
     public var body: some View {
         SwiftUIBaseButton(
@@ -110,18 +110,28 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
             },
             label: { baseButtonState in
                 let internalState: VStretchedButtonInternalState = internalState(baseButtonState)
-                
+
                 labelView(internalState: internalState)
-                    .contentShape(.rect) // Registers gestures even when clear
                     .frame(height: appearance.height)
-                    .background { backgroundView(internalState: internalState) }
+                    .contentShape(.rect) // Registers gestures even when clear
+                    .surfaceStyle( // Applied to content and not to a background sibling, so that the whole button scales and casts shadow as one layer, and interactive Liquid Glass reacts to touches
+                        appearance.backgroundSurfaceStyle,
+                        state: internalState,
+                        in: .rect(cornerRadius: appearance.cornerRadius)
+                    )
                     .overlay { borderView(internalState: internalState) }
-                    .clipShape(.rect(cornerRadius: appearance.cornerRadius))
+                    .scaleEffect(internalState == .pressed ? appearance.pressedScale : 1)
+                    .applyIf(!appearance.backgroundSurfaceStyle.isGlass) { $0.compositingGroup() } // Casts one shadow rather than one per label child, and skips Liquid Glass, which renders the content behind it
+                    .shadow(
+                        color: appearance.shadowColors.value(for: internalState),
+                        radius: appearance.shadowRadius,
+                        offset: appearance.shadowOffset
+                    )
             }
         )
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
-    
+
     private func labelView(
         internalState: VStretchedButtonInternalState
     ) -> some View {
@@ -146,10 +156,9 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
             }
         }
         .frame(maxWidth: .infinity)
-        .scaleEffect(internalState == .pressed ? appearance.labelPressedScale : 1)
         .padding(appearance.labelMargins)
     }
-    
+
     private func labelTextElement(
         internalState: VStretchedButtonInternalState,
         title: String
@@ -157,7 +166,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
         Text(title)
             .textConfiguration(appearance.labelTextConfiguration, state: internalState)
     }
-    
+
     private func labelImageElement(
         internalState: VStretchedButtonInternalState,
         image: Image
@@ -165,21 +174,8 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
         image
             .imageConfiguration(appearance.labelImageConfiguration, state: internalState)
     }
-    
-    private func backgroundView(
-        internalState: VStretchedButtonInternalState
-    ) -> some View {
-        Rectangle()
-            .scaleEffect(internalState == .pressed ? appearance.backgroundPressedScale : 1)
-            .foregroundStyle(appearance.backgroundColors.value(for: internalState))
-            .shadow(
-                color: appearance.shadowColors.value(for: internalState),
-                radius: appearance.shadowRadius,
-                offset: appearance.shadowOffset
-            )
-    }
-    
-    @ViewBuilder 
+
+    @ViewBuilder
     private func borderView(
         internalState: VStretchedButtonInternalState
     ) -> some View {
@@ -188,7 +184,6 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
         if borderWidth > 0 {
             RoundedRectangle(cornerRadius: appearance.cornerRadius)
                 .strokeBorder(appearance.borderColors.value(for: internalState), lineWidth: borderWidth)
-                .scaleEffect(internalState == .pressed ? appearance.backgroundPressedScale : 1)
         }
     }
 }
@@ -197,7 +192,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
 
 #if !(os(tvOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     PreviewContainer {
         VStretchedButton(
             action: {},
@@ -219,12 +214,14 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
 
         PreviewRow("Pressed") {
             VStretchedButton(
-                appearance: {
-                    var appearance: VStretchedButtonAppearance = .init()
-                    appearance.backgroundColors.enabled = appearance.backgroundColors.pressed
-                    appearance.labelTextConfiguration.colors!.enabled = appearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
-                    return appearance
-                }(),
+                appearance: VStretchedButtonAppearance {
+                    $0.backgroundSurfaceStyle = .color(
+                        VStretchedButtonAppearance.StateColors(
+                            $0.backgroundSurfaceStyle.colors!.pressed // Unsafe (DEBUG)
+                        )
+                    )
+                    $0.labelTextConfiguration.colors!.enabled = $0.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
+                },
                 action: {},
                 title: "Lorem Ipsum"
             )
@@ -242,18 +239,28 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
     }
 }
 
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    PreviewContainer(layer: .checkered) {
+        VStretchedButton(
+            appearance: VStretchedButtonAppearance { $0.applyGlassBackgroundStyle() },
+            action: {},
+            title: "Lorem Ipsum"
+        )
+        .modifier(StretchedButtonFrameModifier())
+    }
+}
+
 #Preview("Label Configurations") {
     @Previewable @State var labelSpacingType: TextAndImageSpacingType = .stretched(spacing: 20)
     @Previewable @State var placement: TextAndImagePlacement = .imageAndText
 
     PreviewContainer {
         VStretchedButton(
-            appearance: {
-                var appearance: VStretchedButtonAppearance = .init()
-                appearance.labelSpacingType = labelSpacingType
-                appearance.labelTextAndLabelImagePlacement = placement
-                return appearance
-            }(),
+            appearance: VStretchedButtonAppearance {
+                $0.labelSpacingType = labelSpacingType
+                $0.labelTextAndLabelImagePlacement = placement
+            },
             action: {},
             title: "Lorem Ipsum",
             image: Image(systemName: "swift")
@@ -268,16 +275,16 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
                         } catch {
                             return
                         }
-                        
+
                         labelSpacingType = .stretched(spacing: 20)
                         placement = .imageAndText
-                        
+
                         do {
                             try await Task.sleep(for: .seconds(1))
                         } catch {
                             return
                         }
-                        
+
                         labelSpacingType = .fixed(spacing: 20)
                         placement = .imageAndText
 
@@ -286,16 +293,34 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
                         } catch {
                             return
                         }
-                        
-                        labelSpacingType = .fixed(spacing: 20)
-                        placement = .textAndImage
-                        
+
+                        labelSpacingType = .grouped(spacing: 20)
+                        placement = .imageAndText
+
                         do {
                             try await Task.sleep(for: .seconds(1))
                         } catch {
                             return
                         }
-                        
+
+                        labelSpacingType = .grouped(spacing: 20)
+                        placement = .textAndImage
+
+                        do {
+                            try await Task.sleep(for: .seconds(1))
+                        } catch {
+                            return
+                        }
+
+                        labelSpacingType = .fixed(spacing: 20)
+                        placement = .textAndImage
+
+                        do {
+                            try await Task.sleep(for: .seconds(1))
+                        } catch {
+                            return
+                        }
+
                         labelSpacingType = .stretched(spacing: 20)
                         placement = .textAndImage
                     }

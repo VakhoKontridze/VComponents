@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 1/18/21.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// State picker component that toggles between `off`, `on`, and `indeterminate` states, and displays label.
 ///
@@ -41,9 +41,9 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     @Binding private var state: VCheckBoxState
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VCheckBoxInternalState {
@@ -56,7 +56,7 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - Label
     private let label: VCheckBoxLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -72,20 +72,26 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
         self._state = state
         self.label = .empty
     }
-    
+
     /// Initializes `VCheckBox` with state and title.
     public init(
         appearance: VCheckBoxAppearance = .init(),
         state: Binding<VCheckBoxState>,
-        title: String
+        title: String?
     )
         where CustomLabel == Never
     {
         self.appearance = appearance
         self._state = state
-        self.label = .title(title: title)
+        self.label = {
+            if let title {
+                .title(title: title)
+            } else {
+                .empty
+            }
+        }()
     }
-    
+
     /// Initializes `VCheckBox` with state and custom label.
     public init(
         appearance: VCheckBoxAppearance = .init(),
@@ -96,14 +102,14 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
         self._state = state
         self.label = .custom(builder: customLabel)
     }
-    
+
     // MARK: Body
     public var body: some View {
         Group {
             switch label {
             case .empty:
                 checkBoxView
-                
+
             case .title(let title):
                 labeledCheckBoxView {
                     baseButtonView { internalState in
@@ -122,7 +128,7 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
         }
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
-    
+
     private var checkBoxView: some View {
         let borderWidth: CGFloat = appearance.borderWidth.toPoints(scale: displayScale)
 
@@ -198,7 +204,7 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
 
 #if !(os(tvOS) || os(watchOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var state: VCheckBoxState = .on
 
     PreviewContainer {
@@ -220,14 +226,12 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
 
         PreviewRow("Pressed Off") {
             VCheckBox(
-                appearance: {
-                    var appearance: VCheckBoxAppearance = .init()
-                    appearance.fillColors.off = appearance.fillColors.pressedOff
-                    appearance.borderColors.off = appearance.borderColors.pressedOff
-                    appearance.checkmarkImageConfiguration.colors!.off = appearance.checkmarkImageConfiguration.colors!.pressedOff // Unsafe (DEBUG)
-                    appearance.labelTextConfiguration.colors!.off = appearance.labelTextConfiguration.colors!.pressedOff  // Unsafe (DEBUG)
-                    return appearance
-                }(),
+                appearance: VCheckBoxAppearance {
+                    $0.fillColors.off = $0.fillColors.pressedOff
+                    $0.borderColors.off = $0.borderColors.pressedOff
+                    $0.checkmarkImageConfiguration.colors!.off = $0.checkmarkImageConfiguration.colors!.pressedOff // Unsafe (DEBUG)
+                    $0.labelTextConfiguration.colors!.off = $0.labelTextConfiguration.colors!.pressedOff  // Unsafe (DEBUG)
+                },
                 state: .constant(.off),
                 title: "Lorem ipsum"
             )
@@ -242,14 +246,12 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
 
         PreviewRow("Pressed On") {
             VCheckBox(
-                appearance: {
-                    var appearance: VCheckBoxAppearance = .init()
-                    appearance.fillColors.on = appearance.fillColors.pressedOn
-                    appearance.borderColors.on = appearance.borderColors.pressedOn
-                    appearance.checkmarkImageConfiguration.colors!.on = appearance.checkmarkImageConfiguration.colors!.pressedOn // Unsafe (DEBUG)
-                    appearance.labelTextConfiguration.colors!.on = appearance.labelTextConfiguration.colors!.pressedOn  // Unsafe (DEBUG)
-                    return appearance
-                }(),
+                appearance: VCheckBoxAppearance {
+                    $0.fillColors.on = $0.fillColors.pressedOn
+                    $0.borderColors.on = $0.borderColors.pressedOn
+                    $0.checkmarkImageConfiguration.colors!.on = $0.checkmarkImageConfiguration.colors!.pressedOn // Unsafe (DEBUG)
+                    $0.labelTextConfiguration.colors!.on = $0.labelTextConfiguration.colors!.pressedOn  // Unsafe (DEBUG)
+                },
                 state: .constant(.on),
                 title: "Lorem ipsum"
             )
@@ -264,14 +266,12 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
 
         PreviewRow("Pressed Indeterminate") {
             VCheckBox(
-                appearance: {
-                    var appearance: VCheckBoxAppearance = .init()
-                    appearance.fillColors.indeterminate = appearance.fillColors.pressedIndeterminate
-                    appearance.borderColors.indeterminate = appearance.borderColors.pressedIndeterminate
-                    appearance.checkmarkImageConfiguration.colors!.indeterminate = appearance.checkmarkImageConfiguration.colors!.pressedIndeterminate // Unsafe (DEBUG)
-                    appearance.labelTextConfiguration.colors!.indeterminate = appearance.labelTextConfiguration.colors!.pressedIndeterminate  // Unsafe (DEBUG)
-                    return appearance
-                }(),
+                appearance: VCheckBoxAppearance {
+                    $0.fillColors.indeterminate = $0.fillColors.pressedIndeterminate
+                    $0.borderColors.indeterminate = $0.borderColors.pressedIndeterminate
+                    $0.checkmarkImageConfiguration.colors!.indeterminate = $0.checkmarkImageConfiguration.colors!.pressedIndeterminate // Unsafe (DEBUG)
+                    $0.labelTextConfiguration.colors!.indeterminate = $0.labelTextConfiguration.colors!.pressedIndeterminate  // Unsafe (DEBUG)
+                },
                 state: .constant(.indeterminate),
                 title: "Lorem ipsum"
             )

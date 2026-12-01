@@ -1,6 +1,221 @@
 # Change Log
 
-### 8.1.0(79)
+### 9.2.1(85)
+
+VCarousel
+
+- Issue where `VCarouselInfiniteScrollDataSourceManager.selectedIndex` crashes when `data` is empty is fixed
+- Issue where `VCarouselInfiniteScrollDataSourceManager.element(atInflatedIndex:)` crashes on a negative index is fixed, as it now wraps around `data`
+- `VCarouselInfiniteScrollDataSourceManager` now logs an error when `initialSelection` isn't contained in `data`
+
+VContinuousSpinner
+
+- Issue where spinner with `appearanceDelay` appears after being hidden, when its parameters change during the delay, is fixed
+
+VRollingCounter
+
+- Issue where component crashes when value's formatted string gets shorter while keeping its leading characters, such as `100` to `10`, is fixed
+- Issue where component crashes when value's formatted string grows by more than one character, such as `1` to `100`, is fixed
+- Issue where component crashes when a non-highlightable separator appears past the old value's length, such as `9` to `1,000`, is fixed
+- Last digit no longer rolls when value changes without changing its formatted string
+
+### [9.2.0(84)](https://github.com/VakhoKontridze/VComponents/releases/tag/9.2.0) — 2026 11 23
+
+VStretchedButton
+
+- `backgroundColors` is replaced with `backgroundSurfaceStyle`, a `GenericStateSurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()` method is added, that draws background with Liquid Glass tinted with accent color
+- `backgroundPressedScale` and `labelPressedScale` are replaced with `pressedScale`, as background is now drawn in the same layer as label, and shadow applies to the whole button
+- `TextAndImageSpacingType.grouped` is added to `labelSpacingType`, which centers label text and label image as a group
+
+VLoadingStretchedButton
+
+- `backgroundColors` is replaced with `backgroundSurfaceStyle`, a `GenericStateSurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()` method is added, that draws background with Liquid Glass tinted with accent color
+- `backgroundPressedScale` and `labelPressedScale` are replaced with `pressedScale`, as background is now drawn in the same layer as label, and shadow applies to the whole button
+- `TextAndImageSpacingType.grouped` is added to `labelSpacingType`, which centers label text and label image as a group
+
+VWrappedButton
+
+- `backgroundColors` is replaced with `backgroundSurfaceStyle`, a `GenericStateSurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()` method is added, that draws background with Liquid Glass tinted with accent color
+- `backgroundPressedScale` and `labelPressedScale` are replaced with `pressedScale`, as background is now drawn in the same layer as label, and shadow applies to the whole button
+
+VRectangularButton
+
+- `backgroundColors` is replaced with `backgroundSurfaceStyle`, a `GenericStateSurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()` method is added, that draws background with Liquid Glass tinted with accent color
+- `backgroundPressedScale` and `labelPressedScale` are replaced with `pressedScale`, as background is now drawn in the same layer as label, and shadow applies to the whole button
+
+VRectangularCaptionButton
+
+- `rectangleColors` is replaced with `rectangleSurfaceStyle`, a `GenericStateSurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassRectangleStyle()` method is added, that draws rectangle with Liquid Glass tinted with accent color
+- `labelImagePressedScale` is removed, as rectangle is now drawn in the same layer as label image and `rectanglePressedScale` scales both, and shadow applies to the whole rectangle
+
+VStretchedToggleButton
+
+- `backgroundColors` is replaced with `backgroundSurfaceStyle`, a `GenericStateSurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()` method is added, that draws background with Liquid Glass, untinted when off and tinted with accent color when on
+- `backgroundPressedScale` and `labelPressedScale` are replaced with `pressedScale`, as background is now drawn in the same layer as label, and shadow applies to the whole button
+- `TextAndImageSpacingType.grouped` is added to `labelSpacingType`, which centers label text and label image as a group
+
+VWrappedToggleButton
+
+- `backgroundColors` is replaced with `backgroundSurfaceStyle`, a `GenericStateSurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()` method is added, that draws background with Liquid Glass, untinted when off and tinted with accent color when on
+- `backgroundPressedScale` and `labelPressedScale` are replaced with `pressedScale`, as background is now drawn in the same layer as label, and shadow applies to the whole button
+
+VRectangularToggleButton
+
+- `backgroundColors` is replaced with `backgroundSurfaceStyle`, a `GenericStateSurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()` method is added, that draws background with Liquid Glass, untinted when off and tinted with accent color when on
+- `backgroundPressedScale` and `labelPressedScale` are replaced with `pressedScale`, as background is now drawn in the same layer as label, and shadow applies to the whole button
+
+VSlider
+
+- Issue where component doesn't shrink after its available length decreases, as progress is sized from the previously measured length, is fixed
+
+VRangeSlider
+
+- Issue where component doesn't shrink after its available length decreases, as progress is sized from the previously measured length, is fixed
+
+VTextField
+
+- `backgroundColors` is replaced with `backgroundSurfaceStyle`, a `GenericStateSurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()` method is added, that draws background with untinted Liquid Glass, and makes clear button translucent
+- `applySuccessGlassStyle()`, `applyWarningGlassStyle()`, and `applyErrorGlassStyle()` methods are added, that draw background with Liquid Glass tinted with a translucent status color
+
+VTextView
+
+- `backgroundColors` is replaced with `backgroundSurfaceStyle`, a `GenericStateSurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()` method is added, that draws background with untinted Liquid Glass
+- `applySuccessGlassStyle()`, `applyWarningGlassStyle()`, and `applyErrorGlassStyle()` methods are added, that draw background with Liquid Glass tinted with a translucent status color
+
+VCodeEntryView
+
+- `characterBackgroundColors` is replaced with `characterBackgroundSurfaceStyle`, a `GenericStateSurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassCharacterBackgroundStyle()` method is added, that draws character background with Liquid Glass, tinted with translucent `Color.primary` when filled or focused
+
+VGroupBox
+
+- `backgroundColor` is replaced with `backgroundSurfaceStyle`, a `SurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()` method is added, that draws background with untinted Liquid Glass
+
+VDisclosureGroup
+
+- `backgroundColor` is replaced with `backgroundSurfaceStyle`, a `SurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()` method is added, that draws background with untinted Liquid Glass, and makes disclosure button and divider translucent
+
+VModal
+
+- `backgroundColor` is replaced with `backgroundSurfaceStyle`, a `SurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()` method is added, that draws background with untinted Liquid Glass, and removes shadow
+
+VBottomSheet
+
+- `backgroundColor` is replaced with `backgroundSurfaceStyle`, a `SurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()` method is added, that draws background with untinted Liquid Glass
+- Content no longer pads its bottom edge in `contentSafeAreaEdges` by keyboard height while it's shown, following the change to `ModalPresenterContext.safeAreaInsets` in `VCore`
+
+VSideBar
+
+- `backgroundColor` is replaced with `backgroundSurfaceStyle`, a `SurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()` method is added, that draws background with untinted Liquid Glass
+- Content no longer pads its bottom edge in `contentSafeAreaEdges` by keyboard height while it's shown, following the change to `ModalPresenterContext.safeAreaInsets` in `VCore`
+
+VAlert
+
+- `backgroundColor` is replaced with `backgroundSurfaceStyle`, a `SurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()` method is added, that draws background with untinted Liquid Glass, gives secondary and destructive buttons a translucent pressed color, and removes shadow
+- Alert no longer pads its vertical edges by keyboard height while it's shown, which also lifted an alert with a focused text field twice, following the change to `ModalPresenterContext.safeAreaInsets` in `VCore`
+
+VToast
+
+- `backgroundColor` is replaced with `backgroundSurfaceStyle`, a `SurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()`, `applyInfoGlassStyle()`, `applySuccessGlassStyle()`, `applyWarningGlassStyle()`, and `applyErrorGlassStyle()` methods are added, that draw background with Liquid Glass
+- Shadow is now applied to background only
+- `avoidsKeyboard` property is added, that keeps toast presented from bottom edge above keyboard, and animates with it
+- Toast presented from bottom edge no longer jumps by keyboard height on top of its margin, following the change to `ModalPresenterContext.safeAreaInsets` in `VCore`
+
+VNotification
+
+- `backgroundColor` is replaced with `backgroundSurfaceStyle`, and `imageBackgroundColor` is replaced with `imageBackgroundSurfaceStyle`, both `SurfaceStyle`s that draw a solid `Color` or Liquid Glass
+- `applyGlassBackgroundStyle()`, `applyInfoGlassStyle()`, `applySuccessGlassStyle()`, `applyWarningGlassStyle()`, and `applyErrorGlassStyle()` methods are added, that draw background with Liquid Glass and image background with a translucent color
+- Shadow is now applied to background only
+- `avoidsKeyboard` property is added, that keeps notification presented from bottom edge above keyboard, and animates with it
+- Notification presented from bottom edge no longer jumps by keyboard height on top of its margin, following the change to `ModalPresenterContext.safeAreaInsets` in `VCore`
+
+VDynamicPagerTabView
+
+- `tabBarBackgroundColor` is replaced with `tabBarBackgroundSurfaceStyle`, a `SurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassTabBarBackgroundStyle()` method is added, that draws tab bar background with untinted Liquid Glass
+
+VStretchedIndicatorStaticPagerTabView
+
+- `tabBarBackgroundColor` is replaced with `tabBarBackgroundSurfaceStyle`, a `SurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassTabBarBackgroundStyle()` method is added, that draws tab bar background with untinted Liquid Glass
+
+VWrappedIndicatorStaticPagerTabView
+
+- `tabBarBackgroundColor` is replaced with `tabBarBackgroundSurfaceStyle`, a `SurfaceStyle` that draws a solid `Color` or Liquid Glass
+- `applyGlassTabBarBackgroundStyle()` method is added, that draws tab bar background with untinted Liquid Glass
+
+VProgressBar
+
+- Issue where component doesn't shrink after its available length decreases, as progress is sized from the previously measured length, is fixed
+
+VFetchingAsyncImage
+
+- `cachedImage` is added, allowing an `Image` to be returned synchronously and displayed without a placeholder flash
+- Issue where in-flight fetch isn't cancelled when parameter becomes `nil` is fixed
+- Issue where `Image` isn't re-fetched on re-appearance when `removesImageOnDisappear` is set to `true` is fixed
+- Issue where `fetch` that ignores cancellation overrides `Image` of a newer parameter is fixed
+- Issue where `fetch` that throws once cancelled, including `URLError.cancelled`, overrides `Image` of a newer parameter with a failure is fixed
+- Issue where failed fetch isn't retried on re-appearance is fixed
+
+### [9.1.2(83)](https://github.com/VakhoKontridze/VComponents/releases/tag/9.1.2) — 2026 10 19
+
+VWrappingMarquee
+
+- Issue where wrapped content copies overlap when content is measured after the animation starts is fixed
+
+VBouncingMarquee
+
+- Issue where content bounces with incorrect bounds when content or container is measured after the animation starts is fixed
+
+### [9.1.1(82)](https://github.com/VakhoKontridze/VComponents/releases/tag/9.1.1) — 2026 10 14
+
+VRangeSlider
+
+- Crash that occurs when dragging with a `step` that rounds `value` below the minimum `difference` is fixed
+
+### [9.1.0(81)](https://github.com/VakhoKontridze/VComponents/releases/tag/9.1.0) — 2026 10 12
+
+General
+
+- Appearances can now be initialized via a mutation closure
+
+VSlider
+
+- Issue with dragging when `range` doesn't start at `0` is fixed
+- Issue with dragging in reversed directions under RTL layout is fixed
+- Issue with dragging in vertical directions under RTL layout is fixed
+
+VRangeSlider
+
+- Issue with dragging when `range` doesn't start at `0` is fixed
+- Issue with dragging in reversed directions under RTL layout is fixed
+- Issue with dragging in vertical directions under RTL layout is fixed
+
+### [9.0.0(80)](https://github.com/VakhoKontridze/VComponents/releases/tag/9.0.0) — 2026 09 15
+
+General
+
+- Minimum SDK version is increased to `iOS` `18.0`, `macOS` `15.0`, `tvOS` `18.0`, `watchOS` `11.0`, and `visionOS` `2.0`
+- Previously deprecated symbols are removed
+
+### [8.1.0(79)](https://github.com/VakhoKontridze/VComponents/releases/tag/8.1.0) — 2026 06 03
 
 VStretchedButton
 
@@ -17,6 +232,15 @@ VStretchedToggleButton
 VCodeEntryView
 
 - State now support `empty` and `filled` cases
+- Fixed and issue where underlying `TextField` became visible with semi-transparent character background color
+
+VContinuousSpinner
+
+- Spinner will now have it's stroke within the frame, rather than staying on the line
+
+Presentation
+
+- `appearanceDelay` is added to `VContinuousSpinnerParameters`
 
 ### [8.0.1(78)](https://github.com/VakhoKontridze/VComponents/releases/tag/8.0.1) — 2026 04 24
 

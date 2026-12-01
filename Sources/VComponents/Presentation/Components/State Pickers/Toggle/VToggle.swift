@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 19.12.20.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// State picker component that toggles between `off` and `on` states, and displays label.
 ///
@@ -35,14 +35,14 @@ import VCore
 public struct VToggle<CustomLabel>: View where CustomLabel: View {
     // MARK: Properties - Appearance
     private let appearance: VToggleAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     @Binding private var state: VToggleState
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VToggleInternalState {
@@ -55,7 +55,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - Label
     private let label: VToggleLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -71,20 +71,26 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
         self._state = state
         self.label = .empty
     }
-    
+
     /// Initializes `VToggle` with state and title.
     public init(
         appearance: VToggleAppearance = .init(),
         state: Binding<VToggleState>,
-        title: String
+        title: String?
     )
         where CustomLabel == Never
     {
         self.appearance = appearance
         self._state = state
-        self.label = .title(title: title)
+        self.label = {
+            if let title {
+                .title(title: title)
+            } else {
+                .empty
+            }
+        }()
     }
-    
+
     /// Initializes `VToggle` with state and custom label.
     public init(
         appearance: VToggleAppearance = .init(),
@@ -95,7 +101,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
         self._state = state
         self.label = .custom(builder: customLabel)
     }
-    
+
     // MARK: Body
     public var body: some View {
         Group {
@@ -121,7 +127,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
         }
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
-    
+
     private var toggleView: some View {
         baseButtonView { internalState in
             ZStack {
@@ -177,7 +183,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
             }
         )
     }
-    
+
     // MARK: Thumb Position
     private func thumbOffset(
         internalState: VToggleInternalState
@@ -187,7 +193,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
             let spacing: CGFloat = (appearance.size.height - thumbWidth)/2
             let thumbStartPoint: CGFloat = (appearance.size.width - thumbWidth)/2
             let offset: CGFloat = thumbStartPoint - spacing
-            
+
             return offset
         }()
 
@@ -205,7 +211,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
 
 #if !(os(tvOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var state: VToggleState = .on
 
     PreviewContainer {
@@ -227,14 +233,12 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
 
         PreviewRow("Pressed Off") {
             VToggle(
-                appearance: {
-                    var appearance: VToggleAppearance = .init()
-                    appearance.fillColors.off = appearance.fillColors.pressedOff
-                    appearance.borderColors.off = appearance.borderColors.pressedOff
-                    appearance.thumbColors.off = appearance.thumbColors.pressedOff
-                    appearance.labelTextConfiguration.colors!.off = appearance.labelTextConfiguration.colors!.pressedOff  // Unsafe (DEBUG)
-                    return appearance
-                }(),
+                appearance: VToggleAppearance {
+                    $0.fillColors.off = $0.fillColors.pressedOff
+                    $0.borderColors.off = $0.borderColors.pressedOff
+                    $0.thumbColors.off = $0.thumbColors.pressedOff
+                    $0.labelTextConfiguration.colors!.off = $0.labelTextConfiguration.colors!.pressedOff  // Unsafe (DEBUG)
+                },
                 state: .constant(.off),
                 title: "Lorem ipsum"
             )
@@ -249,14 +253,12 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
 
         PreviewRow("Pressed On") {
             VToggle(
-                appearance: {
-                    var appearance: VToggleAppearance = .init()
-                    appearance.fillColors.on = appearance.fillColors.pressedOn
-                    appearance.borderColors.on = appearance.borderColors.pressedOn
-                    appearance.thumbColors.on = appearance.thumbColors.pressedOn
-                    appearance.labelTextConfiguration.colors!.on = appearance.labelTextConfiguration.colors!.pressedOn  // Unsafe (DEBUG)
-                    return appearance
-                }(),
+                appearance: VToggleAppearance {
+                    $0.fillColors.on = $0.fillColors.pressedOn
+                    $0.borderColors.on = $0.borderColors.pressedOn
+                    $0.thumbColors.on = $0.thumbColors.pressedOn
+                    $0.labelTextConfiguration.colors!.on = $0.labelTextConfiguration.colors!.pressedOn  // Unsafe (DEBUG)
+                },
                 state: .constant(.on),
                 title: "Lorem ipsum"
             )

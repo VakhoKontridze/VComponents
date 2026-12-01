@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 25.08.23.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Wrapped state picker component that toggles between `off` and `on` states, and displays label.
 ///
@@ -54,9 +54,9 @@ public struct VWrappedToggleButton<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     @Binding private var state: VRectangularToggleButtonState
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VWrappedToggleButtonInternalState {
@@ -69,7 +69,7 @@ public struct VWrappedToggleButton<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - Label
     private let label: VWrappedToggleButtonLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -137,11 +137,21 @@ public struct VWrappedToggleButton<CustomLabel>: View where CustomLabel: View {
                 let internalState: VWrappedToggleButtonInternalState = internalState(baseButtonState)
 
                 labelView(internalState: internalState)
-                    .contentShape(.rect) // Registers gestures even when clear
                     .frame(height: appearance.height)
-                    .background { backgroundView(internalState: internalState) }
+                    .contentShape(.rect) // Registers gestures even when clear
+                    .surfaceStyle( // Applied to content and not to a background sibling, so that the whole button scales and casts shadow as one layer, and interactive Liquid Glass reacts to touches
+                        appearance.backgroundSurfaceStyle,
+                        state: internalState,
+                        in: .rect(cornerRadius: appearance.cornerRadius)
+                    )
                     .overlay { borderView(internalState: internalState) }
-                    .clipShape(.rect(cornerRadius: appearance.cornerRadius))
+                    .scaleEffect(internalState.isPressedOffPressedOn ? appearance.pressedScale : 1)
+                    .applyIf(!appearance.backgroundSurfaceStyle.isGlass) { $0.compositingGroup() } // Casts one shadow rather than one per label child, and skips Liquid Glass, which renders the content behind it
+                    .shadow(
+                        color: appearance.shadowColors.value(for: internalState),
+                        radius: appearance.shadowRadius,
+                        offset: appearance.shadowOffset
+                    )
                     .applyIf(appearance.appliesStateChangeAnimation) {
                         $0
                             .animation(appearance.stateChangeAnimation, value: state)
@@ -182,7 +192,6 @@ public struct VWrappedToggleButton<CustomLabel>: View where CustomLabel: View {
                 builder(internalState)
             }
         }
-        .scaleEffect(internalState.isPressedOffPressedOn ? appearance.labelPressedScale : 1)
         .padding(appearance.labelMargins)
     }
 
@@ -202,20 +211,7 @@ public struct VWrappedToggleButton<CustomLabel>: View where CustomLabel: View {
             .imageConfiguration(appearance.labelImageConfiguration, state: internalState)
     }
 
-    private func backgroundView(
-        internalState: VWrappedToggleButtonInternalState
-    ) -> some View {
-        Rectangle()
-            .scaleEffect(internalState.isPressedOffPressedOn ? appearance.backgroundPressedScale : 1)
-            .foregroundStyle(appearance.backgroundColors.value(for: internalState))
-            .shadow(
-                color: appearance.shadowColors.value(for: internalState),
-                radius: appearance.shadowRadius,
-                offset: appearance.shadowOffset
-            )
-    }
-
-    @ViewBuilder 
+    @ViewBuilder
     private func borderView(
         internalState: VWrappedToggleButtonInternalState
     ) -> some View {
@@ -224,7 +220,6 @@ public struct VWrappedToggleButton<CustomLabel>: View where CustomLabel: View {
         if borderWidth > 0 {
             RoundedRectangle(cornerRadius: appearance.cornerRadius)
                 .strokeBorder(appearance.borderColors.value(for: internalState), lineWidth: borderWidth)
-                .scaleEffect(internalState.isPressedOffPressedOn ? appearance.backgroundPressedScale : 1)
         }
     }
 }
@@ -247,7 +242,7 @@ nonisolated extension VWrappedToggleButtonInternalState {
 
 #if !(os(tvOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var state: VWrappedToggleButtonState = .on
 
     PreviewContainer {
@@ -269,12 +264,14 @@ nonisolated extension VWrappedToggleButtonInternalState {
 
         PreviewRow("Pressed Off") {
             VWrappedToggleButton(
-                appearance: {
-                    var appearance: VWrappedToggleButtonAppearance = .init()
-                    appearance.backgroundColors.off = appearance.backgroundColors.pressedOff
-                    appearance.labelTextConfiguration.colors!.off = appearance.labelTextConfiguration.colors!.pressedOff  // Unsafe (DEBUG)
-                    return appearance
-                }(),
+                appearance: VWrappedToggleButtonAppearance {
+                    $0.backgroundSurfaceStyle = .color(
+                        VWrappedToggleButtonAppearance.StateColors(
+                            $0.backgroundSurfaceStyle.colors!.pressedOff // Unsafe (DEBUG)
+                        )
+                    )
+                    $0.labelTextConfiguration.colors!.off = $0.labelTextConfiguration.colors!.pressedOff  // Unsafe (DEBUG)
+                },
                 state: .constant(.off),
                 title: "Lorem Ipsum"
             )
@@ -289,12 +286,14 @@ nonisolated extension VWrappedToggleButtonInternalState {
 
         PreviewRow("Pressed On") {
             VWrappedToggleButton(
-                appearance: {
-                    var appearance: VWrappedToggleButtonAppearance = .init()
-                    appearance.backgroundColors.on = appearance.backgroundColors.pressedOn
-                    appearance.labelTextConfiguration.colors!.on = appearance.labelTextConfiguration.colors!.pressedOn  // Unsafe (DEBUG)
-                    return appearance
-                }(),
+                appearance: VWrappedToggleButtonAppearance {
+                    $0.backgroundSurfaceStyle = .color(
+                        VWrappedToggleButtonAppearance.StateColors(
+                            $0.backgroundSurfaceStyle.colors!.pressedOn // Unsafe (DEBUG)
+                        )
+                    )
+                    $0.labelTextConfiguration.colors!.on = $0.labelTextConfiguration.colors!.pressedOn  // Unsafe (DEBUG)
+                },
                 state: .constant(.on),
                 title: "Lorem Ipsum"
             )
@@ -307,6 +306,19 @@ nonisolated extension VWrappedToggleButtonInternalState {
             )
             .disabled(true)
         }
+    }
+}
+
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    @Previewable @State var state: VWrappedToggleButtonState = .off
+
+    PreviewContainer(layer: .checkered) {
+        VWrappedToggleButton(
+            appearance: VWrappedToggleButtonAppearance { $0.applyGlassBackgroundStyle() },
+            state: $state,
+            title: "Lorem Ipsum"
+        )
     }
 }
 

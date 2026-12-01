@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 1/12/21.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes appearance.
 @available(tvOS, unavailable)
@@ -175,10 +175,19 @@ public struct VRangeSliderAppearance {
 
     /// Progress animation.
     public var progressAnimation: Animation?
-    
+
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
+
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
 
     // MARK: Types
     /// State-bound colors.

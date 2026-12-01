@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 1/11/21.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Expandable container component that hosts content.
 ///
@@ -18,7 +18,9 @@ import VCore
 ///                 .ignoresSafeArea()
 ///
 ///             VDisclosureGroup(
-///                 appearance: .systemBackgroundColor,
+///                 appearance: VDisclosureGroupAppearance {
+///                     $0.applySystemBackgroundColor()
+///                 },
 ///                 state: $state,
 ///                 headerTitle: "Lorem Ipsum"
 ///             ) {
@@ -50,7 +52,6 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
         Content: View
 {
     // MARK: Properties - Appearance
-    
     private let appearance: VDisclosureGroupAppearance
     @Environment(\.displayScale) private var displayScale: CGFloat
 
@@ -69,7 +70,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
 
     // MARK: Properties - Content
     private let content: () -> Content
-    
+
     // MARK: Initializers
     /// Initializes `VDisclosureGroup` with header title and content.
     public init(
@@ -85,7 +86,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
         self.headerLabel = .title(title: headerTitle)
         self.content = content
     }
-    
+
     /// Initializes `VDisclosureGroup` with custom header label and content.
     public init(
         appearance: VDisclosureGroupAppearance = .init(),
@@ -98,7 +99,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
         self.headerLabel = .custom(builder: customHeaderLabel)
         self.content = content
     }
-    
+
     // MARK: Body
     public var body: some View {
         VGroupBox(
@@ -127,7 +128,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
                 .animation(appearance.expandCollapseAnimation, value: state) // +withAnimation
         }
     }
-    
+
     private var headerView: some View {
         HStack(spacing: 0) {
             Group {
@@ -142,9 +143,9 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .allowsHitTesting(false)
-            
+
             Spacer(minLength: 0)
-            
+
             VRectangularButton(
                 appearance: appearance.disclosureButtonAppearance,
                 action: expandCollapse,
@@ -154,7 +155,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
         }
         .padding(appearance.headerMargins)
     }
-    
+
     @ViewBuilder
     private var dividerView: some View {
         if appearance.dividerHeight.toPoints(scale: displayScale) > 0 {
@@ -164,13 +165,13 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
                 .foregroundStyle(appearance.dividerColor)
         }
     }
-    
+
     private var contentView: some View {
         content()
             .frame(maxWidth: .infinity)
             .padding(appearance.contentMargins)
     }
-    
+
     // MARK: Actions
     private func expandCollapse() {
         // Not affected by animation flag
@@ -178,7 +179,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
             state.setNextState()
         }
     }
-    
+
     private func expandCollapseFromHeaderTap(_ isExpanded: Bool) {
         guard
             appearance.expandsAndCollapsesOnHeaderTap,
@@ -186,12 +187,12 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
         else {
             return
         }
-        
+
         expandCollapse()
     }
 }
 
-private func exclusiveOr(_ lhs: Bool, _ rhs: Bool) -> Bool {
+nonisolated private func exclusiveOr(_ lhs: Bool, _ rhs: Bool) -> Bool {
     lhs != rhs
 }
 
@@ -199,9 +200,9 @@ private func exclusiveOr(_ lhs: Bool, _ rhs: Bool) -> Bool {
 
 #if !(os(tvOS) || os(watchOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var state: VDisclosureGroupState = .expanded
-    
+
     PreviewContainer {
         VDisclosureGroup(
             state: $state,
@@ -220,10 +221,37 @@ private func exclusiveOr(_ lhs: Bool, _ rhs: Bool) -> Bool {
 #if !os(macOS) // Redundant
 
 #Preview("States (System Background Color)") {
-    StatesContentView(layer: .secondary, appearance: .systemBackgroundColor)
+    StatesContentView(layer: .secondary, appearance: VDisclosureGroupAppearance { $0.applySystemBackgroundColor() })
 }
 
 #endif
+
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    PreviewContainer(layer: .checkered) {
+        PreviewRow("Collapsed") {
+            VDisclosureGroup(
+                appearance: VDisclosureGroupAppearance { $0.applyGlassBackgroundStyle() },
+                state: .constant(.collapsed),
+                headerTitle: "Lorem Ipsum"
+            ) {
+                Color.blue.frame(height: 100)
+            }
+            .padding(.horizontal)
+        }
+
+        PreviewRow("Expanded") {
+            VDisclosureGroup(
+                appearance: VDisclosureGroupAppearance { $0.applyGlassBackgroundStyle() },
+                state: .constant(.expanded),
+                headerTitle: "Lorem Ipsum"
+            ) {
+                Color.blue.frame(height: 100)
+            }
+            .padding(.horizontal)
+        }
+    }
+}
 
 private struct StatesContentView: View {
     // MARK: Properties
@@ -266,12 +294,14 @@ private struct StatesContentView: View {
 
             PreviewRow("Pressed (Button)") {
                 VDisclosureGroup(
-                    appearance: {
-                        var appearance: VDisclosureGroupAppearance = appearance
-                        appearance.disclosureButtonAppearance.backgroundColors.enabled = appearance.disclosureButtonAppearance.backgroundColors.pressed
-                        appearance.disclosureButtonAppearance.labelImageConfiguration.colors!.enabled = appearance.disclosureButtonAppearance.labelImageConfiguration.colors!.pressed // Unsafe (DEBUG)
-                        return appearance
-                    }(),
+                    appearance: VDisclosureGroupAppearance(appearance) {
+                        $0.disclosureButtonAppearance.backgroundSurfaceStyle = .color(
+                            VRectangularButtonAppearance.StateColors(
+                                $0.disclosureButtonAppearance.backgroundSurfaceStyle.colors!.pressed // Unsafe (DEBUG)
+                            )
+                        )
+                        $0.disclosureButtonAppearance.labelImageConfiguration.colors!.enabled = $0.disclosureButtonAppearance.labelImageConfiguration.colors!.pressed // Unsafe (DEBUG)
+                    },
                     state: .constant(.collapsed),
                     headerTitle: "Lorem Ipsum"
                 ) {
@@ -282,12 +312,14 @@ private struct StatesContentView: View {
 
             PreviewRow("Disabled") {
                 VDisclosureGroup(
-                    appearance: {
-                        var appearance: VDisclosureGroupAppearance = appearance
-                        appearance.disclosureButtonAppearance.backgroundColors.enabled = appearance.disclosureButtonAppearance.backgroundColors.disabled
-                        appearance.disclosureButtonAppearance.labelImageConfiguration.colors!.enabled = appearance.disclosureButtonAppearance.labelImageConfiguration.colors!.disabled // Unsafe (DEBUG)
-                        return appearance
-                    }(),
+                    appearance: VDisclosureGroupAppearance(appearance) {
+                        $0.disclosureButtonAppearance.backgroundSurfaceStyle = .color(
+                            VRectangularButtonAppearance.StateColors(
+                                $0.disclosureButtonAppearance.backgroundSurfaceStyle.colors!.disabled // Unsafe (DEBUG)
+                            )
+                        )
+                        $0.disclosureButtonAppearance.labelImageConfiguration.colors!.enabled = $0.disclosureButtonAppearance.labelImageConfiguration.colors!.disabled // Unsafe (DEBUG)
+                    },
                     state: .constant(.expanded),
                     headerTitle: "Lorem Ipsum"
                 ) {

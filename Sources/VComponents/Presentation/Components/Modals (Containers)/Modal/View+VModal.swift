@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 1/13/21.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 @available(watchOS, unavailable)
 extension View {
@@ -107,7 +107,7 @@ extension View {
     ///             }
     ///         }
     ///     }
-    ///     
+    ///
     public func vModal<Content>(
         link: ModalPresenterLink,
         appearance: VModalAppearance = .init(),
@@ -148,7 +148,9 @@ extension View {
         onDismiss: (() -> Void)? = nil,
         @ViewBuilder content: @escaping (Item) -> Content
     ) -> some View
-        where Content: View
+        where
+            Item: Identifiable,
+            Content: View
     {
         let isPresented: Binding<Bool> = .init(
             get: { item.wrappedValue != nil },
@@ -159,7 +161,7 @@ extension View {
             .withLastNonNil(item.wrappedValue) { (view, item) in
                 let appearance: VModalAppearance = item.map(appearance) ?? VModalAppearance()
                 let content: () -> Content? = { item.map(content) }
-                
+
                 view
                     .modalPresenterLink(
                         link: link,

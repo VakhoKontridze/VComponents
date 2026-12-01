@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 2/7/21.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 @available(macOS, unavailable)
 @available(tvOS, unavailable)
@@ -41,7 +41,7 @@ extension View {
     ///         )
     ///     }
     ///
-    /// Highlights can be applied using `info`, `success`, `warning`, and `error` instances of `VToastAppearance`.
+    /// Highlights can be applied with `applyInfoStyle()`, `applySuccessStyle()`, `applyWarningStyle()`, and `applyErrorStyle()` on `VToastAppearance`, or their Liquid Glass counterparts.
     public func vToast(
         link: ModalPresenterLink,
         appearance: VToastAppearance = .init(),
@@ -82,7 +82,9 @@ extension View {
         onPresent: (() -> Void)? = nil,
         onDismiss: (() -> Void)? = nil,
         text: @escaping (Item) -> String
-    ) -> some View {
+    ) -> some View
+        where Item: Identifiable
+    {
         let isPresented: Binding<Bool> = .init(
             get: { item.wrappedValue != nil },
             set: { if !$0 { item.wrappedValue = nil } }
@@ -92,7 +94,7 @@ extension View {
             .withLastNonNil(item.wrappedValue) { (view, item) in
                 let appearance: VToastAppearance = item.map(appearance) ?? VToastAppearance()
                 let text: String = item.flatMap(text) ?? ""
-                
+
                 view
                     .modalPresenterLink(
                         link: link,
@@ -139,7 +141,7 @@ extension View {
             .withLastNonNil(error) { (view, error) in
                 let appearance: VToastAppearance = error.map(appearance) ?? VToastAppearance()
                 let text: String = error.flatMap(text) ?? ""
-                
+
                 view
                     .modalPresenterLink(
                         link: link,

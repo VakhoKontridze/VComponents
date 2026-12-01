@@ -5,7 +5,7 @@
 //  Created by Vakhtang Kontridze on 26.07.24.
 //
 
-import SwiftUI
+public import SwiftUI
 import VCore
 
 /// Container component that paginates between child views horizontally.
@@ -86,7 +86,7 @@ public struct VCarousel<Data, ID, Content>: View
     // MARK: Properties - Parameters
     private let data: Data
     private let id: KeyPath<Data.Element, ID>
-    
+
     // MARK: Properties - Content
     private let content: (Data.Element) -> Content
 
@@ -149,9 +149,9 @@ public struct VCarousel<Data, ID, Content>: View
                 .contentMargins(.horizontal, appearance.cardMarginHorizontal, for: .scrollContent)
                 .contentMargins(.top, appearance.cardMarginTop, for: .scrollContent)
                 .contentMargins(.bottom, appearance.cardMarginBottom, for: .scrollContent)
-                
+
                 .scrollIndicators(.hidden)
-                
+
                 .scrollDisabled(!appearance.isScrollingEnabled)
 
                 .applyIf(appearance.appliesSelectionAnimation) { $0.animation(appearance.selectionAnimation, value: selection) }
@@ -177,7 +177,7 @@ public struct VCarousel<Data, ID, Content>: View
         let cardState: VCarouselCardInternalState = cardInternalState(selection == element)
         let scaleEffect: CGFloat = appearance.cardHeightScales.value(for: cardState)
         let opacity: CGFloat = appearance.cardOpacities.value(for: cardState)
-        
+
         return ZStack {
             content(element)
         }
@@ -208,7 +208,7 @@ public struct VCarousel<Data, ID, Content>: View
 
 #if !os(tvOS) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var selection: Weekday = .monday
     var selectedIndex: Int? { Weekday.allCases.firstIndex(of: selection) }
 

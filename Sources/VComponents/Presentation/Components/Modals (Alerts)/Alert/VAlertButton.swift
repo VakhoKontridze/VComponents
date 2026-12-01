@@ -5,7 +5,7 @@
 //  Created by Vakhtang Kontridze on 12/26/20.
 //
 
-import SwiftUI
+public import SwiftUI
 import VCore
 
 /// `VAlert` button.
@@ -59,7 +59,7 @@ public struct VAlertButton: VAlertButtonProtocol {
         button.isEnabled = !disabled
         return button
     }
-    
+
     // MARK: Types
     /// Model that describes the purpose of a button.
     nonisolated public enum Role: Int, Sendable, CaseIterable {

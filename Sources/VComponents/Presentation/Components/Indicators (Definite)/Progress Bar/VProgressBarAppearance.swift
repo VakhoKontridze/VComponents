@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 1/12/21.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes appearance.
 public struct VProgressBarAppearance {
@@ -126,11 +126,20 @@ public struct VProgressBarAppearance {
 
     /// Progress animation.
     public var progressAnimation: Animation? = .default
-    
+
     /// Indicates if progress animation at `0` is skipped.
     public var skipsProgressAnimationAtZero: Bool = true
-    
+
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
+
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
 }

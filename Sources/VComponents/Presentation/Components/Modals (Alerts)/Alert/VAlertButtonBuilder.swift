@@ -18,35 +18,35 @@ public struct VAlertButtonBuilder {
     public static func buildBlock() -> Result {
         []
     }
-    
+
     public static func buildBlock(_ components: Component...) -> Result {
         components.flatMap { $0.toButtons() }
     }
-    
+
     public static func buildOptional(_ component: Component?) -> Result {
         component?.toButtons() ?? []
     }
-    
+
     public static func buildEither(first component: Component) -> Result {
         component.toButtons()
     }
-    
+
     public static func buildEither(second component: Component) -> Result {
         component.toButtons()
     }
-    
+
     public static func buildArray(_ components: [Component]) -> Result {
         components.flatMap { $0.toButtons() }
     }
-    
+
     public static func buildLimitedAvailability(_ component: Component) -> Result {
         component.toButtons()
     }
-    
+
     public static func buildFinalResult(_ component: Component) -> Result {
         component.toButtons()
     }
-    
+
     // MARK: Processing
     // If there are multiple `cancel` `VAlertButton`s, only the last one will be kept.
     // `cancel` `VAlertButton` will be moved to the end of the stack.
@@ -76,9 +76,9 @@ public struct VAlertButtonBuilder {
 
         return result
     }
-    
+
     // MARK: Types
     public typealias Component = any VAlertButtonConvertible
-    
+
     public typealias Result = [any VAlertButtonProtocol]
 }

@@ -5,9 +5,9 @@
 //  Created by Vakhtang Kontridze on 01.09.23.
 //
 
-import SwiftUI
 import OSLog
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Container component that switches between child views and is attributed with static pager with wrapped rectangular indicator.
 ///
@@ -19,7 +19,7 @@ import VCore
 ///         var id: Int { rawValue }
 ///
 ///         var title: String { .init(describing: self).capitalized }
-///         
+///
 ///         var color: Color {
 ///             switch self {
 ///             case .red: Color.red
@@ -54,9 +54,9 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
 {
     // MARK: Properties - Appearance
     private let appearance: VWrappedIndicatorStaticPagerTabViewAppearance
-    
+
     @Environment(\.layoutDirection) private var layoutDirection: LayoutDirection
-    
+
     @State private var tabBarWidth: CGFloat = 0
 
     @State private var tabBarItemWidths: [Int: CGFloat] = [:]
@@ -82,10 +82,10 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
 
     // MARK: Properties - Selection
     @Binding private var selection: Data.Element
-    
+
     private var selectedIndex: Data.Index? { data.firstIndex(of: selection) }
     private var selectedIndexInt: Int? { selectedIndex.map { data.distance(from: data.startIndex, to: $0) } }
-    
+
     private var selectionIDBinding: Binding<ID?> {
         .init(
             get: {
@@ -101,19 +101,19 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
     // MARK: Properties - Parameters
     private let data: Data
     private let id: KeyPath<Data.Element, ID>
-    
+
     // MARK: Properties - Tab Item
     private let tabItemLabel: VWrappedIndicatorStaticPagerTabViewTabItemLabel<Data.Element, CustomTabItemLabel>
-    
+
     // MARK: Properties - Tab Indicator
     private var tabBarCoordinateSpaceName: String { "VWrappedIndicatorStaticPagerTabView.TabBar" }
-    
+
     // Used to disable animations when view appears for the first time
     @State private var tabIndicatorAnimationIsEnabled: Bool = false
-    
+
     // MARK: Properties - Content
     private let content: (Data.Element) -> Content
-    
+
     // MARK: Properties - Scrolling
     @State private var isBeingScrolled: Bool = false
 
@@ -214,10 +214,18 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
             _tabBar
             tabIndicatorStripView
         }
-        .background(appearance.tabBarBackgroundColor)
-
         .clipped() // Prevents bouncing tab indicator from overflowing
         .drawingGroup() // Prevents clipped tab indicator from disappearing
+
+        .background { tabBarBackgroundView } // Outside of `drawingGroup`, as Liquid Glass isn't rendered inside it
+    }
+
+    private var tabBarBackgroundView: some View {
+        Color.clear
+            .surfaceStyle(
+                appearance.tabBarBackgroundSurfaceStyle,
+                in: .rect
+            )
     }
 
     private var _tabBar: some View {
@@ -266,6 +274,7 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
                         // `min` and `max` start from left side of the screen, regardless of layout direction.
                         // So, mapping is required.
                         tabBarWidth - frame.maxX
+
                     } else {
                         frame.minX
                     }
@@ -321,7 +330,7 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
                         .frame(maxHeight: .infinity)
                         .onGeometryChange(of: { $0.frame(in: .global) }) { [selection, selectedIndexInt] frame in // `selectedIndexInt` needs to be captured as well
                             guard element == selection else { return }
-                            
+
                             Task {
                                 calculateIndicatorFrame(
                                     selectedIndexInt: selectedIndexInt,
@@ -342,20 +351,21 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
                         .onScrollPhaseChange { (_, newValue) in
                             isBeingScrolled = newValue == .interacting
                         }
+
                 } else {
                     $0
                 }
             }
-            
+
             .background(appearance.tabViewBackgroundColor)
-            
+
             .scrollIndicators(.hidden)
-            
+
             .scrollDisabled(!appearance.isTabViewScrollingEnabled)
-            
+
             .onChange(of: selectedIndexInt) { (_, newValue) in
                 guard !isBeingScrolled else { return }
-                
+
                 Task {
                     calculateIndicatorFrame(
                         selectedIndexInt: newValue,
@@ -375,7 +385,7 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
     ) {
         let tabViewMinX: CGFloat = geometryProxy.frame(in: .global).minX // Accounts for `TabView` padding
         let tabViewWidth: CGFloat = geometryProxy.size.width
-        
+
         let contentOffset: CGFloat = {
             guard let selectedIndexInt else { return 0 }
 
@@ -421,13 +431,13 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
         tabContentOffsets: [CGFloat]
     ) -> CGFloat? {
         guard dataSource.count == tabContentOffsets.count else {
-            Logger.wrappedIndicatorStaticPagerTabView.fault("Invalid state in 'VWrappedIndicatorStaticPagerTabView'")
+            Logger.default.fault("Invalid state in 'VWrappedIndicatorStaticPagerTabView'")
             return nil
         }
 
-        if contentOffset <= tabContentOffsets[0] { // Index is safe, as non-emptiness is checked in `body`
+        if contentOffset <= tabContentOffsets[0] { // Unsafe (checked above), as `body` checks non-emptiness
             // Clamping to min
-            return dataSource[0]
+            return dataSource[0] // Unsafe (checked above)
 
         } else if
             let index: Int = (1..<dataSource.count)
@@ -435,13 +445,13 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
         {
             return contentOffset
                 .linearInterpolation(
-                    x1: tabContentOffsets[index-1], y1: dataSource[index-1],
-                    x2: tabContentOffsets[index], y2: dataSource[index]
+                    x1: tabContentOffsets[index-1], y1: dataSource[index-1], // Unsafe (checked above)
+                    x2: tabContentOffsets[index], y2: dataSource[index] // Unsafe (checked above)
                 )
 
         } else {
             // Clamping to max
-            return dataSource[dataSource.count-1]
+            return dataSource[dataSource.count-1] // Unsafe (checked above)
         }
     }
 }
@@ -462,7 +472,7 @@ nonisolated extension FloatingPoint {
 
 #if !(os(macOS) || os(tvOS) || os(watchOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var selection: RGBColor = .red
 
     PreviewContainer(layer: .secondary) {
@@ -484,6 +494,23 @@ nonisolated extension FloatingPoint {
         VWrappedIndicatorStaticPagerTabView(
             selection: $selection,
             data: [],
+            tabItemTitle: { $0.title },
+            content: { $0.color }
+        )
+        .padding(.horizontal)
+        .frame(height: 150)
+    }
+}
+
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    @Previewable @State var selection: RGBColor = .red
+
+    PreviewContainer(layer: .checkered) {
+        VWrappedIndicatorStaticPagerTabView(
+            appearance: VWrappedIndicatorStaticPagerTabViewAppearance { $0.applyGlassTabBarBackgroundStyle() },
+            selection: $selection,
+            data: RGBColor.allCases,
             tabItemTitle: { $0.title },
             content: { $0.color }
         )

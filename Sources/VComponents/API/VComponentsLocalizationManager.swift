@@ -19,22 +19,21 @@ nonisolated public final class VComponentsLocalizationManager: @unchecked Sendab
     // MARK: Properties - Singleton
     /// Shared instance of `VComponentsLocalizationManager`.
     public static let shared: VComponentsLocalizationManager = .init()
-    
+
     // MARK: Properties - Localization
-    private var _localizationProvider: any VComponentsLocalizationProvider = DefaultVComponentsLocalizationProvider()
-    
     /// Localization provider.
     public var localizationProvider: any VComponentsLocalizationProvider {
         get { queue.sync { _localizationProvider } }
         set { queue.sync(flags: .barrier) { _localizationProvider = newValue } }
     }
-    
+    private var _localizationProvider: any VComponentsLocalizationProvider = DefaultVComponentsLocalizationProvider()
+
     // MARK: Properties - Queue
     private let queue: DispatchQueue = .init(
         label: "com.vakhtang-kontridze.vcomponents.vcomponents-localization-manager",
         attributes: .concurrent
     )
-    
+
     // MARK: Initializers
     private init() {}
 }
@@ -43,10 +42,10 @@ nonisolated public final class VComponentsLocalizationManager: @unchecked Sendab
 nonisolated public protocol VComponentsLocalizationProvider {
     /// Localized value for error title in alert.
     var vAlertErrorTitle: String { get }
-    
+
     /// Localized value for `VAlertOKButton`.
     var vAlertOKButtonTitle: String { get }
-    
+
     /// Localized value for `cancel` `VAlertButton`.
     var vAlertCancelButtonTitle: String { get }
 }
@@ -56,7 +55,7 @@ nonisolated public struct DefaultVComponentsLocalizationProvider: VComponentsLoc
     // MARK: Initializers
     /// Initializes `VComponentsLocalizationProvider`.
     public init() {}
-    
+
     // MARK: VComponents Localization Provider
     public var vAlertErrorTitle: String { "Something Went Wrong" }
     public var vAlertOKButtonTitle: String { "OK" }

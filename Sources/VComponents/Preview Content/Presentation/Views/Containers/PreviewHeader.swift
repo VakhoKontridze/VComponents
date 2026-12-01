@@ -13,17 +13,17 @@ import VCore
 struct PreviewHeader: View {
     // MARK: Properties
     private let title: String
-    
+
     // MARK: Initializers
     init(_ title: String) {
         self.title = title
     }
-    
+
     // MARK: Body
     var body: some View {
         HStack {
             VStack(content: Divider.init)
-            
+
             Text(title)
                 .foregroundStyle(Color.primary)
                 .font(.caption.bold())

@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 1/11/21.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes appearance.
 @available(tvOS, unavailable)
@@ -32,12 +32,14 @@ public struct VDisclosureGroupAppearance {
     public var reversesHorizontalCornersForRTLLanguages: Bool = true
 
     // MARK: Properties - Background
-    /// Background color.
-    public var backgroundColor: Color = {
+    /// Background surface style.
+    ///
+    /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
+    public var backgroundSurfaceStyle: SurfaceStyle = {
 #if os(iOS)
-        Color(uiColor: UIColor.secondarySystemBackground)
+        .color(Color(uiColor: UIColor.secondarySystemBackground))
 #elseif os(macOS)
-        Color.dynamic(Color.black.opacity(0.03), Color.black.opacity(0.15))
+        .color(Color.dynamic(Color.black.opacity(0.03), Color.black.opacity(0.15)))
 #else
         fatalError()
 #endif
@@ -46,23 +48,21 @@ public struct VDisclosureGroupAppearance {
     func groupBoxAppearance(
         internalState: VDisclosureGroupInternalState
     ) -> VGroupBoxAppearance {
-        var appearance: VGroupBoxAppearance = .init()
+        .init {
+            $0.cornerRadii = cornerRadii
+            $0.reversesHorizontalCornersForRTLLanguages = reversesHorizontalCornersForRTLLanguages
 
-        appearance.cornerRadii = cornerRadii
-        appearance.reversesHorizontalCornersForRTLLanguages = reversesHorizontalCornersForRTLLanguages
+            $0.backgroundSurfaceStyle = backgroundSurfaceStyle
 
-        appearance.backgroundColor = backgroundColor
+            $0.borderWidth = borderWidth
+            $0.borderColor = borderColors.value(for: internalState)
 
-        appearance.borderWidth = borderWidth
-        appearance.borderColor = borderColors.value(for: internalState)
-
-        appearance.contentMargins = EdgeInsets()
-
-        return appearance
+            $0.contentMargins = EdgeInsets()
+        }
     }
 
     // MARK: Properties - Border
-    /// Border width. 
+    /// Border width.
     ///
     /// To hide border, set to `0`.
     public var borderWidth: PointPixelMeasurement = {
@@ -113,34 +113,36 @@ public struct VDisclosureGroupAppearance {
 
     // MARK: Properties - Disclosure Button
     /// Disclosure button image.
-    public var disclosureButtonImage: Image = ImageBook.chevronUp.renderingMode(.template)
+    public var disclosureButtonImage: Image = ImageBook.Symbols.chevronUp
 
     /// Disclosure button appearance.
-    public var disclosureButtonAppearance: VRectangularButtonAppearance = {
-        var appearance: VRectangularButtonAppearance = .init()
+    public var disclosureButtonAppearance: VRectangularButtonAppearance = .init {
+        $0.size = CGSize(dimension: 30)
+        $0.cornerRadius = 16
 
-        appearance.size = CGSize(dimension: 30)
-        appearance.cornerRadius = 16
-
-        appearance.backgroundColors = {
+        $0.backgroundSurfaceStyle = {
 #if os(iOS)
-            VRectangularButtonAppearance.StateColors(
-                enabled: Color.dynamic(Color(220, 220, 220), Color(60, 60, 60)),
-                pressed: Color.dynamic(Color(200, 200, 200), Color(40, 40, 40)),
-                disabled: Color.dynamic(Color(230, 230, 230), Color(40, 40, 40))
+            .color(
+                VRectangularButtonAppearance.StateColors(
+                    enabled: Color.dynamic(Color(220, 220, 220), Color(60, 60, 60)),
+                    pressed: Color.dynamic(Color(200, 200, 200), Color(40, 40, 40)),
+                    disabled: Color.dynamic(Color(230, 230, 230), Color(40, 40, 40))
+                )
             )
 #elseif os(macOS)
-            VRectangularButtonAppearance.StateColors(
-                enabled: Color.dynamic(Color.black.opacity(0.1), Color(60, 60, 60)),
-                pressed: Color.dynamic(Color.black.opacity(0.15), Color(40, 40, 40)),
-                disabled: Color.dynamic(Color.black.opacity(0.05), Color(40, 40, 40))
+            .color(
+                VRectangularButtonAppearance.StateColors(
+                    enabled: Color.dynamic(Color.black.opacity(0.1), Color(60, 60, 60)),
+                    pressed: Color.dynamic(Color.black.opacity(0.15), Color(40, 40, 40)),
+                    disabled: Color.dynamic(Color.black.opacity(0.05), Color(40, 40, 40))
+                )
             )
 #else
             fatalError()
 #endif
         }()
-        
-        appearance.labelImageConfiguration = VRectangularButtonAppearance.StateImageConfiguration(
+
+        $0.labelImageConfiguration = VRectangularButtonAppearance.StateImageConfiguration(
             colors: VRectangularButtonAppearance.StateColors(
                 enabled: Color.primary,
                 pressed: Color.primary,
@@ -153,10 +155,8 @@ public struct VDisclosureGroupAppearance {
             size: CGSize(dimension: 12)
         )
 
-        appearance.sensoryFeedback = nil
-
-        return appearance
-    }()
+        $0.sensoryFeedback = nil
+    }
 
     /// Disclosure button angles in radians.
     public var disclosureButtonAngles: StateAngles = .init(
@@ -204,6 +204,15 @@ public struct VDisclosureGroupAppearance {
     /// Initializes appearance with default values.
     public init() {}
 
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
+
     // MARK: Types
     /// State-bound colors.
     public typealias StateColors = GenericStateModel_CollapsedExpandedDisabled<Color>
@@ -213,7 +222,7 @@ public struct VDisclosureGroupAppearance {
 
     /// State-bound angles.
     public typealias StateAngles = GenericStateModel_CollapsedExpandedDisabled<CGFloat>
-    
+
     /// State-bound text configuration.
     public typealias StateTextConfiguration = GenericStateTextConfiguration<StateColors>
 }
@@ -222,35 +231,35 @@ public struct VDisclosureGroupAppearance {
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
 extension VDisclosureGroupAppearance {
-    /// `VDisclosureGroupAppearance` that insets content.
-    public static var insettedContent: Self {
-        var appearance: Self = .init()
-        
-        appearance.contentMargins = EdgeInsets(15)
-
-        return appearance
-    }
-}
-
-@available(macOS, unavailable)
-@available(tvOS, unavailable)
-@available(watchOS, unavailable)
-@available(visionOS, unavailable)
-extension VDisclosureGroupAppearance {
-    /// `VDisclosureGroupAppearance` with `UIColor.systemBackground` to be used on `UIColor.secondarySystemBackground`.
-    public static var systemBackgroundColor: Self {
-        var appearance: Self = .init()
-
+    /// Applies `UIColor.systemBackground`, to be used on `UIColor.secondarySystemBackground`.
+    public mutating func applySystemBackgroundColor() {
 #if os(iOS)
-        appearance.backgroundColor = Color(uiColor: UIColor.systemBackground)
+        backgroundSurfaceStyle = .color(Color(uiColor: UIColor.systemBackground))
 #endif
 
-        appearance.disclosureButtonAppearance.backgroundColors = VRectangularButtonAppearance.StateColors(
-            enabled: Color.platformDynamic(Color(230, 230, 230), Color(60, 60, 60)),
-            pressed: Color.platformDynamic(Color(210, 210, 210), Color(40, 40, 40)),
-            disabled: Color.platformDynamic(Color(240, 240, 240), Color(40, 40, 40))
+        disclosureButtonAppearance.backgroundSurfaceStyle = .color(
+            VRectangularButtonAppearance.StateColors(
+                enabled: Color.platformDynamic(Color(230, 230, 230), Color(60, 60, 60)),
+                pressed: Color.platformDynamic(Color(210, 210, 210), Color(40, 40, 40)),
+                disabled: Color.platformDynamic(Color(240, 240, 240), Color(40, 40, 40))
+            )
+        )
+    }
+
+    /// Draws background with untinted Liquid Glass, and makes disclosure button and divider translucent.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applyGlassBackgroundStyle() {
+        backgroundSurfaceStyle = .glass(.regular) // Untinted, as opaque background color would turn glass into a solid slab
+
+        // Not glass, as nested glass is avoided on purpose
+        disclosureButtonAppearance.backgroundSurfaceStyle = .color(
+            VRectangularButtonAppearance.StateColors(
+                enabled: Color.primary.opacity(0.1),
+                pressed: Color.primary.opacity(0.2),
+                disabled: Color.primary.opacity(0.05)
+            )
         )
 
-        return appearance
+        dividerColor = Color.primary.opacity(0.1)
     }
 }

@@ -6,13 +6,14 @@
 - [Components](#components)
 - [Installation](#installation)
 - [Compatibility](#compatibility)
+- [Contributing](#contributing)
 - [Contact](#contact)
 
 ## Intro
 
 VComponents is a `SwiftUI` collection that contains reusable UI components.
 
-<img src="https://github.com/user-attachments/assets/babef70a-f878-4f14-8742-7f982140367a">
+<img src="https://github.com/user-attachments/assets/83e0799e-f48e-4a5a-bccb-c7d841ea5c47">
 
 For additional info on component customization, refer to "Customization" documentation.
 
@@ -150,6 +151,24 @@ Versions with different majors are not directly compatible. When a new major is 
   </tr>
   
   <tr>
+    <td>9.0</td>
+    <td>2026 09 15</td>
+    <td>6.4</td>
+    <td>
+        iOS 18.0<br>
+        macOS 15.0<br>
+        tvOS 18.0<br>
+        watchOS 11.0<br>
+        visionOS 2.0
+    </td>
+    <td>9.0.0 - 9.x.x</td>
+    <td>
+        New SDK.<br>
+        API changes.
+    </td>
+  </tr>
+  
+  <tr>
     <td>8.0</td>
     <td>2026 04 09</td>
     <td>6.3</td>
@@ -281,6 +300,20 @@ Versions with different majors are not directly compatible. When a new major is 
 </table>
 
 For additional info, refer to the [CHANGELOG](https://github.com/VakhoKontridze/VComponents/blob/main/CHANGELOG.md).
+
+## Contributing
+
+#### Branches
+
+`main` contains the latest release. `dev` contains work towards the next release, and may undergo major changes, especially ahead of a new major release in September.
+
+***Bug Fixes***. Open a PR against `main`. Small fixes may be released as a patch directly from `main`. Less urgent fixes, or ones that overlap with ongoing work, may be retargeted to `dev` and released with the next version. Fixes that require unreleased changes in [VCore](https://github.com/VakhoKontridze/VCore) should target `dev`, as only `dev` depends on VCore's `dev`.
+
+***Features and API Changes***. Open an issue first, then a PR against `dev`.
+
+#### Code Style
+
+Match the style of the surrounding code. Package doesn't include tests, so PRs shouldn't add them. Changes may be adjusted before merging.
 
 ## Contact
 

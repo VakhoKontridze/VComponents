@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 12/26/20.
 //
 
-import SwiftUI
 import OSLog
+import SwiftUI
 import VCore
 
 @available(tvOS, unavailable) // Doesn't follow HIG
@@ -28,7 +28,7 @@ struct VAlert<Content>: View
 
     // MARK: Properties - Presentation API
     @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext
-    
+
     @Binding private var isPresented: Bool
     @State private var isPresentedInternally: Bool = false
 
@@ -37,7 +37,7 @@ struct VAlert<Content>: View
     private let message: String?
     private let content: VAlertContent<Content>
     private let buttons: [any VAlertButtonProtocol]
-    
+
     // MARK: Initializers
     init(
         appearance: VAlertAppearance,
@@ -54,7 +54,7 @@ struct VAlert<Content>: View
         self.content = content
         self.buttons = VAlertButtonBuilder.process(buttons)
     }
-    
+
     // MARK: Body
     var body: some View {
         alertView
@@ -73,7 +73,7 @@ struct VAlert<Content>: View
             .onReceive(modalPresenterContext.dismissPublisher, perform: onDismiss)
             //.onReceive(modalPresenterContext.dimmingViewTapActionPublisher, perform: onTapDimmingView) // Not dismissible from dimming view
     }
-    
+
     private var alertView: some View {
         VGroupBox(appearance: appearance.groupBoxAppearance) {
             ZStack {
@@ -92,7 +92,7 @@ struct VAlert<Content>: View
             }
         }
         .frame(maxHeight: .infinity)
-        
+
         .shadow(
             color: appearance.shadowColor,
             radius: appearance.shadowRadius,
@@ -139,7 +139,7 @@ struct VAlert<Content>: View
                 .padding(appearance.titleTextMargins)
         }
     }
-    
+
     @ViewBuilder
     private var messageText: some View {
         if let message = message?.nonEmpty {
@@ -158,20 +158,20 @@ struct VAlert<Content>: View
                 .padding(appearance.messageTextMargins)
         }
     }
-    
+
     private var contentView: some View {
         Group {
             switch content {
             case .empty:
                 EmptyView()
-                
+
             case .content(let content):
                 content()
                     .padding(appearance.contentMargins)
             }
         }
     }
-    
+
     @ViewBuilder
     private var buttonsScrollView: some View {
         if isButtonContentLargerThanContainer {
@@ -182,28 +182,28 @@ struct VAlert<Content>: View
             buttonStackView
         }
     }
-    
+
     private var buttonStackView: some View {
         ZStack {
             switch buttons.count {
             case 1:
                 buttonContentView()
-                
+
             case 2:
                 HStack(spacing: appearance.horizontalButtonSpacing) {
                     buttonContentView(reversesOrder: true) // Cancel button is last
                 }
-                
+
             case 3...:
                 VStack(spacing: appearance.verticalButtonSpacing) {
                     buttonContentView()
                 }
-                
+
             default:
                 EmptyView()
                     .onAppear { isFirst in
                         if isFirst {
-                            Logger.alert.critical("Invalid number of buttons '(\(buttons.count))' in 'VAlert'")
+                            Logger.default.critical("Invalid number of buttons '(\(buttons.count))' in 'VAlert'")
                         }
                     }
             }
@@ -211,7 +211,7 @@ struct VAlert<Content>: View
         .padding(appearance.buttonMargins)
         .onGeometryChange(of: { $0.size.height }) { buttonsStackHeight = $0 }
     }
-    
+
     private func buttonContentView(
         reversesOrder: Bool = false
     ) -> some View {
@@ -268,7 +268,7 @@ struct VAlert<Content>: View
 
 #Preview("Title, Message, Content") {
     @Previewable @State var isPresented: Bool = true
-    
+
     PreviewContainer {
         ModalLauncherView(isPresented: $isPresented)
             .vAlert(
@@ -288,7 +288,7 @@ struct VAlert<Content>: View
 
 #Preview("Title, Message") {
     @Previewable @State var isPresented: Bool = true
-    
+
     PreviewContainer {
         ModalLauncherView(isPresented: $isPresented)
             .vAlert(
@@ -307,7 +307,7 @@ struct VAlert<Content>: View
 
 #Preview("Title, Content") {
     @Previewable @State var isPresented: Bool = true
-    
+
     PreviewContainer {
         ModalLauncherView(isPresented: $isPresented)
             .vAlert(
@@ -458,6 +458,29 @@ struct VAlert<Content>: View
     .modalPresenterRoot()
 }
 
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    @Previewable @State var isPresented: Bool = true
+
+    PreviewContainer(layer: .checkered) {
+        ModalLauncherView(isPresented: $isPresented)
+            .vAlert(
+                link: ModalPresenterLink(linkID: "preview"),
+                appearance: VAlertAppearance { $0.applyGlassBackgroundStyle() },
+                isPresented: $isPresented,
+                title: "Lorem Ipsum Dolor Sit Amet",
+                message: "Lorem ipsum dolor sit amet",
+                actions: {
+                    VAlertButton(action: nil, title: "Option A", role: .primary)
+                    VAlertButton(action: nil, title: "Option B", role: .secondary)
+                    VAlertButton(action: nil, title: "Delete", role: .destructive)
+                    VAlertButton(action: nil, title: "Cancel", role: .cancel)
+                }
+            )
+    }
+    .modalPresenterRoot()
+}
+
 #Preview("Width Types") {
     @Previewable @State var isPresented: Bool = true
     @Previewable @State var width: VAlertAppearance.Width?
@@ -466,11 +489,9 @@ struct VAlert<Content>: View
         ModalLauncherView(isPresented: $isPresented)
             .vAlert(
                 link: ModalPresenterLink(linkID: "preview"),
-                appearance: {
-                    var appearance: VAlertAppearance = .init()
+                appearance: VAlertAppearance { appearance in
                     width.map { appearance.widthGroup = VAlertAppearance.WidthGroup($0) }
-                    return appearance
-                }(),
+                },
                 isPresented: $isPresented,
                 title: "Lorem Ipsum Dolor Sit Amet",
                 message: "Lorem ipsum dolor sit amet",
@@ -488,7 +509,7 @@ struct VAlert<Content>: View
                             } catch {
                                 return
                             }
-                            
+
                             width = .fixed(width: .fraction(0.75))
 
                             do {
@@ -496,7 +517,7 @@ struct VAlert<Content>: View
                             } catch {
                                 return
                             }
-                            
+
                             width = .stretched(margin: .absolute(15))
                         }
                     }
@@ -535,20 +556,28 @@ struct VAlert<Content>: View
         ModalLauncherView(isPresented: $isPresented)
             .vAlert(
                 link: ModalPresenterLink(linkID: "preview"),
-                appearance: {
-                    var appearance: VAlertAppearance = .init()
+                appearance: VAlertAppearance {
+                    $0.primaryButtonAppearance.backgroundSurfaceStyle = .color(
+                        VAlertAppearance.ButtonStateColors(
+                            $0.primaryButtonAppearance.backgroundSurfaceStyle.colors!.pressed // Unsafe (DEBUG)
+                        )
+                    )
+                    $0.primaryButtonAppearance.labelTextConfiguration.colors!.enabled = $0.primaryButtonAppearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
 
-                    appearance.primaryButtonAppearance.backgroundColors.enabled = appearance.primaryButtonAppearance.backgroundColors.pressed
-                    appearance.primaryButtonAppearance.labelTextConfiguration.colors!.enabled = appearance.primaryButtonAppearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
+                    $0.secondaryButtonAppearance.backgroundSurfaceStyle = .color(
+                        VAlertAppearance.ButtonStateColors(
+                            $0.secondaryButtonAppearance.backgroundSurfaceStyle.colors!.pressed // Unsafe (DEBUG)
+                        )
+                    )
+                    $0.secondaryButtonAppearance.labelTextConfiguration.colors!.enabled = $0.secondaryButtonAppearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
 
-                    appearance.secondaryButtonAppearance.backgroundColors.enabled = appearance.secondaryButtonAppearance.backgroundColors.pressed
-                    appearance.secondaryButtonAppearance.labelTextConfiguration.colors!.enabled = appearance.secondaryButtonAppearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
-
-                    appearance.destructiveButtonAppearance.backgroundColors.enabled = appearance.destructiveButtonAppearance.backgroundColors.pressed
-                    appearance.destructiveButtonAppearance.labelTextConfiguration.colors!.enabled = appearance.destructiveButtonAppearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
-
-                    return appearance
-                }(),
+                    $0.destructiveButtonAppearance.backgroundSurfaceStyle = .color(
+                        VAlertAppearance.ButtonStateColors(
+                            $0.destructiveButtonAppearance.backgroundSurfaceStyle.colors!.pressed // Unsafe (DEBUG)
+                        )
+                    )
+                    $0.destructiveButtonAppearance.labelTextConfiguration.colors!.enabled = $0.destructiveButtonAppearance.labelTextConfiguration.colors!.pressed // Unsafe (DEBUG)
+                },
                 isPresented: $isPresented,
                 title: "Lorem Ipsum Dolor Sit Amet",
                 message: "Lorem ipsum dolor sit amet",
@@ -569,20 +598,28 @@ struct VAlert<Content>: View
         ModalLauncherView(isPresented: $isPresented)
             .vAlert(
                 link: ModalPresenterLink(linkID: "preview"),
-                appearance: {
-                    var appearance: VAlertAppearance = .init()
+                appearance: VAlertAppearance {
+                    $0.primaryButtonAppearance.backgroundSurfaceStyle = .color(
+                        VAlertAppearance.ButtonStateColors(
+                            $0.primaryButtonAppearance.backgroundSurfaceStyle.colors!.disabled // Unsafe (DEBUG)
+                        )
+                    )
+                    $0.primaryButtonAppearance.labelTextConfiguration.colors!.enabled = $0.primaryButtonAppearance.labelTextConfiguration.colors!.disabled // Unsafe (DEBUG)
 
-                    appearance.primaryButtonAppearance.backgroundColors.enabled = appearance.primaryButtonAppearance.backgroundColors.disabled
-                    appearance.primaryButtonAppearance.labelTextConfiguration.colors!.enabled = appearance.primaryButtonAppearance.labelTextConfiguration.colors!.disabled // Unsafe (DEBUG)
+                    $0.secondaryButtonAppearance.backgroundSurfaceStyle = .color(
+                        VAlertAppearance.ButtonStateColors(
+                            $0.secondaryButtonAppearance.backgroundSurfaceStyle.colors!.disabled // Unsafe (DEBUG)
+                        )
+                    )
+                    $0.secondaryButtonAppearance.labelTextConfiguration.colors!.enabled = $0.secondaryButtonAppearance.labelTextConfiguration.colors!.disabled // Unsafe (DEBUG)
 
-                    appearance.secondaryButtonAppearance.backgroundColors.enabled = appearance.secondaryButtonAppearance.backgroundColors.disabled
-                    appearance.secondaryButtonAppearance.labelTextConfiguration.colors!.enabled = appearance.secondaryButtonAppearance.labelTextConfiguration.colors!.disabled // Unsafe (DEBUG)
-
-                    appearance.destructiveButtonAppearance.backgroundColors.enabled = appearance.destructiveButtonAppearance.backgroundColors.disabled
-                    appearance.destructiveButtonAppearance.labelTextConfiguration.colors!.enabled = appearance.destructiveButtonAppearance.labelTextConfiguration.colors!.disabled // Unsafe (DEBUG)
-
-                    return appearance
-                }(),
+                    $0.destructiveButtonAppearance.backgroundSurfaceStyle = .color(
+                        VAlertAppearance.ButtonStateColors(
+                            $0.destructiveButtonAppearance.backgroundSurfaceStyle.colors!.disabled // Unsafe (DEBUG)
+                        )
+                    )
+                    $0.destructiveButtonAppearance.labelTextConfiguration.colors!.enabled = $0.destructiveButtonAppearance.labelTextConfiguration.colors!.disabled // Unsafe (DEBUG)
+                },
                 isPresented: $isPresented,
                 title: "Lorem Ipsum Dolor Sit Amet",
                 message: "Lorem ipsum dolor sit amet",

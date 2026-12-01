@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 17.08.22.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Rectangular captioned button component that performs action when triggered.
 ///
@@ -24,12 +24,12 @@ import VCore
 public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption: View {
     // MARK: Properties - Appearance
     private let appearance: VRectangularCaptionButtonAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VRectangularCaptionButtonInternalState {
@@ -41,12 +41,12 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
 
     // MARK: Properties - Action
     private let action: () -> Void
-    
+
     // MARK: Properties - Label & Caption
     private let labelImage: Image
 
     private let caption: VRectangularCaptionButtonCaption<CustomCaption>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -96,7 +96,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
         self.labelImage = labelImage
         self.caption = .titleAndImage(title: captionTitle, image: captionImage)
     }
-    
+
     /// Initializes `VRectangularCaptionButton` with action, label image, and custom caption.
     public init(
         appearance: VRectangularCaptionButtonAppearance = .init(),
@@ -109,7 +109,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
         self.labelImage = labelImage
         self.caption = .custom(builder: customCaption)
     }
-    
+
     // MARK: Body
     public var body: some View {
         SwiftUIBaseButton(
@@ -120,7 +120,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
             },
             label: { baseButtonState in
                 let internalState: VRectangularCaptionButtonInternalState = internalState(baseButtonState)
-                
+
                 VStack(spacing: appearance.rectangleAndCaptionSpacing) {
                     rectangleView(internalState: internalState)
                     captionView(internalState: internalState)
@@ -130,7 +130,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
         )
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
-    
+
     private func rectangleView(
         internalState: VRectangularCaptionButtonInternalState
     ) -> some View {
@@ -140,9 +140,19 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
             )
         }
         .frame(size: appearance.rectangleSize)
-        .background { rectangleBackgroundView(internalState: internalState) }
+        .surfaceStyle( // Applied to content and not to a background sibling, so that the whole rectangle scales and casts shadow as one layer, and interactive Liquid Glass reacts to touches
+            appearance.rectangleSurfaceStyle,
+            state: internalState,
+            in: .rect(cornerRadius: appearance.rectangleCornerRadius)
+        )
         .overlay { rectangleBorderView(internalState: internalState) }
-        .clipShape(.rect(cornerRadius: appearance.rectangleCornerRadius))
+        .scaleEffect(internalState == .pressed ? appearance.rectanglePressedScale : 1)
+        .applyIf(!appearance.rectangleSurfaceStyle.isGlass) { $0.compositingGroup() } // Casts one shadow rather than one per label child, and skips Liquid Glass, which renders the content behind it
+        .shadow(
+            color: appearance.shadowColors.value(for: internalState),
+            radius: appearance.shadowRadius,
+            offset: appearance.shadowOffset
+        )
     }
 
     private func labelImageView(
@@ -150,24 +160,10 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
     ) -> some View {
         labelImage
             .imageConfiguration(appearance.labelImageConfiguration, state: internalState)
-            .scaleEffect(internalState == .pressed ? appearance.labelImagePressedScale : 1)
             .padding(appearance.labelImageMargins)
     }
 
-    private func rectangleBackgroundView(
-        internalState: VRectangularCaptionButtonInternalState
-    ) -> some View {
-        Rectangle()
-            .scaleEffect(internalState == .pressed ? appearance.rectanglePressedScale : 1)
-            .foregroundStyle(appearance.rectangleColors.value(for: internalState))
-            .shadow(
-                color: appearance.shadowColors.value(for: internalState),
-                radius: appearance.shadowRadius,
-                offset: appearance.shadowOffset
-            )
-    }
-    
-    @ViewBuilder 
+    @ViewBuilder
     private func rectangleBorderView(
         internalState: VRectangularCaptionButtonInternalState
     ) -> some View {
@@ -176,10 +172,9 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
         if borderWidth > 0 {
             RoundedRectangle(cornerRadius: appearance.rectangleCornerRadius)
                 .strokeBorder(appearance.rectangleBorderColors.value(for: internalState), lineWidth: borderWidth)
-                .scaleEffect(internalState == .pressed ? appearance.rectanglePressedScale : 1)
         }
     }
-    
+
     private func captionView(
         internalState: VRectangularCaptionButtonInternalState
     ) -> some View {
@@ -219,7 +214,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
         )
         .scaleEffect(internalState == .pressed ? appearance.captionPressedScale : 1)
     }
-    
+
     private func captionTextElement(
         internalState: VRectangularCaptionButtonInternalState,
         title: String
@@ -227,7 +222,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
         Text(title)
             .textConfiguration(appearance.captionTextConfiguration, state: internalState)
     }
-    
+
     private func captionImageElement(
         internalState: VRectangularCaptionButtonInternalState,
         image: Image
@@ -241,7 +236,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
 
 #if !(os(macOS) || os(tvOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     PreviewContainer {
         VRectangularCaptionButton(
             action: {},
@@ -263,13 +258,15 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
 
         PreviewRow("Pressed") {
             VRectangularCaptionButton(
-                appearance: {
-                    var appearance: VRectangularCaptionButtonAppearance = .init()
-                    appearance.rectangleColors.enabled = appearance.rectangleColors.pressed
-                    appearance.labelImageConfiguration.colors!.enabled = appearance.labelImageConfiguration.colors!.pressed // Unsafe (DEBUG)
-                    appearance.captionTextConfiguration.colors!.enabled = appearance.captionTextConfiguration.colors!.pressed // Unsafe (DEBUG)
-                    return appearance
-                }(),
+                appearance: VRectangularCaptionButtonAppearance {
+                    $0.rectangleSurfaceStyle = .color(
+                        VRectangularCaptionButtonAppearance.StateColors(
+                            $0.rectangleSurfaceStyle.colors!.pressed // Unsafe (DEBUG)
+                        )
+                    )
+                    $0.labelImageConfiguration.colors!.enabled = $0.labelImageConfiguration.colors!.pressed // Unsafe (DEBUG)
+                    $0.captionTextConfiguration.colors!.enabled = $0.captionTextConfiguration.colors!.pressed // Unsafe (DEBUG)
+                },
                 action: {},
                 labelImage: Image(systemName: "swift"),
                 captionTitle: "Lorem Ipsum"
@@ -284,6 +281,18 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
             )
             .disabled(true)
         }
+    }
+}
+
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    PreviewContainer(layer: .checkered) {
+        VRectangularCaptionButton(
+            appearance: VRectangularCaptionButtonAppearance { $0.applyGlassRectangleStyle() },
+            action: {},
+            labelImage: Image(systemName: "swift"),
+            captionTitle: "Lorem Ipsum"
+        )
     }
 }
 

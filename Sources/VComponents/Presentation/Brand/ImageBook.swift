@@ -9,16 +9,15 @@ import SwiftUI
 import VCore
 
 @Uninitializable
-struct ImageBook {
-    static let checkmarkOn: Image = .init(.checkmarkOn) // Mirrored for RTL languages
-    static let checkmarkIndeterminate: Image = .init(.checkmarkIndeterminate)
-
-    static let magnifyGlass: Image = .init(.magnifyGlass) // Doesn't mirror, like `UISearchBar.searchable(text:)`
-
-    static let visibilityOff: Image = .init(.visibilityOff) // Mirrored for RTL languages
-    static let visibilityOn: Image = .init(.visibilityOn)
-
-    static let xMark: Image = .init(.xMark)
-
-    static let chevronUp: Image = .init(.chevronUp)
+nonisolated struct ImageBook {
+    @Uninitializable
+    nonisolated struct Symbols {
+        @MainActor static let checkmark: Image = .init(.checkmark).renderingMode(.template)
+        @MainActor static let chevronUp: Image = .init(.chevronUp).renderingMode(.template)
+        @MainActor static let eye: Image = .init(.eye).renderingMode(.template)
+        @MainActor static let eyeCrossed: Image = .init(.eyeCrossed).renderingMode(.template)
+        @MainActor static let line: Image = .init(.line).renderingMode(.template)
+        @MainActor static let magnifyGlass: Image = .init(.magnifyGlass).renderingMode(.template)
+        @MainActor static let xmark: Image = .init(.xmark).renderingMode(.template)
+    }
 }

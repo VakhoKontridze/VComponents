@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 01.09.23.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Container component that switches between child views and is attributed with static pager with stretched rectangular indicator.
 ///
@@ -18,7 +18,7 @@ import VCore
 ///         var id: Int { rawValue }
 ///
 ///         var title: String { .init(describing: self).capitalized }
-///         
+///
 ///         var color: Color {
 ///             switch self {
 ///             case .red: Color.red
@@ -53,9 +53,9 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
 {
     // MARK: Properties - Appearance
     private let appearance: VStretchedIndicatorStaticPagerTabViewAppearance
-    
+
     @Environment(\.layoutDirection) private var layoutDirection: LayoutDirection
-    
+
     @State private var selectedTabIndicatorWidth: CGFloat = 0
     @State private var selectedTabIndicatorOffset: CGFloat = 0
 
@@ -76,10 +76,10 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
 
     // MARK: Properties - Selection
     @Binding private var selection: Data.Element
-    
+
     private var selectedIndex: Data.Index? { data.firstIndex(of: selection) }
     private var selectedIndexInt: Int? { selectedIndex.map { data.distance(from: data.startIndex, to: $0) } }
-    
+
     private var selectionIDBinding: Binding<ID?> {
         .init(
             get: {
@@ -95,17 +95,17 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
     // MARK: Properties - Parameters
     private let data: Data
     private let id: KeyPath<Data.Element, ID>
-    
+
     // MARK: Properties - Tab Item
     private let tabItemLabel: VStretchedIndicatorStaticPagerTabViewTabItemLabel<Data.Element, CustomTabItemLabel>
-    
+
     // MARK: Properties - Tab Indicator
     // Used to disable animations when view appears for the first time
     @State private var tabIndicatorAnimationIsEnabled: Bool = false
-    
+
     // MARK: Properties - Content
     private let content: (Data.Element) -> Content
-    
+
     // MARK: Properties - Scrolling
     @State private var isBeingScrolled: Bool = false
 
@@ -206,10 +206,18 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
             _tabBar
             tabIndicatorStripView
         }
-        .background(appearance.tabBarBackgroundColor)
-
         .clipped() // Prevents bouncing tab indicator from overflowing
         .drawingGroup() // Prevents clipped tab indicator from disappearing
+
+        .background { tabBarBackgroundView } // Outside of `drawingGroup`, as Liquid Glass isn't rendered inside it
+    }
+
+    private var tabBarBackgroundView: some View {
+        Color.clear
+            .surfaceStyle(
+                appearance.tabBarBackgroundSurfaceStyle,
+                in: .rect
+            )
     }
 
     private var _tabBar: some View {
@@ -296,7 +304,7 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
                         .frame(maxHeight: .infinity)
                         .onGeometryChange(of: { $0.frame(in: .global) }) { [selection, selectedIndexInt] frame in // `selectedIndexInt` needs to be captured as well
                             guard element == selection else { return }
-                            
+
                             Task {
                                 calculateIndicatorFrame(
                                     selectedIndexInt: selectedIndexInt,
@@ -317,20 +325,21 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
                         .onScrollPhaseChange { (_, newValue) in
                             isBeingScrolled = newValue == .interacting
                         }
+
                 } else {
                     $0
                 }
             }
-            
+
             .background(appearance.tabViewBackgroundColor)
-            
+
             .scrollIndicators(.hidden)
-            
+
             .scrollDisabled(!appearance.isTabViewScrollingEnabled)
-            
+
             .onChange(of: selectedIndexInt) { (_, newValue) in
                 guard !isBeingScrolled else { return }
-                
+
                 Task {
                     calculateIndicatorFrame(
                         selectedIndexInt: newValue,
@@ -350,7 +359,7 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
     ) {
         let tabViewMinX: CGFloat = geometryProxy.frame(in: .global).minX // Accounts for `TabView` padding
         let tabViewWidth: CGFloat = geometryProxy.size.width
-        
+
         selectedTabIndicatorWidth =
             tabViewWidth / CGFloat(data.count) - // Division is safe, as non-emptiness is checked in `body`
             2 * appearance.selectedTabIndicatorMarginHorizontal
@@ -393,7 +402,7 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
 
 #if !(os(macOS) || os(tvOS) || os(watchOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var selection: RGBColor = .red
 
     PreviewContainer(layer: .secondary) {
@@ -415,6 +424,23 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
         VStretchedIndicatorStaticPagerTabView(
             selection: $selection,
             data: [],
+            tabItemTitle: { $0.title },
+            content: { $0.color }
+        )
+        .padding(.horizontal)
+        .frame(height: 150)
+    }
+}
+
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    @Previewable @State var selection: RGBColor = .red
+
+    PreviewContainer(layer: .checkered) {
+        VStretchedIndicatorStaticPagerTabView(
+            appearance: VStretchedIndicatorStaticPagerTabViewAppearance { $0.applyGlassTabBarBackgroundStyle() },
+            selection: $selection,
+            data: RGBColor.allCases,
             tabItemTitle: { $0.title },
             content: { $0.color }
         )

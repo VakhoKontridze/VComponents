@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 25.08.23.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes appearance.
 @available(tvOS, unavailable)
@@ -52,45 +52,40 @@ public struct VRectangularToggleButtonAppearance {
     }()
 
     // MARK: Properties - Background
-    /// Background colors.
-    public var backgroundColors: StateColors = {
+    /// Background surface style.
+    ///
+    /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
+    public var backgroundSurfaceStyle: StateSurfaceStyle = {
 #if os(iOS)
-        StateColors(
-            off: Color.dynamic(Color(235, 235, 235), Color(60, 60, 60)),
-            on: Color.dynamic(Color(24, 126, 240), Color(25, 131, 255)),
-            pressedOff: Color.dynamic(Color(220, 220, 220), Color(90, 90, 90)),
-            pressedOn: Color.dynamic(Color(31, 104, 182), Color(36, 106, 186)),
-            disabled: Color.dynamic(Color(245, 245, 245), Color(50, 50, 50))
+        .color(
+            StateColors(
+                off: Color.dynamic(Color(235, 235, 235), Color(60, 60, 60)),
+                on: Color.dynamic(Color(24, 126, 240), Color(25, 131, 255)),
+                pressedOff: Color.dynamic(Color(220, 220, 220), Color(90, 90, 90)),
+                pressedOn: Color.dynamic(Color(31, 104, 182), Color(36, 106, 186)),
+                disabled: Color.dynamic(Color(245, 245, 245), Color(50, 50, 50))
+            )
         )
 #elseif os(macOS)
-        StateColors(
-            off: Color.dynamic(Color.black.opacity(0.1), Color.black.opacity(0.15)),
-            on: Color.dynamic(Color(24, 126, 240), Color(25, 131, 255)),
-            pressedOff: Color.dynamic(Color.black.opacity(0.16), Color.black.opacity(0.3)),
-            pressedOn: Color.dynamic(Color(31, 104, 182), Color(36, 106, 186)),
-            disabled: Color.dynamic(Color.black.opacity(0.05), Color.black.opacity(0.1))
+        .color(
+            StateColors(
+                off: Color.dynamic(Color.black.opacity(0.1), Color.black.opacity(0.15)),
+                on: Color.dynamic(Color(24, 126, 240), Color(25, 131, 255)),
+                pressedOff: Color.dynamic(Color.black.opacity(0.16), Color.black.opacity(0.3)),
+                pressedOn: Color.dynamic(Color(31, 104, 182), Color(36, 106, 186)),
+                disabled: Color.dynamic(Color.black.opacity(0.05), Color.black.opacity(0.1))
+            )
         )
 #elseif os(watchOS)
-        StateColors(
-            off: Color(60, 60, 60),
-            on: Color(25, 131, 255),
-            pressedOff: Color(90, 90, 90),
-            pressedOn: Color(36, 106, 186),
-            disabled: Color(50, 50, 50)
+        .color(
+            StateColors(
+                off: Color(60, 60, 60),
+                on: Color(25, 131, 255),
+                pressedOff: Color(90, 90, 90),
+                pressedOn: Color(36, 106, 186),
+                disabled: Color(50, 50, 50)
+            )
         )
-#else
-        fatalError()
-#endif
-    }()
-
-    /// Background pressed scale.
-    public var backgroundPressedScale: CGFloat = {
-#if os(iOS)
-        1
-#elseif os(macOS)
-        1
-#elseif os(watchOS)
-        0.98
 #else
         fatalError()
 #endif
@@ -108,19 +103,6 @@ public struct VRectangularToggleButtonAppearance {
     // MARK: Properties - Label
     /// Label margins.
     public var labelMargins: EdgeInsets = .init(3)
-
-    /// Label pressed scale.
-    public var labelPressedScale: CGFloat = {
-#if os(iOS)
-        1
-#elseif os(macOS)
-        1
-#elseif os(watchOS)
-        0.98
-#else
-        fatalError()
-#endif
-    }()
 
     // MARK: Properties - Label - Text
     /// Label text configuration.
@@ -174,6 +156,19 @@ public struct VRectangularToggleButtonAppearance {
     )
 
     // MARK: Properties - Transition - State Change
+    /// Pressed scale.
+    public var pressedScale: CGFloat = {
+#if os(iOS)
+        1
+#elseif os(macOS)
+        1
+#elseif os(watchOS)
+        0.98
+#else
+        fatalError()
+#endif
+    }()
+
     /// Indicates if `stateChangeAnimation` is applied.
     ///
     /// Changing this property conditionally will cause view state to be reset.
@@ -217,16 +212,52 @@ public struct VRectangularToggleButtonAppearance {
     /// Initializes appearance with default values.
     public init() {}
 
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
+
     // MARK: Types
     /// State-bound colors.
     public typealias StateColors = GenericStateModel_OffOnPressedDisabled<Color>
 
     /// State-bound opacities.
     public typealias StateOpacities = GenericStateModel_OffOnPressedDisabled<CGFloat>
-    
+
+    /// State-bound surface style.
+    public typealias StateSurfaceStyle = GenericStateSurfaceStyle<StateColors>
+
     /// State-bound text configuration.
     public typealias StateTextConfiguration = GenericStateTextConfiguration<StateColors>
-    
+
     /// State-bound image configuration.
     public typealias StateImageConfiguration = GenericStateImageConfiguration<StateColors, StateOpacities>
+}
+
+@available(tvOS, unavailable)
+@available(visionOS, unavailable)
+extension VRectangularToggleButtonAppearance {
+    /// Draws background with Liquid Glass, untinted when off and tinted with accent color when on, with pressed feedback from interactive glass.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applyGlassBackgroundStyle() {
+        let color: Color = .platformDynamic(Color(24, 126, 240), Color(25, 131, 255))
+
+        backgroundSurfaceStyle = .glass(
+            .regular
+                .tint(
+                    StateColors(
+                        off: Color.clear, // Untinted, as opaque tint would turn glass into a solid slab
+                        on: color,
+                        pressedOff: Color.clear,
+                        pressedOn: color,
+                        disabled: Color.clear
+                    )
+                )
+                .interactive()
+        )
+    }
 }

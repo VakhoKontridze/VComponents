@@ -5,7 +5,7 @@
 //  Created by Vakhtang Kontridze on 01.05.23.
 //
 
-import SwiftUI
+public import SwiftUI
 
 /// Type that allows for conversion to `VAlertButtonProtocol`.
 @available(tvOS, unavailable)
@@ -19,7 +19,7 @@ public protocol VAlertButtonConvertible {
 @available(tvOS, unavailable)
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
-extension Array: VAlertButtonConvertible where Element == any VAlertButtonProtocol {
+extension [any VAlertButtonProtocol]: VAlertButtonConvertible {
     public func toButtons() -> [any VAlertButtonProtocol] {
         self
     }
@@ -30,7 +30,7 @@ extension Array: VAlertButtonConvertible where Element == any VAlertButtonProtoc
 @available(visionOS, unavailable)
 extension Never: VAlertButtonConvertible {
     public func toButtons() -> [any VAlertButtonProtocol] {
-        fatalError() // Unsafe (intentional)
+        fatalError()
     }
 }
 

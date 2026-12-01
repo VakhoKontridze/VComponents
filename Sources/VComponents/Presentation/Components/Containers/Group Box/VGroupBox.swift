@@ -5,7 +5,7 @@
 //  Created by Vakhtang Kontridze on 12/22/20.
 //
 
-import SwiftUI
+public import SwiftUI
 import VCore
 
 /// Container component that hosts content.
@@ -18,7 +18,11 @@ import VCore
 ///             Color(uiColor: UIColor.secondarySystemBackground)
 ///                 .ignoresSafeArea()
 ///
-///             VGroupBox(appearance: .systemBackgroundColor) {
+///             VGroupBox(
+///                 appearance: VGroupBoxAppearance {
+///                     $0.applySystemBackgroundColor()
+///                 }
+///             ) {
 ///                 Text("...")
 ///                     .multilineTextAlignment(.center)
 ///             }
@@ -29,13 +33,13 @@ import VCore
 public struct VGroupBox<Content>: View where Content: View {
     // MARK: Properties - Appearance
     private let appearance: VGroupBoxAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
     @Environment(\.layoutDirection) private var layoutDirection: LayoutDirection
 
     // MARK: Properties - Content
     private let content: VGroupBoxContent<Content>
-    
+
     // MARK: Initializers
     /// Initializes `VGroupBox`.
     public init(
@@ -46,7 +50,7 @@ public struct VGroupBox<Content>: View where Content: View {
         self.appearance = appearance
         self.content = .empty
     }
-    
+
     /// Initializes `VGroupBox` with content.
     public init(
         appearance: VGroupBoxAppearance = .init(),
@@ -55,21 +59,13 @@ public struct VGroupBox<Content>: View where Content: View {
         self.appearance = appearance
         self.content = .content(content: content)
     }
-    
+
     // MARK: Body
     public var body: some View {
         contentView
             .background { backgroundView }
             .overlay { borderView }
-            .clipShape(
-                .rect(
-                    cornerRadii: appearance.cornerRadii
-                        .horizontalCornersReversed(if:
-                            appearance.reversesHorizontalCornersForRTLLanguages &&
-                            layoutDirection.isRightToLeft
-                        )
-                )
-            )
+            .clipShape(.rect(cornerRadii: cornerRadii))
     }
 
     private var contentView: some View {
@@ -86,7 +82,11 @@ public struct VGroupBox<Content>: View where Content: View {
     }
 
     private var backgroundView: some View {
-        appearance.backgroundColor
+        Color.clear
+            .surfaceStyle(
+                appearance.backgroundSurfaceStyle,
+                in: .rect(cornerRadii: cornerRadii)
+            )
     }
 
     @ViewBuilder
@@ -94,28 +94,46 @@ public struct VGroupBox<Content>: View where Content: View {
         let borderWidth: CGFloat = appearance.borderWidth.toPoints(scale: displayScale)
 
         if borderWidth > 0 {
-            UnevenRoundedRectangle(
-                cornerRadii: appearance.cornerRadii
-                    .horizontalCornersReversed(if:
-                        appearance.reversesHorizontalCornersForRTLLanguages &&
-                        layoutDirection.isRightToLeft
-                    )
-            )
-            .strokeBorder(appearance.borderColor, lineWidth: borderWidth)
+            UnevenRoundedRectangle(cornerRadii: cornerRadii)
+                .strokeBorder(appearance.borderColor, lineWidth: borderWidth)
         }
+    }
+
+    // MARK: Helpers
+    private var cornerRadii: RectangleCornerRadii {
+        appearance.cornerRadii
+            .horizontalCornersReversed(if:
+                appearance.reversesHorizontalCornersForRTLLanguages &&
+                layoutDirection.isRightToLeft
+            )
     }
 }
 
 #if DEBUG
 
-#Preview("*") {
+#Preview("Default") {
     ContentView()
 }
 
 #if !(os(macOS) || os(tvOS) || os(watchOS) || os(visionOS)) // Redundant
 
 #Preview("System Background Color") {
-    ContentView(appearance: .systemBackgroundColor, layer: .secondary)
+    ContentView(
+        appearance: VGroupBoxAppearance { $0.applySystemBackgroundColor() },
+        layer: .secondary
+    )
+}
+
+#endif
+
+#if !os(visionOS)
+
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    ContentView(
+        appearance: VGroupBoxAppearance { $0.applyGlassBackgroundStyle() },
+        layer: .checkered
+    )
 }
 
 #endif

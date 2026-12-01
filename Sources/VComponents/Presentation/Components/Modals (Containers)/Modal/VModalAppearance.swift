@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 1/13/21.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes appearance.
 @available(watchOS, unavailable)
@@ -17,10 +17,10 @@ public struct VModalAppearance {
         appearance.preferredDimmingViewColor = preferredDimmingViewColor
         return appearance
     }
-    
+
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
-    
+
     /// Size group.
     public var sizeGroup: SizeGroup = {
 #if os(iOS)
@@ -80,35 +80,35 @@ public struct VModalAppearance {
     public var reversesHorizontalCornersForRTLLanguages: Bool = true
 
     // MARK: Properties - Background
-    /// Background color.
-    public var backgroundColor: Color = {
+    /// Background surface style.
+    ///
+    /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
+    public var backgroundSurfaceStyle: SurfaceStyle = {
 #if os(iOS)
-        Color(uiColor: UIColor.systemBackground)
+        .color(Color(uiColor: UIColor.systemBackground))
 #elseif os(macOS)
-        Color(nsColor: NSColor.windowBackgroundColor)
+        .color(Color(nsColor: NSColor.windowBackgroundColor))
 #elseif os(tvOS)
-        Color.dynamic(Color.white, Color.black)
+        .color(Color.dynamic(Color.white, Color.black))
 #elseif os(visionOS)
-        Color.black
+        .color(Color.black)
 #else
         fatalError()
 #endif
     }()
 
     var groupBoxAppearance: VGroupBoxAppearance {
-        var appearance: VGroupBoxAppearance = .init()
+        .init {
+            $0.cornerRadii = cornerRadii
+            $0.reversesHorizontalCornersForRTLLanguages = reversesHorizontalCornersForRTLLanguages
 
-        appearance.cornerRadii = cornerRadii
-        appearance.reversesHorizontalCornersForRTLLanguages = reversesHorizontalCornersForRTLLanguages
+            $0.backgroundSurfaceStyle = backgroundSurfaceStyle
 
-        appearance.backgroundColor = backgroundColor
+            $0.borderWidth = borderWidth
+            $0.borderColor = borderColor
 
-        appearance.borderWidth = borderWidth
-        appearance.borderColor = borderColor
-
-        appearance.contentMargins = EdgeInsets()
-
-        return appearance
+            $0.contentMargins = EdgeInsets()
+        }
     }
 
     // MARK: Properties - Border
@@ -158,6 +158,15 @@ public struct VModalAppearance {
     /// Initializes appearance with default values.
     public init() {}
 
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
+
     // MARK: Types
     /// Size group.
     public typealias SizeGroup = ModalComponentSizeGroup<Size>
@@ -193,7 +202,7 @@ public struct VModalAppearance {
     }
 
     /// Dismiss type.
-    @OptionSetRepresentation<Int>
+    @OptionSetRepresentation
     nonisolated public struct DismissType: Equatable, Sendable {
         // MARK: Options
         nonisolated private enum Options: Int {
@@ -222,12 +231,12 @@ extension VModalAppearance {
 
 @available(watchOS, unavailable)
 extension VModalAppearance {
-    /// `VModalAppearance` that insets content.
-    public static var insettedContent: Self {
-        var appearance: Self = .init()
-        
-        appearance.contentMargins = EdgeInsets(15)
+    /// Draws background with untinted Liquid Glass, and removes shadow.
+    @available(anyAppleOS 26.0, *)
+    @available(visionOS, unavailable)
+    public mutating func applyGlassBackgroundStyle() {
+        backgroundSurfaceStyle = .glass(.regular) // Untinted, as opaque background color would turn glass into a solid slab
 
-        return appearance
+        shadowColor = Color.clear
     }
 }

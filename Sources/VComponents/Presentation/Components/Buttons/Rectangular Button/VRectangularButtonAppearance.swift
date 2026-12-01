@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 19.12.20.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes appearance.
 @available(tvOS, unavailable)
@@ -49,25 +49,16 @@ public struct VRectangularButtonAppearance {
     }()
 
     // MARK: Properties - Background
-    /// Background colors.
-    public var backgroundColors: StateColors = .init(
-        enabled: Color.platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
-        pressed: Color.platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
-        disabled: Color(128, 176, 240)
+    /// Background surface style.
+    ///
+    /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
+    public var backgroundSurfaceStyle: StateSurfaceStyle = .color(
+        StateColors(
+            enabled: Color.platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
+            pressed: Color.platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
+            disabled: Color(128, 176, 240)
+        )
     )
-
-    /// Background pressed scale.
-    public var backgroundPressedScale: CGFloat = {
-#if os(iOS)
-        1
-#elseif os(macOS)
-        1
-#elseif os(watchOS)
-        0.98
-#else
-        fatalError()
-#endif
-    }()
 
     // MARK: Properties - Border
     /// Border width.
@@ -81,19 +72,6 @@ public struct VRectangularButtonAppearance {
     // MARK: Properties - Label
     /// Label margins.
     public var labelMargins: EdgeInsets = .init(3)
-
-    /// Label pressed scale.
-    public var labelPressedScale: CGFloat = {
-#if os(iOS)
-        1
-#elseif os(macOS)
-        1
-#elseif os(watchOS)
-        0.98
-#else
-        fatalError()
-#endif
-    }()
 
     // MARK: Properties - Label - Text
     /// Label text configuration.
@@ -135,6 +113,19 @@ public struct VRectangularButtonAppearance {
     )
 
     // MARK: Properties - Transition - State Change
+    /// Pressed scale.
+    public var pressedScale: CGFloat = {
+#if os(iOS)
+        1
+#elseif os(macOS)
+        1
+#elseif os(watchOS)
+        0.98
+#else
+        fatalError()
+#endif
+    }()
+
     /// Indicates if button animates state change.
     ///
     /// Changing this property conditionally will cause view state to be reset.
@@ -155,10 +146,19 @@ public struct VRectangularButtonAppearance {
     ///
     /// Changing this property conditionally will cause view state to be reset.
     public var sensoryFeedback: SensoryFeedback?
-    
+
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
+
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
 
     // MARK: Types
     /// State-bound colors.
@@ -166,10 +166,35 @@ public struct VRectangularButtonAppearance {
 
     /// State-bound opacities.
     public typealias StateOpacities = GenericStateModel_EnabledPressedDisabled<CGFloat>
-    
+
+    /// State-bound surface style.
+    public typealias StateSurfaceStyle = GenericStateSurfaceStyle<StateColors>
+
     /// State-bound text configuration.
     public typealias StateTextConfiguration = GenericStateTextConfiguration<StateColors>
-    
+
     /// State-bound image configuration.
     public typealias StateImageConfiguration = GenericStateImageConfiguration<StateColors, StateOpacities>
+}
+
+@available(tvOS, unavailable)
+@available(visionOS, unavailable)
+extension VRectangularButtonAppearance {
+    /// Draws background with Liquid Glass tinted with accent color, with pressed feedback from interactive glass.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applyGlassBackgroundStyle() {
+        let color: Color = .platformDynamic(Color(24, 126, 240), Color(25, 131, 255))
+
+        backgroundSurfaceStyle = .glass(
+            .regular
+                .tint(
+                    StateColors(
+                        enabled: color,
+                        pressed: color,
+                        disabled: color.opacity(0.5)
+                    )
+                )
+                .interactive()
+        )
+    }
 }

@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 02.10.22.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 @available(macOS, unavailable)
 @available(tvOS, unavailable)
@@ -37,7 +37,7 @@ extension View {
     ///         .frame(maxWidth: .infinity, maxHeight: .infinity) // For `overlay` configuration
     ///         .modalPresenterRoot() // Or declare in `App` on a `WindowScene`-level
     ///     }
-    ///     
+    ///
     public func vAlert(
         link: ModalPresenterLink,
         parameters: Binding<VAlertParameters?>

@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 12/22/20.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes appearance.
 public struct VGroupBoxAppearance {
@@ -30,23 +30,25 @@ public struct VGroupBoxAppearance {
     public var reversesHorizontalCornersForRTLLanguages: Bool = true
 
     // MARK: Properties - Background
-    /// Background color.
-    public var backgroundColor: Color = {
+    /// Background surface style.
+    ///
+    /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
+    public var backgroundSurfaceStyle: SurfaceStyle = {
 #if os(iOS)
-        Color(uiColor: UIColor.secondarySystemBackground)
+        .color(Color(uiColor: UIColor.secondarySystemBackground))
 #elseif os(macOS)
-        Color.dynamic(Color.black.opacity(0.03), Color.black.opacity(0.15))
+        .color(Color.dynamic(Color.black.opacity(0.03), Color.black.opacity(0.15)))
 #elseif os(tvOS)
-        Color.dynamic(Color.black.opacity(0.05), Color.white.opacity(0.1))
+        .color(Color.dynamic(Color.black.opacity(0.05), Color.white.opacity(0.1)))
 #elseif os(watchOS)
-        Color.white.opacity(0.1)
+        .color(Color.white.opacity(0.1))
 #elseif os(visionOS)
-        Color.white.opacity(0.2)
+        .color(Color.white.opacity(0.2))
 #endif
     }()
 
     // MARK: Properties - Border
-    /// Border width. 
+    /// Border width.
     ///
     /// To hide border, set to `0`.
     public var borderWidth: PointPixelMeasurement = {
@@ -97,6 +99,15 @@ public struct VGroupBoxAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
+
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
 }
 
 @available(macOS, unavailable)
@@ -104,14 +115,19 @@ public struct VGroupBoxAppearance {
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
 extension VGroupBoxAppearance {
-    /// `VGroupBoxAppearance` with `UIColor.systemBackground` to be used on `UIColor.secondarySystemBackground`.
-    public static var systemBackgroundColor: Self {
-        var appearance: Self = .init()
-
+    /// Applies `UIColor.systemBackground`, to be used on `UIColor.secondarySystemBackground`.
+    public mutating func applySystemBackgroundColor() {
 #if os(iOS)
-        appearance.backgroundColor = Color(uiColor: UIColor.systemBackground)
+        backgroundSurfaceStyle = .color(Color(uiColor: UIColor.systemBackground))
 #endif
+    }
+}
 
-        return appearance
+extension VGroupBoxAppearance {
+    /// Draws background with untinted Liquid Glass.
+    @available(anyAppleOS 26.0, *)
+    @available(visionOS, unavailable)
+    public mutating func applyGlassBackgroundStyle() {
+        backgroundSurfaceStyle = .glass(.regular) // Untinted, as opaque background color would turn glass into a solid slab
     }
 }

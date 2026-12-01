@@ -5,7 +5,7 @@
 //  Created by Vakhtang Kontridze on 1/12/21.
 //
 
-import SwiftUI
+public import SwiftUI
 import VCore
 
 /// Indicator component that represents progress towards the completion of a task.
@@ -20,15 +20,14 @@ import VCore
 public struct VProgressBar: View {
     // MARK: Properties - Appearance
     private let appearance: VProgressBarAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
-    
+
     @State private var progressBarSize: CGSize = .zero
 
     // MARK: Properties - Parameters
-    private let range: ClosedRange<Double>
-    private let value: Double
-    
+    private let progress: Double
+
     // MARK: Initializers
     /// Initializes `VProgressBar` with value.
     public init<V>(
@@ -39,51 +38,56 @@ public struct VProgressBar: View {
         where V: BinaryFloatingPoint
     {
         self.appearance = appearance
-        self.range = 0...Double(total)
-        self.value = {
-            let value: Double = .init(value)
-            let min: Double = 0
-            let max: Double = .init(total)
-            
-            return value.clamped(min: min, max: max)
+
+        let ratio: Double = {
+            guard
+                total > 0,
+                total.isFinite,
+                value.isFinite
+            else {
+                return 0
+            }
+
+            return Double(value) / Double(total)
         }()
+
+        self.progress = ratio.clamped(to: 0...1)
     }
-    
+
     // MARK: Body
     public var body: some View {
-        ZStack(alignment: appearance.direction.toAlignment) {
-            trackView
-            progressView
-            borderView
-        }
-        .clipShape(.rect(cornerRadius: appearance.cornerRadius))
-        .frame(
-            width: appearance.direction.isHorizontal ? nil : appearance.height,
-            height: appearance.direction.isHorizontal ? appearance.height : nil
-        )
-        .onGeometryChange(of: { $0.size }) { progressBarSize = $0 }
-        .applyIf(appearance.appliesProgressAnimation) {
-            $0.animation(
-                {
-                    if
-                        value == 0,
-                        appearance.skipsProgressAnimationAtZero
-                    {
-                        nil
-                    } else {
-                        appearance.progressAnimation
-                    }
-                }(),
-                value: value
+        trackView
+            .overlay(alignment: appearance.direction.toAlignment) { progressView }
+            .overlay { borderView }
+            .compositingGroup() // Prevents `iOS` `27.0` from resolving `progressView`'s corner mask as the final clip
+            .clipShape(.rect(cornerRadius: appearance.cornerRadius))
+            .frame(
+                width: appearance.direction.isHorizontal ? nil : appearance.height,
+                height: appearance.direction.isHorizontal ? appearance.height : nil
             )
-        }
+            .onGeometryChange(of: { $0.size }) { progressBarSize = $0 }
+            .applyIf(appearance.appliesProgressAnimation) {
+                $0.animation(
+                    {
+                        if
+                            progress == 0,
+                            appearance.skipsProgressAnimationAtZero
+                        {
+                            nil
+                        } else {
+                            appearance.progressAnimation
+                        }
+                    }(),
+                    value: progress
+                )
+            }
     }
-    
+
     private var trackView: some View {
         Rectangle()
             .foregroundStyle(appearance.trackColor)
     }
-    
+
     private var progressView: some View {
         UnevenRoundedRectangle(
             cornerRadii: RectangleCornerRadii(
@@ -97,8 +101,8 @@ public struct VProgressBar: View {
         )
         .foregroundStyle(appearance.progressColor)
     }
-    
-    @ViewBuilder 
+
+    @ViewBuilder
     private var borderView: some View {
         let borderWidth: CGFloat = appearance.borderWidth.toPoints(scale: displayScale)
 
@@ -107,18 +111,18 @@ public struct VProgressBar: View {
                 .strokeBorder(appearance.borderColor, lineWidth: borderWidth)
         }
     }
-    
+
     // MARK: Progress Width
     private var progressWidth: CGFloat {
         let width: CGFloat = progressBarSize.dimension(isWidth: appearance.direction.isHorizontal)
-        
-        return value * width
+
+        return progress * width
     }
 }
 
 #if DEBUG
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var value: Double = 0
 
     PreviewContainer {
@@ -149,8 +153,8 @@ public struct VProgressBar: View {
 }
 
 #Preview("Layout Directions") {
-    @Previewable @State var value: Double = 0 // '@Previewable' items must be at the beginning of the preview block
-    
+    @Previewable @State var value: Double = 0
+
     let length: CGFloat = {
 #if os(iOS)
         250
@@ -168,11 +172,9 @@ public struct VProgressBar: View {
     PreviewContainer {
         PreviewRow("Left-to-Right") {
             VProgressBar(
-                appearance: {
-                    var appearance: VProgressBarAppearance = .init()
-                    appearance.direction = .leftToRight
-                    return appearance
-                }(),
+                appearance: VProgressBarAppearance {
+                    $0.direction = .leftToRight
+                },
                 value: value
             )
             .frame(width: length)
@@ -181,11 +183,9 @@ public struct VProgressBar: View {
 
         PreviewRow("Right-to-Left") {
             VProgressBar(
-                appearance: {
-                    var appearance: VProgressBarAppearance = .init()
-                    appearance.direction = .rightToLeft
-                    return appearance
-                }(),
+                appearance: VProgressBarAppearance {
+                    $0.direction = .rightToLeft
+                },
                 value: value
             )
             .frame(width: length)
@@ -195,11 +195,9 @@ public struct VProgressBar: View {
         HStack(spacing: 20) {
             PreviewRow("Top-to-Bottom") {
                 VProgressBar(
-                    appearance: {
-                        var appearance: VProgressBarAppearance = .init()
-                        appearance.direction = .topToBottom
-                        return appearance
-                    }(),
+                    appearance: VProgressBarAppearance {
+                        $0.direction = .topToBottom
+                    },
                     value: value
                 )
                 .frame(height: length)
@@ -208,11 +206,9 @@ public struct VProgressBar: View {
 
             PreviewRow("Bottom-to-Top") {
                 VProgressBar(
-                    appearance: {
-                        var appearance: VProgressBarAppearance = .init()
-                        appearance.direction = .bottomToTop
-                        return appearance
-                    }(),
+                    appearance: VProgressBarAppearance {
+                        $0.direction = .bottomToTop
+                    },
                     value: value
                 )
                 .frame(height: length)

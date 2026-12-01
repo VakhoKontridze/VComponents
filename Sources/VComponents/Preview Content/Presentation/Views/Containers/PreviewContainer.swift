@@ -26,45 +26,57 @@ struct PreviewContainer<Content>: View where Content: View {
 
     // MARK: Body
     var body: some View {
-        let backgroundColor: Color = {
-#if os(iOS)
-            switch layer {
-            case .primary: Color(uiColor: UIColor.systemBackground)
-            case .secondary: Color(uiColor: UIColor.secondarySystemBackground)
-            }
-#else
-            Color.clear
-#endif
-        }()
-        
-        return ZStack {
-            backgroundColor
+        ZStack {
+            backgroundView
                 .ignoresSafeArea()
 
-            ViewThatFits(in: .vertical) {
-                vStackedContent
-                
-                ScrollView(.vertical) {
-                    vStackedContent
-                }
-                .clipped()
+            ScrollView(.vertical) {
+                VStack(
+                    spacing: 20,
+                    content: content
+                )
+                .padding(.vertical, 20)
+                .frame(maxWidth: .infinity)
             }
+            .clipped()
+            .apply {
+                if #available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *) {
+                    $0.defaultScrollAnchor(.center, for: .alignment)
+                } else {
+                    $0
+                }
+            }
+            .scrollBounceBehavior(.basedOnSize)
         }
     }
 
-    private var vStackedContent: some View {
-        VStack(
-            spacing: 20,
-            content: content
-        )
-        .padding(.vertical, 20)
-        .frame(maxWidth: .infinity)
+    @ViewBuilder
+    private var backgroundView: some View {
+        switch layer {
+        case .primary:
+#if os(iOS)
+            Color(uiColor: UIColor.systemBackground)
+#else
+            Color.clear
+#endif
+
+        case .secondary:
+#if os(iOS)
+            Color(uiColor: UIColor.secondarySystemBackground)
+#else
+            Color.clear
+#endif
+
+        case .checkered:
+            PreviewCheckeredBackgroundView()
+        }
     }
 }
 
 nonisolated enum PreviewContainerLayer {
     case primary
     case secondary
+    case checkered
 }
 
 #Preview {

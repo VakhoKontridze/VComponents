@@ -1,13 +1,13 @@
 {
-  "originHash" : "64e1f3f8f283ea7a0790cfd5806192b7d31bd0175998684ec9b65452e59b5b92",
+  "originHash" : "ff4f684a0aefa11a1bf9067a8b4c534a51ebca1bde1f37ffa7b960ec6a3ac302",
   "pins" : [
     {
       "identity" : "swift-syntax",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/swiftlang/swift-syntax",
       "state" : {
-        "revision" : "9de99a78f099e59caf2b2beec65a4c45d54b2081",
-        "version" : "603.0.1"
+        "revision" : "050f1a346fbbac0ca2cfb15a95274f7bd1cf0ccf",
+        "version" : "604.0.0"
       }
     },
     {
@@ -16,7 +16,7 @@
       "location" : "https://github.com/VakhoKontridze/VCore",
       "state" : {
         "branch" : "dev",
-        "revision" : "1785f82a03298495968b2eae4daf45a64505733f"
+        "revision" : "b879ffa4cd51f42d7b6e856ac650cbef08bb53d8"
       }
     }
   ],

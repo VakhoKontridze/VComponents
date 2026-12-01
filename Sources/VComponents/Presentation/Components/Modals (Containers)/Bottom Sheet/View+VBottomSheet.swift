@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 1/21/21.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 @available(tvOS, unavailable)
 @available(watchOS, unavailable)
@@ -221,7 +221,9 @@ extension View {
         onDismiss: (() -> Void)? = nil,
         @ViewBuilder content: @escaping (Item) -> Content
     ) -> some View
-        where Content: View
+        where
+            Item: Identifiable,
+            Content: View
     {
         let isPresented: Binding<Bool> = .init(
             get: { item.wrappedValue != nil },
@@ -232,7 +234,7 @@ extension View {
             .withLastNonNil(item.wrappedValue) { (view, item) in
                 let appearance: VBottomSheetAppearance = item.map(appearance) ?? VBottomSheetAppearance()
                 let content: () -> Content? = { item.map(content) }
-                
+
                 view
                     .modalPresenterLink(
                         link: link,

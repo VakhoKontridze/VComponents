@@ -13,16 +13,16 @@ enum VFetchingAsyncImageContent<CustomContent, CustomPlaceholderContent>
         CustomPlaceholderContent: View
 {
     case auto
-    
+
     case content(
         contentBuilder: (Image) -> CustomContent
     )
-    
+
     case contentAndPlaceholder(
         contentBuilder: (Image) -> CustomContent,
         placeholderBuilder: () -> CustomPlaceholderContent
     )
-    
+
     case contentWithPhase(
         contentBuilder: (AsyncImagePhase) -> CustomContent
     )

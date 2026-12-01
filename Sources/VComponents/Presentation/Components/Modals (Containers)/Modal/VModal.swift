@@ -19,7 +19,7 @@ struct VModal<Content>: View
         appearance.sizeGroup.current(orientation: modalPresenterContext.interfaceOrientation)
             .width
     }
-    
+
     private var currentHeight: VModalAppearance.Dimension {
         appearance.sizeGroup.current(orientation: modalPresenterContext.interfaceOrientation)
             .height
@@ -44,7 +44,7 @@ struct VModal<Content>: View
         self._isPresented = isPresented
         self.content = content
     }
-    
+
     // MARK: Body
     var body: some View {
         modalView
@@ -58,7 +58,7 @@ struct VModal<Content>: View
 #endif
                 }
             }
-        
+
             .onReceive(modalPresenterContext.presentPublisher, perform: onPresent)
             .onReceive(modalPresenterContext.dismissPublisher, perform: onDismiss)
             .onReceive(modalPresenterContext.dimmingViewTapActionPublisher, perform: onTapDimmingView)
@@ -101,7 +101,7 @@ struct VModal<Content>: View
             radius: appearance.shadowRadius,
             offset: appearance.shadowOffset
         )
-        
+
         .padding(.horizontal, currentWidth.margin.toAbsolute(dimension: modalPresenterContext.containerSize.width))
         .padding(.vertical, currentHeight.margin.toAbsolute(dimension: modalPresenterContext.containerSize.height))
 
@@ -143,7 +143,7 @@ struct VModal<Content>: View
 
 #if !os(watchOS) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var isPresented: Bool = true
 
     PreviewContainer {
@@ -159,12 +159,35 @@ struct VModal<Content>: View
     .modalPresenterRoot()
 }
 
+#if !os(visionOS)
+
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    @Previewable @State var isPresented: Bool = true
+
+    PreviewContainer(layer: .checkered) {
+        ModalLauncherView(isPresented: $isPresented)
+            .vModal(
+                link: ModalPresenterLink(linkID: "preview"),
+                appearance: VModalAppearance { $0.applyGlassBackgroundStyle() },
+                isPresented: $isPresented
+            ) {
+                Text("Lorem ipsum dolor sit amet")
+                    .contentShape(.rect)
+                    .onTapGesture { isPresented = false }
+            }
+    }
+    .modalPresenterRoot()
+}
+
+#endif
+
 #Preview("Size Types") {
-    ContentView_SizeTypes()
+    ContentView()
 }
 
 // Macros aren't allowed in Preview macro
-private struct ContentView_SizeTypes: View {
+private struct ContentView: View {
     // MARK: Properties
     @State private var isPresented: Bool = true
     @State private var size: VModalAppearance.Size?
@@ -175,11 +198,9 @@ private struct ContentView_SizeTypes: View {
             ModalLauncherView(isPresented: $isPresented)
                 .vModal(
                     link: ModalPresenterLink(linkID: "preview"),
-                    appearance: {
-                        var appearance: VModalAppearance = .init()
+                    appearance: VModalAppearance { appearance in
                         size.map { appearance.sizeGroup = VModalAppearance.SizeGroup($0) }
-                        return appearance
-                    }(),
+                    },
                     isPresented: $isPresented
                 ) {
                     Text("Lorem ipsum dolor sit amet")
@@ -195,29 +216,29 @@ private struct ContentView_SizeTypes: View {
                                 } catch {
                                     return
                                 }
-                                
+
                                 size = VModalAppearance.Size(
                                     width: .fixed(dimension: .fraction(0.75)),
                                     height: .fixed(dimension: .fraction(0.75))
                                 )
-                                
+
                                 do {
                                     try await Task.sleep(for: .seconds(1))
                                 } catch {
                                     return
                                 }
-                                
+
                                 size = VModalAppearance.Size(
                                     width: .wrapped(margin: .absolute(15)),
                                     height: .wrapped(margin: .absolute(15))
                                 )
-                                
+
                                 do {
                                     try await Task.sleep(for: .seconds(1))
                                 } catch {
                                     return
                                 }
-                                
+
                                 size = VModalAppearance.Size(
                                     width: .stretched(margin: .absolute(15)),
                                     height: .stretched(margin: .absolute(15))

@@ -5,7 +5,7 @@
 //  Created by Vakhtang Kontridze on 10.03.23.
 //
 
-import SwiftUI
+public import SwiftUI
 
 /// Model that describes appearance.
 public struct VFetchingAsyncImageAppearance {
@@ -18,8 +18,17 @@ public struct VFetchingAsyncImageAppearance {
 
     /// Indicates if `Image` is removed when component disappears.
     public var removesImageOnDisappear: Bool = false
-    
+
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
+
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
 }

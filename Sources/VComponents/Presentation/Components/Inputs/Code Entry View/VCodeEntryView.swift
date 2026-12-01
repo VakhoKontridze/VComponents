@@ -5,7 +5,7 @@
 //  Created by Vakhtang Kontridze on 02.09.23.
 //
 
-import SwiftUI
+public import SwiftUI
 import VCore
 
 /// Input component that displays an editable text interface for entering code, such as PIN.
@@ -24,7 +24,7 @@ import VCore
 ///         )
 ///         .focused($isFocused)
 ///         .toolbar {
-///             ToolbarItemGroup(placement: .keyboard) {
+///             ToolbarItem(placement: .keyboard) {
 ///                 Spacer()
 ///                 Button("Done") {
 ///                     isFocused = false
@@ -33,7 +33,7 @@ import VCore
 ///         }
 ///     }
 ///
-/// Highlights can be applied using `success`, `warning`, and `secure` instances of `VCodeEntryViewAppearance`.
+/// Highlights can be applied with `applySuccessStyle()`, `applyWarningStyle()`, and `applyErrorStyle()` on `VCodeEntryViewAppearance`.
 ///
 /// When running in `SwiftUI` previews or simulators, `mac` keyboard may cause the hidden `TextField` decoration to appear.
 @available(macOS, unavailable) // Doesn't follow HIG
@@ -43,24 +43,24 @@ import VCore
 public struct VCodeEntryView: View {
     // MARK: Properties - Appearance
     private let appearance: VCodeEntryViewAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     @FocusState private var isFocused: Bool
-    
+
     private func internalState(
         _ index: Int
     ) -> VCodeEntryViewInternalState {
         let isFilled: Bool =
-            index <= text.count
-        
+            index < text.count
+
         let isEditingCurrentCharacter: Bool =
             index == text.count ||
             (index + 1 == text.count && text.count == appearance.length)
-        
+
         return VCodeEntryViewInternalState(
             isEnabled: isEnabled,
             isFocused: isFocused && isEditingCurrentCharacter,
@@ -88,7 +88,7 @@ public struct VCodeEntryView: View {
     public var body: some View {
         // `bottomLeading` is required for hiding hidden `TextField` behind first character
         ZStack(alignment: .bottomLeading) {
-            _textField
+            textField
             charactersView
         }
         // Detects all gestures on frame and focuses hidden `TextField`
@@ -101,10 +101,13 @@ public struct VCodeEntryView: View {
         .onChange(of: text, initial: true) { processText($1) }
     }
 
-    private var _textField: some View {
+    private var textField: some View {
         TextField("", text: $text)
             // Removes all decoration
             .textFieldStyle(.plain)
+
+            // Hides `TextField`
+            .opacity(0)
 
             // Makes `TextField` as small as possible
             .frame(dimension: 1)
@@ -182,11 +185,15 @@ public struct VCodeEntryView: View {
     private func characterBackgroundView(
         _ internalState: VCodeEntryViewInternalState
     ) -> some View {
-        Rectangle()
-            .foregroundStyle(appearance.characterBackgroundColors.value(for: internalState))
+        Color.clear
+            .surfaceStyle(
+                appearance.characterBackgroundSurfaceStyle,
+                state: internalState,
+                in: .rect(cornerRadius: appearance.characterBackgroundCornerRadius)
+            )
     }
 
-    @ViewBuilder 
+    @ViewBuilder
     private func characterBackgroundBorderView(
         _ internalState: VCodeEntryViewInternalState
     ) -> some View {
@@ -220,7 +227,7 @@ public struct VCodeEntryView: View {
             return placeholder.map { String($0) } ?? ""
         }
 
-        return String(text[index])
+        return String(text[index]) // Unsafe (checked above)
     }
 }
 
@@ -228,7 +235,7 @@ public struct VCodeEntryView: View {
 
 #if !(os(macOS) || os(tvOS) || os(watchOS) || os(visionOS)) // Redundant
 
-#Preview("*") {
+#Preview("Default") {
     @Previewable @State var text: String = "123"
 
     PreviewContainer {
@@ -240,16 +247,33 @@ public struct VCodeEntryView: View {
     StatesContentView()
 }
 
+#Preview("Expanded State") {
+    @Previewable @State var text: String = "123"
+
+    PreviewContainer {
+        VCodeEntryView(
+            appearance: VCodeEntryViewAppearance {
+                var characterBackgroundColors: VCodeEntryViewAppearance.StateColors = $0.characterBackgroundSurfaceStyle.colors! // Unsafe (DEBUG)
+                characterBackgroundColors.enabledFilled = characterBackgroundColors.enabledFilled.darkened(by: 0.1)
+                characterBackgroundColors.focusedFilled = characterBackgroundColors.focusedFilled.darkened(by: 0.1)
+                $0.characterBackgroundSurfaceStyle = .color(characterBackgroundColors)
+
+                $0.characterBackgroundBorderColors.enabledFilled = $0.characterBackgroundBorderColors.enabledFilled.darkened(by: 0.1)
+                $0.characterBackgroundBorderColors.focusedFilled = $0.characterBackgroundBorderColors.focusedFilled.darkened(by: 0.1)
+            },
+            text: $text
+        )
+    }
+}
+
 #Preview("Stretched") {
     @Previewable @State var text: String = "123"
 
     PreviewContainer {
         VCodeEntryView(
-            appearance: {
-                var appearance: VCodeEntryViewAppearance = .init()
-                appearance.spacingType = .stretched
-                return appearance
-            }(),
+            appearance: VCodeEntryViewAppearance {
+                $0.spacingType = .stretched
+            },
             text: $text
         )
         .padding(.horizontal)
@@ -257,15 +281,49 @@ public struct VCodeEntryView: View {
 }
 
 #Preview("Success") {
-    StatesContentView(appearance: .success)
+    StatesContentView(appearance: VCodeEntryViewAppearance { $0.applySuccessStyle() })
 }
 
 #Preview("Warning") {
-    StatesContentView(appearance: .warning)
+    StatesContentView(appearance: VCodeEntryViewAppearance { $0.applyWarningStyle() })
 }
 
 #Preview("Error") {
-    StatesContentView(appearance: .error)
+    StatesContentView(appearance: VCodeEntryViewAppearance { $0.applyErrorStyle() })
+}
+
+@available(anyAppleOS 26.0, *)
+#Preview("Glass") {
+    PreviewContainer(layer: .checkered) {
+        PreviewRow("Empty") {
+            VCodeEntryView(
+                appearance: VCodeEntryViewAppearance { $0.applyGlassCharacterBackgroundStyle() },
+                text: .constant("")
+            )
+        }
+
+        PreviewRow("Partially Filled") {
+            VCodeEntryView(
+                appearance: VCodeEntryViewAppearance { $0.applyGlassCharacterBackgroundStyle() },
+                text: .constant("123")
+            )
+        }
+
+        // Color is also applied to other characters
+        PreviewRow("Focused (*)") {
+            VCodeEntryView(
+                appearance: VCodeEntryViewAppearance {
+                    $0.applyGlassCharacterBackgroundStyle()
+
+                    var characterBackgroundColors: VCodeEntryViewAppearance.StateColors = $0.characterBackgroundSurfaceStyle.colors! // Unsafe (DEBUG)
+                    characterBackgroundColors.enabledEmpty = characterBackgroundColors.focusedEmpty
+                    characterBackgroundColors.enabledFilled = characterBackgroundColors.focusedFilled
+                    $0.characterBackgroundSurfaceStyle = .glass(.regular.tint(characterBackgroundColors))
+                },
+                text: .constant("123")
+            )
+        }
+    }
 }
 
 private struct StatesContentView: View {
@@ -292,16 +350,17 @@ private struct StatesContentView: View {
             // Color is also applied to other characters
             PreviewRow("Focused (*)") {
                 VCodeEntryView(
-                    appearance: {
-                        var appearanceMapped: VCodeEntryViewAppearance = appearance
-                        appearanceMapped.characterBackgroundColors.enabledEmpty = appearance.characterBackgroundColors.focusedEmpty
-                        appearanceMapped.characterBackgroundColors.enabledFilled = appearance.characterBackgroundColors.focusedFilled
-                        appearanceMapped.characterBackgroundBorderColors.enabledEmpty = appearance.characterBackgroundBorderColors.focusedEmpty
-                        appearanceMapped.characterBackgroundBorderColors.enabledFilled = appearance.characterBackgroundBorderColors.focusedFilled
-                        appearanceMapped.textConfiguration.colors!.enabledEmpty = appearance.textConfiguration.colors!.focusedEmpty // Unsafe (DEBUG)
-                        appearanceMapped.textConfiguration.colors!.enabledFilled = appearance.textConfiguration.colors!.focusedFilled // Unsafe (DEBUG)
-                        return appearanceMapped
-                    }(),
+                    appearance: VCodeEntryViewAppearance(appearance) {
+                        var characterBackgroundColors: VCodeEntryViewAppearance.StateColors = appearance.characterBackgroundSurfaceStyle.colors! // Unsafe (DEBUG)
+                        characterBackgroundColors.enabledEmpty = characterBackgroundColors.focusedEmpty
+                        characterBackgroundColors.enabledFilled = characterBackgroundColors.focusedFilled
+                        $0.characterBackgroundSurfaceStyle = .color(characterBackgroundColors)
+
+                        $0.characterBackgroundBorderColors.enabledEmpty = appearance.characterBackgroundBorderColors.focusedEmpty
+                        $0.characterBackgroundBorderColors.enabledFilled = appearance.characterBackgroundBorderColors.focusedFilled
+                        $0.textConfiguration.colors!.enabledEmpty = appearance.textConfiguration.colors!.focusedEmpty // Unsafe (DEBUG)
+                        $0.textConfiguration.colors!.enabledFilled = appearance.textConfiguration.colors!.focusedFilled // Unsafe (DEBUG)
+                    },
                     text: .constant("123")
                 )
             }

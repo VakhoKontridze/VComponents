@@ -5,8 +5,8 @@
 //  Created by Vakhtang Kontridze on 12/24/20.
 //
 
-import SwiftUI
-import VCore
+public import SwiftUI
+public import VCore
 
 /// Model that describes appearance.
 @available(tvOS, unavailable)
@@ -51,24 +51,17 @@ public struct VLoadingStretchedButtonAppearance {
     }()
 
     // MARK: Properties - Background
-    /// Background colors.
-    public var backgroundColors: StateColors = .init(
-        enabled: Color.platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
-        pressed: Color.platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
-        loading: Color(128, 176, 240),
-        disabled: Color(128, 176, 240)
+    /// Background surface style.
+    ///
+    /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
+    public var backgroundSurfaceStyle: StateSurfaceStyle = .color(
+        StateColors(
+            enabled: Color.platformDynamic(Color(24, 126, 240), Color(25, 131, 255)),
+            pressed: Color.platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
+            loading: Color(128, 176, 240),
+            disabled: Color(128, 176, 240)
+        )
     )
-
-    /// Background pressed scale.
-    public var backgroundPressedScale: CGFloat = {
-#if os(iOS)
-        1
-#elseif os(macOS)
-        1
-#else
-        fatalError()
-#endif
-    }()
 
     // MARK: Properties - Border
     /// Border width.
@@ -93,17 +86,6 @@ public struct VLoadingStretchedButtonAppearance {
     ///
     /// Applicable only if `init` with multiple components is used.
     public var labelSpacingType: TextAndImageSpacingType = .fixed(spacing: 8)
-
-    /// Label pressed scale.
-    public var labelPressedScale: CGFloat = {
-#if os(iOS)
-        1
-#elseif os(macOS)
-        1
-#else
-        fatalError()
-#endif
-    }()
 
     // MARK: Properties - Label - Text
     /// Label text configuration.
@@ -143,19 +125,26 @@ public struct VLoadingStretchedButtonAppearance {
     // MARK: Properties - Spinner
     /// Spinner placement.
     public var spinnerPlacement: SpinnerPlacement = .default
-    
+
     /// Spinner appearance.
-    public var spinnerAppearance: VContinuousSpinnerAppearance = {
-        var appearance: VContinuousSpinnerAppearance = .init()
-
-        appearance.dimension = 16
-        appearance.thickness = 2
-        appearance.color = Color.white
-
-        return appearance
-    }()
+    public var spinnerAppearance: VContinuousSpinnerAppearance = .init {
+        $0.dimension = 16
+        $0.thickness = 2
+        $0.color = Color.white
+    }
 
     // MARK: Properties - Transition - State Change
+    /// Pressed scale.
+    public var pressedScale: CGFloat = {
+#if os(iOS)
+        1
+#elseif os(macOS)
+        1
+#else
+        fatalError()
+#endif
+    }()
+
     /// Indicates if button animates state change.
     ///
     /// Changing this property conditionally will cause view state to be reset.
@@ -189,19 +178,31 @@ public struct VLoadingStretchedButtonAppearance {
     /// Initializes appearance with default values.
     public init() {}
 
+    /// Initializes appearance from the given base instance and applies the given configuration.
+    public init(
+        _ base: Self = .init(),
+        _ configure: (inout Self) -> Void
+    ) {
+        self = base
+        configure(&self)
+    }
+
     // MARK: Types
     /// State-bound colors.
     public typealias StateColors = GenericStateModel_EnabledPressedLoadingDisabled<Color>
 
     /// State-bound opacities.
     public typealias StateOpacities = GenericStateModel_EnabledPressedLoadingDisabled<CGFloat>
-    
+
+    /// State-bound surface style.
+    public typealias StateSurfaceStyle = GenericStateSurfaceStyle<StateColors>
+
     /// State-bound text configuration.
     public typealias StateTextConfiguration = GenericStateTextConfiguration<StateColors>
-    
+
     /// State-bound image configuration.
     public typealias StateImageConfiguration = GenericStateImageConfiguration<StateColors, StateOpacities>
-    
+
     /// Label and spinner spacing type.
     nonisolated public enum LabelAndSpinnerSpacingType: Sendable {
         // MARK: Cases
@@ -210,7 +211,7 @@ public struct VLoadingStretchedButtonAppearance {
 
         /// Stretched spacing.
         case stretched(spacing: CGFloat)
-        
+
         // MARK: Properties
         var spacing: CGFloat {
             switch self {
@@ -218,14 +219,14 @@ public struct VLoadingStretchedButtonAppearance {
             case .stretched(let spacing): spacing
             }
         }
-        
+
         var hasFlexibleSpacing: Bool {
             switch self {
             case .fixed: false
             case .stretched: true
             }
         }
-        
+
         var centeredElementMaxWidth: CGFloat? {
             if hasFlexibleSpacing {
                 CGFloat.infinity
@@ -233,28 +234,52 @@ public struct VLoadingStretchedButtonAppearance {
                 nil
             }
         }
-        
+
         // MARK: Initializers
         /// Default value.
         public static var `default`: Self { .stretched(spacing: 20) }
     }
-    
+
     /// Spinner placement.
     nonisolated public enum SpinnerPlacement: Int, Sendable, CaseIterable {
         // MARK: Cases
         /// Leading.
         case leading
-        
+
         /// Center.
         ///
         /// Center placement will hide label.
         case center
-        
+
         /// Trailing
         case trailing
-        
+
         // MARK: Initializers
         /// Default value.
         public static var `default`: Self { .trailing }
+    }
+}
+
+@available(tvOS, unavailable)
+@available(watchOS, unavailable)
+@available(visionOS, unavailable)
+extension VLoadingStretchedButtonAppearance {
+    /// Draws background with Liquid Glass tinted with accent color, with pressed feedback from interactive glass.
+    @available(anyAppleOS 26.0, *)
+    public mutating func applyGlassBackgroundStyle() {
+        let color: Color = .platformDynamic(Color(24, 126, 240), Color(25, 131, 255))
+
+        backgroundSurfaceStyle = .glass(
+            .regular
+                .tint(
+                    StateColors(
+                        enabled: color,
+                        pressed: color,
+                        loading: color.opacity(0.5),
+                        disabled: color.opacity(0.5)
+                    )
+                )
+                .interactive()
+        )
     }
 }
