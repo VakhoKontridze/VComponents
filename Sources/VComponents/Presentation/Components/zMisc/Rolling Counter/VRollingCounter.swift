@@ -169,7 +169,7 @@ public struct VRollingCounter: View {
             EmptyView()
                 .onAppear { isFirst in
                     if isFirst {
-                        Logger.default.critical("Unsupported 'VRollingCounterComponentProtocol' '\(String(describing: type(of: component)))' in 'VRollingCounter'")
+                        Logger.default.fault("Unsupported 'VRollingCounterComponentProtocol' '\(String(describing: type(of: component)))' in 'VRollingCounter'")
                     }
                 }
         }

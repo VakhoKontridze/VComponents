@@ -202,7 +202,7 @@ struct VAlert<Content>: View where Content: View {
                 EmptyView()
                     .onAppear { isFirst in
                         if isFirst {
-                            Logger.default.critical("Invalid number of buttons '(\(buttons.count))' in 'VAlert'")
+                            Logger.default.fault("Invalid number of buttons '\(buttons.count)' in 'VAlert'")
                         }
                     }
             }

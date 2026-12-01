@@ -357,17 +357,17 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     // Validation
     private var isValid: Bool {
         guard appearance.visibleDots.isOdd else {
-            Logger.default.critical("'visible' count must be odd in 'VCompactPageIndicator'")
+            Logger.default.error("'visible' count must be odd in 'VCompactPageIndicator'")
             return false
         }
 
         guard appearance.centerDots.isOdd else {
-            Logger.default.critical("'center' count must be odd in 'VCompactPageIndicator'")
+            Logger.default.error("'center' count must be odd in 'VCompactPageIndicator'")
             return false
         }
 
         guard appearance.visibleDots > appearance.centerDots else {
-            Logger.default.critical("'visible' must be greater than 'center' in 'VCompactPageIndicator'")
+            Logger.default.error("'visible' must be greater than 'center' in 'VCompactPageIndicator'")
             return false
         }
 

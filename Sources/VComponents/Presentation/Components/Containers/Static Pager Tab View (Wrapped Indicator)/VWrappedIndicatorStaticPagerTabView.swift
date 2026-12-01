@@ -427,7 +427,7 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
         tabContentOffsets: [CGFloat]
     ) -> CGFloat? {
         guard dataSource.count == tabContentOffsets.count else {
-            Logger.default.fault("Invalid state in 'VWrappedIndicatorStaticPagerTabView'")
+            Logger.default.fault("Failed to interpolate tab indicator, as data source count '\(dataSource.count)' differs from tab content offset count '\(tabContentOffsets.count)' in 'VWrappedIndicatorStaticPagerTabView'")
             return nil
         }
 
