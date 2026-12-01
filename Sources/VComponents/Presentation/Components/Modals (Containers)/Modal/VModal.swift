@@ -14,12 +14,16 @@ struct VModal<Content>: View where Content: View {
     private let appearance: VModalAppearance
 
     private var currentWidth: VModalAppearance.Dimension {
-        appearance.sizeGroup.current(orientation: modalPresenterContext.interfaceOrientation)
+        appearance
+            .sizeGroup
+            .current(orientation: modalPresenterContext.interfaceOrientation)
             .width
     }
 
     private var currentHeight: VModalAppearance.Dimension {
-        appearance.sizeGroup.current(orientation: modalPresenterContext.interfaceOrientation)
+        appearance
+            .sizeGroup
+            .current(orientation: modalPresenterContext.interfaceOrientation)
             .height
     }
 

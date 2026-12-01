@@ -16,13 +16,17 @@ struct VBottomSheet<Content>: View where Content: View {
     private let appearance: VBottomSheetAppearance
 
     private var currentWidth: CGFloat {
-        appearance.sizeGroup.current(orientation: modalPresenterContext.interfaceOrientation)
+        appearance
+            .sizeGroup
+            .current(orientation: modalPresenterContext.interfaceOrientation)
             .width
             .toAbsolute(dimension: modalPresenterContext.containerSize.width)
     }
 
     private var currentHeights: VBottomSheetAppearance.Heights {
-        appearance.sizeGroup.current(orientation: modalPresenterContext.interfaceOrientation)
+        appearance
+            .sizeGroup
+            .current(orientation: modalPresenterContext.interfaceOrientation)
             .heights
             .withFixedValues(in: modalPresenterContext.containerSize.height)
     }
@@ -76,8 +80,11 @@ struct VBottomSheet<Content>: View where Content: View {
             }
             .onChange(of: appearance.sizeGroup) { (_, newValue) in
                 resetHeightFromEnvironmentOrAppearanceChange(
-                    from: newValue.current(orientation: modalPresenterContext.interfaceOrientation).heights
-                        .withFixedValues(in: modalPresenterContext.containerSize.height)
+                    from:
+                        newValue
+                            .current(orientation: modalPresenterContext.interfaceOrientation)
+                            .heights
+                            .withFixedValues(in: modalPresenterContext.containerSize.height)
                 )
             }
 
@@ -147,7 +154,7 @@ struct VBottomSheet<Content>: View where Content: View {
     private var contentView: some View {
         let autoresizesContent: Bool =
             appearance.autoresizesContent &&
-        currentHeights.isResizable(in: modalPresenterContext.containerSize.height)
+            currentHeights.isResizable(in: modalPresenterContext.containerSize.height)
 
         return ZStack {
             ZStack {

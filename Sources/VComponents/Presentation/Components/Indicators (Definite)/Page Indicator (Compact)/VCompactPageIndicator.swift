@@ -150,7 +150,8 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
         let range: [Int] = (0..<total)
             .reversedArray(appearance.direction.isReversed)
 
-        let layout: AnyLayout = appearance.direction
+        let layout: AnyLayout = appearance
+            .direction
             .stackLayout(spacing: appearance.spacing)
 
         return layout {

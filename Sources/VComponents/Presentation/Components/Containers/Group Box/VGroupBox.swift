@@ -101,10 +101,12 @@ public struct VGroupBox<Content>: View where Content: View {
 
     // MARK: Helpers
     private var cornerRadii: RectangleCornerRadii {
-        appearance.cornerRadii
-            .horizontalCornersReversed(if:
-                appearance.reversesHorizontalCornersForRTLLanguages &&
-                layoutDirection.isRightToLeft
+        appearance
+            .cornerRadii
+            .horizontalCornersReversed(
+                if:
+                    appearance.reversesHorizontalCornersForRTLLanguages &&
+                    layoutDirection.isRightToLeft
             )
     }
 }

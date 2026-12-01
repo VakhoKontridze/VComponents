@@ -164,7 +164,8 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
         let range: [Int] = (0..<total)
             .reversedArray(appearance.direction.isReversed)
 
-        let layout: AnyLayout = appearance.direction
+        let layout: AnyLayout = appearance
+            .direction
             .stackLayout(spacing: appearance.spacing)
 
         return layout {

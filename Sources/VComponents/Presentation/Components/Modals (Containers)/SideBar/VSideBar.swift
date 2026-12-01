@@ -19,13 +19,17 @@ struct VSideBar<Content>: View where Content: View {
     @Environment(\.layoutDirection) private var layoutDirection: LayoutDirection
 
     private var currentWidth: CGFloat {
-        appearance.sizeGroup.current(orientation: modalPresenterContext.interfaceOrientation)
+        appearance
+            .sizeGroup
+            .current(orientation: modalPresenterContext.interfaceOrientation)
             .width
             .toAbsolute(dimension: modalPresenterContext.containerSize.width)
     }
 
     private var currentHeight: CGFloat {
-        appearance.sizeGroup.current(orientation: modalPresenterContext.interfaceOrientation)
+        appearance
+            .sizeGroup
+            .current(orientation: modalPresenterContext.interfaceOrientation)
             .height
             .toAbsolute(dimension: modalPresenterContext.containerSize.height)
     }
