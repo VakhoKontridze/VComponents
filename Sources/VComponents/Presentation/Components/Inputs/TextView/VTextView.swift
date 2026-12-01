@@ -233,14 +233,7 @@ public struct VTextView: View {
 
 private struct StatesContentView: View {
     // MARK: Properties
-    private let appearance: VTextViewAppearance
-
-    // MARK: Initializers
-    init(
-        appearance: VTextViewAppearance = .init()
-    ) {
-        self.appearance = appearance
-    }
+    var appearance: VTextViewAppearance = .init()
 
     // MARK: Body
     var body: some View {

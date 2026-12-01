@@ -383,17 +383,8 @@ public struct VTextField: View {
 
 private struct StatesContentView: View {
     // MARK: Properties
-    private let appearance: VTextFieldAppearance
-    private let showsNative: Bool
-
-    // MARK: Initializers
-    init(
-        appearance: VTextFieldAppearance = .init(),
-        showsNative: Bool = true
-    ) {
-        self.appearance = appearance
-        self.showsNative = showsNative
-    }
+    var appearance: VTextFieldAppearance = .init()
+    var showsNative: Bool = true
 
     // MARK: Body
     var body: some View {

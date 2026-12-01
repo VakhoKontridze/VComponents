@@ -263,17 +263,8 @@ nonisolated private func exclusiveOr(
 
 private struct StatesContentView: View {
     // MARK: Properties
-    private let layer: PreviewContainerLayer
-    private let appearance: VDisclosureGroupAppearance
-
-    // MARK: Initializers
-    init(
-        layer: PreviewContainerLayer = .primary,
-        appearance: VDisclosureGroupAppearance = .init()
-    ) {
-        self.layer = layer
-        self.appearance = appearance
-    }
+    var layer: PreviewContainerLayer = .primary
+    var appearance: VDisclosureGroupAppearance = .init()
 
     // MARK: Body
     var body: some View {

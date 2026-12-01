@@ -322,14 +322,7 @@ public struct VCodeEntryView: View {
 
 private struct StatesContentView: View {
     // MARK: Properties
-    private let appearance: VCodeEntryViewAppearance
-
-    // MARK: Initializers
-    init(
-        appearance: VCodeEntryViewAppearance = .init()
-    ) {
-        self.appearance = appearance
-    }
+    var appearance: VCodeEntryViewAppearance = .init()
 
     // MARK: Body
     var body: some View {
