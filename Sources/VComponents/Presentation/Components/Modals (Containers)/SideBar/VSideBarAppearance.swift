@@ -175,13 +175,7 @@ public struct VSideBarAppearance {
     /// Dismiss type.
     @OptionSetRepresentation
     nonisolated public struct DismissType: Sendable {
-        // MARK: Options
-        nonisolated private enum Options: Int {
-            case backTap
-            case swipe
-        }
-
-        // MARK: Options Initializers
+        // MARK: Initializers
         /// Default value.
         public static var `default`: Self {
 #if os(iOS)
@@ -191,6 +185,12 @@ public struct VSideBarAppearance {
 #else
             fatalError()
 #endif
+        }
+
+        // MARK: Types
+        nonisolated private enum Options: Int {
+            case backTap
+            case swipe
         }
     }
 }

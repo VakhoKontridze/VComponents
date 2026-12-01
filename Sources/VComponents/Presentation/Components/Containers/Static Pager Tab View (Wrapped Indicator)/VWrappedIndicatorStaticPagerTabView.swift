@@ -57,14 +57,6 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
 
     @Environment(\.layoutDirection) private var layoutDirection: LayoutDirection
 
-    @State private var tabBarWidth: CGFloat = 0
-
-    @State private var tabBarItemWidths: [Int: CGFloat] = [:]
-    @State private var tabBarItemPositions: [Int: CGFloat] = [:]
-
-    @State private var selectedTabIndicatorWidth: CGFloat = 0
-    @State private var selectedTabIndicatorOffset: CGFloat = 0
-
     // MARK: Properties - State - Global
     @Environment(\.isEnabled) private var isEnabled: Bool
 
@@ -113,6 +105,14 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
     // MARK: Properties - Tab Indicator
     private let tabBarCoordinateSpaceName: String = "VWrappedIndicatorStaticPagerTabView.TabBar"
     @State private var tabIndicatorAnimationIsEnabled: Bool = false // Used to disable animations when view appears for the first time
+
+    @State private var tabBarWidth: CGFloat = 0
+
+    @State private var tabBarItemWidths: [Int: CGFloat] = [:]
+    @State private var tabBarItemPositions: [Int: CGFloat] = [:]
+
+    @State private var selectedTabIndicatorWidth: CGFloat = 0
+    @State private var selectedTabIndicatorOffset: CGFloat = 0
 
     // MARK: Properties - Content
     private let content: (Data.Element) -> Content

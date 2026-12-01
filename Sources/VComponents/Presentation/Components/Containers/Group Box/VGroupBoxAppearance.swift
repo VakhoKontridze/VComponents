@@ -110,20 +110,18 @@ public struct VGroupBoxAppearance {
     }
 }
 
-@available(macOS, unavailable)
-@available(tvOS, unavailable)
-@available(watchOS, unavailable)
-@available(visionOS, unavailable)
 extension VGroupBoxAppearance {
     /// Applies `UIColor.systemBackground`, to be used on `UIColor.secondarySystemBackground`.
+    @available(macOS, unavailable)
+    @available(tvOS, unavailable)
+    @available(watchOS, unavailable)
+    @available(visionOS, unavailable)
     public mutating func applySystemBackgroundColor() {
 #if os(iOS)
         backgroundSurfaceStyle = .color(Color(uiColor: .systemBackground))
 #endif
     }
-}
 
-extension VGroupBoxAppearance {
     /// Draws background with untinted Liquid Glass.
     @available(anyAppleOS 26.0, *)
     @available(visionOS, unavailable)

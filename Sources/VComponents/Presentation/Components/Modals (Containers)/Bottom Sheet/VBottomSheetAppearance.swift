@@ -350,16 +350,16 @@ public struct VBottomSheetAppearance {
     /// Dismiss type.
     @OptionSetRepresentation
     nonisolated public struct DismissType: Sendable {
-        // MARK: Options
-        nonisolated private enum Options: Int {
-            case backTap
-            case swipe
-        }
-
-        // MARK: Options Initializers
+        // MARK: Initializers
         /// Default value.
         public static var `default`: Self {
             .swipe
+        }
+
+        // MARK: Types
+        nonisolated private enum Options: Int {
+            case backTap
+            case swipe
         }
     }
 }

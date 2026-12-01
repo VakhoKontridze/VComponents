@@ -37,16 +37,16 @@ public struct VSlider: View {
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
+
+    @Binding private var progress: Double
+
     private var internalState: VSliderInternalState {
         .init(isEnabled: isEnabled)
     }
 
-    // MARK: Properties - Values
+    // MARK: Properties - Parameters
     private let range: ClosedRange<Double>
     private let step: Double?
-    @Binding private var progress: Double
-
-    // MARK: Properties - Actions
     private let onChange: ((Bool) -> Void)?
 
     // MARK: Initializers

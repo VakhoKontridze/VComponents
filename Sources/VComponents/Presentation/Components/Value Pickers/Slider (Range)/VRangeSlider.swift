@@ -32,19 +32,19 @@ public struct VRangeSlider: View {
 
     @State private var sliderSize: CGSize = .zero
 
-    // MARK: State
+    // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
+
+    @Binding private var progress: ClosedRange<Double>
+
     private var internalState: VRangeSliderInternalState {
         .init(isEnabled: isEnabled)
     }
 
-    // MARK: Properties - Values
+    // MARK: Properties - Parameters
     private let range: ClosedRange<Double>
     private let difference: Double
     private let step: Double?
-    @Binding private var progress: ClosedRange<Double>
-
-    // MARK: Properties - Actions
     private let onChange: ((Bool) -> Void)?
 
     // MARK: Initializers

@@ -26,7 +26,7 @@ import VCore
 ///     }
 ///
 public struct VBouncingMarquee<Content>: View where Content: View {
-    // MARK: properties - Appearance
+    // MARK: Properties - Appearance
     private let appearance: VBouncingMarqueeAppearance
 
     @State private var containerWidth: CGFloat = 0
@@ -49,7 +49,7 @@ public struct VBouncingMarquee<Content>: View where Content: View {
         containerWidth
     }
 
-    // MARK: properties - Content
+    // MARK: Properties - Content
     private let content: () -> Content
 
     // MARK: Initializers

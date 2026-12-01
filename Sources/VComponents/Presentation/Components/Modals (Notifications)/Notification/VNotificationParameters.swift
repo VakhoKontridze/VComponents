@@ -33,7 +33,7 @@ public struct VNotificationParameters: Identifiable {
     /// Attributes.
     public var attributes: [String: Any]
 
-    // MARK: Parameters
+    // MARK: Initializers
     /// Initializes `VNotificationParameters`.
     public init(
         id: UUID = .init(),

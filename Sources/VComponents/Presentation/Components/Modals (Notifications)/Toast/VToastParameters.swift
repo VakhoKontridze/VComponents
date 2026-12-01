@@ -27,7 +27,7 @@ public struct VToastParameters: Identifiable {
     /// Attributes.
     public var attributes: [String: Any]
 
-    // MARK: Parameters
+    // MARK: Initializers
     /// Initializes `VToastParameters`.
     public init(
         id: UUID = .init(),

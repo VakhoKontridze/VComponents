@@ -33,7 +33,7 @@ public struct VAlertParameters: Identifiable {
     /// Attributes.
     public var attributes: [String: Any]
 
-    // MARK: Parameters
+    // MARK: Initializers
     /// Initializes `VAlertParameters`.
     public init(
         id: UUID = .init(),

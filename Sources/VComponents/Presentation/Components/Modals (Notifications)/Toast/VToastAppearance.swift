@@ -266,16 +266,16 @@ public struct VToastAppearance {
     /// Dismiss type.
     @OptionSetRepresentation
     nonisolated public struct DismissType: Equatable, Sendable {
-        // MARK: Options
-        nonisolated private enum Options: Int {
-            case timeout
-            case swipe
-        }
-
-        // MARK: Options Initializers
+        // MARK: Initializers
         /// Default value.
         public static var `default`: Self {
             .all
+        }
+
+        // MARK: Types
+        nonisolated private enum Options: Int {
+            case timeout
+            case swipe
         }
     }
 }

@@ -32,7 +32,7 @@ private struct VContinuousSpinnerModifier: ViewModifier {
 
     @State private var isVisible: Bool = false
 
-    // MARK: Subscriptions
+    // MARK: Properties - Subscriptions
     @State private var visibilityTask: Task<Void, Never>?
 
     // MARK: Initializers

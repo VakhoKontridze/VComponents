@@ -195,15 +195,15 @@ public struct VModalAppearance {
     /// Dismiss type.
     @OptionSetRepresentation
     nonisolated public struct DismissType: Equatable, Sendable {
-        // MARK: Options
-        nonisolated private enum Options: Int {
-            case backTap
-        }
-
-        // MARK: Options Initializers
+        // MARK: Initializers
         /// Default value.
         public static var `default`: Self {
             []
+        }
+
+        // MARK: Types
+        nonisolated private enum Options: Int {
+            case backTap
         }
     }
 }

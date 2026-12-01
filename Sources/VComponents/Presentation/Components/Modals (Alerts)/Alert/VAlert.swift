@@ -30,7 +30,7 @@ struct VAlert<Content>: View where Content: View {
     @Binding private var isPresented: Bool
     @State private var isPresentedInternally: Bool = false
 
-    // MARK: Properties - Text, Content, and Buttons
+    // MARK: Properties - Parameters
     private let title: String?
     private let message: String?
     private let content: VAlertContent<Content>
