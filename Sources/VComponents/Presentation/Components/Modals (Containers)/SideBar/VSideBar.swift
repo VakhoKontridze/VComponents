@@ -223,10 +223,16 @@ struct VSideBar<Content>: View where Content: View {
         _ dragValue: DragGesture.Value
     ) -> Bool {
         switch appearance.presentationEdge {
-        case .leading, .trailing:
+        case .leading:
             abs(dragValue.translation.width) >= appearance.swipeDismissDistance(in: currentWidth)
 
-        case .top, .bottom:
+        case .trailing:
+            abs(dragValue.translation.width) >= appearance.swipeDismissDistance(in: currentWidth)
+
+        case .top:
+            abs(dragValue.translation.height) >= appearance.swipeDismissDistance(in: currentHeight)
+
+        case .bottom:
             abs(dragValue.translation.height) >= appearance.swipeDismissDistance(in: currentHeight)
         }
     }

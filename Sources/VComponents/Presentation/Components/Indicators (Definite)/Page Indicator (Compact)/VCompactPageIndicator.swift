@@ -352,8 +352,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
         at index: Int
     ) -> CGFloat {
         let scaleStep: CGFloat = appearance.edgeDotScale / CGFloat(side) // Division is safe
-        let incrementalScale: CGFloat = appearance.edgeDotScale + CGFloat(index) * scaleStep
-        return incrementalScale
+        return appearance.edgeDotScale + CGFloat(index) * scaleStep
     }
 
     // MARK: Validation

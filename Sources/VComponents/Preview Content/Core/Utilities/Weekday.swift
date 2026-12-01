@@ -11,7 +11,13 @@ import SwiftUI
 
 nonisolated enum Weekday: Int, Hashable, Identifiable, CaseIterable {
     // MARK: Cases
-    case monday, tuesday, wednesday, thursday, friday, saturday, sunday
+    case monday
+    case tuesday
+    case wednesday
+    case thursday
+    case friday
+    case saturday
+    case sunday
 
     // MARK: Properties
     var title: String { .init(describing: self).capitalized }

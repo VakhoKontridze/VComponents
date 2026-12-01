@@ -54,9 +54,6 @@ public struct VCodeEntryView: View {
     private func internalState(
         _ index: Int
     ) -> VCodeEntryViewInternalState {
-        let isFilled: Bool =
-            index < text.count
-
         let isEditingCurrentCharacter: Bool =
             index == text.count ||
             (index + 1 == text.count && text.count == appearance.length)
@@ -64,7 +61,7 @@ public struct VCodeEntryView: View {
         return VCodeEntryViewInternalState(
             isEnabled: isEnabled,
             isFocused: isFocused && isEditingCurrentCharacter,
-            isFilled: isFilled
+            isFilled: index < text.count
         )
     }
 

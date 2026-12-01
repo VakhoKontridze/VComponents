@@ -21,15 +21,15 @@ nonisolated public enum MarqueeDurationType: Equatable, Sendable {
         width: CGFloat
     ) -> Double {
         switch self {
+        case .duration(let duration):
+            duration
+
         case .velocity(let velocity):
             if velocity == 0 {
                 0
             } else {
                 width / velocity
             }
-
-        case .duration(let duration):
-            duration
         }
     }
 

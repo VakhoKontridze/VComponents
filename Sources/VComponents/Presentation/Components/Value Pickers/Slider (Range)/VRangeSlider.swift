@@ -73,8 +73,7 @@ public struct VRangeSlider: View {
 
         self.difference = Double(difference)
 
-        let step: Double? = step.map { Double($0) }
-        self.step = step
+        self.step = step.map { Double($0) }
 
         self._progress = Binding(
             get: {

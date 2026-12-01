@@ -192,9 +192,12 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
         internalState: VCheckBoxInternalState
     ) -> Image? {
         switch internalState {
-        case .off, .pressedOff: nil
-        case .on, .pressedOn: appearance.checkmarkImageOn
-        case .indeterminate, .pressedIndeterminate: appearance.checkmarkImageIndeterminate
+        case .off: nil
+        case .on: appearance.checkmarkImageOn
+        case .indeterminate: appearance.checkmarkImageIndeterminate
+        case .pressedOff: nil
+        case .pressedOn: appearance.checkmarkImageOn
+        case .pressedIndeterminate: appearance.checkmarkImageIndeterminate
         case .disabled: nil
         }
     }

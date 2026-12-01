@@ -11,7 +11,9 @@ import SwiftUI
 
 nonisolated enum RGBColor: Int, Hashable, Identifiable, CaseIterable {
     // MARK: Cases
-    case red, green, blue
+    case red
+    case green
+    case blue
 
     // MARK: Properties
     var title: String { .init(describing: self).capitalized }
