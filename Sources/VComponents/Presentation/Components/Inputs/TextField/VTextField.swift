@@ -253,15 +253,6 @@ public struct VTextField: View {
         }
     }
 
-    // MARK: Visibility Image
-    private var visibilityImage: Image {
-        if isSecureTextFieldContentRevealed {
-            appearance.visibilityOnButtonImage
-        } else {
-            appearance.visibilityOffButtonImage
-        }
-    }
-
     // MARK: Actions
     private func onClear() {
         text = ""
@@ -272,6 +263,16 @@ public struct VTextField: View {
     ) {
         withAnimation(appearance.clearButtonAppearDisappearAnimation) {
             _isClearButtonVisible = !text.isEmpty
+        }
+    }
+
+    // MARK: Helpers
+    // Visibility Image
+    private var visibilityImage: Image {
+        if isSecureTextFieldContentRevealed {
+            appearance.visibilityOnButtonImage
+        } else {
+            appearance.visibilityOffButtonImage
         }
     }
 }

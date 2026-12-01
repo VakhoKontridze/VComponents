@@ -160,7 +160,8 @@ public struct VWrappingMarquee<Content>: View where Content: View {
         }
     }
 
-    // MARK: Offsets
+    // MARK: Helpers
+    // Offsets
     private var offsetDynamic: CGFloat {
         let offset: CGFloat = (contentSize.width - containerWidth)/2 + appearance.inset
 
@@ -214,7 +215,7 @@ public struct VWrappingMarquee<Content>: View where Content: View {
         }
     }
 
-    // MARK: Animations
+    // Animations
     private var animation: Animation {
         BasicAnimation(
             curve: appearance.animationCurve,

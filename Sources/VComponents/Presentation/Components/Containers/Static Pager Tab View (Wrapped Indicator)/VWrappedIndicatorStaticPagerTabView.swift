@@ -372,7 +372,8 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
         }
     }
 
-    // MARK: Selected Tab Indicator Frame
+    // MARK: Helpers
+    // Selected Tab Indicator Frame
     private func calculateIndicatorFrame(
         selectedIndexInt: Int?,
         geometryProxy: GeometryProxy,

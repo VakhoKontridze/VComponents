@@ -189,7 +189,7 @@ public struct VCodeEntryView: View {
         }
     }
 
-    // MARK: Text Processing
+    // MARK: Actions
     private func onChangeText(
         _ newValue: String
     ) {
@@ -204,6 +204,8 @@ public struct VCodeEntryView: View {
         }
     }
 
+    // MARK: Helpers
+    // Text Processing
     private func isPopulated(
         index: Int
     ) -> Bool {

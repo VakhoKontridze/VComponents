@@ -184,7 +184,8 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
         )
     }
 
-    // MARK: Thumb Position
+    // MARK: Helpers
+    // Thumb Position
     private func thumbOffset(
         internalState: VToggleInternalState
     ) -> CGFloat {

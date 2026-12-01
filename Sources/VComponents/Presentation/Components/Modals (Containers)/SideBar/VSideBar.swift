@@ -34,7 +34,7 @@ struct VSideBar<Content>: View where Content: View {
             .toAbsolute(dimension: modalPresenterContext.containerSize.height)
     }
 
-    // MARK: Properties - Presentation API
+    // MARK: Properties - Presentation
     @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext
 
     @Binding private var isPresented: Bool
@@ -131,7 +131,8 @@ struct VSideBar<Content>: View where Content: View {
         dismissFromDrag()
     }
 
-    // MARK: Lifecycle Animations
+    // MARK: Presentation
+    // Lifecycle Animations
     private func onPresent() {
         withAnimation(
             appearance.appearAnimation,
@@ -157,30 +158,7 @@ struct VSideBar<Content>: View where Content: View {
         )
     }
 
-    // MARK: Presentation Edge Offsets
-    private var initialOffset: CGSize {
-        let x: CGFloat = {
-            switch appearance.presentationEdge {
-            case .leading: -(currentWidth + modalPresenterContext.safeAreaInsets.leading)
-            case .trailing: currentWidth + modalPresenterContext.safeAreaInsets.trailing
-            case .top: 0
-            case .bottom: 0
-            }
-        }()
-
-        let y: CGFloat = {
-            switch appearance.presentationEdge {
-            case .leading: 0
-            case .trailing: 0
-            case .top: -(currentHeight + modalPresenterContext.safeAreaInsets.top)
-            case .bottom: currentHeight + modalPresenterContext.safeAreaInsets.bottom
-            }
-        }()
-
-        return CGSize(width: x, height: y)
-    }
-
-    // MARK: Presentation Edge Dismiss
+    // Presentation Edge Dismiss
     private func isDraggedInCorrectDirection(
         _ dragValue: DragGesture.Value
     ) -> Bool {
@@ -235,6 +213,30 @@ struct VSideBar<Content>: View where Content: View {
         case .bottom:
             abs(dragValue.translation.height) >= appearance.swipeDismissDistance(containerDimension: currentHeight)
         }
+    }
+
+    // MARK: Helpers
+    // Presentation Edge Offsets
+    private var initialOffset: CGSize {
+        let x: CGFloat = {
+            switch appearance.presentationEdge {
+            case .leading: -(currentWidth + modalPresenterContext.safeAreaInsets.leading)
+            case .trailing: currentWidth + modalPresenterContext.safeAreaInsets.trailing
+            case .top: 0
+            case .bottom: 0
+            }
+        }()
+
+        let y: CGFloat = {
+            switch appearance.presentationEdge {
+            case .leading: 0
+            case .trailing: 0
+            case .top: -(currentHeight + modalPresenterContext.safeAreaInsets.top)
+            case .bottom: currentHeight + modalPresenterContext.safeAreaInsets.bottom
+            }
+        }()
+
+        return CGSize(width: x, height: y)
     }
 }
 

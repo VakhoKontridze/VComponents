@@ -376,7 +376,8 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
         }
     }
 
-    // MARK: Selected Tab Indicator Frame
+    // MARK: Actions
+    // Selected Tab Indicator Frame
     private func onAppearTabBar(
         scrollViewProxy: ScrollViewProxy
     ) {

@@ -216,7 +216,20 @@ public struct VRangeSlider: View {
         }
     }
 
-    // MARK: Drag
+    // MARK: Actions
+    private func setProgressLow(
+        progress: Double
+    ) {
+        self.progress = progress...self.progress.upperBound
+    }
+
+    private func setProgressHigh(
+        progress: Double
+    ) {
+        self.progress = self.progress.lowerBound...progress
+    }
+
+    // MARK: Gestures
     private func onChangeDrag(
         dragValue: DragGesture.Value,
         thumb: VRangeSliderThumb
@@ -275,20 +288,8 @@ public struct VRangeSlider: View {
         onChange?(false)
     }
 
-    // MARK: Actions
-    private func setProgressLow(
-        progress: Double
-    ) {
-        self.progress = progress...self.progress.upperBound
-    }
-
-    private func setProgressHigh(
-        progress: Double
-    ) {
-        self.progress = self.progress.lowerBound...progress
-    }
-
-    // MARK: Progress Width
+    // MARK: Helpers
+    // Progress Width
     private func progressWidth(
         _ thumb: VRangeSliderThumb
     ) -> CGFloat {
@@ -321,7 +322,7 @@ public struct VRangeSlider: View {
         return progressWidth
     }
 
-    // MARK: Thumb Offset
+    // Thumb Offset
     private func thumbOffset(
         _ thumb: VRangeSliderThumb
     ) -> CGFloat {
@@ -341,7 +342,7 @@ public struct VRangeSlider: View {
         }
     }
 
-    // MARK: Validation
+    // Validation
     private static func validate<V>(
         value: ClosedRange<V>,
         difference: V,

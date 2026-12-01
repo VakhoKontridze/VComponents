@@ -208,7 +208,7 @@ public struct VToastAppearance {
             self.init(.stretched(margin: margin))
         }
 
-        // MARK: Storage
+        // MARK: Types
         nonisolated enum Storage: Equatable {
             case fixed(width: AbsoluteFractionMeasurement)
 

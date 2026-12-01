@@ -27,7 +27,7 @@ nonisolated public struct ModalComponentSizeGroup<Size> {
         self.landscape = size
     }
 
-    // MARK: Current
+    // MARK: Orientation
     /// Size in current interface orientation.
     public func current(
         orientation: PlatformInterfaceOrientation

@@ -27,7 +27,7 @@ struct VModal<Content>: View where Content: View {
             .height
     }
 
-    // MARK: Properties - Presentation API
+    // MARK: Properties - Presentation
     @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext
 
     @Binding private var isPresented: Bool
@@ -122,7 +122,7 @@ struct VModal<Content>: View where Content: View {
         isPresented = false
     }
 
-    // MARK: Lifecycle Animations
+    // MARK: Presentation
     private func onPresent() {
         withAnimation(
             appearance.appearAnimation,

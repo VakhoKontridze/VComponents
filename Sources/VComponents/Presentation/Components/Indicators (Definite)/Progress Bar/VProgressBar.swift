@@ -112,7 +112,8 @@ public struct VProgressBar: View {
         }
     }
 
-    // MARK: Progress Width
+    // MARK: Helpers
+    // Progress Width
     private var progressWidth: CGFloat {
         let width: CGFloat = progressBarSize.dimension(isWidth: appearance.direction.isHorizontal)
 

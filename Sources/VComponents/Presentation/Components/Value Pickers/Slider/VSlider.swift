@@ -204,7 +204,14 @@ public struct VSlider: View {
         }
     }
 
-    // MARK: Drag
+    // MARK: Actions
+    private func setProgress(
+        progress: Double
+    ) {
+        self.progress = progress
+    }
+
+    // MARK: Gestures
     private func onChangeDrag(
         dragValue: DragGesture.Value
     ) {
@@ -234,14 +241,8 @@ public struct VSlider: View {
         onChange?(false)
     }
 
-    // MARK: Actions
-    private func setProgress(
-        progress: Double
-    ) {
-        self.progress = progress
-    }
-
-    // MARK: Progress Width
+    // MARK: Helpers
+    // Progress Width
     private var progressWidth: CGFloat {
         let progress: CGFloat = progress - range.lowerBound
 
@@ -259,7 +260,7 @@ public struct VSlider: View {
         return value
     }
 
-    // MARK: Thumb Offset
+    // Thumb Offset
     private var thumbOffset: CGFloat {
         let thumbWidth: CGFloat = appearance.thumbSize.dimension(isWidth: appearance.direction.isHorizontal)
 

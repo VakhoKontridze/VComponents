@@ -187,7 +187,8 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
         )
     }
 
-    // MARK: Checkmark Image
+    // MARK: Helpers
+    // Checkmark Image
     private func checkmarkImage(
         internalState: VCheckBoxInternalState
     ) -> Image? {

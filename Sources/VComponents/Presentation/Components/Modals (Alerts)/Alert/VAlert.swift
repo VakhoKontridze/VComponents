@@ -24,7 +24,7 @@ struct VAlert<Content>: View where Content: View {
     @State private var titleMessageContentHeight: CGFloat = 0
     @State private var buttonsStackHeight: CGFloat = 0
 
-    // MARK: Properties - Presentation API
+    // MARK: Properties - Presentation
     @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext
 
     @Binding private var isPresented: Bool
@@ -228,7 +228,7 @@ struct VAlert<Content>: View where Content: View {
         }
     }
 
-    // MARK: Lifecycle Animations
+    // MARK: Presentation
     private func onPresent() {
         withAnimation(
             appearance.appearAnimation,
@@ -246,7 +246,8 @@ struct VAlert<Content>: View where Content: View {
         )
     }
 
-    // MARK: Size that Fits
+    // MARK: Helpers
+    // Size that Fits
     private var isButtonContentLargerThanContainer: Bool {
         let safeAreaHeight: CGFloat =
             modalPresenterContext.containerSize.height -

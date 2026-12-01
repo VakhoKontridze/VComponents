@@ -104,7 +104,7 @@ nonisolated public struct GenericStateModel_EnabledFocusedDisabled_EmptyFilled<V
 
 #endif
 
-    // MARK: Map
+    // MARK: Transforms
     /// Returns `GenericStateModel_EnabledFocusedDisabled_EmptyFilled`  containing the results of mapping the given closure over the values.
     public func map<NewValue>(
         _ transform: (Value) throws -> NewValue

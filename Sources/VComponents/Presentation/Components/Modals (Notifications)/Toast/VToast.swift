@@ -24,7 +24,7 @@ struct VToast: View {
 
     @State private var height: CGFloat = 0
 
-    // MARK: Properties - Presentation API
+    // MARK: Properties - Presentation
     @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext
 
     @Binding private var isPresented: Bool
@@ -230,7 +230,8 @@ struct VToast: View {
         dismissFromSwipe()
     }
 
-    // MARK: Lifecycle Animations
+    // MARK: Presentation
+    // Lifecycle Animations
     private func onPresent() {
         withAnimation(
             appearance.appearAnimation,
@@ -264,7 +265,24 @@ struct VToast: View {
         )
     }
 
-    // MARK: Offsets
+    // Presentation Edge Dismiss
+    private func isDraggedInCorrectDirection(
+        _ dragValue: DragGesture.Value
+    ) -> Bool {
+        switch appearance.presentationEdge {
+        case .top: dragValue.translation.height <= 0
+        case .bottom: dragValue.translation.height >= 0
+        }
+    }
+
+    private func didExceedSwipeDismissDistance(
+        _ dragValue: DragGesture.Value
+    ) -> Bool {
+        abs(dragValue.translation.height) >= appearance.swipeDismissDistance(containerDimension: height)
+    }
+
+    // MARK: Helpers
+    // Offsets
     private var initialOffset: CGFloat {
         switch appearance.presentationEdge {
         case .top: -height
@@ -284,22 +302,6 @@ struct VToast: View {
         case .top: 0
         case .bottom: appearance.avoidsKeyboard ? modalPresenterContext.keyboardInset : 0
         }
-    }
-
-    // MARK: Presentation Edge Dismiss
-    private func isDraggedInCorrectDirection(
-        _ dragValue: DragGesture.Value
-    ) -> Bool {
-        switch appearance.presentationEdge {
-        case .top: dragValue.translation.height <= 0
-        case .bottom: dragValue.translation.height >= 0
-        }
-    }
-
-    private func didExceedSwipeDismissDistance(
-        _ dragValue: DragGesture.Value
-    ) -> Bool {
-        abs(dragValue.translation.height) >= appearance.swipeDismissDistance(containerDimension: height)
     }
 }
 

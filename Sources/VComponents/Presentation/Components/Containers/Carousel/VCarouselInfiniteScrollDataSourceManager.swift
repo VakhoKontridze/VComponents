@@ -128,7 +128,7 @@ public final class VCarouselInfiniteScrollDataSourceManager<Element> where Eleme
         )
     }
 
-    // MARK: Subscript
+    // MARK: Accessors
     /// Retrieves element at an inflated index.
     public func element(
         atInflatedIndex indexInflated: Int

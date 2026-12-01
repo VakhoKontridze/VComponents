@@ -210,7 +210,7 @@ struct VRollingCounterFactory {
         return components
     }
 
-    // MARK: Number Formatter
+    // MARK: Helpers
     private static func numberFormatter(
         appearance: VRollingCounterAppearance
     ) -> NumberFormatter {

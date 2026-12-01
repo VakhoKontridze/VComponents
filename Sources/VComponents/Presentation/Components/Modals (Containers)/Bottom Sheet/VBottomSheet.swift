@@ -47,7 +47,7 @@ struct VBottomSheet<Content>: View where Content: View {
 
     @State private var offsetBeforeDrag: CGFloat?
 
-    // MARK: Properties - Presentation API
+    // MARK: Properties - Presentation
     @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext
 
     @Binding private var isPresented: Bool
@@ -303,7 +303,7 @@ struct VBottomSheet<Content>: View where Content: View {
         }
     }
 
-    // MARK: Lifecycle Animations
+    // MARK: Presentation
     private func onPresent() {
         withAnimation(
             appearance.appearAnimation,
@@ -329,7 +329,8 @@ struct VBottomSheet<Content>: View where Content: View {
         )
     }
 
-    // MARK: Orientation
+    // MARK: Helpers
+    // Orientation
     private func resetHeightFromEnvironmentOrAppearanceChange(
         heights: VBottomSheetAppearance.Heights
     ) {

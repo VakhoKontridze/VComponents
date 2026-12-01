@@ -194,7 +194,8 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
         .scaleEffect(scale(index: index))
     }
 
-    // MARK: Widths
+    // MARK: Helpers
+    // Widths
     private var visibleWidth: CGFloat {
         let dots: CGFloat = CGFloat(visible) * appearance.dotWidth
         let spacings: CGFloat = CGFloat(visible - 1) * appearance.spacing
@@ -207,7 +208,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
         return dots + spacings
     }
 
-    // MARK: Offset
+    // Offset
     private var offset: CGFloat {
         let rawOffset: CGFloat = (totalWidth - visibleWidth) / 2
 
@@ -229,7 +230,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
             .withOppositeSign(appearance.direction.isReversed)
     }
 
-    // MARK: Scale
+    // Scale
     private func scale(
         index: Int
     ) -> CGFloat {
@@ -353,7 +354,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
         return appearance.edgeDotScale + CGFloat(index) * scaleStep
     }
 
-    // MARK: Validation
+    // Validation
     private var isValid: Bool {
         guard appearance.visibleDots.isOdd else {
             Logger.default.critical("'visible' count must be odd in 'VCompactPageIndicator'")

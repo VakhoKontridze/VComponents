@@ -197,7 +197,8 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
         appearance.placeholderColor
     }
 
-    // MARK: Fetch
+    // MARK: Actions
+    // Fetch
     private func fetch(
         parameter: Parameter?
     ) {
