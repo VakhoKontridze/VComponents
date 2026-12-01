@@ -68,6 +68,8 @@ private struct VContinuousSpinnerModifier: ViewModifier {
                         visibilityTask = Task {
                             do {
                                 try await Task.sleep(for: delay)
+                                try Task.checkCancellation()
+
                             } catch {
                                 return
                             }

@@ -8,9 +8,18 @@ VCarousel
 - Issue where `VCarouselInfiniteScrollDataSourceManager.element(atInflatedIndex:)` crashes on a negative index is fixed, as it now wraps around `data`
 - `VCarouselInfiniteScrollDataSourceManager` now logs an error when `initialSelection` isn't contained in `data`
 
+VNotification
+
+- Issue where timeout keeps running after notification is dismissed or disappears, and dismisses the next presentation, is fixed
+
+VToast
+
+- Issue where timeout keeps running after toast is dismissed or disappears, and dismisses the next presentation, is fixed
+
 VContinuousSpinner
 
 - Issue where spinner with `appearanceDelay` appears after being hidden, when its parameters change during the delay, is fixed
+- Issue where spinner with `appearanceDelay` appears after being hidden, when it's hidden just as the delay ends, is fixed
 
 VRollingCounter
 

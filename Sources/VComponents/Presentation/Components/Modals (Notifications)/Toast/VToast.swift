@@ -60,6 +60,10 @@ struct VToast: View {
             .onReceive(modalPresenterContext.presentPublisher, perform: onPresent)
             .onReceive(modalPresenterContext.dismissPublisher, perform: onDismiss)
             //.onReceive(modalPresenterContext.dimmingViewTapActionPublisher, perform: onTapDimmingView) // Not dismissible from dimming view
+            .onDisappear {
+                dismissFromTimeoutTask?.cancel()
+                dismissFromTimeoutTask = nil
+            }
 
             .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
@@ -187,13 +191,15 @@ struct VToast: View {
 
         guard dismissFromTimeoutTask == nil else { return }
         dismissFromTimeoutTask = Task {
-            defer { dismissFromTimeoutTask = nil }
-
             do {
                 try await Task.sleep(for: .seconds(appearance.timeoutDuration))
+                try Task.checkCancellation()
+
             } catch {
                 return
             }
+
+            dismissFromTimeoutTask = nil
 
             isPresented = false
         }
@@ -235,6 +241,9 @@ struct VToast: View {
     private func onDismiss(
         completion: @escaping () -> Void
     ) {
+        dismissFromTimeoutTask?.cancel()
+        dismissFromTimeoutTask = nil
+
         let animation: Animation? = {
             if isBeingDismissedFromSwipe {
                 appearance.swipeDismissAnimation
