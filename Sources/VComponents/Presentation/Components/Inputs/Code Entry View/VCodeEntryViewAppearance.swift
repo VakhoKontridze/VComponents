@@ -20,7 +20,7 @@ public struct VCodeEntryViewAppearance {
 
     /// Spacing type.
     public var spacingType: SpacingType = .default
-    
+
     // MARK: Properties - Code Entry
 #if !(os(macOS) || os(watchOS))
     /// Keyboard type.
@@ -39,7 +39,7 @@ public struct VCodeEntryViewAppearance {
     /// Auto capitalization type.
     public var autocapitalization: TextInputAutocapitalization? = .never
 #endif
-    
+
     /// Submit button type.
     public var submitButton: SubmitLabel = .return
 
@@ -99,7 +99,7 @@ public struct VCodeEntryViewAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),
@@ -155,7 +155,7 @@ extension VCodeEntryViewAppearance {
         characterBackgroundBorderColors.focusedEmpty = Color.platformDynamic(Color(85, 195, 135), Color(45, 150, 75))
         characterBackgroundBorderColors.focusedFilled = characterBackgroundBorderColors.focusedEmpty
     }
-    
+
     /// Applies warning style.
     public mutating func applyWarningStyle() {
         applyCharacterBackgroundBorder()
@@ -164,7 +164,7 @@ extension VCodeEntryViewAppearance {
         characterBackgroundBorderColors.focusedEmpty = Color.platformDynamic(Color(255, 190, 35), Color(240, 150, 20))
         characterBackgroundBorderColors.focusedFilled = characterBackgroundBorderColors.focusedEmpty
     }
-    
+
     /// Applies error style.
     public mutating func applyErrorStyle() {
         applyCharacterBackgroundBorder()

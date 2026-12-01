@@ -18,19 +18,19 @@ nonisolated public enum GenericState_EnabledFocusedDisabled_EmptyFilled: Int, Se
     // MARK: Cases
     /// Enabled.
     case enabledEmpty
-    
+
     /// Enabled (filled).
     case enabledFilled
-    
+
     /// Focused.
     case focusedEmpty
-    
+
     /// Focused (filled).
     case focusedFilled
-    
+
     /// Disabled.
     case disabled
-    
+
     // MARK: Initializers
     /// Initializes `GenericState_EnabledFocusedDisabled_EmptyFilled` with flags.
     public init(
@@ -56,19 +56,19 @@ nonisolated public struct GenericStateModel_EnabledFocusedDisabled_EmptyFilled<V
     // MARK: Properties
     /// Enabled value.
     public var enabledEmpty: Value
-    
+
     /// Enabled (filled) value.
     public var enabledFilled: Value
-    
+
     /// Focused value.
     public var focusedEmpty: Value
-    
+
     /// Focused (filled) value.
     public var focusedFilled: Value
-    
+
     /// Disabled value.
     public var disabled: Value
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledFocusedDisabled_EmptyFilled` with value.
     public init(
@@ -80,13 +80,13 @@ nonisolated public struct GenericStateModel_EnabledFocusedDisabled_EmptyFilled<V
         self.focusedFilled = value
         self.disabled = value
     }
-    
+
     // MARK: Initializers - Dimensions
     /// Initializes `GenericStateModel_EnabledFocusedDisabled_EmptyFilled` with `0` `CGFloat` values.
     public static var zero: GenericStateModel_EnabledFocusedDisabled_EmptyFilled<CGFloat> {
         .init(0)
     }
-    
+
     // MARK: Initializers - Colors
     /// Initializes `GenericStateModel_EnabledFocusedDisabled_EmptyFilled` with `clear` `Color` values.
     public static var clearColors: GenericStateModel_EnabledFocusedDisabled_EmptyFilled<Color> {
@@ -94,19 +94,19 @@ nonisolated public struct GenericStateModel_EnabledFocusedDisabled_EmptyFilled<V
     }
 
 #if canImport(UIKit)
-    
+
     /// Initializes `GenericStateModel_EnabledFocusedDisabled_EmptyFilled` with `clear` `UIColor` values.
     public static var clearUIColors: GenericStateModel_EnabledFocusedDisabled_EmptyFilled<UIColor> {
         .init(.clear)
     }
-    
+
 #elseif canImport(AppKit)
-    
+
     /// Initializes `GenericStateModel_EnabledFocusedDisabled_EmptyFilled` with `clear` `NSColor` values.
     public static var clearNSColors: GenericStateModel_EnabledFocusedDisabled_EmptyFilled<NSColor> {
         .init(.clear)
     }
-    
+
 #endif
 
     // MARK: Map

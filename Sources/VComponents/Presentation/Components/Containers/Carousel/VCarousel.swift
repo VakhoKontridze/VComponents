@@ -86,7 +86,7 @@ public struct VCarousel<Data, ID, Content>: View
     // MARK: Properties - Parameters
     private let data: Data
     private let id: KeyPath<Data.Element, ID>
-    
+
     // MARK: Properties - Content
     private let content: (Data.Element) -> Content
 
@@ -149,9 +149,9 @@ public struct VCarousel<Data, ID, Content>: View
                 .contentMargins(.horizontal, appearance.cardMarginHorizontal, for: .scrollContent)
                 .contentMargins(.top, appearance.cardMarginTop, for: .scrollContent)
                 .contentMargins(.bottom, appearance.cardMarginBottom, for: .scrollContent)
-                
+
                 .scrollIndicators(.hidden)
-                
+
                 .scrollDisabled(!appearance.isScrollingEnabled)
 
                 .applyIf(appearance.appliesSelectionAnimation) { $0.animation(appearance.selectionAnimation, value: selection) }
@@ -177,7 +177,7 @@ public struct VCarousel<Data, ID, Content>: View
         let cardState: VCarouselCardInternalState = cardInternalState(selection == element)
         let scaleEffect: CGFloat = appearance.cardHeightScales.value(for: cardState)
         let opacity: CGFloat = appearance.cardOpacities.value(for: cardState)
-        
+
         return ZStack {
             content(element)
         }

@@ -54,9 +54,9 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     @Binding private var state: VRectangularToggleButtonState
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VRectangularToggleButtonInternalState {
@@ -69,7 +69,7 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
 
     // MARK: Properties - Label
     private let label: VRectangularToggleButtonLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 

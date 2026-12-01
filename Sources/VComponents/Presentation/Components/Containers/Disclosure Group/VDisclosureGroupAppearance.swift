@@ -62,7 +62,7 @@ public struct VDisclosureGroupAppearance {
     }
 
     // MARK: Properties - Border
-    /// Border width. 
+    /// Border width.
     ///
     /// To hide border, set to `0`.
     public var borderWidth: PointPixelMeasurement = {
@@ -141,7 +141,7 @@ public struct VDisclosureGroupAppearance {
             fatalError()
 #endif
         }()
-        
+
         $0.labelImageConfiguration = VRectangularButtonAppearance.StateImageConfiguration(
             colors: VRectangularButtonAppearance.StateColors(
                 enabled: Color.primary,
@@ -203,7 +203,7 @@ public struct VDisclosureGroupAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),
@@ -222,7 +222,7 @@ public struct VDisclosureGroupAppearance {
 
     /// State-bound angles.
     public typealias StateAngles = GenericStateModel_CollapsedExpandedDisabled<CGFloat>
-    
+
     /// State-bound text configuration.
     public typealias StateTextConfiguration = GenericStateTextConfiguration<StateColors>
 }

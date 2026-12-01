@@ -23,11 +23,11 @@ nonisolated extension View {
             ) { _ in
                 var valueToSet: Int = value.wrappedValue + increment
                 if valueToSet > total { valueToSet = 0 }
-                
+
                 value.wrappedValue = valueToSet
             }
     }
-    
+
     func onReceiveOfTimerIncrement(
         _ value: Binding<Double>,
         to total: Double,
@@ -40,7 +40,7 @@ nonisolated extension View {
             ) { _ in
                 var valueToSet: Double = value.wrappedValue + increment
                 if valueToSet > total { valueToSet = 0 }
-                
+
                 value.wrappedValue = valueToSet
             }
     }

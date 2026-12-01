@@ -4,7 +4,7 @@ import PackageDescription
 
 let package: Package = .init(
     name: "VComponents",
-    
+
     platforms: [
         .iOS(.v18),
         .macOS(.v15),
@@ -12,7 +12,7 @@ let package: Package = .init(
         .watchOS(.v11),
         .visionOS(.v2)
     ],
-    
+
     products: [
         .library(
             name: "VComponents",
@@ -21,11 +21,11 @@ let package: Package = .init(
             ]
         )
     ],
-    
+
     dependencies: [
         .package(url: "https://github.com/VakhoKontridze/VCore", "9.2.0"..<"10.0.0")
     ],
-    
+
     targets: [
         .target(
             name: "VComponents",
@@ -47,6 +47,6 @@ let package: Package = .init(
             ]
         )
     ],
-    
+
     swiftLanguageModes: [.v6]
 )

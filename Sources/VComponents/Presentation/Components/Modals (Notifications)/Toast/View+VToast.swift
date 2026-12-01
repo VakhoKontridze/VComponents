@@ -94,7 +94,7 @@ extension View {
             .withLastNonNil(item.wrappedValue) { (view, item) in
                 let appearance: VToastAppearance = item.map(appearance) ?? VToastAppearance()
                 let text: String = item.flatMap(text) ?? ""
-                
+
                 view
                     .modalPresenterLink(
                         link: link,
@@ -141,7 +141,7 @@ extension View {
             .withLastNonNil(error) { (view, error) in
                 let appearance: VToastAppearance = error.map(appearance) ?? VToastAppearance()
                 let text: String = error.flatMap(text) ?? ""
-                
+
                 view
                     .modalPresenterLink(
                         link: link,

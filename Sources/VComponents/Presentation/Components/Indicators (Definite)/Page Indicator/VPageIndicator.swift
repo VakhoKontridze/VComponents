@@ -145,7 +145,7 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
         self.total = total
         self.dotContent = .standard
     }
-    
+
     /// Initializes `VPageIndicator` with current index, total number, and custom dot content.
     public init(
         appearance: VPageIndicatorAppearance = .init(),
@@ -158,21 +158,21 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
         self.total = total
         self.dotContent = .custom(builder: customDotContent)
     }
-    
+
     // MARK: Body
     public var body: some View {
         let range: [Int] = (0..<total)
             .reversedArray(appearance.direction.isReversed)
-        
+
         let layout: AnyLayout = appearance.direction
             .stackLayout(spacing: appearance.spacing)
-        
+
         return layout {
             ForEach(range, id: \.self, content: dotContentView)
         }
         .applyIf(appearance.appliesTransitionAnimation) { $0.animation(appearance.transitionAnimation, value: current) }
     }
-    
+
     private func dotContentView(
         index: Int
     ) -> some View {
@@ -184,14 +184,14 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
                 ZStack {
                     RoundedRectangle(cornerRadius: appearance.dotCornerRadii.value(for: internalState))
                         .foregroundStyle(appearance.dotColors.value(for: internalState))
-                    
+
                     let borderWidth: CGFloat = appearance.dotBorderWidths.value(for: internalState)
                     if borderWidth > 0 {
                         RoundedRectangle(cornerRadius: appearance.dotCornerRadii.value(for: internalState))
                             .strokeBorder(appearance.dotBorderColors.value(for: internalState), lineWidth: borderWidth)
                     }
                 }
-                
+
             case .custom(let builder):
                 builder(internalState, index)
             }
@@ -227,7 +227,7 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
 #Preview("Layout Directions") {
     @Previewable @State var current: Int = 0
     let total: Int = 10
-    
+
     PreviewContainer {
         PreviewRow("Left-to-Right") {
             VPageIndicator(

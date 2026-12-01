@@ -20,7 +20,7 @@ public struct VSideBarAppearance {
         appearance.preferredDimmingViewColor = preferredDimmingViewColor
         return appearance
     }
-    
+
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
 
@@ -156,7 +156,7 @@ public struct VSideBarAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),
@@ -296,7 +296,7 @@ extension VSideBarAppearance {
 #endif
         }()
     }
-    
+
     private mutating func applyVerticalSizeGroup() {
         sizeGroup = {
 #if os(iOS)
@@ -326,7 +326,7 @@ extension VSideBarAppearance {
 #endif
         }()
     }
-    
+
     /// Draws background with untinted Liquid Glass.
     @available(anyAppleOS 26.0, *)
     public mutating func applyGlassBackgroundStyle() {

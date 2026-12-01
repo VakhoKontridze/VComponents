@@ -147,7 +147,7 @@ public struct VStretchedToggleButtonAppearance {
 #endif
         }()
     )
-    
+
     // MARK: Properties - Transition - State Change
     /// Pressed scale. Set to `1`.
     public var pressedScale: CGFloat = 1
@@ -192,7 +192,7 @@ public struct VStretchedToggleButtonAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),

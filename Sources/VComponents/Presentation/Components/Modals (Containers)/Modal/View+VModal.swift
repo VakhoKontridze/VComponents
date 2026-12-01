@@ -107,7 +107,7 @@ extension View {
     ///             }
     ///         }
     ///     }
-    ///     
+    ///
     public func vModal<Content>(
         link: ModalPresenterLink,
         appearance: VModalAppearance = .init(),
@@ -161,7 +161,7 @@ extension View {
             .withLastNonNil(item.wrappedValue) { (view, item) in
                 let appearance: VModalAppearance = item.map(appearance) ?? VModalAppearance()
                 let content: () -> Content? = { item.map(content) }
-                
+
                 view
                     .modalPresenterLink(
                         link: link,

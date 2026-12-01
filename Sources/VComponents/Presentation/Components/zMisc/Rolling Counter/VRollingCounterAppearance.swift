@@ -51,7 +51,7 @@ public struct VRollingCounterAppearance {
     ///
     /// To hide fractions, set `hasFractionDigits` to `false`.
     public var maxFractionDigits: Int = 2
-    
+
     /// Fraction digit text configuration.
     public var fractionDigitTextConfiguration: TextConfiguration = .init(
         color: Color.primary,
@@ -78,13 +78,13 @@ public struct VRollingCounterAppearance {
     ///
     /// To hide grouping separator, set `hasGroupingSeparator` to `false`.
     public var groupingSeparator: String = ","
-    
+
     /// Grouping separator text configuration.
     public var groupingSeparatorTextConfiguration: TextConfiguration = .init(
         color: Color.primary,
         font: Font.body.bold()
     )
-    
+
     /// Grouping separator text margins.
     public var groupingSeparatorTextMargins: EdgeInsets = .init()
 
@@ -136,7 +136,7 @@ public struct VRollingCounterAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),

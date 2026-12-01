@@ -19,7 +19,7 @@ struct VModal<Content>: View
         appearance.sizeGroup.current(orientation: modalPresenterContext.interfaceOrientation)
             .width
     }
-    
+
     private var currentHeight: VModalAppearance.Dimension {
         appearance.sizeGroup.current(orientation: modalPresenterContext.interfaceOrientation)
             .height
@@ -44,7 +44,7 @@ struct VModal<Content>: View
         self._isPresented = isPresented
         self.content = content
     }
-    
+
     // MARK: Body
     var body: some View {
         modalView
@@ -58,7 +58,7 @@ struct VModal<Content>: View
 #endif
                 }
             }
-        
+
             .onReceive(modalPresenterContext.presentPublisher, perform: onPresent)
             .onReceive(modalPresenterContext.dismissPublisher, perform: onDismiss)
             .onReceive(modalPresenterContext.dimmingViewTapActionPublisher, perform: onTapDimmingView)
@@ -101,7 +101,7 @@ struct VModal<Content>: View
             radius: appearance.shadowRadius,
             offset: appearance.shadowOffset
         )
-        
+
         .padding(.horizontal, currentWidth.margin.toAbsolute(dimension: modalPresenterContext.containerSize.width))
         .padding(.vertical, currentHeight.margin.toAbsolute(dimension: modalPresenterContext.containerSize.height))
 
@@ -216,29 +216,29 @@ private struct ContentView: View {
                                 } catch {
                                     return
                                 }
-                                
+
                                 size = VModalAppearance.Size(
                                     width: .fixed(dimension: .fraction(0.75)),
                                     height: .fixed(dimension: .fraction(0.75))
                                 )
-                                
+
                                 do {
                                     try await Task.sleep(for: .seconds(1))
                                 } catch {
                                     return
                                 }
-                                
+
                                 size = VModalAppearance.Size(
                                     width: .wrapped(margin: .absolute(15)),
                                     height: .wrapped(margin: .absolute(15))
                                 )
-                                
+
                                 do {
                                     try await Task.sleep(for: .seconds(1))
                                 } catch {
                                     return
                                 }
-                                
+
                                 size = VModalAppearance.Size(
                                     width: .stretched(margin: .absolute(15)),
                                     height: .stretched(margin: .absolute(15))

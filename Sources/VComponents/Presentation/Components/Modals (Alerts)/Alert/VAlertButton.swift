@@ -59,7 +59,7 @@ public struct VAlertButton: VAlertButtonProtocol {
         button.isEnabled = !disabled
         return button
     }
-    
+
     // MARK: Types
     /// Model that describes the purpose of a button.
     nonisolated public enum Role: Int, Sendable, CaseIterable {

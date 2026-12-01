@@ -22,15 +22,15 @@ struct VBottomSheet<Content>: View
             .width
             .toAbsolute(dimension: modalPresenterContext.containerSize.width)
     }
-    
+
     private var currentHeights: VBottomSheetAppearance.Heights {
         appearance.sizeGroup.current(orientation: modalPresenterContext.interfaceOrientation)
             .heights
             .withFixedValues(in: modalPresenterContext.containerSize.height)
     }
-    
+
     @State private var dragIndicatorHeight: CGFloat = 0
-    
+
     private var hasUnifiedDragGesture: Bool { appearance.contentIsDraggable }
 
     @State private var _offset: CGFloat? // If `nil`, will be set from body render.
@@ -40,10 +40,10 @@ struct VBottomSheet<Content>: View
 
     // MARK: Properties - Presentation API
     @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext
-    
+
     @Binding private var isPresented: Bool
     @State private var isPresentedInternally: Bool = false
-    
+
     // MARK: Properties - Content
     private let content: () -> Content
 
@@ -60,7 +60,7 @@ struct VBottomSheet<Content>: View
         self._isPresented = isPresented
         self.content = content
     }
-    
+
     // MARK: Body
     var body: some View {
         bottomSheetView
@@ -73,7 +73,7 @@ struct VBottomSheet<Content>: View
                     UIApplication.shared.sendResignFirstResponderAction()
 #endif
                 }
-                
+
                 resetHeightFromEnvironmentOrAppearanceChange(from: currentHeights)
             }
             .onChange(of: appearance.sizeGroup) { (_, newValue) in
@@ -91,11 +91,11 @@ struct VBottomSheet<Content>: View
     private var bottomSheetView: some View {
         let height: CGFloat = currentHeights.max.toAbsolute(dimension: modalPresenterContext.containerSize.height)
         let offset: CGFloat = isPresentedInternally ? offset : currentHeights.hiddenOffset(in: modalPresenterContext.containerSize.height)
-        
+
         let dragGesture: some Gesture = DragGesture(minimumDistance: 0)
             .onChanged(dragChanged)
             .onEnded(dragEnded)
-        
+
         return ZStack {
             VGroupBox(appearance: appearance.groupBoxAppearance)
                 .frame(height: hasUnifiedDragGesture ? nil : height)
@@ -115,7 +115,7 @@ struct VBottomSheet<Content>: View
                     //
                     // `compositingGroup` helps fix glitches within subviews.
                     .compositingGroup()
-                
+
                     .clipShape(.rect(cornerRadii: appearance.cornerRadii))
             }
             .frame(height: hasUnifiedDragGesture ? nil : height)
@@ -145,12 +145,12 @@ struct VBottomSheet<Content>: View
         }
         .onGeometryChange(of: { $0.size.height }) { dragIndicatorHeight = $0 } // If it's not rendered, `0` will be returned
     }
-    
+
     private var contentView: some View {
         let autoresizesContent: Bool =
             appearance.autoresizesContent &&
         currentHeights.isResizable(in: modalPresenterContext.containerSize.height)
-        
+
         return ZStack {
             ZStack {
                 ZStack {
@@ -158,7 +158,7 @@ struct VBottomSheet<Content>: View
                         Color.clear
                             .contentShape(.rect)
                     }
-                    
+
                     content()
                         .padding(appearance.contentMargins)
                 }
@@ -168,7 +168,7 @@ struct VBottomSheet<Content>: View
             .frame(
                 height: { // Height 2 - Limits height to visible frame, if autoresizing is enabled
                     guard autoresizesContent else { return nil }
-                    
+
                     return max( // Autoresized content shouldn't get smaller that the `min` height
                         modalPresenterContext.containerSize.height - offset - dragIndicatorHeight,
                         currentHeights.min.toAbsolute(dimension: modalPresenterContext.containerSize.height) - dragIndicatorHeight
@@ -196,7 +196,7 @@ struct VBottomSheet<Content>: View
         let offsetBeforeDrag: CGFloat = {
             if let offsetBeforeDrag: CGFloat = self.offsetBeforeDrag { // swiftlint:disable:this redundant_self
                 return offsetBeforeDrag
-                
+
             } else {
                 let newValue: CGFloat = offset
                 self.offsetBeforeDrag = newValue // swiftlint:disable:this redundant_self
@@ -232,7 +232,7 @@ struct VBottomSheet<Content>: View
         let velocityExceedsNextAreaSnapThreshold: Bool =
             abs(dragValue.velocity.height) >=
             abs(appearance.velocityToSnapToNextHeight)
-        
+
         if velocityExceedsNextAreaSnapThreshold {
             animateOffsetOrPullDismissFromDragEndAction(
                 .dragEndedHighVelocityDragEndAction(
@@ -242,7 +242,7 @@ struct VBottomSheet<Content>: View
                     velocity: dragValue.velocity.height
                 )
             )
-            
+
         } else {
             guard let offsetBeforeDrag else { return }
 
@@ -264,7 +264,7 @@ struct VBottomSheet<Content>: View
         _ dragEndAction: VBottomSheetDragEndAction?
     ) {
         guard let dragEndAction else { return }
-        
+
         switch dragEndAction {
         case .dismiss:
             isBeingDismissedFromSwipe = true
@@ -616,13 +616,13 @@ private struct ContentAutoresizingContentView: View {
                             top: 5,
                             bottom: max(15, safeAreaInsets.bottom)
                         )
-                        
+
                         if let contentHeight {
                             let height: CGFloat = $0.contentWrappingHeight(
                                 contentHeight: contentHeight,
                                 safeAreaInsets: safeAreaInsets
                             )
-                            
+
                             $0.sizeGroup.portrait.heights = .absolute(height)
                             $0.sizeGroup.portrait.heights = .absolute(height)
                         }
@@ -633,7 +633,7 @@ private struct ContentAutoresizingContentView: View {
                         ForEach(0..<count, id: \.self) { _ in
                             Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce posuere sem consequat felis imperdiet, eu ornare velit tincidunt. Praesent viverra sem lacus, sed gravida dui cursus sit amet.")
                         }
-                        
+
                         Button("Toggle") {
                             count = count == 1 ? 2 : 1
                         }

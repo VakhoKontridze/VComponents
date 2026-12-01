@@ -17,16 +17,16 @@ public struct VToastParameters: Identifiable {
     // MARK: Properties
     /// ID.
     public var id: UUID
-    
+
     /// Appearance.
     public var appearance: VToastAppearance
-    
+
     /// Text.
     public var text: String
 
     /// Attributes.
     public var attributes: [String: Any]
-    
+
     // MARK: Parameters
     /// Initializes `VToastParameters`.
     public init(

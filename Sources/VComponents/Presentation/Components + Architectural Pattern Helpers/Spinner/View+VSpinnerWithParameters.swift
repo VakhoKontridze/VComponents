@@ -33,19 +33,19 @@ extension View {
 private struct VContinuousSpinnerModifier: ViewModifier {
     // MARK: Properties - Parameters
     private let parameters: VContinuousSpinnerParameters?
-    
+
     @State private var isVisible: Bool = false
-    
+
     // MARK: Subscriptions
     @State private var visibilityTask: Task<Void, Never>?
-    
+
     // MARK: Initializers
     init(
         parameters: VContinuousSpinnerParameters?
     ) {
         self.parameters = parameters
     }
-    
+
     // MARK: Body
     func body(content: Content) -> some View {
         content
@@ -58,11 +58,11 @@ private struct VContinuousSpinnerModifier: ViewModifier {
                     VContinuousSpinner(appearance: parameters.appearance)
                 }
             }
-        
+
             .onChange(of: parameters.visibilityData, initial: true) { (_, newValue) in
                 visibilityTask?.cancel()
                 visibilityTask = nil
-                
+
                 if newValue.isVisible {
                     if let delay: Duration = newValue.delay {
                         visibilityTask = Task {
@@ -71,14 +71,14 @@ private struct VContinuousSpinnerModifier: ViewModifier {
                             } catch {
                                 return
                             }
-                            
+
                             isVisible = true
                         }
-                        
+
                     } else {
                         isVisible = true
                     }
-                    
+
                 } else {
                     isVisible = false
                 }

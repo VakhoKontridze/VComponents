@@ -17,10 +17,10 @@ public struct VTextViewAppearance {
     // MARK: Properties - Global
     /// Minimum height.
     public var minimumHeight: CGFloat = 50
-    
+
     /// Content margins.
     public var contentMargins: EdgeInsets = .init(15)
-    
+
     // MARK: Properties - TextView
 #if !(os(macOS) || os(watchOS))
     /// Keyboard type.
@@ -39,7 +39,7 @@ public struct VTextViewAppearance {
     /// Auto capitalization type.
     public var autocapitalization: TextInputAutocapitalization?
 #endif
-    
+
     /// Submit button type.
     public var submitButton: SubmitLabel = .return
 
@@ -93,7 +93,7 @@ public struct VTextViewAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),
@@ -112,7 +112,7 @@ public struct VTextViewAppearance {
 
     /// State-bound text configuration.
     public typealias StateTextConfiguration = GenericStateTextConfiguration<StateColors>
-    
+
     /// State-bound text configuration.
     public typealias PlaceholderStateTextConfiguration = GenericStateBasicTextConfiguration<StateColors>
 }
@@ -128,14 +128,14 @@ extension VTextViewAppearance {
         borderColors.enabled = Color.platformDynamic(Color(85, 195, 135), Color(45, 150, 75))
         borderColors.focused = Color.platformDynamic(Color(85, 195, 135), Color(45, 150, 75))
     }
-    
+
     /// Applies warning style.
     public mutating func applyWarningStyle() {
         applyBorder()
         borderColors.enabled = Color.platformDynamic(Color(255, 190, 35), Color(240, 150, 20))
         borderColors.focused = Color.platformDynamic(Color(255, 190, 35), Color(240, 150, 20))
     }
-    
+
     /// Applies error style.
     public mutating func applyErrorStyle() {
         applyBorder()

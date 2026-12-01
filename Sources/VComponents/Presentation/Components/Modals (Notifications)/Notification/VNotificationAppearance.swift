@@ -21,7 +21,7 @@ public struct VNotificationAppearance {
         appearance.preferredDimmingViewColor = preferredDimmingViewColor
         return appearance
     }
-    
+
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
 
@@ -120,7 +120,7 @@ public struct VNotificationAppearance {
         font: Font.callout.weight(.semibold),
         minimumScaleFactor: 0.75
     )
-    
+
     /// Title text frame alignment.
     public var titleTextFrameAlignment: HorizontalAlignment = .leading
 
@@ -135,7 +135,7 @@ public struct VNotificationAppearance {
         font: Font.callout,
         minimumScaleFactor: 0.75
     )
-    
+
     /// Message text frame alignment.
     public var messageTextFrameAlignment: HorizontalAlignment = .leading
 
@@ -195,7 +195,7 @@ public struct VNotificationAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),
@@ -255,7 +255,7 @@ extension VNotificationAppearance {
 
         sensoryFeedback = .success
     }
-    
+
     /// Applies success style.
     public mutating func applySuccessStyle() {
         backgroundSurfaceStyle = .color(Color.platformDynamic(Color(70, 190, 125), Color(40, 135, 75)))
@@ -264,7 +264,7 @@ extension VNotificationAppearance {
 
         sensoryFeedback = .success
     }
-    
+
     /// Applies warning style.
     public mutating func applyWarningStyle() {
         backgroundSurfaceStyle = .color(Color.platformDynamic(Color(255, 205, 95), Color(230, 160, 40)))
@@ -273,7 +273,7 @@ extension VNotificationAppearance {
 
         sensoryFeedback = .warning
     }
-    
+
     /// Applies error style.
     public mutating func applyErrorStyle() {
         backgroundSurfaceStyle = .color(Color.platformDynamic(Color(235, 95, 90), Color(205, 50, 45)))

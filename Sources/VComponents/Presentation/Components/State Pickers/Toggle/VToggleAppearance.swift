@@ -242,7 +242,7 @@ public struct VToggleAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),
@@ -255,7 +255,7 @@ public struct VToggleAppearance {
     // MARK: Types
     /// State-bound colors.
     public typealias StateColors = GenericStateModel_OffOnPressedDisabled<Color>
-    
+
     /// State-bound text configuration.
     public typealias StateTextConfiguration = GenericStateTextConfiguration<StateColors>
 }

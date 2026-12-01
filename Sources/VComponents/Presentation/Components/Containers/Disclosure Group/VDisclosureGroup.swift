@@ -70,7 +70,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
 
     // MARK: Properties - Content
     private let content: () -> Content
-    
+
     // MARK: Initializers
     /// Initializes `VDisclosureGroup` with header title and content.
     public init(
@@ -86,7 +86,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
         self.headerLabel = .title(title: headerTitle)
         self.content = content
     }
-    
+
     /// Initializes `VDisclosureGroup` with custom header label and content.
     public init(
         appearance: VDisclosureGroupAppearance = .init(),
@@ -99,7 +99,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
         self.headerLabel = .custom(builder: customHeaderLabel)
         self.content = content
     }
-    
+
     // MARK: Body
     public var body: some View {
         VGroupBox(
@@ -128,7 +128,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
                 .animation(appearance.expandCollapseAnimation, value: state) // +withAnimation
         }
     }
-    
+
     private var headerView: some View {
         HStack(spacing: 0) {
             Group {
@@ -143,9 +143,9 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .allowsHitTesting(false)
-            
+
             Spacer(minLength: 0)
-            
+
             VRectangularButton(
                 appearance: appearance.disclosureButtonAppearance,
                 action: expandCollapse,
@@ -155,7 +155,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
         }
         .padding(appearance.headerMargins)
     }
-    
+
     @ViewBuilder
     private var dividerView: some View {
         if appearance.dividerHeight.toPoints(scale: displayScale) > 0 {
@@ -165,13 +165,13 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
                 .foregroundStyle(appearance.dividerColor)
         }
     }
-    
+
     private var contentView: some View {
         content()
             .frame(maxWidth: .infinity)
             .padding(appearance.contentMargins)
     }
-    
+
     // MARK: Actions
     private func expandCollapse() {
         // Not affected by animation flag
@@ -179,7 +179,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
             state.setNextState()
         }
     }
-    
+
     private func expandCollapseFromHeaderTap(_ isExpanded: Bool) {
         guard
             appearance.expandsAndCollapsesOnHeaderTap,
@@ -187,7 +187,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
         else {
             return
         }
-        
+
         expandCollapse()
     }
 }
@@ -202,7 +202,7 @@ nonisolated private func exclusiveOr(_ lhs: Bool, _ rhs: Bool) -> Bool {
 
 #Preview("Default") {
     @Previewable @State var state: VDisclosureGroupState = .expanded
-    
+
     PreviewContainer {
         VDisclosureGroup(
             state: $state,

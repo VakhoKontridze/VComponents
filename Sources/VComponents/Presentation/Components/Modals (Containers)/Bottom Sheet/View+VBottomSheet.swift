@@ -234,7 +234,7 @@ extension View {
             .withLastNonNil(item.wrappedValue) { (view, item) in
                 let appearance: VBottomSheetAppearance = item.map(appearance) ?? VBottomSheetAppearance()
                 let content: () -> Content? = { item.map(content) }
-                
+
                 view
                     .modalPresenterLink(
                         link: link,

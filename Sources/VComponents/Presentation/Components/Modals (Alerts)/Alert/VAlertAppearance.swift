@@ -19,7 +19,7 @@ public struct VAlertAppearance {
         appearance.preferredDimmingViewColor = preferredDimmingViewColor
         return appearance
     }
-    
+
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
 
@@ -116,7 +116,7 @@ public struct VAlertAppearance {
         color: Color.primary,
         font: Font.headline.weight(.bold)
     )
-    
+
     /// Title text frame alignment.
     public var titleTextFrameAlignment: HorizontalAlignment = .center
 
@@ -138,7 +138,7 @@ public struct VAlertAppearance {
         color: Color.primary,
         font: Font.subheadline
     )
-    
+
     /// Message text frame alignment.
     public var messageTextFrameAlignment: HorizontalAlignment = .center
 
@@ -202,7 +202,7 @@ public struct VAlertAppearance {
 
         $0.sensoryFeedback = nil
     }
-    
+
     /// Secondary button appearance.
     public var secondaryButtonAppearance: VStretchedButtonAppearance = .init {
         $0.height = {
@@ -249,7 +249,7 @@ public struct VAlertAppearance {
 
         $0.sensoryFeedback = nil
     }
-    
+
     /// Destructive button appearance.
     public var destructiveButtonAppearance: VStretchedButtonAppearance = .init {
         $0.height = {
@@ -348,7 +348,7 @@ public struct VAlertAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),

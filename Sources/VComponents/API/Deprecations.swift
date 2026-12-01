@@ -352,48 +352,48 @@ extension VTextFieldAppearance {
     @available(*, deprecated, message: "Use new mutating API")
     public static var secure: Self {
         var appearance: Self = .init()
-        
+
         appearance.style = .secure
-        
+
         return appearance
     }
-    
+
     @available(*, deprecated, message: "Use new mutating API")
     public static var search: Self {
         var appearance: Self = .init()
-        
+
         appearance.style = .search
-        
+
         return appearance
     }
 
     @available(*, deprecated, message: "Use new mutating API")
     public static var success: Self {
         var appearance: Self = .init()
-        
+
         appearance.borderWidth = PointPixelMeasurement.points(1.5)
         appearance.applySuccessColorScheme()
-        
+
         return appearance
     }
-    
+
     @available(*, deprecated, message: "Use new mutating API")
     public static var warning: Self {
         var appearance: Self = .init()
-        
+
         appearance.borderWidth = PointPixelMeasurement.points(1.5)
         appearance.applyWarningColorScheme()
-        
+
         return appearance
     }
-    
+
     @available(*, deprecated, message: "Use new mutating API")
     public static var error: Self {
         var appearance: Self = .init()
-        
+
         appearance.borderWidth = PointPixelMeasurement.points(1.5)
         appearance.applyErrorColorScheme()
-        
+
         return appearance
     }
 
@@ -612,40 +612,40 @@ extension VToastAppearance {
     @available(*, deprecated, message: "Use new mutating API")
     public static var info: Self {
         var appearance: Self = .init()
-        
+
         appearance.applyInfoColorScheme()
         appearance.sensoryFeedback = .success
-        
+
         return appearance
     }
 
     @available(*, deprecated, message: "Use new mutating API")
     public static var success: Self {
         var appearance: Self = .init()
-        
+
         appearance.applySuccessColorScheme()
         appearance.sensoryFeedback = .success
-        
+
         return appearance
     }
 
     @available(*, deprecated, message: "Use new mutating API")
     public static var warning: Self {
         var appearance: Self = .init()
-        
+
         appearance.applyWarningColorScheme()
         appearance.sensoryFeedback = .warning
-        
+
         return appearance
     }
 
     @available(*, deprecated, message: "Use new mutating API")
     public static var error: Self {
         var appearance: Self = .init()
-        
+
         appearance.applyErrorColorScheme()
         appearance.sensoryFeedback = .error
-        
+
         return appearance
     }
 
@@ -694,7 +694,7 @@ extension VDisclosureGroupAppearance {
     @available(*, deprecated, message: "Use new mutating API")
     public static var insettedContent: Self {
         var appearance: Self = .init()
-        
+
         appearance.contentMargins = EdgeInsets(15)
 
         return appearance
@@ -728,11 +728,11 @@ extension VBouncingMarqueeAppearance {
     @available(*, deprecated, message: "Use new mutating API")
     public static var insettedGradientMask: Self {
         var appearance: Self = .init()
-        
+
         appearance.inset = 20
-        
+
         appearance.gradientMaskWidth = 20
-        
+
         return appearance
     }
 }
@@ -741,12 +741,12 @@ extension VWrappingMarqueeAppearance {
     @available(*, deprecated, message: "Use new mutating API")
     public static var insettedGradientMask: Self {
         var appearance: Self = .init()
-        
+
         appearance.wrappedContentSpacing = 0
         appearance.inset = 20
-        
+
         appearance.gradientMaskWidth = 20
-        
+
         return appearance
     }
 }
@@ -755,9 +755,9 @@ extension VPageIndicatorAppearance {
     @available(*, deprecated, message: "Use new mutating API")
     public static var vertical: Self {
         var appearance: Self = .init()
-        
+
         appearance.direction = .topToBottom
-        
+
         return appearance
     }
 }
@@ -778,7 +778,7 @@ extension VModalAppearance {
     @available(*, deprecated, message: "Use new mutating API")
     public static var insettedContent: Self {
         var appearance: Self = .init()
-        
+
         appearance.contentMargins = EdgeInsets(15)
 
         return appearance
@@ -792,9 +792,9 @@ extension VBottomSheetAppearance {
     @available(*, deprecated, message: "Use new mutating API")
     public static var insettedContent: Self {
         var appearance: Self = .init()
-        
+
         appearance.contentMargins = EdgeInsets(15)
-        
+
         return appearance
     }
 
@@ -822,7 +822,7 @@ extension VSideBarAppearance {
         var appearance: Self = .init()
 
         appearance.presentationEdge = .trailing
-        
+
         appearance.cornerRadii = {
 #if os(iOS)
             RectangleCornerRadii(
@@ -841,7 +841,7 @@ extension VSideBarAppearance {
     @available(*, deprecated, message: "Use new mutating API")
     public static var top: Self {
         var appearance: Self = .init()
-        
+
         appearance.presentationEdge = .top
 
         appearance.sizeGroup = {
@@ -890,7 +890,7 @@ extension VSideBarAppearance {
     @available(*, deprecated, message: "Use new mutating API")
     public static var bottom: Self {
         var appearance: Self = .init()
-        
+
         appearance.presentationEdge = .bottom
 
         appearance.sizeGroup = {

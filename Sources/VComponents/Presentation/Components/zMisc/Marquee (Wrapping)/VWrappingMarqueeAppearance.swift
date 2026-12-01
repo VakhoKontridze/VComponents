@@ -60,11 +60,11 @@ public struct VWrappingMarqueeAppearance {
 
     /// Initial animation delay.
     public var animationInitialDelay: Double = 1
-    
+
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),

@@ -20,14 +20,14 @@ import VCore
 public struct VProgressBar: View {
     // MARK: Properties - Appearance
     private let appearance: VProgressBarAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
-    
+
     @State private var progressBarSize: CGSize = .zero
 
     // MARK: Properties - Parameters
     private let progress: Double
-    
+
     // MARK: Initializers
     /// Initializes `VProgressBar` with value.
     public init<V>(
@@ -38,7 +38,7 @@ public struct VProgressBar: View {
         where V: BinaryFloatingPoint
     {
         self.appearance = appearance
-        
+
         let ratio: Double = {
             guard
                 total > 0,
@@ -47,13 +47,13 @@ public struct VProgressBar: View {
             else {
                 return 0
             }
-            
+
             return Double(value) / Double(total)
         }()
-        
+
         self.progress = ratio.clamped(to: 0...1)
     }
-    
+
     // MARK: Body
     public var body: some View {
         trackView
@@ -82,12 +82,12 @@ public struct VProgressBar: View {
                 )
             }
     }
-    
+
     private var trackView: some View {
         Rectangle()
             .foregroundStyle(appearance.trackColor)
     }
-    
+
     private var progressView: some View {
         UnevenRoundedRectangle(
             cornerRadii: RectangleCornerRadii(
@@ -101,7 +101,7 @@ public struct VProgressBar: View {
         )
         .foregroundStyle(appearance.progressColor)
     }
-    
+
     @ViewBuilder
     private var borderView: some View {
         let borderWidth: CGFloat = appearance.borderWidth.toPoints(scale: displayScale)
@@ -111,11 +111,11 @@ public struct VProgressBar: View {
                 .strokeBorder(appearance.borderColor, lineWidth: borderWidth)
         }
     }
-    
+
     // MARK: Progress Width
     private var progressWidth: CGFloat {
         let width: CGFloat = progressBarSize.dimension(isWidth: appearance.direction.isHorizontal)
-        
+
         return progress * width
     }
 }
@@ -154,7 +154,7 @@ public struct VProgressBar: View {
 
 #Preview("Layout Directions") {
     @Previewable @State var value: Double = 0
-    
+
     let length: CGFloat = {
 #if os(iOS)
         250

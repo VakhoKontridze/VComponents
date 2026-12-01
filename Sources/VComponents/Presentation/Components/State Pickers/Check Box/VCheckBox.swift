@@ -41,9 +41,9 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     @Binding private var state: VCheckBoxState
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VCheckBoxInternalState {
@@ -56,7 +56,7 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - Label
     private let label: VCheckBoxLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -72,7 +72,7 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
         self._state = state
         self.label = .empty
     }
-    
+
     /// Initializes `VCheckBox` with state and title.
     public init(
         appearance: VCheckBoxAppearance = .init(),
@@ -91,7 +91,7 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
             }
         }()
     }
-    
+
     /// Initializes `VCheckBox` with state and custom label.
     public init(
         appearance: VCheckBoxAppearance = .init(),
@@ -102,14 +102,14 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
         self._state = state
         self.label = .custom(builder: customLabel)
     }
-    
+
     // MARK: Body
     public var body: some View {
         Group {
             switch label {
             case .empty:
                 checkBoxView
-                
+
             case .title(let title):
                 labeledCheckBoxView {
                     baseButtonView { internalState in
@@ -128,7 +128,7 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
         }
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
-    
+
     private var checkBoxView: some View {
         let borderWidth: CGFloat = appearance.borderWidth.toPoints(scale: displayScale)
 

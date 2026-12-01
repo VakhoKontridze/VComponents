@@ -28,7 +28,7 @@ import VCore
 public struct VBouncingMarquee<Content>: View where Content: View {
     // MARK: properties - Appearance
     private let appearance: VBouncingMarqueeAppearance
-    
+
     @State private var containerWidth: CGFloat = 0
     @State private var contentSize: CGSize = .zero
 
@@ -48,10 +48,10 @@ public struct VBouncingMarquee<Content>: View where Content: View {
         (contentSize.width + 2*appearance.inset) -
         containerWidth
     }
-    
+
     // MARK: properties - Content
     private let content: () -> Content
-    
+
     // MARK: Initializers
     /// Initializes `VBouncingMarquee` content.
     public init(
@@ -61,7 +61,7 @@ public struct VBouncingMarquee<Content>: View where Content: View {
         self.appearance = appearance
         self.content = content
     }
-    
+
     // MARK: Body
     public var body: some View {
         Color.clear
@@ -71,7 +71,7 @@ public struct VBouncingMarquee<Content>: View where Content: View {
             .mask { gradientMask }
             .clipped() // Clips off-bound content. Also clips shadows. But, even without this, `mask(_:)` would clip shadows.
     }
-    
+
     @ViewBuilder
     private var marqueeContentView: some View {
         if isAnimatable {
@@ -89,7 +89,7 @@ public struct VBouncingMarquee<Content>: View where Content: View {
                 .onAppear { animatingDistance = nil }
         }
     }
-    
+
     private var contentView: some View {
         content()
             .fixedSize(horizontal: true, vertical: false)
@@ -136,7 +136,7 @@ public struct VBouncingMarquee<Content>: View where Content: View {
     // MARK: Offsets
     private var offsetDynamic: CGFloat {
         let offset: CGFloat = (contentSize.width - containerWidth)/2 + appearance.inset
-        
+
         switch (appearance.scrollDirection, isAnimating) {
         case (.leftToRight, false): return offset
         case (.leftToRight, true): return -offset
@@ -147,10 +147,10 @@ public struct VBouncingMarquee<Content>: View where Content: View {
             return 0
         }
     }
-    
+
     private var offsetStatic: CGFloat {
         let offset: CGFloat = (contentSize.width - containerWidth)/2 + appearance.inset
-        
+
         switch appearance.alignmentStationary {
         case .leading: return offset
         case .center: return 0
@@ -160,7 +160,7 @@ public struct VBouncingMarquee<Content>: View where Content: View {
             return 0
         }
     }
-    
+
     // MARK: Animations
     private var animation: Animation {
         BasicAnimation(
@@ -181,11 +181,11 @@ public struct VBouncingMarquee<Content>: View where Content: View {
         VBouncingMarquee {
             marqueeContentSmall
         }
-        
+
         VBouncingMarquee {
             marqueeContent
         }
-        
+
         VBouncingMarquee(
             appearance: VBouncingMarqueeAppearance { $0.applyInsettedGradientMask() }
         ) {

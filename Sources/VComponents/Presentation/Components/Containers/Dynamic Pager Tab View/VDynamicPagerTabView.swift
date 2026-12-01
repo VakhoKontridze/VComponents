@@ -18,7 +18,7 @@ public import VCore
 ///         var id: Int { rawValue }
 ///
 ///         var title: String { .init(describing: self).capitalized }
-///         
+///
 ///         var color: Color {
 ///             switch rawValue.quotientAndRemainder(dividingBy: 3).remainder {
 ///             case 0: Color.red
@@ -54,7 +54,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
 {
     // MARK: Properties - Appearance
     private let appearance: VDynamicPagerTabViewAppearance
-    
+
     private var tabIndicatorContainerHeight: CGFloat {
         max(appearance.tabIndicatorTrackHeight, appearance.selectedTabIndicatorHeight)
     }
@@ -76,7 +76,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
 
     // MARK: Properties - Selection
     @Binding private var selection: Data.Element
-    
+
     private var selectionIDBinding: Binding<ID?> {
         .init(
             get: {
@@ -92,16 +92,16 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
     // MARK: Properties - Parameters
     private let data: Data
     private let id: KeyPath<Data.Element, ID>
-    
+
     // MARK: Properties - Tab Item
     private let tabItemLabel: VDynamicPagerTabViewTabItemLabel<Data.Element, CustomTabItemLabel>
-    
+
     // MARK: Properties - Tab Indicator
     @Namespace private var selectedTabIndicatorNamespace: Namespace.ID
     private var selectedTabIndicatorNamespaceName: String { "VDynamicPagerTabView.SelectedTabIndicator" }
-    
+
     @State private var didPositionSelectionIndicatorInitially: Bool = false
-    
+
     // MARK: Properties - Content
     private let content: (Data.Element) -> Content
 
@@ -242,9 +242,9 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
                     }
                 }
                 .scrollIndicators(.hidden)
-                
+
                 .scrollDisabled(!appearance.isTabBarScrollingEnabled)
-                
+
                 .onAppear { positionSelectedTabIndicatorInitially(scrollViewProxy: scrollViewProxy) }
                 .onChange(of: selection) { positionSelectedTabIndicator($1, scrollViewProxy: scrollViewProxy) }
             }
@@ -334,11 +334,11 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
             }
             .scrollTargetBehavior(.paging)
             .scrollPosition(id: selectionIDBinding)
-            
+
             .background(appearance.tabViewBackgroundColor)
-            
+
             .scrollIndicators(.hidden)
-            
+
             .scrollDisabled(!appearance.isTabViewScrollingEnabled)
         }
     }

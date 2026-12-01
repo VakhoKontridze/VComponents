@@ -57,9 +57,9 @@ public struct VStretchedToggleButton<CustomLabel>: View where CustomLabel: View 
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     @Binding private var state: VRectangularToggleButtonState
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VStretchedToggleButtonInternalState {
@@ -71,7 +71,7 @@ public struct VStretchedToggleButton<CustomLabel>: View where CustomLabel: View 
     }
     // MARK: Properties - Label
     private let label: VStretchedToggleButtonLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -350,16 +350,16 @@ nonisolated extension VStretchedToggleButtonInternalState {
                         } catch {
                             return
                         }
-                        
+
                         labelSpacingType = .stretched(spacing: 20)
                         placement = .imageAndText
-                        
+
                         do {
                             try await Task.sleep(for: .seconds(1))
                         } catch {
                             return
                         }
-                        
+
                         labelSpacingType = .fixed(spacing: 20)
                         placement = .imageAndText
 
@@ -389,13 +389,13 @@ nonisolated extension VStretchedToggleButtonInternalState {
 
                         labelSpacingType = .fixed(spacing: 20)
                         placement = .textAndImage
-                        
+
                         do {
                             try await Task.sleep(for: .seconds(1))
                         } catch {
                             return
                         }
-                        
+
                         labelSpacingType = .stretched(spacing: 20)
                         placement = .textAndImage
                     }

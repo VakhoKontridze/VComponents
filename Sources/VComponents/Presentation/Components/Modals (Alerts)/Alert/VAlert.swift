@@ -28,7 +28,7 @@ struct VAlert<Content>: View
 
     // MARK: Properties - Presentation API
     @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext
-    
+
     @Binding private var isPresented: Bool
     @State private var isPresentedInternally: Bool = false
 
@@ -37,7 +37,7 @@ struct VAlert<Content>: View
     private let message: String?
     private let content: VAlertContent<Content>
     private let buttons: [any VAlertButtonProtocol]
-    
+
     // MARK: Initializers
     init(
         appearance: VAlertAppearance,
@@ -54,7 +54,7 @@ struct VAlert<Content>: View
         self.content = content
         self.buttons = VAlertButtonBuilder.process(buttons)
     }
-    
+
     // MARK: Body
     var body: some View {
         alertView
@@ -73,7 +73,7 @@ struct VAlert<Content>: View
             .onReceive(modalPresenterContext.dismissPublisher, perform: onDismiss)
             //.onReceive(modalPresenterContext.dimmingViewTapActionPublisher, perform: onTapDimmingView) // Not dismissible from dimming view
     }
-    
+
     private var alertView: some View {
         VGroupBox(appearance: appearance.groupBoxAppearance) {
             ZStack {
@@ -92,7 +92,7 @@ struct VAlert<Content>: View
             }
         }
         .frame(maxHeight: .infinity)
-        
+
         .shadow(
             color: appearance.shadowColor,
             radius: appearance.shadowRadius,
@@ -139,7 +139,7 @@ struct VAlert<Content>: View
                 .padding(appearance.titleTextMargins)
         }
     }
-    
+
     @ViewBuilder
     private var messageText: some View {
         if let message = message?.nonEmpty {
@@ -158,20 +158,20 @@ struct VAlert<Content>: View
                 .padding(appearance.messageTextMargins)
         }
     }
-    
+
     private var contentView: some View {
         Group {
             switch content {
             case .empty:
                 EmptyView()
-                
+
             case .content(let content):
                 content()
                     .padding(appearance.contentMargins)
             }
         }
     }
-    
+
     @ViewBuilder
     private var buttonsScrollView: some View {
         if isButtonContentLargerThanContainer {
@@ -182,23 +182,23 @@ struct VAlert<Content>: View
             buttonStackView
         }
     }
-    
+
     private var buttonStackView: some View {
         ZStack {
             switch buttons.count {
             case 1:
                 buttonContentView()
-                
+
             case 2:
                 HStack(spacing: appearance.horizontalButtonSpacing) {
                     buttonContentView(reversesOrder: true) // Cancel button is last
                 }
-                
+
             case 3...:
                 VStack(spacing: appearance.verticalButtonSpacing) {
                     buttonContentView()
                 }
-                
+
             default:
                 EmptyView()
                     .onAppear { isFirst in
@@ -211,7 +211,7 @@ struct VAlert<Content>: View
         .padding(appearance.buttonMargins)
         .onGeometryChange(of: { $0.size.height }) { buttonsStackHeight = $0 }
     }
-    
+
     private func buttonContentView(
         reversesOrder: Bool = false
     ) -> some View {
@@ -268,7 +268,7 @@ struct VAlert<Content>: View
 
 #Preview("Title, Message, Content") {
     @Previewable @State var isPresented: Bool = true
-    
+
     PreviewContainer {
         ModalLauncherView(isPresented: $isPresented)
             .vAlert(
@@ -288,7 +288,7 @@ struct VAlert<Content>: View
 
 #Preview("Title, Message") {
     @Previewable @State var isPresented: Bool = true
-    
+
     PreviewContainer {
         ModalLauncherView(isPresented: $isPresented)
             .vAlert(
@@ -307,7 +307,7 @@ struct VAlert<Content>: View
 
 #Preview("Title, Content") {
     @Previewable @State var isPresented: Bool = true
-    
+
     PreviewContainer {
         ModalLauncherView(isPresented: $isPresented)
             .vAlert(
@@ -509,7 +509,7 @@ struct VAlert<Content>: View
                             } catch {
                                 return
                             }
-                            
+
                             width = .fixed(width: .fraction(0.75))
 
                             do {
@@ -517,7 +517,7 @@ struct VAlert<Content>: View
                             } catch {
                                 return
                             }
-                            
+
                             width = .stretched(margin: .absolute(15))
                         }
                     }

@@ -33,13 +33,13 @@ import VCore
 public struct VGroupBox<Content>: View where Content: View {
     // MARK: Properties - Appearance
     private let appearance: VGroupBoxAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
     @Environment(\.layoutDirection) private var layoutDirection: LayoutDirection
 
     // MARK: Properties - Content
     private let content: VGroupBoxContent<Content>
-    
+
     // MARK: Initializers
     /// Initializes `VGroupBox`.
     public init(
@@ -50,7 +50,7 @@ public struct VGroupBox<Content>: View where Content: View {
         self.appearance = appearance
         self.content = .empty
     }
-    
+
     /// Initializes `VGroupBox` with content.
     public init(
         appearance: VGroupBoxAppearance = .init(),
@@ -59,7 +59,7 @@ public struct VGroupBox<Content>: View where Content: View {
         self.appearance = appearance
         self.content = .content(content: content)
     }
-    
+
     // MARK: Body
     public var body: some View {
         contentView

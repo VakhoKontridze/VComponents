@@ -41,9 +41,9 @@ public struct VRadioButton<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     @Binding private var state: VRadioButtonState
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VRadioButtonInternalState {
@@ -56,7 +56,7 @@ public struct VRadioButton<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - Label
     private let label: VRadioButtonLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -72,7 +72,7 @@ public struct VRadioButton<CustomLabel>: View where CustomLabel: View {
         self._state = state
         self.label = .empty
     }
-    
+
     /// Initializes `VRadioButton` with state and title.
     public init(
         appearance: VRadioButtonAppearance = .init(),
@@ -91,7 +91,7 @@ public struct VRadioButton<CustomLabel>: View where CustomLabel: View {
             }
         }()
     }
-    
+
     /// Initializes `VRadioButton` with state and custom label.
     public init(
         appearance: VRadioButtonAppearance = .init(),
@@ -102,14 +102,14 @@ public struct VRadioButton<CustomLabel>: View where CustomLabel: View {
         self._state = state
         self.label = .custom(builder: customLabel)
     }
-    
+
     // MARK: Body
     public var body: some View {
         Group {
             switch label {
             case .empty:
                 radioButton
-                
+
             case .title(let title):
                 labeledRadioButton {
                     baseButtonView { internalState in

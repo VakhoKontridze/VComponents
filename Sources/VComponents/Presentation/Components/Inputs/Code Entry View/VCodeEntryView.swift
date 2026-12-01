@@ -43,24 +43,24 @@ import VCore
 public struct VCodeEntryView: View {
     // MARK: Properties - Appearance
     private let appearance: VCodeEntryViewAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     @FocusState private var isFocused: Bool
-    
+
     private func internalState(
         _ index: Int
     ) -> VCodeEntryViewInternalState {
         let isFilled: Bool =
             index < text.count
-        
+
         let isEditingCurrentCharacter: Bool =
             index == text.count ||
             (index + 1 == text.count && text.count == appearance.length)
-        
+
         return VCodeEntryViewInternalState(
             isEnabled: isEnabled,
             isFocused: isFocused && isEditingCurrentCharacter,
@@ -105,7 +105,7 @@ public struct VCodeEntryView: View {
         TextField("", text: $text)
             // Removes all decoration
             .textFieldStyle(.plain)
-        
+
             // Hides `TextField`
             .opacity(0)
 

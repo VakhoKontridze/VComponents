@@ -124,7 +124,7 @@ extension View {
             .withLastNonNil(item.wrappedValue) { (view, item) in
                 let appearance: VSideBarAppearance = item.map(appearance) ?? VSideBarAppearance()
                 let content: () -> Content? = { item.map(content) }
-                
+
                 view
                     .modalPresenterLink(
                         link: link,

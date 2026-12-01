@@ -67,7 +67,7 @@ public struct VRollingCounter: View {
     // MARK: Properties - Value
     private let value: Double
     @State private var components: [any VRollingCounterComponentProtocol]?
-    
+
     // MARK: Properties - Operation
     @State private var operation: Operation = .none
 
@@ -82,9 +82,9 @@ public struct VRollingCounter: View {
         let value: Double = .init(value)
 
         self.appearance = appearance
-        
+
         self.value = value
-        
+
         self._components = State(
             wrappedValue: VRollingCounterFactory.components(
                 value: value,
@@ -193,7 +193,7 @@ public struct VRollingCounter: View {
             {
                 return newComponents
             }
-                
+
             if
                 let newComponents: [any VRollingCounterComponentProtocol] = VRollingCounterFactory.components(
                     value: newValue,
@@ -202,7 +202,7 @@ public struct VRollingCounter: View {
             {
                 return newComponents
             }
-                
+
             return nil
         }()
 
@@ -210,7 +210,7 @@ public struct VRollingCounter: View {
             appearance.highlightAnimation,
             {
                 components = newComponents
-                
+
                 operation = Operation(oldValue: oldValue, newValue: newValue)
             },
             completion: {
@@ -254,7 +254,7 @@ public struct VRollingCounter: View {
         case .increment: appearance.fractionDigitTextIncrementRollingEdge
         }
     }
-    
+
     // MARK: Types
     nonisolated private enum Operation {
         // MARK: Cases
@@ -292,7 +292,7 @@ nonisolated extension TextConfiguration {
             var copy: Self = self
             copy.color = color
             return copy
-            
+
         } else {
             return self
         }
@@ -303,13 +303,13 @@ nonisolated extension TextConfiguration {
 
 #Preview {
     @Previewable @State var value: Double = 10_000
-    
+
     PreviewContainer {
         HStack(spacing: 20) {
             Button("-") { // No `VPlainButton` on all platforms
                 value -= .random(in: 1...10)
             }
-            
+
             Button("+") { // No `VPlainButton` on all platforms
                 value += .random(in: 1...10)
             }

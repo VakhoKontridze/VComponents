@@ -22,36 +22,36 @@ public struct GenericStateImageConfiguration<Colors, Opacities> {
     // MARK: Properties - Rendering
     /// Interpolation.
     public var interpolation: Image.Interpolation?
-    
+
     /// Antialiasing.
     public var isAntialiased: Bool?
-    
+
     // MARK: Properties - Color & Opacity
     /// Colors.
     public var colors: Colors?
-    
+
     /// Opacities.
     public var opacities: Opacities?
-    
+
     // MARK: Properties - Layout
     /// Aspect ratio.
     public var aspectRatio: AspectRatio?
-    
+
     /// Resizability.
     public var resizable: Resizable?
-    
+
     /// Size.
     public var size: CGSize?
-    
+
     /// Font.
     public var font: Font?
-    
+
     /// Scale.
     public var scale: Image.Scale?
-    
+
     /// Dynamic type size type.
     public var dynamicTypeSizeType: DynamicTypeSizeType?
-    
+
     // MARK: Initializers
     /// Initializes `ImageConfiguration`.
     public init(
@@ -77,7 +77,7 @@ public struct GenericStateImageConfiguration<Colors, Opacities> {
         self.scale = scale
         self.dynamicTypeSizeType = dynamicTypeSizeType
     }
-    
+
     // MARK: Mapping
     /// Maps `GenericImageConfiguration` to `ImageConfiguration`.
     public func toImageConfiguration(
@@ -87,14 +87,14 @@ public struct GenericStateImageConfiguration<Colors, Opacities> {
         .init(
             interpolation: interpolation,
             isAntialiased: isAntialiased,
-            
+
             color: color,
             opacity: opacity,
-            
+
             aspectRatio: aspectRatio,
             resizable: resizable,
             size: size,
-            
+
             font: font,
             scale: scale,
             dynamicTypeSizeType: dynamicTypeSizeType
@@ -104,7 +104,7 @@ public struct GenericStateImageConfiguration<Colors, Opacities> {
     // MARK: Types
     /// Model that describes resizability.
     public typealias Resizable = ImageConfiguration.Resizable
-    
+
     /// Model that describes aspect ratio.
     public typealias AspectRatio = ImageConfiguration.AspectRatio
 }

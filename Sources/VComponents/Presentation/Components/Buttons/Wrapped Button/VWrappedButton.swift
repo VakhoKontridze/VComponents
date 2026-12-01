@@ -22,12 +22,12 @@ public import VCore
 public struct VWrappedButton<CustomLabel>: View where CustomLabel: View {
     // MARK: Properties - Appearance
     private let appearance: VWrappedButtonAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VWrappedButtonInternalState {
@@ -42,7 +42,7 @@ public struct VWrappedButton<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - Label
     private let label: VWrappedButtonLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -86,7 +86,7 @@ public struct VWrappedButton<CustomLabel>: View where CustomLabel: View {
         self.action = action
         self.label = .titleAndImage(title: title, image: image)
     }
-    
+
     /// Initializes `VWrappedButton` with action and custom label.
     public init(
         appearance: VWrappedButtonAppearance = .init(),
@@ -97,7 +97,7 @@ public struct VWrappedButton<CustomLabel>: View where CustomLabel: View {
         self.action = action
         self.label = .custom(builder: customLabel)
     }
-    
+
     // MARK: Body
     public var body: some View {
         SwiftUIBaseButton(
@@ -108,7 +108,7 @@ public struct VWrappedButton<CustomLabel>: View where CustomLabel: View {
             },
             label: { baseButtonState in
                 let internalState: VWrappedButtonInternalState = internalState(baseButtonState)
-                
+
                 labelView(internalState: internalState)
                     .frame(height: appearance.height)
                     .contentShape(.rect) // Registers gestures even when clear
@@ -129,7 +129,7 @@ public struct VWrappedButton<CustomLabel>: View where CustomLabel: View {
         )
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
-    
+
     private func labelView(
         internalState: VWrappedButtonInternalState
     ) -> some View {
@@ -162,7 +162,7 @@ public struct VWrappedButton<CustomLabel>: View where CustomLabel: View {
         }
         .padding(appearance.labelMargins)
     }
-    
+
     private func labelTextElement(
         internalState: VWrappedButtonInternalState,
         title: String
@@ -170,7 +170,7 @@ public struct VWrappedButton<CustomLabel>: View where CustomLabel: View {
         Text(title)
             .textConfiguration(appearance.labelTextConfiguration, state: internalState)
     }
-    
+
     private func labelImageElement(
         internalState: VWrappedButtonInternalState,
         image: Image
@@ -178,7 +178,7 @@ public struct VWrappedButton<CustomLabel>: View where CustomLabel: View {
         image
             .imageConfiguration(appearance.labelImageConfiguration, state: internalState)
     }
-    
+
     @ViewBuilder
     private func borderView(
         internalState: VWrappedButtonInternalState

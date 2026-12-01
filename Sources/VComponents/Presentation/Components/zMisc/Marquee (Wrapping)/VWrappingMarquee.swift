@@ -71,10 +71,10 @@ public struct VWrappingMarquee<Content>: View where Content: View {
         appearance.inset +
         appearance.wrappedContentSpacing
     }
-    
+
     // MARK: Properties - Content
     private let content: () -> Content
-    
+
     // MARK: Initializers
     /// Initializes `VWrappingMarquee` with content.
     public init(
@@ -84,7 +84,7 @@ public struct VWrappingMarquee<Content>: View where Content: View {
         self.appearance = appearance
         self.content = content
     }
-    
+
     // MARK: Body
     public var body: some View {
         Color.clear
@@ -94,7 +94,7 @@ public struct VWrappingMarquee<Content>: View where Content: View {
             .mask { gradientMask }
             .clipped() // Clips off-bound content. Also clips shadows. But, even without this, `mask(_:)` would clip shadows.
     }
-    
+
     @ViewBuilder
     private var marqueeContentView: some View {
         if isAnimatable {
@@ -112,20 +112,20 @@ public struct VWrappingMarquee<Content>: View where Content: View {
             .task { // `onAppear(perform:)` causes UI glitches
                 animatingDistance = animationDistance
             }
-            
+
         } else {
             contentView
                 .offset(x: offsetStatic)
                 .onAppear { animatingDistance = nil }
         }
     }
-    
+
     private var contentView: some View {
         content()
             .fixedSize()
             .onGeometryChange(of: { $0.size }) { contentSize = $0 }
     }
-    
+
     @ViewBuilder
     private var gradientMask: some View {
         let isMasked: Bool =
@@ -165,7 +165,7 @@ public struct VWrappingMarquee<Content>: View where Content: View {
     // MARK: Offsets
     private var offsetDynamic: CGFloat {
         let offset: CGFloat = (contentSize.width - containerWidth)/2 + appearance.inset
-        
+
         switch appearance.scrollDirection {
         case .leftToRight: return offset
         case .rightToLeft: return -offset
@@ -174,10 +174,10 @@ public struct VWrappingMarquee<Content>: View where Content: View {
             return 0
         }
     }
-    
+
     private var offsetDynamicFirst: CGFloat {
         let offset: CGFloat = -(contentSize.width + appearance.inset + appearance.wrappedContentSpacing)
-        
+
         switch (appearance.scrollDirection, isAnimating) {
         case (.leftToRight, false): return 0
         case (.leftToRight, true): return offset
@@ -188,10 +188,10 @@ public struct VWrappingMarquee<Content>: View where Content: View {
             return 0
         }
     }
-    
+
     private var offsetDynamicSecond: CGFloat {
         let offset: CGFloat = contentSize.width + appearance.inset + appearance.wrappedContentSpacing
-        
+
         switch (appearance.scrollDirection, isAnimating) {
         case (.leftToRight, false): return offset
         case (.leftToRight, true): return 0
@@ -202,10 +202,10 @@ public struct VWrappingMarquee<Content>: View where Content: View {
             return 0
         }
     }
-    
+
     private var offsetStatic: CGFloat {
         let offset: CGFloat = (contentSize.width - containerWidth)/2 + appearance.inset
-        
+
         switch appearance.alignmentStationary {
         case .leading: return offset
         case .center: return 0
@@ -215,7 +215,7 @@ public struct VWrappingMarquee<Content>: View where Content: View {
             return 0
         }
     }
-    
+
     // MARK: Animations
     private var animation: Animation {
         BasicAnimation(
@@ -261,7 +261,7 @@ public struct VWrappingMarquee<Content>: View where Content: View {
             }
         }
     }
-    
+
     PreviewRow("Right-to-Left") {
         VWrappingMarquee(
             appearance: VWrappingMarqueeAppearance {

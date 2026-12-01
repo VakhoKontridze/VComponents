@@ -25,7 +25,7 @@ public struct VPlainButton<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VPlainButtonInternalState {
@@ -40,7 +40,7 @@ public struct VPlainButton<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - Label
     private let label: VPlainButtonLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -57,7 +57,7 @@ public struct VPlainButton<CustomLabel>: View where CustomLabel: View {
         self.action = action
         self.label = .title(title: title)
     }
-    
+
     /// Initializes `VPlainButton` with action and image.
     public init(
         appearance: VPlainButtonAppearance = .init(),
@@ -70,7 +70,7 @@ public struct VPlainButton<CustomLabel>: View where CustomLabel: View {
         self.action = action
         self.label = .image(image: image)
     }
-    
+
     /// Initializes `VPlainButton` with action, title, and image.
     public init(
         appearance: VPlainButtonAppearance = .init(),
@@ -84,7 +84,7 @@ public struct VPlainButton<CustomLabel>: View where CustomLabel: View {
         self.action = action
         self.label = .titleAndImage(title: title, image: image)
     }
-    
+
     /// Initializes `VPlainButton` with action and custom label.
     public init(
         appearance: VPlainButtonAppearance = .init(),
@@ -95,7 +95,7 @@ public struct VPlainButton<CustomLabel>: View where CustomLabel: View {
         self.action = action
         self.label = .custom(builder: customLabel)
     }
-    
+
     // MARK: Body
     public var body: some View {
         SwiftUIBaseButton(
@@ -106,14 +106,14 @@ public struct VPlainButton<CustomLabel>: View where CustomLabel: View {
             },
             label: { baseButtonState in
                 let internalState: VPlainButtonInternalState = internalState(baseButtonState)
-                
+
                 labelView(internalState: internalState)
                     .contentShape(.rect) // Registers gestures even when clear
             }
         )
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
-    
+
     private func labelView(
         internalState: VPlainButtonInternalState
     ) -> some View {
@@ -121,10 +121,10 @@ public struct VPlainButton<CustomLabel>: View where CustomLabel: View {
             switch label {
             case .title(let title):
                 labelTextElement(internalState: internalState, title: title)
-                
+
             case .image(let image):
                 labelImageElement(internalState: internalState, image: image)
-                
+
             case .titleAndImage(let title, let image):
                 switch appearance.labelTextAndLabelImagePlacement {
                 case .textAndImage:
@@ -146,7 +146,7 @@ public struct VPlainButton<CustomLabel>: View where CustomLabel: View {
         }
         .scaleEffect(internalState == .pressed ? appearance.labelPressedScale : 1)
     }
-    
+
     private func labelTextElement(
         internalState: VPlainButtonInternalState,
         title: String
@@ -154,7 +154,7 @@ public struct VPlainButton<CustomLabel>: View where CustomLabel: View {
         Text(title)
             .textConfiguration(appearance.labelTextConfiguration, state: internalState)
     }
-    
+
     private func labelImageElement(
         internalState: VPlainButtonInternalState,
         image: Image

@@ -16,50 +16,50 @@ public struct GenericStateTextConfiguration<Colors> {
     // MARK: Properties - Line Type
     /// Line type.
     public var lineType: TextLineType?
-    
+
     // MARK: Properties - Color
     /// Colors.
     public var colors: Colors?
-    
+
     // MARK: Properties - Font
     /// Font.
     public var font: Font?
-    
+
     /// Text case.
     public var textCase: Text.Case?
-    
+
     /// Dynamic type size type.
     public var dynamicTypeSizeType: DynamicTypeSizeType?
-    
+
     // MARK: Properties - Layout
     /// Line spacing.
     public var lineSpacing: CGFloat?
-    
+
     /// Truncation mode.
     public var truncationMode: Text.TruncationMode?
-    
+
     /// Minimum scale factor.
     public var minimumScaleFactor: CGFloat?
-    
+
     /// Allows tightening.
     public var allowsTightening: Bool?
-    
+
     /// Kerning.
     public var kerning: CGFloat?
-    
+
     /// Tracking.
     public var tracking: CGFloat?
-    
+
     /// Baseline offset.
     public var baselineOffset: CGFloat?
-    
+
     // MARK: Properties - Misc
     /// Strike-through.
     public var strikeThrough: StrikeThrough?
-    
+
     /// Underline.
     public var underline: Underline?
-    
+
     // MARK: Initializers
     /// Initializes `GenericStateTextConfiguration`.
     public init(
@@ -79,13 +79,13 @@ public struct GenericStateTextConfiguration<Colors> {
         underline: Underline? = nil
     ) {
         self.lineType = lineType
-        
+
         self.colors = colors
-        
+
         self.font = font
         self.textCase = textCase
         self.dynamicTypeSizeType = dynamicTypeSizeType
-        
+
         self.lineSpacing = lineSpacing
         self.truncationMode = truncationMode
         self.minimumScaleFactor = minimumScaleFactor
@@ -93,12 +93,12 @@ public struct GenericStateTextConfiguration<Colors> {
         self.kerning = kerning
         self.tracking = tracking
         self.baselineOffset = baselineOffset
-        
+
         self.strikeThrough = strikeThrough
-        
+
         self.underline = underline
     }
-    
+
     // MARK: Mapping
     /// Maps `GenericStateTextConfiguration` to `TextConfiguration`.
     public func toTextConfiguration(
@@ -106,13 +106,13 @@ public struct GenericStateTextConfiguration<Colors> {
     ) -> TextConfiguration {
         .init(
             lineType: lineType,
-            
+
             color: color,
-            
+
             font: font,
             textCase: textCase,
             dynamicTypeSizeType: dynamicTypeSizeType,
-            
+
             lineSpacing: lineSpacing,
             truncationMode: truncationMode,
             minimumScaleFactor: minimumScaleFactor,
@@ -120,17 +120,17 @@ public struct GenericStateTextConfiguration<Colors> {
             kerning: kerning,
             tracking: tracking,
             baselineOffset: baselineOffset,
-            
+
             strikeThrough: strikeThrough,
 
             underline: underline
         )
     }
-   
+
     // MARK: Types
     /// Model that describes strike-through.
     public typealias StrikeThrough = TextConfiguration.StrikeThrough
-    
+
     /// Model that describes underline.
     public typealias Underline = TextConfiguration.Underline
 }

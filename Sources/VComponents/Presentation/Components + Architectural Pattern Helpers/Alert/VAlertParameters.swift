@@ -17,13 +17,13 @@ public struct VAlertParameters: Identifiable {
     // MARK: Properties
     /// ID.
     public var id: UUID
-    
+
     /// Appearance.
     public var appearance: VAlertAppearance
-    
+
     /// Title.
     public var title: String
-    
+
     /// Message.
     public var message: String?
 
@@ -32,7 +32,7 @@ public struct VAlertParameters: Identifiable {
 
     /// Attributes.
     public var attributes: [String: Any]
-    
+
     // MARK: Parameters
     /// Initializes `VAlertParameters`.
     public init(
@@ -50,7 +50,7 @@ public struct VAlertParameters: Identifiable {
         self.buttons = buttons
         self.attributes = attributes
     }
-    
+
     /// Initializes `VAlertParameters` with action.
     public init(
         id: UUID = .init(),
@@ -75,7 +75,7 @@ public struct VAlertParameters: Identifiable {
             attributes: attributes
         )
     }
-    
+
     /// Initializes `VAlertParameters` with error and action.
     public init(
         id: UUID = .init(),

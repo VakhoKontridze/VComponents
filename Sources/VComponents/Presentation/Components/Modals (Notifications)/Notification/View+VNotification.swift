@@ -137,7 +137,7 @@ extension View {
                 let image: Image? = item.flatMap(image)
                 let title: String? = item.flatMap(title)
                 let message: String? = item.flatMap(message)
-                
+
                 view
                     .modalPresenterLink(
                         link: link,
@@ -183,7 +183,7 @@ extension View {
             .withLastNonNil(item.wrappedValue) { (view, item) in
                 let appearance: VNotificationAppearance = item.map(appearance) ?? VNotificationAppearance()
                 let content: VNotificationContent = .custom(builder: { Group { item.map { customContent($0) } } })
-                
+
                 view
                     .modalPresenterLink(
                         link: link,

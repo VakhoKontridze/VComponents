@@ -24,7 +24,7 @@ public struct VCheckBoxAppearance {
 
         return appearance
     }
-    
+
     /// Checkbox dimension.
     public var size: CGSize = {
 #if os(iOS)
@@ -138,7 +138,7 @@ public struct VCheckBoxAppearance {
 #endif
         }()
     )
-    
+
     /// Checkmark image (on).
     public var checkmarkImageOn: Image = ImageBook.Symbols.checkmark
 
@@ -223,7 +223,7 @@ public struct VCheckBoxAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),
@@ -239,10 +239,10 @@ public struct VCheckBoxAppearance {
 
     /// State-bound opacities.
     public typealias StateOpacities = GenericStateModel_OffOnIndeterminatePressedDisabled<CGFloat>
-    
+
     /// State-bound text configuration.
     public typealias StateTextConfiguration = GenericStateTextConfiguration<StateColors>
-    
+
     /// State-bound image configuration.
     public typealias StateImageConfiguration = GenericStateImageConfiguration<StateColors, StateOpacities>
 }

@@ -24,12 +24,12 @@ public import VCore
 public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption: View {
     // MARK: Properties - Appearance
     private let appearance: VRectangularCaptionButtonAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VRectangularCaptionButtonInternalState {
@@ -41,12 +41,12 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
 
     // MARK: Properties - Action
     private let action: () -> Void
-    
+
     // MARK: Properties - Label & Caption
     private let labelImage: Image
 
     private let caption: VRectangularCaptionButtonCaption<CustomCaption>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -96,7 +96,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
         self.labelImage = labelImage
         self.caption = .titleAndImage(title: captionTitle, image: captionImage)
     }
-    
+
     /// Initializes `VRectangularCaptionButton` with action, label image, and custom caption.
     public init(
         appearance: VRectangularCaptionButtonAppearance = .init(),
@@ -109,7 +109,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
         self.labelImage = labelImage
         self.caption = .custom(builder: customCaption)
     }
-    
+
     // MARK: Body
     public var body: some View {
         SwiftUIBaseButton(
@@ -120,7 +120,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
             },
             label: { baseButtonState in
                 let internalState: VRectangularCaptionButtonInternalState = internalState(baseButtonState)
-                
+
                 VStack(spacing: appearance.rectangleAndCaptionSpacing) {
                     rectangleView(internalState: internalState)
                     captionView(internalState: internalState)
@@ -130,7 +130,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
         )
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
-    
+
     private func rectangleView(
         internalState: VRectangularCaptionButtonInternalState
     ) -> some View {
@@ -174,7 +174,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
                 .strokeBorder(appearance.rectangleBorderColors.value(for: internalState), lineWidth: borderWidth)
         }
     }
-    
+
     private func captionView(
         internalState: VRectangularCaptionButtonInternalState
     ) -> some View {
@@ -214,7 +214,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
         )
         .scaleEffect(internalState == .pressed ? appearance.captionPressedScale : 1)
     }
-    
+
     private func captionTextElement(
         internalState: VRectangularCaptionButtonInternalState,
         title: String
@@ -222,7 +222,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
         Text(title)
             .textConfiguration(appearance.captionTextConfiguration, state: internalState)
     }
-    
+
     private func captionImageElement(
         internalState: VRectangularCaptionButtonInternalState,
         image: Image

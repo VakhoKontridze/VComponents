@@ -31,9 +31,9 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     private let isLoading: Bool
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VLoadingStretchedButtonInternalState {
@@ -49,7 +49,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
 
     // MARK: Properties - Label
     private let label: VLoadingStretchedButtonLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -99,7 +99,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
         self.action = action
         self.label = .titleAndImage(title: title, image: image)
     }
-    
+
     /// Initializes `VLoadingStretchedButton` with loading state, action, and custom label.
     public init(
         appearance: VLoadingStretchedButtonAppearance = .init(),
@@ -112,7 +112,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
         self.action = action
         self.label = .custom(builder: customLabel)
     }
-    
+
     // MARK: Body
     public var body: some View {
         SwiftUIBaseButton(
@@ -123,7 +123,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
             },
             label: { baseButtonState in
                 let internalState: VLoadingStretchedButtonInternalState = internalState(baseButtonState)
-                
+
                 labelView(internalState: internalState)
                     .frame(height: appearance.height)
                     .contentShape(.rect) // Registers gestures even when clear
@@ -145,7 +145,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
         .disabled(isLoading)
     }
-    
+
     private func labelView(
         internalState: VLoadingStretchedButtonInternalState
     ) -> some View {
@@ -153,16 +153,16 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
             if !appearance.labelAndSpinnerSpacingType.hasFlexibleSpacing {
                 Spacer()
             }
-            
+
             if internalState == .loading {
                 switch appearance.spinnerPlacement {
                 case .leading:
                     spinnerView
                     Spacer().frame(width: appearance.labelAndSpinnerSpacingType.spacing)
-                
+
                 case .center:
                     EmptyView()
-                
+
                 case .trailing:
                     spinnerCompensatorView
                     Spacer().frame(width: appearance.labelAndSpinnerSpacingType.spacing)
@@ -175,15 +175,15 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
                     appearance.spinnerPlacement == .center
                 {
                     spinnerView
-                    
+
                 } else {
                     switch label {
                     case .title(let title):
                         labelTextElement(internalState: internalState, title: title)
-                        
+
                     case .image(let image):
                         labelImageElement(internalState: internalState, image: image)
-                        
+
                     case .titleAndImage(let title, let image):
                         StretchedComponentTextAndImageContent(
                             textAndImagePlacement: appearance.labelTextAndLabelImagePlacement,
@@ -191,36 +191,36 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
                             text: { labelTextElement(internalState: internalState, title: title) },
                             image: { labelImageElement(internalState: internalState, image: image) }
                         )
-                        
+
                     case .custom(let builder):
                         builder(internalState)
                     }
                 }
             }
             .frame(maxWidth: appearance.labelAndSpinnerSpacingType.centeredElementMaxWidth)
-            
+
             if internalState == .loading {
                 switch appearance.spinnerPlacement {
                 case .leading:
                     Spacer().frame(width: appearance.labelAndSpinnerSpacingType.spacing)
                     spinnerCompensatorView
-                
+
                 case .center:
                     EmptyView()
-                
+
                 case .trailing:
                     Spacer().frame(width: appearance.labelAndSpinnerSpacingType.spacing)
                     spinnerView
                 }
             }
-            
+
             if !appearance.labelAndSpinnerSpacingType.hasFlexibleSpacing {
                 Spacer()
             }
         }
         .padding(appearance.labelMargins)
     }
-    
+
     private func labelTextElement(
         internalState: VLoadingStretchedButtonInternalState,
         title: String
@@ -228,7 +228,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
         Text(title)
             .textConfiguration(appearance.labelTextConfiguration, state: internalState)
     }
-    
+
     private func labelImageElement(
         internalState: VLoadingStretchedButtonInternalState,
         image: Image
@@ -236,16 +236,16 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
         image
             .imageConfiguration(appearance.labelImageConfiguration, state: internalState)
     }
-    
+
     private var spinnerView: some View {
         VContinuousSpinner(appearance: appearance.spinnerAppearance)
     }
-    
+
     private var spinnerCompensatorView: some View {
         Spacer()
             .frame(width: appearance.spinnerAppearance.dimension)
     }
-    
+
     @ViewBuilder
     private func borderView(
         internalState: VLoadingStretchedButtonInternalState
@@ -373,16 +373,16 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
                         } catch {
                             return
                         }
-                        
+
                         labelSpacingType = .stretched(spacing: 20)
                         placement = .imageAndText
-                        
+
                         do {
                             try await Task.sleep(for: .seconds(1))
                         } catch {
                             return
                         }
-                        
+
                         labelSpacingType = .fixed(spacing: 20)
                         placement = .imageAndText
 
@@ -412,13 +412,13 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
 
                         labelSpacingType = .fixed(spacing: 20)
                         placement = .textAndImage
-                        
+
                         do {
                             try await Task.sleep(for: .seconds(1))
                         } catch {
                             return
                         }
-                        
+
                         labelSpacingType = .stretched(spacing: 20)
                         placement = .textAndImage
                     }
@@ -452,16 +452,16 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
                         } catch {
                             return
                         }
-                        
+
                         labelAndSpinnerSpacingType = .stretched(spacing: 20)
                         placement = .leading
-                        
+
                         do {
                             try await Task.sleep(for: .seconds(1))
                         } catch {
                             return
                         }
-                        
+
                         labelAndSpinnerSpacingType = .fixed(spacing: 20)
                         placement = .leading
 
@@ -470,7 +470,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
                         } catch {
                             return
                         }
-                        
+
                         placement = .center
 
                         do {
@@ -478,16 +478,16 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
                         } catch {
                             return
                         }
-                        
+
                         labelAndSpinnerSpacingType = .fixed(spacing: 20)
                         placement = .trailing
-                        
+
                         do {
                             try await Task.sleep(for: .seconds(1))
                         } catch {
                             return
                         }
-                        
+
                         labelAndSpinnerSpacingType = .stretched(spacing: 20)
                         placement = .trailing
                     }

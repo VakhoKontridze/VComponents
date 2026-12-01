@@ -17,10 +17,10 @@ public struct VModalAppearance {
         appearance.preferredDimmingViewColor = preferredDimmingViewColor
         return appearance
     }
-    
+
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
-    
+
     /// Size group.
     public var sizeGroup: SizeGroup = {
 #if os(iOS)
@@ -157,7 +157,7 @@ public struct VModalAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),

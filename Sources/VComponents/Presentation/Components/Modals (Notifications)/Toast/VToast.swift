@@ -15,13 +15,13 @@ import VCore
 struct VToast: View {
     // MARK: Properties - Appearance
     private let appearance: VToastAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     private var currentWidth: VToastAppearance.Width {
         appearance.widthGroup.current(orientation: modalPresenterContext.interfaceOrientation)
     }
-    
+
     @State private var height: CGFloat = 0
 
     // MARK: Properties - Presentation API
@@ -36,10 +36,10 @@ struct VToast: View {
     // MARK: Properties - Swipe
     // Prevents `dismissFromSwipe` being called multiples times during active drag, which can break the animation.
     @State private var isBeingDismissedFromSwipe: Bool = false
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
-    
+
     // MARK: Properties - Subscriptions
     @State private var dismissFromTimeoutTask: Task<Void, Never>?
 
@@ -53,17 +53,17 @@ struct VToast: View {
         self._isPresented = isPresented
         self.text = text
     }
-    
+
     // MARK: Body
     var body: some View {
         toastView
             .onReceive(modalPresenterContext.presentPublisher, perform: onPresent)
             .onReceive(modalPresenterContext.dismissPublisher, perform: onDismiss)
             //.onReceive(modalPresenterContext.dimmingViewTapActionPublisher, perform: onTapDimmingView) // Not dismissible from dimming view
-        
+
             .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
-    
+
     private var toastView: some View {
         ZStack {
             contentView
@@ -188,13 +188,13 @@ struct VToast: View {
         guard dismissFromTimeoutTask == nil else { return }
         dismissFromTimeoutTask = Task {
             defer { dismissFromTimeoutTask = nil }
-            
+
             do {
                 try await Task.sleep(for: .seconds(appearance.timeoutDuration))
             } catch {
                 return
             }
-            
+
             isPresented = false
         }
     }
@@ -226,7 +226,7 @@ struct VToast: View {
             { isPresentedInternally = true },
             completion: dismissFromTimeout
         )
-        
+
         Task {
             sensoryFeedbackTrigger()
         }
@@ -365,7 +365,7 @@ struct VToast: View {
 
 #Preview("Width Types") {
     @Previewable @State var isPresented: Bool = true
-    
+
     @Previewable @State var width: VToastAppearance.Width?
     @Previewable @State var alignment: HorizontalAlignment?
 
@@ -392,70 +392,70 @@ struct VToast: View {
                             } catch {
                                 return
                             }
-                            
+
                             width = .fixed(width: .fraction(0.75))
                             alignment = .leading
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             width = .fixed(width: .fraction(0.75))
                             alignment = .center
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             width = .fixed(width: .fraction(0.75))
                             alignment = .trailing
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             width = .wrapped(margin: .absolute(15))
                             alignment = .center
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             width = .wrapped(maxWidth: .fraction(0.75), margin: .absolute(15))
                             alignment = .center
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             width = .stretched(margin: .absolute(15))
                             alignment = .leading
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             width = .stretched(margin: .absolute(15))
                             alignment = .center
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             width = .stretched(margin: .absolute(15))
                             alignment = .trailing
                         }
@@ -498,31 +498,31 @@ struct VToast: View {
                             } catch {
                                 return
                             }
-                            
+
                             appearance = VToastAppearance { $0.applyInfoStyle() }
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             appearance = VToastAppearance { $0.applySuccessStyle() }
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             appearance = VToastAppearance { $0.applyWarningStyle() }
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             appearance = VToastAppearance { $0.applyErrorStyle() }
                         }
                     }

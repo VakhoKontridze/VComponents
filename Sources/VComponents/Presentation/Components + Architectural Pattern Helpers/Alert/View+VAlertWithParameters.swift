@@ -37,7 +37,7 @@ extension View {
     ///         .frame(maxWidth: .infinity, maxHeight: .infinity) // For `overlay` configuration
     ///         .modalPresenterRoot() // Or declare in `App` on a `WindowScene`-level
     ///     }
-    ///     
+    ///
     public func vAlert(
         link: ModalPresenterLink,
         parameters: Binding<VAlertParameters?>

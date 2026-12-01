@@ -21,7 +21,7 @@ public struct VWrappedIndicatorStaticPagerTabViewAppearance {
     // MARK: Properties - Tab Bar
     /// Tab bar alignment for tab items.
     public var tabBarAlignment: VerticalAlignment = .top
-    
+
     /// Tab bar background surface style.
     ///
     /// To draw tab bar background with Liquid Glass, call `applyGlassTabBarBackgroundStyle()`.
@@ -78,7 +78,7 @@ public struct VWrappedIndicatorStaticPagerTabViewAppearance {
     // MARK: Properties - Tab View
     /// Indicates if tab view scrolling is enabled.
     public var isTabViewScrollingEnabled: Bool = true
-    
+
     /// Tab view background color.
     public var tabViewBackgroundColor: Color = {
 #if os(iOS)
@@ -91,7 +91,7 @@ public struct VWrappedIndicatorStaticPagerTabViewAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),
@@ -104,7 +104,7 @@ public struct VWrappedIndicatorStaticPagerTabViewAppearance {
     // MARK: Types
     /// State-bound colors.
     public typealias TabItemStateColors = GenericStateModel_DeselectedSelectedPressedDisabled<Color>
-    
+
     /// State-bound text configuration.
     public typealias TabItemStateTextConfiguration = GenericStateTextConfiguration<TabItemStateColors>
 }

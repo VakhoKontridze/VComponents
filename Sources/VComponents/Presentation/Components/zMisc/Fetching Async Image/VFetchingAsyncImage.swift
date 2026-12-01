@@ -67,10 +67,10 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
     private let parameter: Parameter?
     private let cachedImage: ((Parameter) -> Image?)?
     private let fetch: (Parameter) async throws -> Image
-    
+
     @State private var parameterFetched: Parameter? // Needed for avoiding fetching an-already fetched image. Cleared on failure, so that the next appearance retries.
     @State private var result: Result<Image, any Error>?
-    
+
     // MARK: Properties - Content
     private let content: VFetchingAsyncImageContent<CustomContent, CustomPlaceholderContent>
 
@@ -95,7 +95,7 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
         self.fetch = fetch
         self.content = .auto
     }
-    
+
     /// Initializes `VFetchingAsyncImage` with parameter, cached image, fetch method, and content.
     public init(
         appearance: VFetchingAsyncImageAppearance = .init(),
@@ -115,7 +115,7 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
             contentBuilder: customContent
         )
     }
-    
+
     /// Initializes `VFetchingAsyncImage` with parameter, fetch method, content, and placeholder content.
     public init(
         appearance: VFetchingAsyncImageAppearance = .init(),
@@ -134,7 +134,7 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
             placeholderBuilder: customPlaceholderContent
         )
     }
-    
+
     /// Initializes `VFetchingAsyncImage` with parameter, cached image, fetch method, and phase-dependent content.
     public init(
         appearance: VFetchingAsyncImageAppearance = .init(),
@@ -153,7 +153,7 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
             contentBuilder: customContentWithPhase
         )
     }
-    
+
     // MARK: Body
     public var body: some View {
         ZStack {
@@ -164,21 +164,21 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
                 } else {
                     defaultPlaceholderView
                 }
-                
+
             case .content(let contentBuilder):
                 if case .success(let image) = result {
                     contentBuilder(image)
                 } else {
                     defaultPlaceholderView
                 }
-                
+
             case .contentAndPlaceholder(let contentBuilder, let placeholderBuilder):
                 if case .success(let image) = result {
                     contentBuilder(image)
                 } else {
                     placeholderBuilder()
                 }
-                
+
             case .contentWithPhase(let contentBuilder):
                 contentBuilder({
                     switch result {
@@ -195,7 +195,7 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
             if appearance.removesImageOnDisappear { reset() }
         }
     }
-    
+
     private var defaultPlaceholderView: some View {
         appearance.placeholderColor
     }
@@ -210,7 +210,7 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
         }
 
         guard parameter != parameterFetched else { return }
-        
+
         parameterFetched = parameter
 
         task?.cancel()
@@ -232,7 +232,7 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
 
             } catch is CancellationError {
                 return
-                
+
             } catch {
                 do { try Task.checkCancellation() } catch { return } // `fetch` may throw another error once cancelled, which shouldn't override state of a newer parameter
 
@@ -240,7 +240,7 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
                 parameterFetched = nil
                 return
             }
-            
+
             result = .success(image)
         }
     }

@@ -33,7 +33,7 @@ struct PreviewRow<Content>: View where Content: View {
                     .font(.caption.bold())
                     .dynamicTypeSize(...(.accessibility2))
             }
-            
+
             content()
         }
     }

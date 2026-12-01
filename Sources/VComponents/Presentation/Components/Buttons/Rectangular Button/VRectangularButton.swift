@@ -22,12 +22,12 @@ public import VCore
 public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
     // MARK: Properties - Appearance
     private let appearance: VRectangularButtonAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VRectangularButtonInternalState {
@@ -42,7 +42,7 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - Label
     private let label: VRectangularButtonLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -59,7 +59,7 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
         self.action = action
         self.label = .title(title: title)
     }
-    
+
     /// Initializes `VRectangularButton` with action and image.
     public init(
         appearance: VRectangularButtonAppearance = .init(),
@@ -72,7 +72,7 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
         self.action = action
         self.label = .image(image: image)
     }
-    
+
     /// Initializes `VRectangularButton` with action and custom label.
     public init(
         appearance: VRectangularButtonAppearance = .init(),
@@ -83,7 +83,7 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
         self.action = action
         self.label = .custom(builder: customLabel)
     }
-    
+
     // MARK: Body
     public var body: some View {
         SwiftUIBaseButton(
@@ -94,7 +94,7 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
             },
             label: { baseButtonState in
                 let internalState: VRectangularButtonInternalState = internalState(baseButtonState)
-                
+
                 labelView(internalState: internalState)
                     .frame(size: appearance.size)
                     .contentShape(.rect) // Registers gestures even when clear
@@ -115,7 +115,7 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
         )
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
-    
+
     private func labelView(
         internalState: VRectangularButtonInternalState
     ) -> some View {
@@ -123,17 +123,17 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
             switch label {
             case .title(let title):
                 labelTextElement(internalState: internalState, title: title)
-                
+
             case .image(let image):
                 labelImageElement(internalState: internalState, image: image)
-                
+
             case .custom(let builder):
                 builder(internalState)
             }
         }
         .padding(appearance.labelMargins)
     }
-    
+
     private func labelTextElement(
         internalState: VRectangularButtonInternalState,
         title: String
@@ -141,7 +141,7 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
         Text(title)
             .textConfiguration(appearance.labelTextConfiguration, state: internalState)
     }
-    
+
     private func labelImageElement(
         internalState: VRectangularButtonInternalState,
         image: Image
@@ -149,7 +149,7 @@ public struct VRectangularButton<CustomLabel>: View where CustomLabel: View {
         image
             .imageConfiguration(appearance.labelImageConfiguration, state: internalState)
     }
-    
+
     @ViewBuilder
     private func borderView(
         internalState: VRectangularButtonInternalState

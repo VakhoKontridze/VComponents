@@ -20,10 +20,10 @@ public struct VContinuousSpinnerParameters {
     // MARK: Properties
     /// Appearance.
     public var appearance: VContinuousSpinnerAppearance
-    
+
     /// Appearance delay.
     public var appearanceDelay: Duration?
-    
+
     /// Indicates if interaction is enabled.
     public var isInteractionEnabled: Bool
 

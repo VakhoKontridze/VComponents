@@ -131,7 +131,7 @@ public struct VRectangularCaptionButtonAppearance {
         fatalError()
 #endif
     }()
-    
+
     // MARK: Properties - Caption - Text
     /// Caption text configuration.
     public var captionTextConfiguration: StateTextConfiguration = .init(
@@ -211,11 +211,11 @@ public struct VRectangularCaptionButtonAppearance {
     ///
     /// Changing this property conditionally will cause view state to be reset.
     public var sensoryFeedback: SensoryFeedback?
-    
+
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),

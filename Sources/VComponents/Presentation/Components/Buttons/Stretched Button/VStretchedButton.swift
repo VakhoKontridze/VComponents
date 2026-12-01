@@ -24,12 +24,12 @@ public import VCore
 public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
     // MARK: Properties - Appearance
     private let appearance: VStretchedButtonAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VStretchedButtonInternalState {
@@ -44,7 +44,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - Label
     private let label: VStretchedButtonLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -88,7 +88,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
         self.action = action
         self.label = .titleAndImage(title: title, image: image)
     }
-    
+
     /// Initializes `VStretchedButton` with action and custom label.
     public init(
         appearance: VStretchedButtonAppearance = .init(),
@@ -99,7 +99,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
         self.action = action
         self.label = .custom(builder: customLabel)
     }
-    
+
     // MARK: Body
     public var body: some View {
         SwiftUIBaseButton(
@@ -110,7 +110,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
             },
             label: { baseButtonState in
                 let internalState: VStretchedButtonInternalState = internalState(baseButtonState)
-                
+
                 labelView(internalState: internalState)
                     .frame(height: appearance.height)
                     .contentShape(.rect) // Registers gestures even when clear
@@ -131,7 +131,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
         )
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
-    
+
     private func labelView(
         internalState: VStretchedButtonInternalState
     ) -> some View {
@@ -158,7 +158,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
         .frame(maxWidth: .infinity)
         .padding(appearance.labelMargins)
     }
-    
+
     private func labelTextElement(
         internalState: VStretchedButtonInternalState,
         title: String
@@ -166,7 +166,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
         Text(title)
             .textConfiguration(appearance.labelTextConfiguration, state: internalState)
     }
-    
+
     private func labelImageElement(
         internalState: VStretchedButtonInternalState,
         image: Image
@@ -174,7 +174,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
         image
             .imageConfiguration(appearance.labelImageConfiguration, state: internalState)
     }
-    
+
     @ViewBuilder
     private func borderView(
         internalState: VStretchedButtonInternalState
@@ -275,16 +275,16 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
                         } catch {
                             return
                         }
-                        
+
                         labelSpacingType = .stretched(spacing: 20)
                         placement = .imageAndText
-                        
+
                         do {
                             try await Task.sleep(for: .seconds(1))
                         } catch {
                             return
                         }
-                        
+
                         labelSpacingType = .fixed(spacing: 20)
                         placement = .imageAndText
 
@@ -314,13 +314,13 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
 
                         labelSpacingType = .fixed(spacing: 20)
                         placement = .textAndImage
-                        
+
                         do {
                             try await Task.sleep(for: .seconds(1))
                         } catch {
                             return
                         }
-                        
+
                         labelSpacingType = .stretched(spacing: 20)
                         placement = .textAndImage
                     }

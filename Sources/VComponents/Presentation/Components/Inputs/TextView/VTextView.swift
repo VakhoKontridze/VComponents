@@ -74,7 +74,7 @@ import VCore
 public struct VTextView: View {
     // MARK: Properties - Appearance
     private let appearance: VTextViewAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     // MARK: Properties - State
@@ -127,7 +127,7 @@ public struct VTextView: View {
             label: EmptyView.init
         )
         .focused($isFocused)
-        
+
         .textFieldStyle(.plain)
         .textConfiguration(appearance.textConfiguration, state: internalState)
 #if !(os(macOS) || os(watchOS))

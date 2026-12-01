@@ -102,7 +102,7 @@ import VCore
 public struct VTextField: View {
     // MARK: Properties - Appearance
     private let appearance: VTextFieldAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     // MARK: Properties - State
@@ -121,7 +121,7 @@ public struct VTextField: View {
 
     // MARK: Properties - Clear Button
     @State private var _isClearButtonVisible: Bool = false
-    
+
     private var isClearButtonVisible: Bool {
         appearance.hasClearButton &&
         internalState == .focused &&
@@ -130,7 +130,7 @@ public struct VTextField: View {
 
     // MARK: Properties - Secure Field
     @State private var isSecureTextFieldContentRevealed: Bool = false
-    
+
     private var isTextFieldSecure: Bool {
         appearance.style == .secure &&
         !isSecureTextFieldContentRevealed
@@ -147,7 +147,7 @@ public struct VTextField: View {
         self.placeholder = placeholder
         self._text = text
     }
-    
+
     // MARK: Body
     public var body: some View {
         HStack(spacing: appearance.contentSpacingHorizontal) {
@@ -161,7 +161,7 @@ public struct VTextField: View {
         .background { borderView }
         .background { backgroundView }
         .clipShape(.rect(cornerRadius: appearance.cornerRadius))
-        
+
         .onChange(of: appearance.style) { (_, newValue) in // No need for initial checks, as secure field is always hidden by default
             if newValue != .secure {
                 isSecureTextFieldContentRevealed = false
@@ -180,7 +180,7 @@ public struct VTextField: View {
             text: $text
         )
         .focused($isFocused)
-        
+
         .textFieldStyle(.plain)
         .textConfiguration(appearance.textConfiguration, state: internalState)
 #if !(os(macOS) || os(watchOS))
@@ -203,7 +203,7 @@ public struct VTextField: View {
                 .imageConfiguration(appearance.searchImageConfiguration, state: internalState)
         }
     }
-    
+
     @ViewBuilder
     private var clearButton: some View {
         if appearance.style.hasClearButton {
@@ -220,7 +220,7 @@ public struct VTextField: View {
             .background { Color.clear.contentShape(.rect) }
         }
     }
-    
+
     @ViewBuilder
     private var visibilityButton: some View {
         if appearance.style.hasVisibilityButton {

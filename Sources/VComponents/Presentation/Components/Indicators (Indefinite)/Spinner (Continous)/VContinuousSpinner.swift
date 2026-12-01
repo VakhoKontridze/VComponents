@@ -17,10 +17,10 @@ import VCore
 public struct VContinuousSpinner: View {
     // MARK: Properties - Appearance
     private let appearance: VContinuousSpinnerAppearance
-    
+
     // MARK: Properties - State
     @State private var isAnimating: Bool = false
-    
+
     // MARK: Initializers
     /// Initializes `VContinuousSpinner`.
     public init(
@@ -28,7 +28,7 @@ public struct VContinuousSpinner: View {
     ) {
         self.appearance = appearance
     }
-    
+
     // MARK: Body
     public var body: some View {
         Circle()

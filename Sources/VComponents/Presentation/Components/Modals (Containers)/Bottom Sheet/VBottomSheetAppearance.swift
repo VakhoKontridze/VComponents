@@ -20,7 +20,7 @@ public struct VBottomSheetAppearance {
         appearance.preferredDimmingViewColor = preferredDimmingViewColor
         return appearance
     }
-    
+
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
 
@@ -179,7 +179,7 @@ public struct VBottomSheetAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),
@@ -232,7 +232,7 @@ public struct VBottomSheetAppearance {
             self.ideal = ideal
             self.max = max
         }
-        
+
         /// Initializes `Heights` with absolute values.
         public static func absolute(
             min: CGFloat,
@@ -284,7 +284,7 @@ public struct VBottomSheetAppearance {
         static var zero: Self {
             .absolute(0)
         }
-        
+
         // MARK: Flags
         func isResizable(
             in containerHeight: CGFloat
@@ -324,13 +324,13 @@ public struct VBottomSheetAppearance {
         ) -> CGFloat {
             containerHeight
         }
-        
+
         // MARK: Value Fixing
         func withFixedValues(
             in containerHeight: CGFloat
         ) -> Self {
             let maxFixed: AbsoluteFractionMeasurement = max
-            
+
             let idealFixed: AbsoluteFractionMeasurement = {
                 if ideal.toAbsolute(dimension: containerHeight) <= maxFixed.toAbsolute(dimension: containerHeight) {
                     return ideal
@@ -338,7 +338,7 @@ public struct VBottomSheetAppearance {
                     return maxFixed
                 }
             }()
-            
+
             let minFixed: AbsoluteFractionMeasurement = {
                 if min.toAbsolute(dimension: containerHeight) <= idealFixed.toAbsolute(dimension: containerHeight) {
                     return min
@@ -346,7 +346,7 @@ public struct VBottomSheetAppearance {
                     return idealFixed
                 }
             }()
-            
+
             return Self(
                 min: minFixed,
                 ideal: idealFixed,

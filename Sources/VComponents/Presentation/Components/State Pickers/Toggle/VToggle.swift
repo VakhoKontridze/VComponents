@@ -35,14 +35,14 @@ public import VCore
 public struct VToggle<CustomLabel>: View where CustomLabel: View {
     // MARK: Properties - Appearance
     private let appearance: VToggleAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     @Binding private var state: VToggleState
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VToggleInternalState {
@@ -55,7 +55,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - Label
     private let label: VToggleLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 
@@ -71,7 +71,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
         self._state = state
         self.label = .empty
     }
-    
+
     /// Initializes `VToggle` with state and title.
     public init(
         appearance: VToggleAppearance = .init(),
@@ -90,7 +90,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
             }
         }()
     }
-    
+
     /// Initializes `VToggle` with state and custom label.
     public init(
         appearance: VToggleAppearance = .init(),
@@ -101,7 +101,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
         self._state = state
         self.label = .custom(builder: customLabel)
     }
-    
+
     // MARK: Body
     public var body: some View {
         Group {
@@ -127,7 +127,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
         }
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
-    
+
     private var toggleView: some View {
         baseButtonView { internalState in
             ZStack {
@@ -183,7 +183,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
             }
         )
     }
-    
+
     // MARK: Thumb Position
     private func thumbOffset(
         internalState: VToggleInternalState
@@ -193,7 +193,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
             let spacing: CGFloat = (appearance.size.height - thumbWidth)/2
             let thumbStartPoint: CGFloat = (appearance.size.width - thumbWidth)/2
             let offset: CGFloat = thumbStartPoint - spacing
-            
+
             return offset
         }()
 

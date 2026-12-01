@@ -44,7 +44,7 @@ nonisolated public enum TextAndImageSpacingType: Sendable {
         case .stretched: true
         }
     }
-    
+
     fileprivate var centeredElementMaxWidth: CGFloat? {
         if hasFlexibleSpacing {
             CGFloat.infinity
@@ -62,13 +62,13 @@ struct StretchedComponentTextAndImageContent<TextElement, ImageElement>: View
     // MARK: Properties - Appearance
     private let textAndImagePlacement: TextAndImagePlacement
     private let spacingType: TextAndImageSpacingType
-    
+
     @State private var imageWidth: CGFloat?
-    
+
     // MARK: Properties - Content
     private let text: () -> TextElement
     private let image: () -> ImageElement
-    
+
     // MARK: Initializers
     init(
         textAndImagePlacement: TextAndImagePlacement,
@@ -81,14 +81,14 @@ struct StretchedComponentTextAndImageContent<TextElement, ImageElement>: View
         self.text = text
         self.image = image
     }
-    
+
     // MARK: Body
     var body: some View {
         HStack(spacing: 0) {
             if !spacingType.hasFlexibleSpacing {
                 Spacer()
             }
-            
+
             switch textAndImagePlacement {
             case .textAndImage:
                 imageCompensatorView
@@ -111,20 +111,20 @@ struct StretchedComponentTextAndImageContent<TextElement, ImageElement>: View
             case .imageAndText:
                 imageCompensatorView
             }
-            
+
             if !spacingType.hasFlexibleSpacing {
                 Spacer()
             }
         }
     }
-    
+
     private var _image: some View {
         ZStack {
             image()
         }
         .onGeometryChange(of: { $0.size.width }) { imageWidth = $0 }
     }
-    
+
     private var spacingView: some View {
         Spacer()
             .frame(width: spacingType.spacing)

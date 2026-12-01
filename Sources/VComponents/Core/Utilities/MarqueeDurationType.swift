@@ -25,7 +25,7 @@ nonisolated public enum MarqueeDurationType: Equatable, Sendable {
             } else {
                 width / velocity
             }
-        
+
         case .duration(let duration):
             duration
         }

@@ -113,7 +113,7 @@ public struct VSliderAppearance {
     ///
     /// To hide thumb, set to `0`.
     public var thumbSize: CGSize = .init(dimension: 20)
-    
+
     /// Thumb corner radius.
     public var thumbCornerRadius: CGFloat = 10
 
@@ -194,7 +194,7 @@ public struct VSliderAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),

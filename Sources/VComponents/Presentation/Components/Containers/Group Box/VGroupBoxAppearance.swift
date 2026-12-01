@@ -48,7 +48,7 @@ public struct VGroupBoxAppearance {
     }()
 
     // MARK: Properties - Border
-    /// Border width. 
+    /// Border width.
     ///
     /// To hide border, set to `0`.
     public var borderWidth: PointPixelMeasurement = {
@@ -99,7 +99,7 @@ public struct VGroupBoxAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),

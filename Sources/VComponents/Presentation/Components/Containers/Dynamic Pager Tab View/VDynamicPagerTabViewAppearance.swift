@@ -24,7 +24,7 @@ public struct VDynamicPagerTabViewAppearance {
 
     /// Tab bar horizontal margin.
     public var tabBarMarginHorizontal: CGFloat = 5
-    
+
     /// Tab bar background surface style.
     ///
     /// To draw tab bar background with Liquid Glass, call `applyGlassTabBarBackgroundStyle()`.
@@ -35,7 +35,7 @@ public struct VDynamicPagerTabViewAppearance {
         fatalError()
 #endif
     }()
-    
+
     /// Indicates if tab bar scrolling is enabled.
     public var isTabBarScrollingEnabled: Bool = true
 
@@ -102,14 +102,14 @@ public struct VDynamicPagerTabViewAppearance {
         fatalError()
 #endif
     }()
-    
+
     /// Indicates if tab view scrolling is enabled.
     public var isTabViewScrollingEnabled: Bool = true
 
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),
@@ -144,7 +144,7 @@ public struct VDynamicPagerTabViewAppearance {
 
     /// State-bound colors.
     public typealias TabItemStateColors = GenericStateModel_DeselectedSelectedPressedDisabled<Color>
-    
+
     /// State-bound text configuration.
     public typealias TabItemStateTextConfiguration = GenericStateTextConfiguration<TabItemStateColors>
 }

@@ -15,13 +15,13 @@ import VCore
 struct VNotification<CustomContent>: View where CustomContent: View {
     // MARK: Properties - Appearance
     private let appearance: VNotificationAppearance
-    
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     private var currentWidth: VNotificationAppearance.Width {
         appearance.widthGroup.current(orientation: modalPresenterContext.interfaceOrientation)
     }
-    
+
     @State private var height: CGFloat = 0
 
     // MARK: Properties - Presentation API
@@ -36,10 +36,10 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     // MARK: Properties - Swipe
     // Prevents `dismissFromSwipe` being called multiples times during active drag, which can break the animation.
     @State private var isBeingDismissedFromSwipe: Bool = false
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
-    
+
     // MARK: Properties - Subscriptions
     @State private var dismissFromTimeoutTask: Task<Void, Never>?
 
@@ -60,7 +60,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
             .onReceive(modalPresenterContext.presentPublisher, perform: onPresent)
             .onReceive(modalPresenterContext.dismissPublisher, perform: onDismiss)
             //.onReceive(modalPresenterContext.dimmingViewTapActionPublisher, perform: onTapDimmingView) // Not dismissible from dimming view
-        
+
             .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
 
@@ -231,13 +231,13 @@ struct VNotification<CustomContent>: View where CustomContent: View {
         guard dismissFromTimeoutTask == nil else { return }
         dismissFromTimeoutTask = Task {
             defer { dismissFromTimeoutTask = nil }
-            
+
             do {
                 try await Task.sleep(for: .seconds(appearance.timeoutDuration))
             } catch {
                 return
             }
-            
+
             isPresented = false
         }
     }
@@ -269,7 +269,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
             { isPresentedInternally = true },
             completion: dismissFromTimeout
         )
-        
+
         Task {
             sensoryFeedbackTrigger()
         }
@@ -409,7 +409,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
                 link: ModalPresenterLink(linkID: "preview"),
                 appearance: VNotificationAppearance { appearance in
                     width.map { appearance.widthGroup = VNotificationAppearance.WidthGroup($0) }
-                    
+
                     appearance.timeoutDuration = 60
                 },
                 isPresented: $isPresented,
@@ -428,7 +428,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
                             }
 
                             width = .fixed(width: .fraction(0.75))
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
@@ -454,7 +454,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
 #Preview("Highlights") {
     @Previewable @State var isPresented: Bool = true
     @Previewable @State var appearance: VNotificationAppearance = .init()
-    
+
     PreviewContainer {
         ModalLauncherView(isPresented: $isPresented)
             .vNotification(
@@ -478,29 +478,29 @@ struct VNotification<CustomContent>: View where CustomContent: View {
                             }
 
                             appearance = VNotificationAppearance { $0.applyInfoStyle() }
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             appearance = VNotificationAppearance { $0.applySuccessStyle() }
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             appearance = VNotificationAppearance { $0.applyWarningStyle() }
-                            
+
                             do {
                                 try await Task.sleep(for: .seconds(1))
                             } catch {
                                 return
                             }
-                            
+
                             appearance = VNotificationAppearance { $0.applyErrorStyle() }
                         }
                     }

@@ -125,7 +125,7 @@ public struct VLoadingStretchedButtonAppearance {
     // MARK: Properties - Spinner
     /// Spinner placement.
     public var spinnerPlacement: SpinnerPlacement = .default
-    
+
     /// Spinner appearance.
     public var spinnerAppearance: VContinuousSpinnerAppearance = .init {
         $0.dimension = 16
@@ -177,7 +177,7 @@ public struct VLoadingStretchedButtonAppearance {
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),
@@ -202,7 +202,7 @@ public struct VLoadingStretchedButtonAppearance {
 
     /// State-bound image configuration.
     public typealias StateImageConfiguration = GenericStateImageConfiguration<StateColors, StateOpacities>
-    
+
     /// Label and spinner spacing type.
     nonisolated public enum LabelAndSpinnerSpacingType: Sendable {
         // MARK: Cases
@@ -211,7 +211,7 @@ public struct VLoadingStretchedButtonAppearance {
 
         /// Stretched spacing.
         case stretched(spacing: CGFloat)
-        
+
         // MARK: Properties
         var spacing: CGFloat {
             switch self {
@@ -219,14 +219,14 @@ public struct VLoadingStretchedButtonAppearance {
             case .stretched(let spacing): spacing
             }
         }
-        
+
         var hasFlexibleSpacing: Bool {
             switch self {
             case .fixed: false
             case .stretched: true
             }
         }
-        
+
         var centeredElementMaxWidth: CGFloat? {
             if hasFlexibleSpacing {
                 CGFloat.infinity
@@ -234,26 +234,26 @@ public struct VLoadingStretchedButtonAppearance {
                 nil
             }
         }
-        
+
         // MARK: Initializers
         /// Default value.
         public static var `default`: Self { .stretched(spacing: 20) }
     }
-    
+
     /// Spinner placement.
     nonisolated public enum SpinnerPlacement: Int, Sendable, CaseIterable {
         // MARK: Cases
         /// Leading.
         case leading
-        
+
         /// Center.
         ///
         /// Center placement will hide label.
         case center
-        
+
         /// Trailing
         case trailing
-        
+
         // MARK: Initializers
         /// Default value.
         public static var `default`: Self { .trailing }

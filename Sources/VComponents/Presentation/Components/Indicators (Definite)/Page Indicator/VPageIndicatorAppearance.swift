@@ -139,11 +139,11 @@ public struct VPageIndicatorAppearance {
 
     /// Transition animation.
     public var transitionAnimation: Animation? = .linear(duration: 0.15)
-    
+
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),

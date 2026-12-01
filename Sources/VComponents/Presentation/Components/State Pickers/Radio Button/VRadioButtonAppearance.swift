@@ -24,7 +24,7 @@ public struct VRadioButtonAppearance {
 
         return appearance
     }
-    
+
     /// Size.
     public var size: CGSize = {
 #if os(iOS)
@@ -100,7 +100,7 @@ public struct VRadioButtonAppearance {
     )
 
     // MARK: Properties - Bullet
-    /// Bullet dimension. 
+    /// Bullet dimension.
     public var bulletSize: CGSize = {
 #if os(iOS)
         CGSize(dimension: 12)
@@ -201,11 +201,11 @@ public struct VRadioButtonAppearance {
         fatalError()
 #endif
     }()
-    
+
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
-    
+
     /// Initializes appearance from the given base instance and applies the given configuration.
     public init(
         _ base: Self = .init(),
@@ -218,7 +218,7 @@ public struct VRadioButtonAppearance {
     // MARK: Types
     /// State-bound colors.
     public typealias StateColors = GenericStateModel_OffOnPressedDisabled<Color>
-    
+
     /// State-bound text configuration.
     public typealias StateTextConfiguration = GenericStateTextConfiguration<StateColors>
 }

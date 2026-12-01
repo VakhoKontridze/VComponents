@@ -23,12 +23,12 @@ import VCore
 public struct VSlider: View {
     // MARK: Properties - Appearance
     private let appearance: VSliderAppearance
-    
+
     @Environment(\.layoutDirection) private var layoutDirection: LayoutDirection
     @Environment(\.displayScale) private var displayScale: CGFloat
-    
+
     @State private var sliderSize: CGSize = .zero
-    
+
     private var dragGesture: some Gesture {
         DragGesture(minimumDistance: 0)
             .onChanged(dragChanged)
@@ -50,7 +50,7 @@ public struct VSlider: View {
 
     // MARK: Properties - Actions
     private let onChange: ((Bool) -> Void)?
-    
+
     // MARK: Initializers
     /// Initializes `VSlider` with value.
     public init<V>(
@@ -97,7 +97,7 @@ public struct VSlider: View {
 
         self.onChange = onChange
     }
-    
+
     // MARK: Body
     public var body: some View {
         ZStack(alignment: appearance.direction.toAlignment) {
@@ -110,19 +110,19 @@ public struct VSlider: View {
                     width: appearance.direction.isHorizontal ? nil : appearance.height,
                     height: appearance.direction.isHorizontal ? appearance.height : nil
                 )
-            
+
             thumbView
         }
         .onGeometryChange(of: { $0.size }) { sliderSize = $0 }
         .gesture(dragGesture, isEnabled: appearance.bodyIsDraggable)
         .applyIf(appearance.appliesProgressAnimation) { $0.animation(appearance.progressAnimation, value: progress) }
     }
-    
+
     private var trackView: some View {
         Rectangle()
             .foregroundStyle(appearance.trackColors.value(for: internalState))
     }
-    
+
     private var progressView: some View {
         UnevenRoundedRectangle(
             cornerRadii: RectangleCornerRadii(
@@ -136,7 +136,7 @@ public struct VSlider: View {
         )
         .foregroundStyle(appearance.progressColors.value(for: internalState))
     }
-    
+
     @ViewBuilder
     private var borderView: some View {
         let borderWidth: CGFloat = appearance.borderWidth.toPoints(scale: displayScale)
@@ -146,7 +146,7 @@ public struct VSlider: View {
                 .strokeBorder(appearance.borderColors.value(for: internalState), lineWidth: borderWidth)
         }
     }
-    
+
     @ViewBuilder
     private var thumbView: some View {
         if
@@ -193,7 +193,7 @@ public struct VSlider: View {
                 .strokeBorder(appearance.thumbBorderColors.value(for: internalState), lineWidth: borderWidth)
         }
     }
-    
+
     // MARK: Drag
     private func dragChanged(dragValue: DragGesture.Value) {
         let value: Double = dragValue.location.coordinate(isX: appearance.direction.isHorizontal)
@@ -205,21 +205,21 @@ public struct VSlider: View {
 
         let progress: Double = (ratio * range.boundRange + range.lowerBound)
             .clamped(to: range, step: step)
-        
+
         setProgress(to: progress)
-        
+
         onChange?(true)
     }
-    
+
     private func dragEnded() {
         onChange?(false)
     }
-    
+
     // MARK: Actions
     private func setProgress(to progress: Double) {
         self.progress = progress
     }
-    
+
     // MARK: Progress Width
     private var progressWidth: CGFloat {
         let progress: CGFloat = progress - range.lowerBound
@@ -231,7 +231,7 @@ public struct VSlider: View {
 
         return value
     }
-    
+
     // MARK: Thumb Offset
     private var thumbOffset: CGFloat {
         let thumbWidth: CGFloat = appearance.thumbSize.dimension(isWidth: appearance.direction.isHorizontal)
@@ -283,7 +283,7 @@ public struct VSlider: View {
 
 #Preview("Layout Directions") {
     @Previewable @State var value: Double = 0.5
-    
+
     let length: CGFloat = {
 #if os(iOS)
         250
@@ -304,7 +304,7 @@ public struct VSlider: View {
             )
             .frame(width: length)
         }
-        
+
         PreviewRow("Right-to-Left") {
             VSlider(
                 appearance: VSliderAppearance {
@@ -314,7 +314,7 @@ public struct VSlider: View {
             )
             .frame(width: length)
         }
-        
+
         HStack(spacing: 20) {
             PreviewRow("Top-to-Bottom") {
                 VSlider(
@@ -325,7 +325,7 @@ public struct VSlider: View {
                 )
                 .frame(height: length)
             }
-            
+
             PreviewRow("Bottom-to-Top") {
                 VSlider(
                     appearance: VSliderAppearance {

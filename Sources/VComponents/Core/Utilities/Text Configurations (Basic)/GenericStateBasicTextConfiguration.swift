@@ -15,28 +15,28 @@ public struct GenericStateBasicTextConfiguration<Colors> {
     // MARK: Properties - Color
     /// Colors.
     public var colors: Colors?
-    
+
     // MARK: Properties - Font
     /// Font.
     public var font: Font?
-    
+
     // MARK: Properties - Layout
     /// Kerning.
     public var kerning: CGFloat?
-    
+
     /// Tracking.
     public var tracking: CGFloat?
-    
+
     /// Baseline offset.
     public var baselineOffset: CGFloat?
-    
+
     // MARK: Properties - Misc
     /// Strike-through.
     public var strikeThrough: StrikeThrough?
-    
+
     /// Underline.
     public var underline: Underline?
-    
+
     // MARK: Initializers
     /// Initializes `TextConfiguration`.
     public init(
@@ -49,18 +49,18 @@ public struct GenericStateBasicTextConfiguration<Colors> {
         underline: Underline? = nil
     ) {
         self.colors = colors
-        
+
         self.font = font
-        
+
         self.kerning = kerning
         self.tracking = tracking
         self.baselineOffset = baselineOffset
-        
+
         self.strikeThrough = strikeThrough
-        
+
         self.underline = underline
     }
-    
+
     // MARK: Mapping
     /// Maps `GenericBasicTextConfiguration` to `BasicTextConfiguration`.
     public func toBasicTextConfiguration(
@@ -68,23 +68,23 @@ public struct GenericStateBasicTextConfiguration<Colors> {
     ) -> BasicTextConfiguration {
         .init(
             color: color,
-            
+
             font: font,
-            
+
             kerning: kerning,
             tracking: tracking,
             baselineOffset: baselineOffset,
-            
+
             strikeThrough: strikeThrough,
 
             underline: underline
         )
     }
-    
+
     // MARK: Types
     /// Model that describes strike-through.
     public typealias StrikeThrough = TextConfiguration.StrikeThrough
-    
+
     /// Model that describes underline.
     public typealias Underline = TextConfiguration.Underline
 }

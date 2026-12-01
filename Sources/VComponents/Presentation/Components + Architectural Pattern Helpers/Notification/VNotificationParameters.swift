@@ -17,22 +17,22 @@ public struct VNotificationParameters: Identifiable {
     // MARK: Properties
     /// ID.
     public var id: UUID
-    
+
     /// Appearance.
     public var appearance: VNotificationAppearance
-    
+
     /// Image.
     public var image: Image?
-    
+
     /// Title.
     public var title: String?
-    
+
     /// Message.
     public var message: String?
 
     /// Attributes.
     public var attributes: [String: Any]
-    
+
     // MARK: Parameters
     /// Initializes `VNotificationParameters`.
     public init(

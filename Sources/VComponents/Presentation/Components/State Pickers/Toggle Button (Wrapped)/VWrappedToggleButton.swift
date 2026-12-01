@@ -54,9 +54,9 @@ public struct VWrappedToggleButton<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
-    
+
     @Binding private var state: VRectangularToggleButtonState
-    
+
     private func internalState(
         _ baseButtonState: SwiftUIBaseButtonState
     ) -> VWrappedToggleButtonInternalState {
@@ -69,7 +69,7 @@ public struct VWrappedToggleButton<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Properties - Label
     private let label: VWrappedToggleButtonLabel<CustomLabel>
-    
+
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
 

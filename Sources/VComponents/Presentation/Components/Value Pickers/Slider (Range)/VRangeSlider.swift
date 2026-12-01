@@ -26,10 +26,10 @@ import VCore
 public struct VRangeSlider: View {
     // MARK: Properties - Appearance
     private let appearance: VRangeSliderAppearance
-    
+
     @Environment(\.layoutDirection) private var layoutDirection: LayoutDirection
     @Environment(\.displayScale) private var displayScale: CGFloat
-    
+
     @State private var sliderSize: CGSize = .zero
 
     // MARK: State
@@ -48,7 +48,7 @@ public struct VRangeSlider: View {
 
     // MARK: Properties - Actions
     private let onChange: ((Bool) -> Void)?
-    
+
     // MARK: Initializers
     /// Initializes `VRangeSlider` with difference, and low and high values.
     public init<V>(
@@ -68,7 +68,7 @@ public struct VRangeSlider: View {
             difference: difference,
             step: step
         )
-        
+
         self.appearance = appearance
 
         let range: ClosedRange = .init(
@@ -115,7 +115,7 @@ public struct VRangeSlider: View {
 
         self.onChange = onChange
     }
-    
+
     // MARK: Body
     public var body: some View {
         ZStack(alignment: appearance.direction.toAlignment) {
@@ -128,7 +128,7 @@ public struct VRangeSlider: View {
                     width: appearance.direction.isHorizontal ? nil : appearance.height,
                     height: appearance.direction.isHorizontal ? appearance.height : nil
                 )
-            
+
             thumbView(.low)
 
             thumbView(.high)
@@ -136,19 +136,19 @@ public struct VRangeSlider: View {
         .onGeometryChange(of: { $0.size }) { sliderSize = $0 }
         .applyIf(appearance.appliesProgressAnimation) { $0.animation(appearance.progressAnimation, value: progress) }
     }
-    
+
     private var trackView: some View {
         Rectangle()
             .foregroundStyle( appearance.trackColors.value(for: internalState))
     }
-    
+
     private var progressView: some View {
         Rectangle()
             .padding(appearance.direction.toEdgeSet, progressWidth(.low))
             .padding(appearance.direction.reversed().toEdgeSet, progressWidth(.high))
             .foregroundStyle(appearance.progressColors.value(for: internalState))
     }
-    
+
     @ViewBuilder
     private var borderView: some View {
         let borderWidth: CGFloat = appearance.borderWidth.toPoints(scale: displayScale)
@@ -158,7 +158,7 @@ public struct VRangeSlider: View {
                 .strokeBorder(appearance.borderColors.value(for: internalState), lineWidth: borderWidth)
         }
     }
-    
+
     @ViewBuilder
     private func thumbView(
         _ thumb: VRangeSliderThumb
@@ -210,7 +210,7 @@ public struct VRangeSlider: View {
                 .strokeBorder(appearance.thumbBorderColors.value(for: internalState), lineWidth: borderWidth)
         }
     }
-    
+
     // MARK: Drag
     private func dragChanged(dragValue: DragGesture.Value, thumb: VRangeSliderThumb) {
         let dragValue: Double = dragValue.location.coordinate(isX: appearance.direction.isHorizontal)
@@ -247,28 +247,28 @@ public struct VRangeSlider: View {
                 step: step
             )
         }
-        
+
         switch thumb {
         case .low: setProgressLow(to: progress)
         case .high: setProgressHigh(to: progress)
         }
-        
+
         onChange?(true)
     }
-    
+
     private func dragEnded() {
         onChange?(false)
     }
-    
+
     // MARK: Actions
     private func setProgressLow(to progress: Double) {
         self.progress = progress...self.progress.upperBound
     }
-    
+
     private func setProgressHigh(to progress: Double) {
         self.progress = self.progress.lowerBound...progress
     }
-    
+
     // MARK: Progress Width
     private func progressWidth(_ thumb: VRangeSliderThumb) -> CGFloat {
         let value: CGFloat = {
@@ -292,19 +292,19 @@ public struct VRangeSlider: View {
 
         return progressWidth
     }
-    
+
     // MARK: Thumb Offset
     private func thumbOffset(_ thumb: VRangeSliderThumb) -> CGFloat {
         let progressWidth: CGFloat = progressWidth(thumb)
         guard let thumbWidth: CGFloat = appearance.thumbSize.dimension(isWidth: appearance.direction.isHorizontal).nonZero else { return 0 }
         let width: CGFloat = sliderSize.dimension(isWidth: appearance.direction.isHorizontal)
-        
+
         switch thumb {
         case .low: return progressWidth - thumbWidth / 2
         case .high: return width - progressWidth - thumbWidth / 2
         }
     }
-    
+
     // MARK: Validation
     private static func validate<V>(
         value: ClosedRange<V>,
@@ -385,9 +385,9 @@ nonisolated extension Double {
 
 #Preview("Layout Directions") {
     @Previewable @State var value: ClosedRange<Double> = 0.1...0.8
-    
+
     let difference: Double = 0.1
-    
+
     let length: CGFloat = {
 #if os(iOS)
         250
@@ -409,7 +409,7 @@ nonisolated extension Double {
             )
             .frame(width: length)
         }
-        
+
         PreviewRow("Right-to-Left") {
             VRangeSlider(
                 appearance: VRangeSliderAppearance {
@@ -420,7 +420,7 @@ nonisolated extension Double {
             )
             .frame(width: length)
         }
-        
+
         HStack(spacing: 20) {
             PreviewRow("Top-to-Bottom") {
                 VRangeSlider(
@@ -432,7 +432,7 @@ nonisolated extension Double {
                 )
                 .frame(height: length)
             }
-            
+
             PreviewRow("Bottom-to-Top") {
                 VRangeSlider(
                     appearance: VRangeSliderAppearance {
