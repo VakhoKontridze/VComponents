@@ -59,8 +59,7 @@ public struct VDynamicPagerTabViewAppearance {
             pressedSelected: .platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
             disabled: Color.primary.opacity(0.3)
         ),
-        font: .body,
-        minimumScaleFactor: 0.75
+        font: .body
     )
 
     // MARK: Properties - Tab Indicator Strip

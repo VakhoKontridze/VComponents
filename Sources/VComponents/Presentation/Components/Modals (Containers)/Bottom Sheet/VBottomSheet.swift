@@ -663,9 +663,10 @@ private struct ContentAutoresizingContentView: View {
                             Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce posuere sem consequat felis imperdiet, eu ornare velit tincidunt. Praesent viverra sem lacus, sed gravida dui cursus sit amet.")
                         }
 
-                        Button("Toggle") {
-                            count = count == 1 ? 2 : 1
-                        }
+                        VPlainButton(
+                            action: { count = count == 1 ? 2 : 1 },
+                            title: "Toggle"
+                        )
                     }
                     .fixedSize(horizontal: false, vertical: true)
                     .onGeometryChange(of: { $0.size }) { size in

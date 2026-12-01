@@ -2,8 +2,13 @@
 
 ### 9.2.1(85)
 
+VRectangularCaptionButton
+
+- Issue where rectangle's interactive Liquid Glass doesn't react to touches across its whole area is fixed
+
 VCarousel
 
+- Issue where card's shadow is cast by each layer of content, rather than by the card as a whole, is fixed
 - Issue where `VCarouselInfiniteScrollDataSourceManager.selectedIndex` crashes when `data` is empty is fixed
 - Issue where `VCarouselInfiniteScrollDataSourceManager.element(atInflatedIndex:)` crashes on a negative index is fixed, as it now wraps around `data`
 - `VCarouselInfiniteScrollDataSourceManager` now logs an error when `initialSelection` isn't contained in `data`
@@ -33,6 +38,10 @@ VFetchingAsyncImage
 
 - Issue where a cancelled `URLSession` request in `fetch`, reported as `URLError.cancelled`, shows the failure phase is fixed, as it's now treated as cancellation
 - Issue where image is never fetched again after `fetch` throws `CancellationError` from shared work, such as a deduplicated fetch, while the view stays on the same parameter is fixed
+
+VDynamicPagerTabView
+
+- Default `minimumScaleFactor` of `tabItemTextConfiguration` is removed, as tab item is laid out at its ideal width and never scales
 
 ### [9.2.0(84)](https://github.com/VakhoKontridze/VComponents/releases/tag/9.2.0) — 2026 11 23
 

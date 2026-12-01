@@ -269,23 +269,27 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
 
 #Preview {
     PreviewContainer {
-        VFetchingAsyncImage(
-            from: "-",
-            fetch: { _ in throw URLError(.badURL) }
-        )
-        .frame(dimension: 64)
+        PreviewRow("Failure") {
+            VFetchingAsyncImage(
+                from: "-",
+                fetch: { _ in throw URLError(.badURL) }
+            )
+            .frame(dimension: 64)
+        }
 
-        VFetchingAsyncImage(
-            from: "-",
-            fetch: { _ in Image(systemName: "swift") },
-            content: { image in
-                image
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color.blue)
-            }
-        )
-        .frame(dimension: 64)
+        PreviewRow("Success") {
+            VFetchingAsyncImage(
+                from: "-",
+                fetch: { _ in Image(systemName: "swift") },
+                content: { image in
+                    image
+                        .resizable()
+                        .scaledToFit()
+                        .foregroundStyle(Color.blue)
+                }
+            )
+            .frame(dimension: 64)
+        }
     }
 }
 

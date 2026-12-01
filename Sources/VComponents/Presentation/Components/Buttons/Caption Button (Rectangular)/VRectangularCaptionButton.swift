@@ -138,6 +138,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
             labelImageView(internalState: internalState)
         }
         .frame(size: appearance.rectangleSize)
+        .contentShape(.rect)
         // On the content rather than a background sibling, so the whole rectangle scales and casts shadow as one layer,
         // and interactive Liquid Glass reacts to touches
         .surfaceStyle(

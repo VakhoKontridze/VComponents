@@ -200,6 +200,7 @@ public struct VCarousel<Data, ID, Content>: View
                 .opacity(opacity)
         }
 
+        .compositingGroup()
         .shadow(
             color: appearance.cardShadowColor,
             radius: appearance.cardShadowRadius,

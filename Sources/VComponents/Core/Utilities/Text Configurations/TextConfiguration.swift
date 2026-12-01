@@ -93,8 +93,8 @@ extension View {
         _ configuration: TextConfiguration
     ) -> some View {
         self
-            .multilineTextAlignment((configuration.lineType ?? .singleLine).textAlignment ?? .leading)
             .lineLimit(type: (configuration.lineType ?? .singleLine).textLineLimitType)
+            .multilineTextAlignment((configuration.lineType ?? .singleLine).textAlignment ?? .leading)
 
             .applyIfLet(configuration.color) { $0.foregroundStyle($1) }
 
