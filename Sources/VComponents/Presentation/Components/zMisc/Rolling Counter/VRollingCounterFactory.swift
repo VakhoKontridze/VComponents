@@ -18,9 +18,7 @@ struct VRollingCounterFactory {
         value: Double,
         appearance: VRollingCounterAppearance
     ) -> [any VRollingCounterComponentProtocol]? {
-        let numberFormatter: NumberFormatter = numberFormatter(
-            appearance: appearance
-        )
+        let numberFormatter: NumberFormatter = numberFormatter(appearance: appearance)
 
         guard
             let valueString: String = numberFormatter.string(fromDouble: value)
@@ -37,10 +35,7 @@ struct VRollingCounterFactory {
 
             if charStr == appearance.groupingSeparator {
                 components.append(
-                    VRollingCounterGroupingSeparatorComponent(
-                        id: nil,
-                        value: charStr
-                    )
+                    VRollingCounterGroupingSeparatorComponent(id: nil, value: charStr)
                 )
 
             } else if charStr == appearance.decimalSeparator {
@@ -50,10 +45,7 @@ struct VRollingCounterFactory {
                 }
 
                 components.append(
-                    VRollingCounterDecimalSeparatorComponent(
-                        id: nil,
-                        value: charStr
-                    )
+                    VRollingCounterDecimalSeparatorComponent(id: nil, value: charStr)
                 )
                 hasPassedDecimalSeparator = true
 
@@ -63,18 +55,12 @@ struct VRollingCounterFactory {
             {
                 if hasPassedDecimalSeparator {
                     components.append(
-                        VRollingCounterFractionDigitComponent(
-                            id: nil,
-                            digit: digit
-                        )
+                        VRollingCounterFractionDigitComponent(id: nil, digit: digit)
                     )
 
                 } else {
                     components.append(
-                        VRollingCounterDigitComponent(
-                            id: nil,
-                            digit: digit
-                        )
+                        VRollingCounterDigitComponent(id: nil, digit: digit)
                     )
                 }
 
@@ -93,9 +79,7 @@ struct VRollingCounterFactory {
         newValue: Double,
         appearance: VRollingCounterAppearance
     ) -> [any VRollingCounterComponentProtocol]? {
-        let numberFormatter: NumberFormatter = numberFormatter(
-            appearance: appearance
-        )
+        let numberFormatter: NumberFormatter = numberFormatter(appearance: appearance)
 
         guard
             let oldString: String = numberFormatter.string(fromDouble: oldValue),
@@ -231,11 +215,7 @@ nonisolated extension NumberFormatter {
         fromDouble double: Double
     ) -> String? {
         string(
-            from: NSDecimalNumber(
-                decimal: Decimal(
-                    double
-                )
-            )
+            from: NSDecimalNumber(decimal: Decimal(double))
         )
     }
 }

@@ -63,9 +63,7 @@ public struct VPlainButtonAppearance {
             pressed: Color.platformDynamic(Color.blue.opacity(0.3), Color.blue.opacity(0.5)),
             disabled: Color.platformDynamic(Color.blue.opacity(0.3), Color.blue.opacity(0.5))
         ),
-        aspectRatio: ImageConfiguration.AspectRatio(
-            contentMode: .fit
-        ),
+        aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),
         size: {
 #if os(iOS)

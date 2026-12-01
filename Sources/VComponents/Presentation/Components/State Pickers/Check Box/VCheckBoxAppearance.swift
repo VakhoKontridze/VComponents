@@ -124,9 +124,7 @@ public struct VCheckBoxAppearance {
             pressedIndeterminate: Color.white,
             disabled: Color.clear
         ),
-        aspectRatio: ImageConfiguration.AspectRatio(
-            contentMode: .fit
-        ),
+        aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),
         size: {
 #if os(iOS)

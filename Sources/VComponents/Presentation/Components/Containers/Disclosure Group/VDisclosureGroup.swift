@@ -102,11 +102,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
 
     // MARK: Body
     public var body: some View {
-        VGroupBox(
-            appearance: appearance.groupBoxAppearance(
-                internalState: internalState
-            )
-        ) {
+        VGroupBox(appearance: appearance.groupBoxAppearance(internalState: internalState)) {
             PlainDisclosureGroup(
                 appearance: appearance.plainDisclosureGroupAppearance,
                 isExpanded: Binding(
@@ -226,7 +222,10 @@ nonisolated private func exclusiveOr(
 #if !os(macOS) // Redundant
 
 #Preview("States (System Background Color)") {
-    StatesContentView(layer: .secondary, appearance: VDisclosureGroupAppearance { $0.applySystemBackgroundColor() })
+    StatesContentView(
+        layer: .secondary,
+        appearance: VDisclosureGroupAppearance { $0.applySystemBackgroundColor() }
+    )
 }
 
 #endif

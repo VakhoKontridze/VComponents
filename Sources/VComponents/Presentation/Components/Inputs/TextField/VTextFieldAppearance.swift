@@ -115,9 +115,7 @@ public struct VTextFieldAppearance {
             colors: VRectangularButtonAppearance.StateColors(
                 Color.platformDynamic(Color(255, 255, 255), Color(230, 230, 230))
             ),
-            aspectRatio: ImageConfiguration.AspectRatio(
-                contentMode: .fit
-            ),
+            aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
             resizable: ImageConfiguration.Resizable(),
             size: CGSize(dimension: 8)
         )
@@ -143,9 +141,7 @@ public struct VTextFieldAppearance {
                 pressed: Color.primary.opacity(0.3),
                 disabled: Color.primary.opacity(0.3)
             ),
-            aspectRatio: ImageConfiguration.AspectRatio(
-                contentMode: .fit
-            ),
+            aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
             resizable: ImageConfiguration.Resizable(),
             size: CGSize(dimension: 20)
         )
@@ -161,9 +157,7 @@ public struct VTextFieldAppearance {
             focused: Color.platformDynamic(Color(70, 70, 70), Color(240, 240, 240)),
             disabled: Color.primary.opacity(0.3)
         ),
-        aspectRatio: ImageConfiguration.AspectRatio(
-            contentMode: .fit
-        ),
+        aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),
         size: CGSize(dimension: 15)
     )

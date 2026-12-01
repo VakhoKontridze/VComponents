@@ -825,9 +825,7 @@ extension VSideBarAppearance {
 
         appearance.cornerRadii = {
 #if os(iOS)
-            RectangleCornerRadii(
-                leadingCorners: 15
-            )
+            RectangleCornerRadii(leadingCorners: 15)
 #elseif os(macOS)
             RectangleCornerRadii()
 #else
@@ -874,9 +872,7 @@ extension VSideBarAppearance {
 
         appearance.cornerRadii = {
 #if os(iOS)
-            RectangleCornerRadii(
-                bottomCorners: 15
-            )
+            RectangleCornerRadii(bottomCorners: 15)
 #elseif os(macOS)
             RectangleCornerRadii()
 #else
@@ -923,9 +919,7 @@ extension VSideBarAppearance {
 
         appearance.cornerRadii = {
 #if os(iOS)
-            RectangleCornerRadii(
-                topCorners: 15
-            )
+            RectangleCornerRadii(topCorners: 15)
 #elseif os(macOS)
             RectangleCornerRadii()
 #else

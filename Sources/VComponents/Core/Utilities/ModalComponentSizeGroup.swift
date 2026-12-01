@@ -9,9 +9,7 @@ import Foundation
 public import VCore
 
 /// Modal component sizes.
-@MemberwiseInitializable(
-    comment: "/// Initializes `ModalComponentSizeGroup` with sizes."
-)
+@MemberwiseInitializable(comment: "/// Initializes `ModalComponentSizeGroup` with sizes.")
 nonisolated public struct ModalComponentSizeGroup<Size> {
     // MARK: Properties
     /// Portrait size .
@@ -46,9 +44,7 @@ nonisolated extension ModalComponentSizeGroup: Equatable where Size: Equatable {
 nonisolated extension ModalComponentSizeGroup: Sendable where Size: Sendable {}
 
 /// Modal component size.
-@MemberwiseInitializable(
-    comment: "/// Initializes `ModalComponentSize` with width and height."
-)
+@MemberwiseInitializable(comment: "/// Initializes `ModalComponentSize` with width and height.")
 nonisolated public struct ModalComponentSize<Width, Height> {
     /// Width.
     public var width: Width

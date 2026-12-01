@@ -138,9 +138,7 @@ public struct VRectangularToggleButtonAppearance {
             pressedOn: Color.white,
             disabled: Color.primary.opacity(0.3)
         ),
-        aspectRatio: ImageConfiguration.AspectRatio(
-            contentMode: .fit
-        ),
+        aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),
         size: {
 #if os(iOS)

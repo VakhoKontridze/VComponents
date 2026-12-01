@@ -135,9 +135,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
         internalState: VRectangularCaptionButtonInternalState
     ) -> some View {
         ZStack { // Used for additional frame
-            labelImageView(
-                internalState: internalState
-            )
+            labelImageView(internalState: internalState)
         }
         .frame(size: appearance.rectangleSize)
         .surfaceStyle( // Applied to content and not to a background sibling, so that the whole rectangle scales and casts shadow as one layer, and interactive Liquid Glass reacts to touches
@@ -207,10 +205,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
         }
         .frame(
             maxWidth: appearance.captionWidthMax,
-            alignment: Alignment(
-                horizontal: appearance.captionFrameAlignment,
-                vertical: .center
-            )
+            alignment: Alignment(horizontal: appearance.captionFrameAlignment, vertical: .center)
         )
         .scaleEffect(internalState == .pressed ? appearance.captionPressedScale : 1)
     }

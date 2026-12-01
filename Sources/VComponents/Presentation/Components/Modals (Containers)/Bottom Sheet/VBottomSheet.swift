@@ -253,7 +253,10 @@ struct VBottomSheet<Content>: View where Content: View {
                     containerHeight: modalPresenterContext.containerSize.height,
                     heights: currentHeights,
                     canSwipeToDismiss: appearance.dismissType.contains(.swipe),
-                    swipeDismissDistance: appearance.swipeDismissDistance(heights: currentHeights, in: modalPresenterContext.containerSize.height),
+                    swipeDismissDistance: appearance.swipeDismissDistance(
+                        heights: currentHeights,
+                        in: modalPresenterContext.containerSize.height
+                    ),
                     offset: offset,
                     offsetBeforeDrag: offsetBeforeDrag,
                     translation: dragValue.translation.height

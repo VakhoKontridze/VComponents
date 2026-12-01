@@ -147,10 +147,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
         )
         .opacity(0)
         .overlay {
-            _titleAndMessageView(
-                title: title,
-                message: message
-            )
+            _titleAndMessageView(title: title, message: message)
         }
     }
 
@@ -158,10 +155,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
         title: String?,
         message: String?
     ) -> some View {
-        VStack(
-            alignment: .leading,
-            spacing: appearance.titleTextAndMessageTextSpacing
-        ) {
+        VStack(alignment: .leading, spacing: appearance.titleTextAndMessageTextSpacing) {
             titleText(title: title)
             messageText(message: message)
         }
@@ -380,11 +374,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
 }
 
 #Preview("No Content") {
-    ContentView(
-        image: nil,
-        title: nil,
-        message: nil
-    )
+    ContentView(image: nil, title: nil, message: nil)
 }
 
 #Preview("Bottom") {

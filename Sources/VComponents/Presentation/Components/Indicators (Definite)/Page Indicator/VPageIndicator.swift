@@ -216,10 +216,7 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
     let total: Int = 10
 
     PreviewContainer {
-        VPageIndicator(
-            current: current,
-            total: total
-        )
+        VPageIndicator(current: current, total: total)
     }
     .onReceiveOfTimerIncrement($current, to: total-1)
 }
@@ -316,10 +313,7 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
 
 #Preview("Zero") {
     PreviewContainer {
-        VPageIndicator(
-            current: 0,
-            total: 0
-        )
+        VPageIndicator(current: 0, total: 0)
     }
 }
 

@@ -109,10 +109,7 @@ public struct VTextField: View {
     @Environment(\.isEnabled) private var isEnabled: Bool
     @FocusState private var isFocused: Bool
     private var internalState: VTextFieldInternalState {
-        .init(
-            isEnabled: isEnabled,
-            isFocused: isFocused
-        )
+        .init(isEnabled: isEnabled, isFocused: isFocused)
     }
 
     // MARK: Properties - Texts
@@ -301,10 +298,7 @@ public struct VTextField: View {
     @Previewable @State var text: String = "Lorem ipsum"
 
     PreviewContainer {
-        ForEach(
-            VTextFieldAppearance.Style.allCases,
-            id: \.self
-        ) { style in
+        ForEach(VTextFieldAppearance.Style.allCases, id: \.self) { style in
             let title: String = .init(describing: style).capitalized
 
             PreviewRow(title) {

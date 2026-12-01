@@ -22,11 +22,7 @@ extension View {
         parameters: VContinuousSpinnerParameters?
     ) -> some View {
         self
-            .modifier(
-                VContinuousSpinnerModifier(
-                    parameters: parameters
-                )
-            )
+            .modifier(VContinuousSpinnerModifier(parameters: parameters))
     }
 }
 

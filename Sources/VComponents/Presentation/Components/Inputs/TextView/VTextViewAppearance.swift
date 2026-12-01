@@ -71,10 +71,7 @@ public struct VTextViewAppearance {
     // MARK: Properties - Text
     /// Text configuration.
     public var textConfiguration: StateTextConfiguration = .init(
-        lineType: .multiLine(
-            alignment: .leading,
-            lineLimit: nil
-        ),
+        lineType: .multiLine(alignment: .leading, lineLimit: nil),
         colors: StateColors(
             enabled: Color.primary,
             focused: Color.primary,

@@ -104,10 +104,16 @@ struct VToast: View {
                 .apply {
                     switch appearance.cornerRadiusType {
                     case .capsule:
-                        shapedView(content: $0, shape: Capsule())
+                        shapedView(
+                            content: $0,
+                            shape: Capsule()
+                        )
 
                     case .rounded(let cornerRadius):
-                        shapedView(content: $0, shape: RoundedRectangle(cornerRadius: cornerRadius))
+                        shapedView(
+                            content: $0,
+                            shape: RoundedRectangle(cornerRadius: cornerRadius)
+                        )
                     }
                 }
 
@@ -162,10 +168,7 @@ struct VToast: View {
         shape: some Shape
     ) -> some View {
         Color.clear
-            .surfaceStyle(
-                appearance.backgroundSurfaceStyle,
-                in: shape
-            )
+            .surfaceStyle(appearance.backgroundSurfaceStyle, in: shape)
             .shadow(
                 color: appearance.shadowColor,
                 radius: appearance.shadowRadius,
@@ -444,7 +447,11 @@ struct VToast: View {
                                 return
                             }
 
-                            width = .wrapped(maxWidth: .fraction(0.75), margin: .absolute(15))
+                            width = .wrapped(
+                                maxWidth: .fraction(0.75),
+                                margin: .absolute(15)
+                            )
+
                             alignment = .center
 
                             do {

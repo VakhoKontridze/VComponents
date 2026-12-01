@@ -114,7 +114,10 @@ public struct VCodeEntryView: View {
 
             // Positions `TextField` behind first character's center.
             // `1/4` for `y` helps maintain proper keyboard offset.
-            .offset(x: appearance.characterBackgroundSize.width/2, y: -appearance.characterBackgroundSize.height/4)
+            .offset(
+                x: appearance.characterBackgroundSize.width/2,
+                y: -appearance.characterBackgroundSize.height/4
+            )
 
             // Makes text invisible
             .foregroundStyle(.clear)

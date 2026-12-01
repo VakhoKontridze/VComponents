@@ -111,9 +111,7 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
         self.parameter = parameter
         self.cachedImage = cachedImage
         self.fetch = fetch
-        self.content = .content(
-            contentBuilder: customContent
-        )
+        self.content = .content(contentBuilder: customContent)
     }
 
     /// Initializes `VFetchingAsyncImage` with parameter, fetch method, content, and placeholder content.
@@ -149,9 +147,7 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
         self.parameter = parameter
         self.cachedImage = cachedImage
         self.fetch = fetch
-        self.content = .contentWithPhase(
-            contentBuilder: customContentWithPhase
-        )
+        self.content = .contentWithPhase(contentBuilder: customContentWithPhase)
     }
 
     // MARK: Body

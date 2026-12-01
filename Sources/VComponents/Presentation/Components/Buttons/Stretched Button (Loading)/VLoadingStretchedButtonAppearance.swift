@@ -74,10 +74,7 @@ public struct VLoadingStretchedButtonAppearance {
 
     // MARK: Properties - Label
     /// Label margins.
-    public var labelMargins: EdgeInsets = .init(
-        horizontal: 15,
-        vertical: 3
-    )
+    public var labelMargins: EdgeInsets = .init(horizontal: 15, vertical: 3)
 
     /// Label text and label image placement.
     public var labelTextAndLabelImagePlacement: TextAndImagePlacement = .imageAndText
@@ -107,9 +104,7 @@ public struct VLoadingStretchedButtonAppearance {
     /// Label image configuration.
     public var labelImageConfiguration: StateImageConfiguration = .init(
         colors: StateColors(Color.white),
-        aspectRatio: ImageConfiguration.AspectRatio(
-            contentMode: .fit
-        ),
+        aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),
         size: {
 #if os(iOS)

@@ -102,10 +102,7 @@ public struct VWrappedToggleButtonAppearance {
 
     // MARK: Properties - Label
     /// Label margins.
-    public var labelMargins: EdgeInsets = .init(
-        horizontal: 15,
-        vertical: 3
-    )
+    public var labelMargins: EdgeInsets = .init(horizontal: 15, vertical: 3)
 
     /// Label text and label image placement.
     public var labelTextAndLabelImagePlacement: TextAndImagePlacement = .imageAndText
@@ -149,9 +146,7 @@ public struct VWrappedToggleButtonAppearance {
             pressedOn: Color.white,
             disabled: Color.primary.opacity(0.3)
         ),
-        aspectRatio: ImageConfiguration.AspectRatio(
-            contentMode: .fit
-        ),
+        aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),
         size: {
 #if os(iOS)

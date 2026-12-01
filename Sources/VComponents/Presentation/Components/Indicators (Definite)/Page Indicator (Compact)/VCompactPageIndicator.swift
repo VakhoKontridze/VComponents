@@ -85,11 +85,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     private var middle: Int { appearance.middleDots }
 
     private var region: Region {
-        .init(
-            current: current,
-            total: total,
-            middle: middle
-        )
+        .init(current: current, total: total, middle: middle)
     }
 
     // MARK: Properties - Dot Content
@@ -148,10 +144,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     }
 
     private var compactBody: some View {
-        let size: CGSize = .init(
-            width: visibleWidth,
-            height: appearance.dotHeight
-        )
+        let size: CGSize = .init(width: visibleWidth, height: appearance.dotHeight)
             .withReversedDimensions(appearance.direction.isVertical)
 
         let range: [Int] = (0..<total)
@@ -400,10 +393,7 @@ nonisolated extension Int {
     let total: Int = 10
 
     PreviewContainer {
-        VCompactPageIndicator(
-            current: current,
-            total: total
-        )
+        VCompactPageIndicator(current: current, total: total)
     }
     .onReceiveOfTimerIncrement($current, to: total-1)
 }
@@ -460,10 +450,7 @@ nonisolated extension Int {
 
 #Preview("Zero") {
     PreviewContainer {
-        VCompactPageIndicator(
-            current: 0,
-            total: 0
-        )
+        VCompactPageIndicator(current: 0, total: 0)
     }
 }
 

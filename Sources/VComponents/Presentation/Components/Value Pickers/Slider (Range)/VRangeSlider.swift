@@ -35,9 +35,7 @@ public struct VRangeSlider: View {
     // MARK: State
     @Environment(\.isEnabled) private var isEnabled: Bool
     private var internalState: VRangeSliderInternalState {
-        .init(
-            isEnabled: isEnabled
-        )
+        .init(isEnabled: isEnabled)
     }
 
     // MARK: Properties - Values
@@ -63,11 +61,7 @@ public struct VRangeSlider: View {
             V: BinaryFloatingPoint,
             V.Stride: BinaryFloatingPoint
     {
-        Self.validate(
-            value: value.wrappedValue,
-            difference: difference,
-            step: step
-        )
+        Self.validate(value: value.wrappedValue, difference: difference, step: step)
 
         self.appearance = appearance
 

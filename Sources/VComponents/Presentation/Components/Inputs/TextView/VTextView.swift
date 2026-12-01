@@ -81,10 +81,7 @@ public struct VTextView: View {
     @Environment(\.isEnabled) private var isEnabled: Bool
     @FocusState private var isFocused: Bool
     private var internalState: VTextViewInternalState {
-        .init(
-            isEnabled: isEnabled,
-            isFocused: isFocused
-        )
+        .init(isEnabled: isEnabled, isFocused: isFocused)
     }
 
     // MARK: Properties - Texts
@@ -107,10 +104,7 @@ public struct VTextView: View {
     public var body: some View {
         textField
             .padding(appearance.contentMargins)
-            .frame(
-                minHeight: appearance.minimumHeight,
-                alignment: .top
-            )
+            .frame(minHeight: appearance.minimumHeight, alignment: .top)
             .background { borderView }
             .background { backgroundView }
             .clipShape(.rect(cornerRadius: appearance.cornerRadius))

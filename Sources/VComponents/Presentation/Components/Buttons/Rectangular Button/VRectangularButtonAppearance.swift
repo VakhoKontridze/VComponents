@@ -95,9 +95,7 @@ public struct VRectangularButtonAppearance {
     /// Label image configuration.
     public var labelImageConfiguration: StateImageConfiguration = .init(
         colors: StateColors(Color.white),
-        aspectRatio: ImageConfiguration.AspectRatio(
-            contentMode: .fit
-        ),
+        aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),
         size: {
 #if os(iOS)

@@ -65,11 +65,7 @@ extension View {
                 VNotification<Never>(
                     appearance: appearance,
                     isPresented: isPresented,
-                    content: .imageAndTitleAndMessage(
-                        image: image,
-                        title: title,
-                        message: message
-                    )
+                    content: .imageAndTitleAndMessage(image: image, title: title, message: message)
                 )
             }
     }
@@ -98,9 +94,7 @@ extension View {
                 VNotification(
                     appearance: appearance,
                     isPresented: isPresented,
-                    content: .custom(
-                        builder: customContent
-                    )
+                    content: .custom(builder: customContent)
                 )
             }
     }

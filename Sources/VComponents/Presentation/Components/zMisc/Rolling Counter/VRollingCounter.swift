@@ -97,10 +97,7 @@ public struct VRollingCounter: View {
     public var body: some View {
         ZStack {
             if let components {
-                HStack(
-                    alignment: appearance.verticalAlignment,
-                    spacing: appearance.spacing
-                ) {
+                HStack(alignment: appearance.verticalAlignment, spacing: appearance.spacing) {
                     ForEach(components, id: \.id, content: digitView)
                 }
                 .clipped() // Prevents clipping from animations

@@ -133,11 +133,7 @@ extension View {
                         onPresent: onPresent,
                         onDismiss: onDismiss
                     ) {
-                        VSideBar(
-                            appearance: appearance,
-                            isPresented: isPresented,
-                            content: content
-                        )
+                        VSideBar(appearance: appearance, isPresented: isPresented, content: content)
                     }
             }
     }

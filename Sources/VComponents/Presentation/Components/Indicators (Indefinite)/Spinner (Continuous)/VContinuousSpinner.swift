@@ -45,7 +45,10 @@ public struct VContinuousSpinner: View {
                     isAnimating.toggle()
                 }
             }
-            .environment(\.layoutDirection, .leftToRight) // Like native `ProgressView`, forces LTR
+            .environment( // Like native `ProgressView`, forces LTR
+                \.layoutDirection,
+                .leftToRight
+            )
     }
 }
 

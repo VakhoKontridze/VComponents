@@ -31,10 +31,7 @@ struct PreviewContainer<Content>: View where Content: View {
                 .ignoresSafeArea()
 
             ScrollView(.vertical) {
-                VStack(
-                    spacing: 20,
-                    content: content
-                )
+                VStack(spacing: 20, content: content)
                 .padding(.vertical, 20)
                 .frame(maxWidth: .infinity)
             }

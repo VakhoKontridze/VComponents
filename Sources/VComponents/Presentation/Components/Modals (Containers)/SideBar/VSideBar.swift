@@ -76,10 +76,7 @@ struct VSideBar<Content>: View where Content: View {
     private var sideBarView: some View {
         VGroupBox(appearance: appearance.groupBoxAppearance) {
             contentView
-                .frame(
-                    width: currentWidth,
-                    height: currentHeight
-                )
+                .frame(width: currentWidth, height: currentHeight)
         }
         .shadow(
             color: appearance.shadowColor,

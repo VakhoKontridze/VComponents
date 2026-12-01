@@ -82,19 +82,13 @@ public final class VCarouselInfiniteScrollDataSourceManager<Element> where Eleme
 
     /// Count of inflated data.
     public var countInflated: Int {
-        Self.countInflated(
-            count: count,
-            numberOfDuplicateGroups: numberOfDuplicateGroups
-        )
+        Self.countInflated(count: count, numberOfDuplicateGroups: numberOfDuplicateGroups)
     }
 
     // MARK: Properties - Selected Index
     /// Index of selected element in original data.
     public var selectedIndex: Int {
-        Self.index(
-            count: count,
-            indexInflated: selectedIndexInflated
-        )
+        Self.index(count: count, indexInflated: selectedIndexInflated)
     }
 
     /// Index of selected element in inflated data.
@@ -144,10 +138,7 @@ public final class VCarouselInfiniteScrollDataSourceManager<Element> where Eleme
             fatalError()
         }
 
-        let index: Int = Self.index(
-            count: count,
-            indexInflated: indexInflated
-        )
+        let index: Int = Self.index(count: count, indexInflated: indexInflated)
 
         return data[index]
     }

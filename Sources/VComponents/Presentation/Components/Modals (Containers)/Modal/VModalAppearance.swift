@@ -40,10 +40,7 @@ public struct VModalAppearance {
                 width: .fixed(dimension: .fraction(0.5)),
                 height: .fixed(dimension: .fraction(0.8))
             ),
-            landscape: Size(
-                width: .zero,
-                height: .zero
-            )
+            landscape: Size(width: .zero, height: .zero)
         )
 #elseif os(tvOS)
         SizeGroup(
@@ -51,10 +48,7 @@ public struct VModalAppearance {
                 width: .fixed(dimension: .fraction(0.85)),
                 height: .fixed(dimension: .fraction(0.8))
             ),
-            landscape: Size(
-                width: .zero,
-                height: .zero
-            )
+            landscape: Size(width: .zero, height: .zero)
         )
 #elseif os(visionOS)
         SizeGroup(
@@ -62,10 +56,7 @@ public struct VModalAppearance {
                 width: .fixed(dimension: .fraction(0.5)),
                 height: .fixed(dimension: .fraction(0.8))
             ),
-            landscape: Size(
-                width: .zero,
-                height: .zero
-            )
+            landscape: Size(width: .zero, height: .zero)
         )
 #else
         fatalError()

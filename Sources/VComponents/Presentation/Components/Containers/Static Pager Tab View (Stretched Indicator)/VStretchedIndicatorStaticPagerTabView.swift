@@ -219,27 +219,18 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
 
     private var tabBarBackgroundView: some View {
         Color.clear
-            .surfaceStyle(
-                appearance.tabBarBackgroundSurfaceStyle,
-                in: .rect
-            )
+            .surfaceStyle(appearance.tabBarBackgroundSurfaceStyle, in: .rect)
     }
 
     private var _tabBar: some View {
-        HStack(
-            alignment: appearance.tabBarAlignment,
-            spacing: 0
-        ) {
+        HStack(alignment: appearance.tabBarAlignment, spacing: 0) {
             ForEach(data, id: id) { element in
                 SwiftUIBaseButton(
                     action: { selection = element },
                     label: { baseButtonState in
                         let tabItemInternalState: VStretchedIndicatorStaticPagerTabViewTabItemInternalState = tabItemInternalState(baseButtonState, element)
 
-                        tabItemView(
-                            tabItemInternalState: tabItemInternalState,
-                            element: element
-                        )
+                        tabItemView(tabItemInternalState: tabItemInternalState, element: element)
                     }
                 )
             }

@@ -81,9 +81,7 @@ public struct VNotificationAppearance {
     /// Image configuration.
     public var imageConfiguration: ImageConfiguration = .init(
         color: Color.primary,
-        aspectRatio: ImageConfiguration.AspectRatio(
-            contentMode: .fit
-        ),
+        aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),
         size: CGSize(dimension: 22)
     )

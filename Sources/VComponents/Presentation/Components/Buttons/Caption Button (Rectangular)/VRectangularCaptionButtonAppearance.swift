@@ -88,9 +88,7 @@ public struct VRectangularCaptionButtonAppearance {
             pressed: Color.platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
             disabled: Color(128, 176, 240, 0.5)
         ),
-        aspectRatio: ImageConfiguration.AspectRatio(
-            contentMode: .fit
-        ),
+        aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),
         size: {
 #if os(iOS)
@@ -172,9 +170,7 @@ public struct VRectangularCaptionButtonAppearance {
             pressed: Color.primary.opacity(0.3),
             disabled: Color.primary.opacity(0.3)
         ),
-        aspectRatio: ImageConfiguration.AspectRatio(
-            contentMode: .fit
-        ),
+        aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),
         size: {
 #if os(iOS)

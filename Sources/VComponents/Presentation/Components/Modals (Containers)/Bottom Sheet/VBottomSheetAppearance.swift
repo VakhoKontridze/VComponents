@@ -43,10 +43,7 @@ public struct VBottomSheetAppearance {
                 width: .fraction(0.8),
                 heights: .fraction(0.8)
             ),
-            landscape: Size(
-                width: .zero,
-                heights: .zero
-            )
+            landscape: Size(width: .zero, heights: .zero)
         )
 #else
         fatalError()
@@ -58,9 +55,7 @@ public struct VBottomSheetAppearance {
     public var cornerRadius: CGFloat = 15
 
     var cornerRadii: RectangleCornerRadii {
-        .init(
-            topCorners: cornerRadius
-        )
+        .init(topCorners: cornerRadius)
     }
 
     // MARK: Properties - Background
@@ -194,9 +189,7 @@ public struct VBottomSheetAppearance {
     public typealias SizeGroup = ModalComponentSizeGroup<Size>
 
     /// Size.
-    @MemberwiseInitializable(
-        comment: "/// Initializes `Size`."
-    )
+    @MemberwiseInitializable(comment: "/// Initializes `Size`.")
     nonisolated public struct Size: Equatable, Sendable {
         /// Width.
         public var width: AbsoluteFractionMeasurement
@@ -347,11 +340,7 @@ public struct VBottomSheetAppearance {
                 }
             }()
 
-            return Self(
-                min: minFixed,
-                ideal: idealFixed,
-                max: maxFixed
-            )
+            return Self(min: minFixed, ideal: idealFixed, max: maxFixed)
         }
     }
 

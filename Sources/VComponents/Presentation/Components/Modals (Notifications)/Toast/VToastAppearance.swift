@@ -28,7 +28,10 @@ public struct VToastAppearance {
     /// Width group.
     public var widthGroup: WidthGroup = .init(
         portrait: .wrapped(margin: .absolute(15)),
-        landscape: .wrapped(maxWidth: .fraction(0.5), margin: .absolute(15))
+        landscape: .wrapped(
+            maxWidth: .fraction(0.5),
+            margin: .absolute(15)
+        )
     )
 
     /// Margin from presented edge.
@@ -66,10 +69,7 @@ public struct VToastAppearance {
     public var bodyHorizontalAlignment: HorizontalAlignment = .center
 
     /// Body margins.
-    public var bodyMargins: EdgeInsets = .init(
-        horizontal: 20,
-        vertical: 12
-    )
+    public var bodyMargins: EdgeInsets = .init(horizontal: 20, vertical: 12)
 
     // MARK: Properties - Toast Content - Text
     /// Text configuration.
@@ -180,22 +180,14 @@ public struct VToastAppearance {
         public static func fixed(
             width: AbsoluteFractionMeasurement
         ) -> Self {
-            self.init(
-                .fixed(
-                    width: width
-                )
-            )
+            self.init(.fixed(width: width))
         }
 
         /// Wrapped width.
         public static func wrapped(
             margin: AbsoluteFractionMeasurement
         ) -> Self {
-            self.init(
-                .wrapped(
-                    margin: margin
-                )
-            )
+            self.init(.wrapped(margin: margin))
         }
 
         /// Wrapped width.
@@ -204,10 +196,7 @@ public struct VToastAppearance {
             margin: AbsoluteFractionMeasurement
         ) -> Self {
             self.init(
-                .wrappedMaxWidth(
-                    maxWidth: maxWidth,
-                    margin: margin
-                )
+                .wrappedMaxWidth(maxWidth: maxWidth, margin: margin)
             )
         }
 
@@ -215,11 +204,7 @@ public struct VToastAppearance {
         public static func stretched(
             margin: AbsoluteFractionMeasurement
         ) -> Self {
-            self.init(
-                .stretched(
-                    margin: margin
-                )
-            )
+            self.init(.stretched(margin: margin))
         }
 
         // MARK: Storage

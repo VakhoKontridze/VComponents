@@ -92,10 +92,7 @@ public struct VDisclosureGroupAppearance {
 
     // MARK: Properties - Header
     /// Header margins.
-    public var headerMargins: EdgeInsets = .init(
-        horizontal: 15,
-        vertical: 10
-    )
+    public var headerMargins: EdgeInsets = .init(horizontal: 15, vertical: 10)
 
     /// Indicates if disclosure group expands and collapses from header tap.
     public var expandsAndCollapsesOnHeaderTap: Bool = true
@@ -148,9 +145,7 @@ public struct VDisclosureGroupAppearance {
                 pressed: Color.primary,
                 disabled: Color.primary.opacity(0.3)
             ),
-            aspectRatio: ImageConfiguration.AspectRatio(
-                contentMode: .fit
-            ),
+            aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
             resizable: ImageConfiguration.Resizable(),
             size: CGSize(dimension: 12)
         )
@@ -175,10 +170,7 @@ public struct VDisclosureGroupAppearance {
     public var dividerColor: Color = .platformDynamic(Color(60, 60, 60, 0.3), Color(120, 120, 120, 0.6))
 
     /// Divider margins.
-    public var dividerMargins: EdgeInsets = .init(
-        horizontal: 15,
-        vertical: 0
-    )
+    public var dividerMargins: EdgeInsets = .init(horizontal: 15, vertical: 0)
 
     // MARK: Properties - Content
     /// Content margins.

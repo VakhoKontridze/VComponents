@@ -63,9 +63,7 @@ public struct VCarousel<Data, ID, Content>: View
     private func cardInternalState(
         _ isSelected: Bool
     ) -> VCarouselCardInternalState {
-        .init(
-            isSelected: isSelected
-        )
+        .init(isSelected: isSelected)
     }
 
     // MARK: Properties - Selection
@@ -139,10 +137,7 @@ public struct VCarousel<Data, ID, Content>: View
                         spacing: appearance.cardsSpacing
                     ) {
                         ForEach(data, id: id) { element in
-                            cardView(
-                                geometryProxy: geometryProxy,
-                                element: element
-                            )
+                            cardView(geometryProxy: geometryProxy, element: element)
                             .id(element[keyPath: id])
                         }
                     }

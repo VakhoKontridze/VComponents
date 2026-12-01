@@ -537,7 +537,11 @@ struct VAlert<Content>: View where Content: View {
                 message: "Lorem ipsum dolor sit amet",
                 actions: {
                     for i in 0..<20 {
-                        VAlertButton(action: nil, title: "Confirm \(i+1)", role: .primary)
+                        VAlertButton(
+                            action: nil,
+                            title: "Confirm \(i+1)",
+                            role: .primary
+                        )
                     }
 
                     VAlertButton(action: nil, title: "Cancel", role: .cancel)

@@ -209,10 +209,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
 
     private var tabBarBackgroundView: some View {
         Color.clear
-            .surfaceStyle(
-                appearance.tabBarBackgroundSurfaceStyle,
-                in: .rect
-            )
+            .surfaceStyle(appearance.tabBarBackgroundSurfaceStyle, in: .rect)
     }
 
     private var _tabBarAndTabIndicatorStripView: some View {
@@ -372,10 +369,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
         _ newElement: Data.Element,
         scrollViewProxy: ScrollViewProxy
     ) {
-        scrollViewProxy.scrollTo(
-            newElement,
-            anchor: appearance.selectedTabIndicatorScrollAnchor
-        )
+        scrollViewProxy.scrollTo(newElement, anchor: appearance.selectedTabIndicatorScrollAnchor)
     }
 
     // MARK: Helpers

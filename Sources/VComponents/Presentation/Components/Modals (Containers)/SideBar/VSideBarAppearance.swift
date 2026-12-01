@@ -49,10 +49,7 @@ public struct VSideBarAppearance {
                 width: .fraction(0.33),
                 height: .fraction(1)
             ),
-            landscape: Size(
-                width: .zero,
-                height: .zero
-            )
+            landscape: Size(width: .zero, height: .zero)
         )
 #else
         fatalError()
@@ -63,9 +60,7 @@ public struct VSideBarAppearance {
     /// Corner radii.
     public var cornerRadii: RectangleCornerRadii = {
 #if os(iOS)
-        RectangleCornerRadii(
-            trailingCorners: 15
-        )
+        RectangleCornerRadii(trailingCorners: 15)
 #elseif os(macOS)
         RectangleCornerRadii()
 #else
@@ -292,10 +287,7 @@ extension VSideBarAppearance {
                     width: .fraction(0.33),
                     height: .fraction(1)
                 ),
-                landscape: Size(
-                    width: .zero,
-                    height: .zero
-                )
+                landscape: Size(width: .zero, height: .zero)
             )
 #else
             fatalError()
