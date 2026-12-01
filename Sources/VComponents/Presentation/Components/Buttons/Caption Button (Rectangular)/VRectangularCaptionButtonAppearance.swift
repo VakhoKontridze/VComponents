@@ -14,12 +14,6 @@ public import VCore
 @available(visionOS, unavailable)
 public struct VRectangularCaptionButtonAppearance {
     // MARK: Properties - Global
-    var baseButtonAppearance: SwiftUIBaseButtonAppearance {
-        .init {
-            $0.animatesStateChange = animatesStateChange
-        }
-    }
-
     /// Spacing between rectangle and caption.
     public var rectangleAndCaptionSpacing: CGFloat = {
 #if os(iOS)
@@ -205,6 +199,13 @@ public struct VRectangularCaptionButtonAppearance {
     ///
     /// Changing this property conditionally will cause view state to be reset.
     public var sensoryFeedback: SensoryFeedback?
+
+    // MARK: Properties - Derived
+    var baseButtonAppearance: SwiftUIBaseButtonAppearance {
+        .init {
+            $0.animatesStateChange = animatesStateChange
+        }
+    }
 
     // MARK: Initializers
     /// Initializes appearance with default values.

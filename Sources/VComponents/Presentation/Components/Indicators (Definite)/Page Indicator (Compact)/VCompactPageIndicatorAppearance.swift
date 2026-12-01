@@ -155,7 +155,7 @@ public struct VCompactPageIndicatorAppearance {
     /// Transition animation.
     public var transitionAnimation: Animation? = .linear(duration: 0.15)
 
-    // MARK: Properties - Standard Layout
+    // MARK: Properties - Derived
     var standardPageIndicatorAppearance: VPageIndicatorAppearance {
         .init(
             direction: direction,

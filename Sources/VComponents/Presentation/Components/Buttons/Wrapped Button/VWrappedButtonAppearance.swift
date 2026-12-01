@@ -13,12 +13,6 @@ public import VCore
 @available(visionOS, unavailable)
 public struct VWrappedButtonAppearance {
     // MARK: Properties - Global
-    var baseButtonAppearance: SwiftUIBaseButtonAppearance {
-        .init {
-            $0.animatesStateChange = animatesStateChange
-        }
-    }
-
     /// Height.
     public var height: CGFloat = {
 #if os(iOS)
@@ -150,6 +144,13 @@ public struct VWrappedButtonAppearance {
     ///
     /// Changing this property conditionally will cause view state to be reset.
     public var sensoryFeedback: SensoryFeedback?
+
+    // MARK: Properties - Derived
+    var baseButtonAppearance: SwiftUIBaseButtonAppearance {
+        .init {
+            $0.animatesStateChange = animatesStateChange
+        }
+    }
 
     // MARK: Initializers
     /// Initializes appearance with default values.

@@ -14,13 +14,6 @@ public import VCore
 @available(visionOS, unavailable)
 public struct VBottomSheetAppearance {
     // MARK: Properties - Global
-    var modalPresenterLinkAppearance: ModalPresenterLinkAppearance {
-        .init {
-            $0.alignment = .top
-            $0.preferredDimmingViewColor = preferredDimmingViewColor
-        }
-    }
-
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
 
@@ -54,10 +47,6 @@ public struct VBottomSheetAppearance {
     /// Corner radius.
     public var cornerRadius: CGFloat = 15
 
-    var cornerRadii: RectangleCornerRadii {
-        .init(topCorners: cornerRadius)
-    }
-
     // MARK: Properties - Background
     /// Background surface style.
     ///
@@ -71,17 +60,6 @@ public struct VBottomSheetAppearance {
         fatalError()
 #endif
     }()
-
-    var groupBoxAppearance: VGroupBoxAppearance {
-        .init {
-            $0.cornerRadii = cornerRadii
-            $0.reversesHorizontalCornersForRTLLanguages = false // No need
-
-            $0.backgroundSurfaceStyle = backgroundSurfaceStyle
-
-            $0.contentMargins = EdgeInsets()
-        }
-    }
 
     // MARK: Properties - Drag Indicator
     /// Drag indicator size.
@@ -138,13 +116,6 @@ public struct VBottomSheetAppearance {
     /// Has no effect unless `dismissType` includes `swipe`.
     public var swipeDismissDistanceMinHeightRatio: CGFloat = 0.1
 
-    func swipeDismissDistance(
-        containerHeight: CGFloat,
-        heights: Heights
-    ) -> CGFloat {
-        swipeDismissDistanceMinHeightRatio * heights.min.toAbsolute(dimension: containerHeight)
-    }
-
     /// Swipe dismiss animation.
     ///
     /// Has no effect unless `dismissType` includes `swipe`.
@@ -170,6 +141,36 @@ public struct VBottomSheetAppearance {
 
     /// Shadow offset.
     public var shadowOffset: CGPoint = .zero
+
+    // MARK: Properties - Derived
+    var modalPresenterLinkAppearance: ModalPresenterLinkAppearance {
+        .init {
+            $0.alignment = .top
+            $0.preferredDimmingViewColor = preferredDimmingViewColor
+        }
+    }
+
+    var cornerRadii: RectangleCornerRadii {
+        .init(topCorners: cornerRadius)
+    }
+
+    var groupBoxAppearance: VGroupBoxAppearance {
+        .init {
+            $0.cornerRadii = cornerRadii
+            $0.reversesHorizontalCornersForRTLLanguages = false // No need
+
+            $0.backgroundSurfaceStyle = backgroundSurfaceStyle
+
+            $0.contentMargins = EdgeInsets()
+        }
+    }
+
+    func swipeDismissDistance(
+        containerHeight: CGFloat,
+        heights: Heights
+    ) -> CGFloat {
+        swipeDismissDistanceMinHeightRatio * heights.min.toAbsolute(dimension: containerHeight)
+    }
 
     // MARK: Initializers
     /// Initializes appearance with default values.

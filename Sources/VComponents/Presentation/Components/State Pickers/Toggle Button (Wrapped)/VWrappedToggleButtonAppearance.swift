@@ -13,15 +13,6 @@ public import VCore
 @available(visionOS, unavailable)
 public struct VWrappedToggleButtonAppearance {
     // MARK: Properties - Global
-    var baseButtonAppearance: SwiftUIBaseButtonAppearance {
-        .init {
-            // This flag is what makes the component possible.
-            // Animation can be handled within the component,
-            // at a cost of sacrificing tap animation.
-            $0.animatesStateChange = false
-        }
-    }
-
     /// Height.
     public var height: CGFloat = {
 #if os(iOS)
@@ -211,6 +202,16 @@ public struct VWrappedToggleButtonAppearance {
         fatalError()
 #endif
     }()
+
+    // MARK: Properties - Derived
+    var baseButtonAppearance: SwiftUIBaseButtonAppearance {
+        .init {
+            // This flag is what makes the component possible.
+            // Animation can be handled within the component,
+            // at a cost of sacrificing tap animation.
+            $0.animatesStateChange = false
+        }
+    }
 
     // MARK: Initializers
     /// Initializes appearance with default values.
