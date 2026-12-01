@@ -221,7 +221,7 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
     PreviewContainer {
         VPageIndicator(current: current, total: total)
     }
-    .onReceiveOfTimerIncrement($current, to: total-1)
+    .onReceiveOfTimerIncrement($current, total: total-1)
 }
 
 #Preview("Layout Directions") {
@@ -271,7 +271,7 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
             }
         }
     }
-    .onReceiveOfTimerIncrement($current, to: total-1)
+    .onReceiveOfTimerIncrement($current, total: total-1)
 }
 
 #Preview("Different Sizes") {
@@ -287,7 +287,7 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
             total: total
         )
     }
-    .onReceiveOfTimerIncrement($current, to: total-1)
+    .onReceiveOfTimerIncrement($current, total: total-1)
 }
 
 #Preview("Stretched") {
@@ -311,7 +311,7 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
         }
         .padding(.horizontal)
     }
-    .onReceiveOfTimerIncrement($current, to: total-1)
+    .onReceiveOfTimerIncrement($current, total: total-1)
 }
 
 #Preview("Zero") {

@@ -190,8 +190,8 @@ public struct VRangeSlider: View {
             )
             .gesture(
                 DragGesture(minimumDistance: 0)
-                    .onChanged { dragChanged(dragValue: $0, thumb: thumb) }
-                    .onEnded { _ in dragEnded() }
+                    .onChanged { onChangeDrag(dragValue: $0, thumb: thumb) }
+                    .onEnded { _ in onEndDrag() }
             )
         }
     }
@@ -217,7 +217,7 @@ public struct VRangeSlider: View {
     }
 
     // MARK: Drag
-    private func dragChanged(
+    private func onChangeDrag(
         dragValue: DragGesture.Value,
         thumb: VRangeSliderThumb
     ) {
@@ -238,7 +238,7 @@ public struct VRangeSlider: View {
         switch thumb {
         case .low:
             let maxProgress: Double = min(
-                (self.progress.upperBound - difference).roundedDownWithStep(step, from: range.lowerBound),
+                (self.progress.upperBound - difference).roundedDownWithStep(step, base: range.lowerBound),
                 range.upperBound
             )
 
@@ -250,7 +250,7 @@ public struct VRangeSlider: View {
 
         case .high:
             let minProgress: Double = max(
-                (self.progress.lowerBound + difference).roundedUpWithStep(step, from: range.lowerBound),
+                (self.progress.lowerBound + difference).roundedUpWithStep(step, base: range.lowerBound),
                 range.lowerBound
             )
 
@@ -262,26 +262,26 @@ public struct VRangeSlider: View {
         }
 
         switch thumb {
-        case .low: setProgressLow(to: progress)
-        case .high: setProgressHigh(to: progress)
+        case .low: setProgressLow(progress: progress)
+        case .high: setProgressHigh(progress: progress)
         }
 
         onChange?(true)
     }
 
-    private func dragEnded() {
+    private func onEndDrag() {
         onChange?(false)
     }
 
     // MARK: Actions
     private func setProgressLow(
-        to progress: Double
+        progress: Double
     ) {
         self.progress = progress...self.progress.upperBound
     }
 
     private func setProgressHigh(
-        to progress: Double
+        progress: Double
     ) {
         self.progress = self.progress.lowerBound...progress
     }
@@ -365,7 +365,7 @@ nonisolated extension Double {
     // `base` anchors the step grid to `range.lowerBound`, matching `clamped(to:step:)`
     fileprivate func roundedUpWithStep(
         _ step: Double?,
-        from base: Double
+        base: Double
     ) -> Double {
         guard let step else { return self }
         return base + ceil((self - base) / step) * step
@@ -373,7 +373,7 @@ nonisolated extension Double {
 
     fileprivate func roundedDownWithStep(
         _ step: Double?,
-        from base: Double
+        base: Double
     ) -> Double {
         guard let step else { return self }
         return base + floor((self - base) / step) * step

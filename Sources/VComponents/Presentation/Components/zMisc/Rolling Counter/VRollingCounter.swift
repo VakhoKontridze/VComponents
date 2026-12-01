@@ -177,8 +177,8 @@ public struct VRollingCounter: View {
 
     // MARK: Actions
     private func onValueChange(
-        from oldValue: Double,
-        to newValue: Double
+        _ oldValue: Double,
+        _ newValue: Double
     ) {
         let newComponents: [any VRollingCounterComponentProtocol]? = {
             if

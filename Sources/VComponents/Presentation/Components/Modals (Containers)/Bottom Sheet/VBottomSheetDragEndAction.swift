@@ -33,11 +33,11 @@ enum VBottomSheetDragEndAction {
         let isGoingDown: Bool = velocity > 0
 
         switch (region, isGoingDown) {
-        case (.idealToMax, false): return .snap(heights.maxOffset(in: containerHeight))
-        case (.idealToMax, true): return .snap(heights.idealOffset(in: containerHeight))
-        case (.minToIdeal, false): return .snap(heights.idealOffset(in: containerHeight))
-        case (.minToIdeal, true): return .snap(heights.minOffset(in: containerHeight))
-        case (.swipeToMin, false): return .snap(heights.minOffset(in: containerHeight))
+        case (.idealToMax, false): return .snap(heights.maxOffset(containerHeight: containerHeight))
+        case (.idealToMax, true): return .snap(heights.idealOffset(containerHeight: containerHeight))
+        case (.minToIdeal, false): return .snap(heights.idealOffset(containerHeight: containerHeight))
+        case (.minToIdeal, true): return .snap(heights.minOffset(containerHeight: containerHeight))
+        case (.swipeToMin, false): return .snap(heights.minOffset(containerHeight: containerHeight))
         case (.swipeToMin, true): return .dismiss
         }
     }
@@ -54,7 +54,7 @@ enum VBottomSheetDragEndAction {
         let shouldDismiss: Bool =
             canSwipeToDismiss &&
             translation > 0 && // Dragged down
-            offsetBeforeDrag + translation - heights.minOffset(in: containerHeight) >= abs(swipeDismissDistance)
+            offsetBeforeDrag + translation - heights.minOffset(containerHeight: containerHeight) >= abs(swipeDismissDistance)
 
         if shouldDismiss {
             return .dismiss
@@ -67,14 +67,14 @@ enum VBottomSheetDragEndAction {
             }
 
             func snapBetweenMinAndIdeal() -> Self {
-                let minDiff: CGFloat = abs(heights.minOffset(in: containerHeight) - offset)
-                let idealDiff: CGFloat = abs(heights.idealOffset(in: containerHeight) - offset)
+                let minDiff: CGFloat = abs(heights.minOffset(containerHeight: containerHeight) - offset)
+                let idealDiff: CGFloat = abs(heights.idealOffset(containerHeight: containerHeight) - offset)
 
                 let newOffset: CGFloat = {
                     if minDiff < idealDiff {
-                        heights.minOffset(in: containerHeight)
+                        heights.minOffset(containerHeight: containerHeight)
                     } else {
-                        heights.idealOffset(in: containerHeight)
+                        heights.idealOffset(containerHeight: containerHeight)
                     }
                 }()
 
@@ -83,14 +83,14 @@ enum VBottomSheetDragEndAction {
 
             switch region {
             case .idealToMax:
-                let idealDiff: CGFloat = abs(heights.idealOffset(in: containerHeight) - offset)
-                let maxDiff: CGFloat = abs(heights.maxOffset(in: containerHeight) - offset)
+                let idealDiff: CGFloat = abs(heights.idealOffset(containerHeight: containerHeight) - offset)
+                let maxDiff: CGFloat = abs(heights.maxOffset(containerHeight: containerHeight) - offset)
 
                 let newOffset: CGFloat = {
                     if idealDiff < maxDiff {
-                        heights.idealOffset(in: containerHeight)
+                        heights.idealOffset(containerHeight: containerHeight)
                     } else {
-                        heights.maxOffset(in: containerHeight)
+                        heights.maxOffset(containerHeight: containerHeight)
                     }
                 }()
 
@@ -124,18 +124,18 @@ private enum VBottomSheetRegion {
         offset: CGFloat
     ) {
         if
-            offset >= heights.maxOffset(in: containerHeight),
-            offset <= heights.idealOffset(in: containerHeight)
+            offset >= heights.maxOffset(containerHeight: containerHeight),
+            offset <= heights.idealOffset(containerHeight: containerHeight)
         {
             self = .idealToMax
 
         } else if
-            offset > heights.idealOffset(in: containerHeight),
-            offset <= heights.minOffset(in: containerHeight)
+            offset > heights.idealOffset(containerHeight: containerHeight),
+            offset <= heights.minOffset(containerHeight: containerHeight)
         {
             self = .minToIdeal
 
-        } else if offset > heights.minOffset(in: containerHeight) {
+        } else if offset > heights.minOffset(containerHeight: containerHeight) {
             self = .swipeToMin
 
         } else {

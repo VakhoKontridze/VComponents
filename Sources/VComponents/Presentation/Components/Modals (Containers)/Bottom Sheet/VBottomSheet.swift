@@ -28,7 +28,7 @@ struct VBottomSheet<Content>: View where Content: View {
             .sizeGroup
             .current(orientation: modalPresenterContext.interfaceOrientation)
             .heights
-            .withFixedValues(in: modalPresenterContext.containerSize.height)
+            .withFixedValues(containerHeight: modalPresenterContext.containerSize.height)
     }
 
     @State private var dragIndicatorHeight: CGFloat = 0
@@ -41,7 +41,7 @@ struct VBottomSheet<Content>: View where Content: View {
         if let _offset {
             _offset
         } else {
-            getResetedHeight(from: currentHeights)
+            idealOffset(heights: currentHeights)
         }
     }
 
@@ -83,15 +83,15 @@ struct VBottomSheet<Content>: View where Content: View {
 #endif
                 }
 
-                resetHeightFromEnvironmentOrAppearanceChange(from: currentHeights)
+                resetHeightFromEnvironmentOrAppearanceChange(heights: currentHeights)
             }
             .onChange(of: appearance.sizeGroup) { (_, newValue) in
                 resetHeightFromEnvironmentOrAppearanceChange(
-                    from:
+                    heights:
                         newValue
                             .current(orientation: modalPresenterContext.interfaceOrientation)
                             .heights
-                            .withFixedValues(in: modalPresenterContext.containerSize.height)
+                            .withFixedValues(containerHeight: modalPresenterContext.containerSize.height)
                 )
             }
 
@@ -107,13 +107,13 @@ struct VBottomSheet<Content>: View where Content: View {
             if isPresentedInternally {
                 offset
             } else {
-                currentHeights.hiddenOffset(in: modalPresenterContext.containerSize.height)
+                currentHeights.hiddenOffset(containerHeight: modalPresenterContext.containerSize.height)
             }
         }()
 
         let dragGesture: some Gesture = DragGesture(minimumDistance: 0)
-            .onChanged(dragChanged)
-            .onEnded(dragEnded)
+            .onChanged(onChangeDrag)
+            .onEnded(onEndDrag)
 
         return ZStack {
             VGroupBox(appearance: appearance.groupBoxAppearance)
@@ -168,7 +168,7 @@ struct VBottomSheet<Content>: View where Content: View {
     private var contentView: some View {
         let autoresizesContent: Bool =
             appearance.autoresizesContent &&
-            currentHeights.isResizable(in: modalPresenterContext.containerSize.height)
+            currentHeights.isResizable(containerHeight: modalPresenterContext.containerSize.height)
 
         return ZStack {
             ZStack {
@@ -213,7 +213,7 @@ struct VBottomSheet<Content>: View where Content: View {
     }
 
     // MARK: Gestures
-    private func dragChanged(
+    private func onChangeDrag(
         dragValue: DragGesture.Value
     ) {
         let offsetBeforeDrag: CGFloat = {
@@ -232,14 +232,14 @@ struct VBottomSheet<Content>: View where Content: View {
         withAnimation(.linear(duration: 0.1)) { // Gets rid of stuttering
             _offset = {
                 switch newOffset {
-                case ...currentHeights.maxOffset(in: modalPresenterContext.containerSize.height):
-                    return currentHeights.maxOffset(in: modalPresenterContext.containerSize.height)
+                case ...currentHeights.maxOffset(containerHeight: modalPresenterContext.containerSize.height):
+                    return currentHeights.maxOffset(containerHeight: modalPresenterContext.containerSize.height)
 
-                case currentHeights.minOffset(in: modalPresenterContext.containerSize.height)...:
+                case currentHeights.minOffset(containerHeight: modalPresenterContext.containerSize.height)...:
                     if appearance.dismissType.contains(.swipe) {
                         return newOffset
                     } else {
-                        return currentHeights.minOffset(in: modalPresenterContext.containerSize.height)
+                        return currentHeights.minOffset(containerHeight: modalPresenterContext.containerSize.height)
                     }
 
                 default:
@@ -249,7 +249,7 @@ struct VBottomSheet<Content>: View where Content: View {
         }
     }
 
-    private func dragEnded(
+    private func onEndDrag(
         dragValue: DragGesture.Value
     ) {
         defer { offsetBeforeDrag = nil }
@@ -277,8 +277,8 @@ struct VBottomSheet<Content>: View where Content: View {
                     heights: currentHeights,
                     canSwipeToDismiss: appearance.dismissType.contains(.swipe),
                     swipeDismissDistance: appearance.swipeDismissDistance(
-                        heights: currentHeights,
-                        in: modalPresenterContext.containerSize.height
+                        containerHeight: modalPresenterContext.containerSize.height,
+                        heights: currentHeights
                     ),
                     offset: offset,
                     offsetBeforeDrag: offsetBeforeDrag,
@@ -331,15 +331,15 @@ struct VBottomSheet<Content>: View where Content: View {
 
     // MARK: Orientation
     private func resetHeightFromEnvironmentOrAppearanceChange(
-        from heights: VBottomSheetAppearance.Heights
+        heights: VBottomSheetAppearance.Heights
     ) {
-        _offset = getResetedHeight(from: heights)
+        _offset = idealOffset(heights: heights)
     }
 
-    private func getResetedHeight(
-        from heights: VBottomSheetAppearance.Heights
+    private func idealOffset(
+        heights: VBottomSheetAppearance.Heights
     ) -> CGFloat {
-        heights.idealOffset(in: modalPresenterContext.containerSize.height)
+        heights.idealOffset(containerHeight: modalPresenterContext.containerSize.height)
     }
 }
 

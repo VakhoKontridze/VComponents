@@ -97,7 +97,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
 
         .gesture(
             DragGesture(minimumDistance: 0)
-                .onChanged(dragChanged)
+                .onChanged(onChangeDrag)
         )
     }
 
@@ -247,7 +247,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     }
 
     // MARK: Gestures
-    private func dragChanged(
+    private func onChangeDrag(
         dragValue: DragGesture.Value
     ) {
         guard
@@ -333,7 +333,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     private func didExceedSwipeDismissDistance(
         _ dragValue: DragGesture.Value
     ) -> Bool {
-        abs(dragValue.translation.height) >= appearance.swipeDismissDistance(in: height)
+        abs(dragValue.translation.height) >= appearance.swipeDismissDistance(containerDimension: height)
     }
 }
 

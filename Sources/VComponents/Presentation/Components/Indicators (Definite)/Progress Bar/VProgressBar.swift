@@ -129,7 +129,7 @@ public struct VProgressBar: View {
         VProgressBar(value: value)
             .padding(.horizontal)
     }
-    .onReceiveOfTimerIncrement($value, to: 1, by: 0.1)
+    .onReceiveOfTimerIncrement($value, total: 1, increment: 0.1)
 }
 
 #Preview("States") {
@@ -149,7 +149,7 @@ public struct VProgressBar: View {
                 .padding(.horizontal)
         }
     }
-    .onReceiveOfTimerIncrement($value, to: 1, by: 0.1)
+    .onReceiveOfTimerIncrement($value, total: 1, increment: 0.1)
 }
 
 #Preview("Layout Directions") {
@@ -216,7 +216,7 @@ public struct VProgressBar: View {
             }
         }
     }
-    .onReceiveOfTimerIncrement($value, to: 1, by: 0.1)
+    .onReceiveOfTimerIncrement($value, total: 1, increment: 0.1)
 }
 
 #endif

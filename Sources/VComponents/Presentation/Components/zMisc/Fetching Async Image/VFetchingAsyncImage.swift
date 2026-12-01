@@ -185,8 +185,8 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
                 }())
             }
         }
-        .onAppear { fetch(from: parameter) } // `onChange(of:initial:)` doesn't re-fire on re-appearance, which would leave the image empty after `removesImageOnDisappear`
-        .onChange(of: parameter) { fetch(from: $1) }
+        .onAppear { fetch(parameter: parameter) } // `onChange(of:initial:)` doesn't re-fire on re-appearance, which would leave the image empty after `removesImageOnDisappear`
+        .onChange(of: parameter) { fetch(parameter: $1) }
         .onDisappear {
             if appearance.removesImageOnDisappear { reset() }
         }
@@ -198,7 +198,7 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
 
     // MARK: Fetch
     private func fetch(
-        from parameter: Parameter?
+        parameter: Parameter?
     ) {
         guard let parameter else {
             reset()

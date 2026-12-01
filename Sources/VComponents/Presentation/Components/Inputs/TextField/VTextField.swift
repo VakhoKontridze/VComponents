@@ -164,7 +164,7 @@ public struct VTextField: View {
                 isSecureTextFieldContentRevealed = false
             }
         }
-        .onChange(of: text, initial: true) { setClearButtonVisibility($1) }
+        .onChange(of: text, initial: true) { onChangeText($1) }
     }
 
     private var textField: some View {
@@ -267,7 +267,7 @@ public struct VTextField: View {
         text = ""
     }
 
-    private func setClearButtonVisibility(
+    private func onChangeText(
         _ text: String
     ) {
         withAnimation(appearance.clearButtonAppearDisappearAnimation) {

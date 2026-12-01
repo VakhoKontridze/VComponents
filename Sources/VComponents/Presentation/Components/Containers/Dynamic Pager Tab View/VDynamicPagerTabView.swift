@@ -247,8 +247,8 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
 
                 .scrollDisabled(!appearance.isTabBarScrollingEnabled)
 
-                .onAppear { positionSelectedTabIndicatorInitially(scrollViewProxy: scrollViewProxy) }
-                .onChange(of: selection) { positionSelectedTabIndicator($1, scrollViewProxy: scrollViewProxy) }
+                .onAppear { onAppearTabBar(scrollViewProxy: scrollViewProxy) }
+                .onChange(of: selection) { onChangeSelection($1, scrollViewProxy: scrollViewProxy) }
             }
         }
     }
@@ -376,26 +376,26 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
     }
 
     // MARK: Selected Tab Indicator Frame
-    private func positionSelectedTabIndicatorInitially(
+    private func onAppearTabBar(
         scrollViewProxy: ScrollViewProxy
     ) {
         guard !didPositionSelectionIndicatorInitially else { return }
         didPositionSelectionIndicatorInitially = true
 
-        _positionSelectedTabIndicator(selection, scrollViewProxy: scrollViewProxy)
+        positionSelectedTabIndicator(selection, scrollViewProxy: scrollViewProxy)
     }
 
-    private func positionSelectedTabIndicator(
+    private func onChangeSelection(
         _ newElement: Data.Element,
         scrollViewProxy: ScrollViewProxy
     ) {
         withAnimation( // Needed alongside `animation(_:value:)` to maintain proper `ScrollView` offset
             appearance.selectedTabIndicatorAnimation,
-            { _positionSelectedTabIndicator(newElement, scrollViewProxy: scrollViewProxy) }
+            { positionSelectedTabIndicator(newElement, scrollViewProxy: scrollViewProxy) }
         )
     }
 
-    private func _positionSelectedTabIndicator(
+    private func positionSelectedTabIndicator(
         _ newElement: Data.Element,
         scrollViewProxy: ScrollViewProxy
     ) {

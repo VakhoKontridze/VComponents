@@ -107,7 +107,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
                 appearance: appearance.plainDisclosureGroupAppearance,
                 isExpanded: Binding(
                     get: { internalState == .expanded },
-                    set: { expandCollapseFromHeaderTap($0) }
+                    set: { onTapHeader(isExpanded: $0) }
                 ),
                 label: { headerView },
                 content: {
@@ -144,7 +144,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
 
             VRectangularButton(
                 appearance: appearance.disclosureButtonAppearance,
-                action: expandCollapse,
+                action: onTapDisclosureButton,
                 image: appearance.disclosureButtonImage
             )
             .rotationEffect(Angle(radians: appearance.disclosureButtonAngles.value(for: internalState)))
@@ -169,15 +169,12 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
     }
 
     // MARK: Actions
-    private func expandCollapse() {
-        // Not affected by animation flag
-        withAnimation(appearance.expandCollapseAnimation) {
-            state.setNextState()
-        }
+    private func onTapDisclosureButton() {
+        expandCollapse()
     }
 
-    private func expandCollapseFromHeaderTap(
-        _ isExpanded: Bool
+    private func onTapHeader(
+        isExpanded: Bool
     ) {
         guard
             appearance.expandsAndCollapsesOnHeaderTap,
@@ -187,6 +184,13 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
         }
 
         expandCollapse()
+    }
+
+    private func expandCollapse() {
+        // Not affected by animation flag
+        withAnimation(appearance.expandCollapseAnimation) {
+            state.setNextState()
+        }
     }
 }
 

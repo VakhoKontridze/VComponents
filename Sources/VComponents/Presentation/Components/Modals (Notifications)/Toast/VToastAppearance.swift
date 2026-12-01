@@ -108,7 +108,7 @@ public struct VToastAppearance {
     public var swipeDismissDistanceHeightRatio: CGFloat = 0.2
 
     func swipeDismissDistance(
-        in containerDimension: CGFloat
+        containerDimension: CGFloat
     ) -> CGFloat {
         swipeDismissDistanceHeightRatio * containerDimension
     }

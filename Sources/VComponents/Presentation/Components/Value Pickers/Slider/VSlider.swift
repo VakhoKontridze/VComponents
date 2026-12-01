@@ -31,8 +31,8 @@ public struct VSlider: View {
 
     private var dragGesture: some Gesture {
         DragGesture(minimumDistance: 0)
-            .onChanged(dragChanged)
-            .onEnded { _ in dragEnded() }
+            .onChanged(onChangeDrag)
+            .onEnded { _ in onEndDrag() }
     }
 
     // MARK: Properties - State
@@ -205,7 +205,7 @@ public struct VSlider: View {
     }
 
     // MARK: Drag
-    private func dragChanged(
+    private func onChangeDrag(
         dragValue: DragGesture.Value
     ) {
         let value: Double = dragValue.location.coordinate(isX: appearance.direction.isHorizontal)
@@ -223,18 +223,18 @@ public struct VSlider: View {
         let progress: Double = (ratio * range.boundRange + range.lowerBound)
             .clamped(to: range, step: step)
 
-        setProgress(to: progress)
+        setProgress(progress: progress)
 
         onChange?(true)
     }
 
-    private func dragEnded() {
+    private func onEndDrag() {
         onChange?(false)
     }
 
     // MARK: Actions
     private func setProgress(
-        to progress: Double
+        progress: Double
     ) {
         self.progress = progress
     }

@@ -13,8 +13,8 @@ import SwiftUI
 nonisolated extension View {
     func onReceiveOfTimerIncrement(
         _ value: Binding<Int>,
-        to total: Int,
-        by increment: Int = 1,
+        total: Int,
+        increment: Int = 1,
         timeInterval: TimeInterval = 1
     ) -> some View {
         self
@@ -30,8 +30,8 @@ nonisolated extension View {
 
     func onReceiveOfTimerIncrement(
         _ value: Binding<Double>,
-        to total: Double,
-        by increment: Double = 1,
+        total: Double,
+        increment: Double = 1,
         timeInterval: TimeInterval = 1
     ) -> some View {
         self

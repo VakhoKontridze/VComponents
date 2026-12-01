@@ -191,7 +191,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
             width: appearance.direction.isHorizontal ? appearance.dotWidth : appearance.dotHeight,
             height: appearance.direction.isHorizontal ? appearance.dotHeight : appearance.dotWidth
         )
-        .scaleEffect(scale(at: index))
+        .scaleEffect(scale(index: index))
     }
 
     // MARK: Widths
@@ -231,44 +231,44 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
 
     // MARK: Scale
     private func scale(
-        at index: Int
+        index: Int
     ) -> CGFloat {
         switch region {
         case .start:
             guard
-                let startEdgeVisibleIndex: Int = startEdgeVisibleIndex(at: index),
-                let startEdgeEndSideIndex: Int = startEdgeEndSideIndex(at: startEdgeVisibleIndex)
+                let startEdgeVisibleIndex: Int = startEdgeVisibleIndex(index: index),
+                let startEdgeEndSideIndex: Int = startEdgeEndSideIndex(index: startEdgeVisibleIndex)
             else {
                 return 1
             }
 
-            return startEdgeEndSideScale(at: startEdgeEndSideIndex)
+            return startEdgeEndSideScale(index: startEdgeEndSideIndex)
 
         case .center:
             guard
-                let visibleIndex: Int = centerVisibleIndex(at: index),
-                let centerIndexAbsolute: Int = centerIndexAbsolute(at: visibleIndex)
+                let visibleIndex: Int = centerVisibleIndex(index: index),
+                let centerIndexAbsolute: Int = centerIndexAbsolute(index: visibleIndex)
             else {
                 return 1
             }
 
-            return centerScale(at: centerIndexAbsolute)
+            return centerScale(index: centerIndexAbsolute)
 
         case .end:
             guard
-                let endEdgeVisibleIndex: Int = endEdgeVisibleIndex(at: index),
-                let endEdgeStartSideIndex: Int = endEdgeStartSideIndex(at: endEdgeVisibleIndex)
+                let endEdgeVisibleIndex: Int = endEdgeVisibleIndex(index: index),
+                let endEdgeStartSideIndex: Int = endEdgeStartSideIndex(index: endEdgeVisibleIndex)
             else {
                 return 1
             }
 
-            return endEdgeStartSideScale(at: endEdgeStartSideIndex)
+            return endEdgeStartSideScale(index: endEdgeStartSideIndex)
         }
     }
 
     // START
     private func startEdgeVisibleIndex(
-        at index: Int
+        index: Int
     ) -> Int? {
         if (0..<visible).contains(index) {
             index
@@ -278,7 +278,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     }
 
     private func startEdgeEndSideIndex(
-        at index: Int
+        index: Int
     ) -> Int? {
         if (visible-side..<visible).contains(index) {
             side + index - visible // Maps (5 6) to (0 1)
@@ -288,7 +288,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     }
 
     private func startEdgeEndSideScale(
-        at index: Int
+        index: Int
     ) -> CGFloat {
         let scaleStep: CGFloat = appearance.edgeDotScale / CGFloat(side)
         let incrementalScale: CGFloat = CGFloat(index + 1) * scaleStep
@@ -297,7 +297,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
 
     // CENTER
     private func centerVisibleIndex(
-        at index: Int
+        index: Int
     ) -> Int? {
         let offset: Int = current - (side+1)
 
@@ -309,7 +309,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     }
 
     private func centerIndexAbsolute(
-        at index: Int
+        index: Int
     ) -> Int? {
         // Maps (0 1 2 3 4 5 6) to (0 1 _ _ _ 1 0)
         switch index {
@@ -320,14 +320,14 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     }
 
     private func centerScale(
-        at index: Int
+        index: Int
     ) -> CGFloat {
-        endEdgeStartSideScale(at: index)
+        endEdgeStartSideScale(index: index)
     }
 
     // END
     private func endEdgeVisibleIndex(
-        at index: Int
+        index: Int
     ) -> Int? {
         if (total-visible..<total).contains(index) {
             visible - total + index
@@ -337,7 +337,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     }
 
     private func endEdgeStartSideIndex(
-        at index: Int
+        index: Int
     ) -> Int? {
         if (0..<side).contains(index) {
             index // Maps (0 1) to (0 1)
@@ -347,7 +347,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     }
 
     private func endEdgeStartSideScale(
-        at index: Int
+        index: Int
     ) -> CGFloat {
         let scaleStep: CGFloat = appearance.edgeDotScale / CGFloat(side) // Division is safe
         return appearance.edgeDotScale + CGFloat(index) * scaleStep
@@ -411,7 +411,7 @@ nonisolated extension Int {
     PreviewContainer {
         VCompactPageIndicator(current: current, total: total)
     }
-    .onReceiveOfTimerIncrement($current, to: total-1)
+    .onReceiveOfTimerIncrement($current, total: total-1)
 }
 
 #Preview("Layout Directions") {
@@ -461,7 +461,7 @@ nonisolated extension Int {
             }
         }
     }
-    .onReceiveOfTimerIncrement($current, to: total-1)
+    .onReceiveOfTimerIncrement($current, total: total-1)
 }
 
 #Preview("Zero") {

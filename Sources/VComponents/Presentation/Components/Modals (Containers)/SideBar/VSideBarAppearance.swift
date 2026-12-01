@@ -126,7 +126,7 @@ public struct VSideBarAppearance {
     public var swipeDismissDistanceWidthRatio: CGFloat = 0.1
 
     func swipeDismissDistance(
-        in containerDimension: CGFloat
+        containerDimension: CGFloat
     ) -> CGFloat {
         swipeDismissDistanceWidthRatio * containerDimension
     }

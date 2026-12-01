@@ -93,7 +93,7 @@ public struct VCodeEntryView: View {
         // Ensures that hidden `TextField`'s frame doesn't overflow
         .clipped()
 
-        .onChange(of: text, initial: true) { processText($1) }
+        .onChange(of: text, initial: true) { onChangeText($1) }
     }
 
     private var textField: some View {
@@ -163,9 +163,9 @@ public struct VCodeEntryView: View {
         index: Int
     ) -> some View {
         let internalState: VCodeEntryViewInternalState = internalState(index)
-        let isPopulated: Bool = isPopulated(at: index)
+        let isPopulated: Bool = isPopulated(index: index)
 
-        return Text(character(at: index))
+        return Text(character(index: index))
             .textConfiguration(
                 isPopulated ? appearance.textConfiguration : appearance.placeholderTextConfiguration,
                 state: internalState
@@ -202,7 +202,7 @@ public struct VCodeEntryView: View {
     }
 
     // MARK: Text Processing
-    private func processText(
+    private func onChangeText(
         _ newValue: String
     ) {
         text = String(newValue.prefix(appearance.length))
@@ -217,15 +217,15 @@ public struct VCodeEntryView: View {
     }
 
     private func isPopulated(
-        at index: Int
+        index: Int
     ) -> Bool {
         index < text.count
     }
 
     private func character(
-        at index: Int
+        index: Int
     ) -> String {
-        if isPopulated(at: index) {
+        if isPopulated(index: index) {
             String(text[index]) // Unsafe (checked above)
         } else if let placeholder {
             String(placeholder)

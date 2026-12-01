@@ -397,16 +397,16 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
         let tabContentOffsets: [CGFloat] = (0..<data.count)
             .compactMap { CGFloat($0) * tabViewWidth }
 
-        if let value: CGFloat = calculateLinearInterpolation(
-            from: data.compactMap { tabBarItemWidths[$0.hashValue] },
+        if let value: CGFloat = linearInterpolation(
+            dataSource: data.compactMap { tabBarItemWidths[$0.hashValue] },
             contentOffset: contentOffset,
             tabContentOffsets: tabContentOffsets
         ) {
             selectedTabIndicatorWidth = value
         }
 
-        if let value: CGFloat = calculateLinearInterpolation(
-            from: data.compactMap { tabBarItemPositions[$0.hashValue] },
+        if let value: CGFloat = linearInterpolation(
+            dataSource: data.compactMap { tabBarItemPositions[$0.hashValue] },
             contentOffset: contentOffset,
             tabContentOffsets: tabContentOffsets
         ) {
@@ -421,8 +421,8 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
         }
     }
 
-    private func calculateLinearInterpolation(
-        from dataSource: [CGFloat],
+    private func linearInterpolation(
+        dataSource: [CGFloat],
         contentOffset: CGFloat,
         tabContentOffsets: [CGFloat]
     ) -> CGFloat? {

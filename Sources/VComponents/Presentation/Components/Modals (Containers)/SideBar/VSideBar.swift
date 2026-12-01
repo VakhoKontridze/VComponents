@@ -92,7 +92,7 @@ struct VSideBar<Content>: View where Content: View {
 
         .gesture(
             DragGesture(minimumDistance: 20) // Non-zero value prevents collision with scrolling
-                .onChanged(dragChanged)
+                .onChanged(onChangeDrag)
         )
     }
 
@@ -114,7 +114,7 @@ struct VSideBar<Content>: View where Content: View {
     }
 
     // MARK: Gestures
-    private func dragChanged(
+    private func onChangeDrag(
         dragValue: DragGesture.Value
     ) {
         guard
@@ -224,16 +224,16 @@ struct VSideBar<Content>: View where Content: View {
     ) -> Bool {
         switch appearance.presentationEdge {
         case .leading:
-            abs(dragValue.translation.width) >= appearance.swipeDismissDistance(in: currentWidth)
+            abs(dragValue.translation.width) >= appearance.swipeDismissDistance(containerDimension: currentWidth)
 
         case .trailing:
-            abs(dragValue.translation.width) >= appearance.swipeDismissDistance(in: currentWidth)
+            abs(dragValue.translation.width) >= appearance.swipeDismissDistance(containerDimension: currentWidth)
 
         case .top:
-            abs(dragValue.translation.height) >= appearance.swipeDismissDistance(in: currentHeight)
+            abs(dragValue.translation.height) >= appearance.swipeDismissDistance(containerDimension: currentHeight)
 
         case .bottom:
-            abs(dragValue.translation.height) >= appearance.swipeDismissDistance(in: currentHeight)
+            abs(dragValue.translation.height) >= appearance.swipeDismissDistance(containerDimension: currentHeight)
         }
     }
 }
