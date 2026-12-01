@@ -302,6 +302,7 @@ public struct VRangeSlider: View {
             case .high: ((boundRange - value) / boundRange) * width
             }
         }()
+
         guard progressWidth.isFinite else { return 0 } // Guards against a non-finite `range`
 
         return progressWidth

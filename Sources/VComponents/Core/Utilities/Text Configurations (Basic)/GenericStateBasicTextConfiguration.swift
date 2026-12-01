@@ -68,15 +68,11 @@ public struct GenericStateBasicTextConfiguration<Colors> {
     ) -> BasicTextConfiguration {
         .init(
             color: color,
-
             font: font,
-
             kerning: kerning,
             tracking: tracking,
             baselineOffset: baselineOffset,
-
             strikeThrough: strikeThrough,
-
             underline: underline
         )
     }

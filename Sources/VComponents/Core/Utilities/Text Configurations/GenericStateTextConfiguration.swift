@@ -106,13 +106,10 @@ public struct GenericStateTextConfiguration<Colors> {
     ) -> TextConfiguration {
         .init(
             lineType: lineType,
-
             color: color,
-
             font: font,
             textCase: textCase,
             dynamicTypeSizeType: dynamicTypeSizeType,
-
             lineSpacing: lineSpacing,
             truncationMode: truncationMode,
             minimumScaleFactor: minimumScaleFactor,
@@ -120,9 +117,7 @@ public struct GenericStateTextConfiguration<Colors> {
             kerning: kerning,
             tracking: tracking,
             baselineOffset: baselineOffset,
-
             strikeThrough: strikeThrough,
-
             underline: underline
         )
     }

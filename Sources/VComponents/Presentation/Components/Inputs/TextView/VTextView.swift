@@ -126,8 +126,6 @@ public struct VTextView: View {
         .textConfiguration(appearance.textConfiguration, state: internalState)
 #if !(os(macOS) || os(watchOS))
         .keyboardType(appearance.keyboardType)
-#endif
-#if !(os(macOS) || os(watchOS))
         .textContentType(appearance.textContentType)
 #endif
         .disableAutocorrection(appearance.isAutocorrectionEnabled?.toggled())

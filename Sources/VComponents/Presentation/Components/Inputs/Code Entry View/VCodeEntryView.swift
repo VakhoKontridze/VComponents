@@ -133,8 +133,6 @@ public struct VCodeEntryView: View {
 
 #if !(os(macOS) || os(watchOS))
             .keyboardType(appearance.keyboardType)
-#endif
-#if !(os(macOS) || os(watchOS))
             .textContentType(appearance.textContentType)
 #endif
             .disableAutocorrection(appearance.isAutocorrectionEnabled?.toggled())
