@@ -212,9 +212,17 @@ public struct VRangeSlider: View {
     }
 
     // MARK: Drag
-    private func dragChanged(dragValue: DragGesture.Value, thumb: VRangeSliderThumb) {
+    private func dragChanged(
+        dragValue: DragGesture.Value,
+        thumb: VRangeSliderThumb
+    ) {
         let dragValue: Double = dragValue.location.coordinate(isX: appearance.direction.isHorizontal)
-        guard let width: CGFloat = sliderSize.dimension(isWidth: appearance.direction.isHorizontal).nonZero else { return }
+
+        guard
+            let width: CGFloat = sliderSize.dimension(isWidth: appearance.direction.isHorizontal).nonZero
+        else {
+            return
+        }
 
         let isReversed: Bool = appearance.direction.isReversed != (appearance.direction.isHorizontal && layoutDirection.isRightToLeft) // Drag coordinates are physical, and only horizontal directions mirror in RTL
 
@@ -261,16 +269,22 @@ public struct VRangeSlider: View {
     }
 
     // MARK: Actions
-    private func setProgressLow(to progress: Double) {
+    private func setProgressLow(
+        to progress: Double
+    ) {
         self.progress = progress...self.progress.upperBound
     }
 
-    private func setProgressHigh(to progress: Double) {
+    private func setProgressHigh(
+        to progress: Double
+    ) {
         self.progress = self.progress.lowerBound...progress
     }
 
     // MARK: Progress Width
-    private func progressWidth(_ thumb: VRangeSliderThumb) -> CGFloat {
+    private func progressWidth(
+        _ thumb: VRangeSliderThumb
+    ) -> CGFloat {
         let value: CGFloat = {
             // swiftlint:disable redundant_self
             switch thumb {
@@ -279,7 +293,13 @@ public struct VRangeSlider: View {
             }
             // swiftlint:enable redundant_self
         }()
-        guard let boundRange: Double = range.boundRange.nonZero else { return 0 }
+
+        guard
+            let boundRange: Double = range.boundRange.nonZero
+        else {
+            return 0
+        }
+
         let width: CGFloat = sliderSize.dimension(isWidth: appearance.direction.isHorizontal)
 
         let progressWidth: CGFloat = {
@@ -294,9 +314,17 @@ public struct VRangeSlider: View {
     }
 
     // MARK: Thumb Offset
-    private func thumbOffset(_ thumb: VRangeSliderThumb) -> CGFloat {
+    private func thumbOffset(
+        _ thumb: VRangeSliderThumb
+    ) -> CGFloat {
         let progressWidth: CGFloat = progressWidth(thumb)
-        guard let thumbWidth: CGFloat = appearance.thumbSize.dimension(isWidth: appearance.direction.isHorizontal).nonZero else { return 0 }
+
+        guard
+            let thumbWidth: CGFloat = appearance.thumbSize.dimension(isWidth: appearance.direction.isHorizontal).nonZero
+        else {
+            return 0
+        }
+
         let width: CGFloat = sliderSize.dimension(isWidth: appearance.direction.isHorizontal)
 
         switch thumb {

@@ -92,7 +92,12 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
                 selection[keyPath: id]
             },
             set: { newValue in
-                guard let element: Data.Element = data.first(where: { $0[keyPath: id] == newValue }) else { return }
+                guard
+                    let element: Data.Element = data.first(where: { $0[keyPath: id] == newValue })
+                else {
+                    return
+                }
+
                 selection = element
             }
         )
@@ -458,8 +463,10 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
 
 nonisolated extension FloatingPoint {
     fileprivate func linearInterpolation(
-        x1: Self, y1: Self,
-        x2: Self, y2: Self
+        x1: Self,
+        y1: Self,
+        x2: Self,
+        y2: Self
     ) -> Self {
         let denominator: Self = y2 - y1
         let numerator: Self = x2 - x1

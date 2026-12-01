@@ -132,7 +132,9 @@ extension Image {
     ///             .imageConfiguration(configuration)
     ///     }
     ///
-    public func imageConfiguration(_ configuration: ImageConfiguration) -> some View {
+    public func imageConfiguration(
+        _ configuration: ImageConfiguration
+    ) -> some View {
         self
             .interpolation(configuration.interpolation ?? .medium)
             .antialiased(configuration.isAntialiased ?? true)

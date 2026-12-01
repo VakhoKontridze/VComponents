@@ -369,7 +369,9 @@ public struct VBottomSheetAppearance {
 
         // MARK: Options Initializers
         /// Default value.
-        public static var `default`: Self { .swipe }
+        public static var `default`: Self {
+            .swipe
+        }
     }
 }
 

@@ -206,7 +206,9 @@ public struct VCodeEntryView: View {
     }
 
     // MARK: Text Processing
-    private func processText(_ newValue: String) {
+    private func processText(
+        _ newValue: String
+    ) {
         text = String(newValue.prefix(appearance.length))
 
         if
@@ -218,11 +220,15 @@ public struct VCodeEntryView: View {
         }
     }
 
-    private func isPopulated(at index: Int) -> Bool {
+    private func isPopulated(
+        at index: Int
+    ) -> Bool {
         index < text.count
     }
 
-    private func character(at index: Int) -> String {
+    private func character(
+        at index: Int
+    ) -> String {
         guard isPopulated(at: index) else {
             return placeholder.map { String($0) } ?? ""
         }

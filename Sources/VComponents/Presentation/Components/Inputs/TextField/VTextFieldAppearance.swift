@@ -228,7 +228,9 @@ public struct VTextFieldAppearance {
 
         // MARK: Initializers
         /// Default value.
-        public static var `default`: Self { .standard }
+        public static var `default`: Self {
+            .standard
+        }
     }
 
     /// State-bound colors.

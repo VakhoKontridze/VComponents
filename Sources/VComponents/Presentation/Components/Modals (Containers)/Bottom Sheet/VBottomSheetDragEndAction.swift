@@ -27,7 +27,12 @@ enum VBottomSheetDragEndAction {
 
         velocity: CGFloat
     ) -> Self? {
-        guard let region: VBottomSheetRegion = .init(containerHeight: containerHeight, heights: heights, offset: offset) else { return nil }
+        guard
+            let region: VBottomSheetRegion = .init(containerHeight: containerHeight, heights: heights, offset: offset)
+        else {
+            return nil
+        }
+
         let isGoingDown: Bool = velocity > 0
 
         switch (region, isGoingDown) {
@@ -67,7 +72,11 @@ enum VBottomSheetDragEndAction {
             return .dismiss
 
         } else {
-            guard let region: VBottomSheetRegion = .init(containerHeight: containerHeight, heights: heights, offset: offset) else { return nil }
+            guard
+                let region: VBottomSheetRegion = .init(containerHeight: containerHeight, heights: heights, offset: offset)
+            else {
+                return nil
+            }
 
             switch region {
             case .idealToMax:

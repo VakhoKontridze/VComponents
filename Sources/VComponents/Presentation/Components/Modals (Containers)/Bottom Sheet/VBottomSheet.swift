@@ -11,9 +11,7 @@ import VCore
 @available(tvOS, unavailable) // Doesn't follow HIG
 @available(watchOS, unavailable) // Doesn't follow HIG
 @available(visionOS, unavailable) // Doesn't follow HIG
-struct VBottomSheet<Content>: View
-    where Content: View
-{
+struct VBottomSheet<Content>: View where Content: View {
     // MARK: Properties - Appearance
     private let appearance: VBottomSheetAppearance
 
@@ -192,7 +190,9 @@ struct VBottomSheet<Content>: View
     }
 
     // MARK: Gestures
-    private func dragChanged(dragValue: DragGesture.Value) {
+    private func dragChanged(
+        dragValue: DragGesture.Value
+    ) {
         let offsetBeforeDrag: CGFloat = {
             if let offsetBeforeDrag: CGFloat = self.offsetBeforeDrag { // swiftlint:disable:this redundant_self
                 return offsetBeforeDrag
@@ -226,7 +226,9 @@ struct VBottomSheet<Content>: View
         }
     }
 
-    private func dragEnded(dragValue: DragGesture.Value) {
+    private func dragEnded(
+        dragValue: DragGesture.Value
+    ) {
         defer { offsetBeforeDrag = nil }
 
         let velocityExceedsNextAreaSnapThreshold: Bool =

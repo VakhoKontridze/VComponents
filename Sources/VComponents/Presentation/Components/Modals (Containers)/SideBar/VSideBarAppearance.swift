@@ -130,7 +130,11 @@ public struct VSideBarAppearance {
     /// Has no effect unless `dismissType` includes `swipe`.
     public var swipeDismissDistanceWidthRatio: CGFloat = 0.1
 
-    func swipeDismissDistance(in containerDimension: CGFloat) -> CGFloat { swipeDismissDistanceWidthRatio * containerDimension }
+    func swipeDismissDistance(
+        in containerDimension: CGFloat
+    ) -> CGFloat {
+        swipeDismissDistanceWidthRatio * containerDimension
+    }
 
     /// Swipe dismiss animation.
     ///
@@ -245,7 +249,9 @@ extension VSideBarAppearance {
     /// Applies presentation edge, alongside size group and corner radii that support it.
     ///
     /// Default value is `leading`.
-    public mutating func applyPresentationEdge(_ edge: Edge) {
+    public mutating func applyPresentationEdge(
+        _ edge: Edge
+    ) {
         presentationEdge = edge
 
         switch edge {

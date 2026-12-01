@@ -12,9 +12,7 @@ import VCore
 @available(tvOS, unavailable) // Doesn't follow HIG
 @available(watchOS, unavailable) // Doesn't follow HIG
 @available(visionOS, unavailable) // Doesn't follow HIG
-struct VAlert<Content>: View
-    where Content: View
-{
+struct VAlert<Content>: View where Content: View {
     // MARK: Properties - Appearance
     private let appearance: VAlertAppearance
 

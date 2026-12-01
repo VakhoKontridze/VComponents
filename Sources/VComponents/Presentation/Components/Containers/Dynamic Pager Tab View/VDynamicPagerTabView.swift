@@ -83,7 +83,12 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
                 selection[keyPath: id]
             },
             set: { newValue in
-                guard let element: Data.Element = data.first(where: { $0[keyPath: id] == newValue }) else { return }
+                guard
+                    let element: Data.Element = data.first(where: { $0[keyPath: id] == newValue })
+                else {
+                    return
+                }
+
                 selection = element
             }
         )
@@ -374,11 +379,15 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
     }
 
     // MARK: Helpers
-    private func isFirstElement(_ element: Data.Element) -> Bool {
+    private func isFirstElement(
+        _ element: Data.Element
+    ) -> Bool {
         data.firstIndex(of: element) == data.startIndex
     }
 
-    private func isLastElement(_ element: Data.Element) -> Bool {
+    private func isLastElement(
+        _ element: Data.Element
+    ) -> Bool {
         data.lastIndex(of: element) == data.index(before: data.endIndex)
     }
 }

@@ -211,7 +211,9 @@ public struct VModalAppearance {
 
         // MARK: Options Initializers
         /// Default value.
-        public static var `default`: Self { [] }
+        public static var `default`: Self {
+            []
+        }
     }
 }
 

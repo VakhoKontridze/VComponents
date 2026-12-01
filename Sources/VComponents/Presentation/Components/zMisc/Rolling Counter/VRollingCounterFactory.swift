@@ -227,7 +227,9 @@ struct VRollingCounterFactory {
 }
 
 nonisolated extension NumberFormatter {
-    fileprivate func string(fromDouble double: Double) -> String? {
+    fileprivate func string(
+        fromDouble double: Double
+    ) -> String? {
         string(
             from: NSDecimalNumber(
                 decimal: Decimal(

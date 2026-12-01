@@ -113,7 +113,9 @@ struct VSideBar<Content>: View where Content: View {
     }
 
     // MARK: Gestures
-    private func dragChanged(dragValue: DragGesture.Value) {
+    private func dragChanged(
+        dragValue: DragGesture.Value
+    ) {
         guard
             appearance.dismissType.contains(.swipe),
             !isBeingDismissedFromSwipe,
@@ -178,7 +180,9 @@ struct VSideBar<Content>: View where Content: View {
     }
 
     // MARK: Presentation Edge Dismiss
-    private func isDraggedInCorrectDirection(_ dragValue: DragGesture.Value) -> Bool {
+    private func isDraggedInCorrectDirection(
+        _ dragValue: DragGesture.Value
+    ) -> Bool {
         switch appearance.presentationEdge {
         case .leading:
             switch layoutDirection {
@@ -214,7 +218,9 @@ struct VSideBar<Content>: View where Content: View {
         }
     }
 
-    private func didExceedSwipeDismissDistance(_ dragValue: DragGesture.Value) -> Bool {
+    private func didExceedSwipeDismissDistance(
+        _ dragValue: DragGesture.Value
+    ) -> Bool {
         switch appearance.presentationEdge {
         case .leading, .trailing:
             abs(dragValue.translation.width) >= appearance.swipeDismissDistance(in: currentWidth)

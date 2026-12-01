@@ -167,7 +167,11 @@ public struct VNotificationAppearance {
     /// Has no effect unless `dismissType` includes `swipe`.
     public var swipeDismissDistanceHeightRatio: CGFloat = 0.2
 
-    func swipeDismissDistance(in containerDimension: CGFloat) -> CGFloat { swipeDismissDistanceHeightRatio * containerDimension }
+    func swipeDismissDistance(
+        in containerDimension: CGFloat
+    ) -> CGFloat {
+        swipeDismissDistanceHeightRatio * containerDimension
+    }
 
     /// Swipe dismiss animation.
     ///
@@ -238,7 +242,9 @@ public struct VNotificationAppearance {
 
         // MARK: Options Initializers
         /// Default value.
-        public static var `default`: Self { .all }
+        public static var `default`: Self {
+            .all
+        }
     }
 }
 

@@ -263,7 +263,10 @@ public struct VRollingCounter: View {
         case increment
 
         // MARK: Initializers
-        init(oldValue: CGFloat, newValue: CGFloat) {
+        init(
+            oldValue: CGFloat,
+            newValue: CGFloat
+        ) {
             self = {
                 if newValue > oldValue {
                     .increment
@@ -278,7 +281,9 @@ public struct VRollingCounter: View {
 }
 
 nonisolated extension Edge {
-    fileprivate init(verticalEdge: VerticalEdge) {
+    fileprivate init(
+        verticalEdge: VerticalEdge
+    ) {
         switch verticalEdge {
         case .top: self = .top
         case .bottom: self = .bottom
@@ -287,7 +292,9 @@ nonisolated extension Edge {
 }
 
 nonisolated extension TextConfiguration {
-    fileprivate func withColor(_ color: Color?) -> Self {
+    fileprivate func withColor(
+        _ color: Color?
+    ) -> Self {
         if let color {
             var copy: Self = self
             copy.color = color

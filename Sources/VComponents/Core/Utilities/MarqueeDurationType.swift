@@ -17,7 +17,9 @@ nonisolated public enum MarqueeDurationType: Equatable, Sendable {
     case velocity(CGFloat)
 
     // MARK: Properties
-    func toDuration(width: CGFloat) -> Double {
+    func toDuration(
+        width: CGFloat
+    ) -> Double {
         switch self {
         case .velocity(let velocity):
             if velocity == 0 {
@@ -33,5 +35,7 @@ nonisolated public enum MarqueeDurationType: Equatable, Sendable {
 
     // MARK: Initializers
     /// Default value.
-    public static var `default`: Self { .velocity(20) }
+    public static var `default`: Self {
+        .velocity(20)
+    }
 }

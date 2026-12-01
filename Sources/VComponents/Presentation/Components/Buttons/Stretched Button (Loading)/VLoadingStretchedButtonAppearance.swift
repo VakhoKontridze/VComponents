@@ -237,7 +237,9 @@ public struct VLoadingStretchedButtonAppearance {
 
         // MARK: Initializers
         /// Default value.
-        public static var `default`: Self { .stretched(spacing: 20) }
+        public static var `default`: Self {
+            .stretched(spacing: 20)
+        }
     }
 
     /// Spinner placement.
@@ -256,7 +258,9 @@ public struct VLoadingStretchedButtonAppearance {
 
         // MARK: Initializers
         /// Default value.
-        public static var `default`: Self { .trailing }
+        public static var `default`: Self {
+            .trailing
+        }
     }
 }
 

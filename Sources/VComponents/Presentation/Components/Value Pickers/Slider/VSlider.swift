@@ -195,9 +195,16 @@ public struct VSlider: View {
     }
 
     // MARK: Drag
-    private func dragChanged(dragValue: DragGesture.Value) {
+    private func dragChanged(
+        dragValue: DragGesture.Value
+    ) {
         let value: Double = dragValue.location.coordinate(isX: appearance.direction.isHorizontal)
-        guard let width: CGFloat = sliderSize.dimension(isWidth: appearance.direction.isHorizontal).nonZero else { return }
+
+        guard
+            let width: CGFloat = sliderSize.dimension(isWidth: appearance.direction.isHorizontal).nonZero
+        else {
+            return
+        }
 
         let isReversed: Bool = appearance.direction.isReversed != (appearance.direction.isHorizontal && layoutDirection.isRightToLeft) // Drag coordinates are physical, and only horizontal directions mirror in RTL
 
@@ -216,14 +223,22 @@ public struct VSlider: View {
     }
 
     // MARK: Actions
-    private func setProgress(to progress: Double) {
+    private func setProgress(
+        to progress: Double
+    ) {
         self.progress = progress
     }
 
     // MARK: Progress Width
     private var progressWidth: CGFloat {
         let progress: CGFloat = progress - range.lowerBound
-        guard let boundRange: Double = range.boundRange.nonZero else { return 0 }
+
+        guard
+            let boundRange: Double = range.boundRange.nonZero
+        else {
+            return 0
+        }
+
         let width: CGFloat = sliderSize.dimension(isWidth: appearance.direction.isHorizontal)
 
         let value: CGFloat = (progress / boundRange) * width

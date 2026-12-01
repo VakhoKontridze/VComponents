@@ -139,7 +139,9 @@ public struct VDynamicPagerTabViewAppearance {
 
         // MARK: Initializers
         /// Default value.
-        public static var `default`: Self { .wrapped }
+        public static var `default`: Self {
+            .wrapped
+        }
     }
 
     /// State-bound colors.

@@ -134,7 +134,9 @@ extension View {
     ///             .textConfiguration(configuration)
     ///     }
     ///
-    public func textConfiguration(_ configuration: TextConfiguration) -> some View {
+    public func textConfiguration(
+        _ configuration: TextConfiguration
+    ) -> some View {
         self
             .multilineTextAlignment((configuration.lineType ?? .singleLine).textAlignment ?? .leading)
             .lineLimit(type: (configuration.lineType ?? .singleLine).textLineLimitType)

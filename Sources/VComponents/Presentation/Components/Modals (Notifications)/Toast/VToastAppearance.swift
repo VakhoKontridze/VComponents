@@ -107,7 +107,11 @@ public struct VToastAppearance {
     /// Has no effect unless `dismissType` includes `swipe`.
     public var swipeDismissDistanceHeightRatio: CGFloat = 0.2
 
-    func swipeDismissDistance(in containerDimension: CGFloat) -> CGFloat { swipeDismissDistanceHeightRatio * containerDimension }
+    func swipeDismissDistance(
+        in containerDimension: CGFloat
+    ) -> CGFloat {
+        swipeDismissDistanceHeightRatio * containerDimension
+    }
 
     /// Swipe dismiss animation.
     ///
@@ -242,7 +246,9 @@ public struct VToastAppearance {
 
         // MARK: Initializers
         /// Default value.
-        public static var `default`: Self { .capsule }
+        public static var `default`: Self {
+            .capsule
+        }
     }
 
     /// Text line type.
@@ -267,7 +273,9 @@ public struct VToastAppearance {
 
         // MARK: Initializers
         /// Default value.
-        public static var `default`: Self { .singleLine }
+        public static var `default`: Self {
+            .singleLine
+        }
     }
 
     /// Dismiss type.
@@ -281,7 +289,9 @@ public struct VToastAppearance {
 
         // MARK: Options Initializers
         /// Default value.
-        public static var `default`: Self { .all }
+        public static var `default`: Self {
+            .all
+        }
     }
 }
 

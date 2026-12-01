@@ -272,7 +272,9 @@ public struct VTextField: View {
         text = ""
     }
 
-    private func setClearButtonVisibility(_ text: String) {
+    private func setClearButtonVisibility(
+        _ text: String
+    ) {
         withAnimation(appearance.clearButtonAppearDisappearAnimation) {
             _isClearButtonVisible = !text.isEmpty
         }

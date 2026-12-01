@@ -138,7 +138,9 @@ public struct VCodeEntryViewAppearance {
 
         // MARK: Initializers
         /// Default value.
-        public static var `default`: Self { .fixed(spacing: 7) }
+        public static var `default`: Self {
+            .fixed(spacing: 7)
+        }
     }
 }
 

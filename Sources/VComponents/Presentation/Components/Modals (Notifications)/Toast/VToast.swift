@@ -210,7 +210,9 @@ struct VToast: View {
     }
 
     // MARK: Gestures
-    private func dragChanged(dragValue: DragGesture.Value) {
+    private func dragChanged(
+        dragValue: DragGesture.Value
+    ) {
         guard
             appearance.dismissType.contains(.swipe),
             !isBeingDismissedFromSwipe,
@@ -282,14 +284,18 @@ struct VToast: View {
     }
 
     // MARK: Presentation Edge Dismiss
-    private func isDraggedInCorrectDirection(_ dragValue: DragGesture.Value) -> Bool {
+    private func isDraggedInCorrectDirection(
+        _ dragValue: DragGesture.Value
+    ) -> Bool {
         switch appearance.presentationEdge {
         case .top: dragValue.translation.height <= 0
         case .bottom: dragValue.translation.height >= 0
         }
     }
 
-    private func didExceedSwipeDismissDistance(_ dragValue: DragGesture.Value) -> Bool {
+    private func didExceedSwipeDismissDistance(
+        _ dragValue: DragGesture.Value
+    ) -> Bool {
         abs(dragValue.translation.height) >= appearance.swipeDismissDistance(in: height)
     }
 }

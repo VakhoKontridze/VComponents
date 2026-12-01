@@ -132,7 +132,9 @@ nonisolated extension GenericStateModel_EnabledFocusedDisabled_EmptyFilled: Send
 
 nonisolated extension GenericStateModel_EnabledFocusedDisabled_EmptyFilled {
     /// Maps state to model.
-    public func value(for state: GenericState_EnabledFocusedDisabled_EmptyFilled) -> Value {
+    public func value(
+        for state: GenericState_EnabledFocusedDisabled_EmptyFilled
+    ) -> Value {
         switch state {
         case .enabledEmpty: enabledEmpty
         case .enabledFilled: enabledFilled

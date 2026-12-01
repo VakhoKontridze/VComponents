@@ -9,9 +9,7 @@ import SwiftUI
 import VCore
 
 @available(watchOS, unavailable) // Doesn't follow HIG
-struct VModal<Content>: View
-    where Content: View
-{
+struct VModal<Content>: View where Content: View {
     // MARK: Properties - Appearance
     private let appearance: VModalAppearance
 
