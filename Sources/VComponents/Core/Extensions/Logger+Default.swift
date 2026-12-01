@@ -1,5 +1,5 @@
 //
-//  Logger.swift
+//  Logger+Default.swift
 //  VComponents
 //
 //  Created by Vakhtang Kontridze on 12.02.24.

@@ -1,35 +1,11 @@
 //
-//  LayoutDirection.swift
+//  BinaryFloatingPoint+InvertedFromMax.swift
 //  VComponents
 //
 //  Created by Vakhtang Kontridze on 02.04.23.
 //
 
-import Foundation
-
-nonisolated extension CGSize {
-    func dimension(
-        isWidth: Bool
-    ) -> CGFloat {
-        if isWidth {
-            width
-        } else {
-            height
-        }
-    }
-}
-
-nonisolated extension CGPoint {
-    func coordinate(
-        isX: Bool
-    ) -> CGFloat {
-        if isX {
-            x
-        } else {
-            y
-        }
-    }
-}
+import SwiftUI
 
 nonisolated extension BinaryFloatingPoint {
     func invertedFromMax(
