@@ -28,6 +28,11 @@ VRollingCounter
 - Issue where component crashes when a non-highlightable separator appears past the old value's length, such as `9` to `1,000`, is fixed
 - Last digit no longer rolls when value changes without changing its formatted string
 
+VFetchingAsyncImage
+
+- Issue where a cancelled `URLSession` request in `fetch`, reported as `URLError.cancelled`, shows the failure phase is fixed, as it's now treated as cancellation
+- Issue where image is never fetched again after `fetch` throws `CancellationError` from shared work, such as a deduplicated fetch, while the view stays on the same parameter is fixed
+
 ### [9.2.0(84)](https://github.com/VakhoKontridze/VComponents/releases/tag/9.2.0) — 2026 11 23
 
 VStretchedButton

@@ -227,14 +227,27 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
         task = Task {
             let image: Image
             do {
-                image = try await fetch(parameter)
+                do {
+                    image = try await fetch(parameter)
+
+                } catch let error as URLError where error.code == .cancelled {
+                    throw CancellationError() // `fetch` may read `URLSession` directly, which reports cancellation as `URLError`
+                }
+
                 try Task.checkCancellation() // `fetch` may ignore cancellation, and return an image for a stale parameter
 
             } catch is CancellationError {
+                // Shared work, such as a deduplicated fetch, was cancelled, so the next appearance or change retries
+                if !Task.isCancelled { parameterFetched = nil }
                 return
 
             } catch {
-                do { try Task.checkCancellation() } catch { return } // `fetch` may throw another error once cancelled, which shouldn't override state of a newer parameter
+                // `fetch` may throw another error once cancelled, which shouldn't override state of a newer parameter
+                do {
+                    try Task.checkCancellation()
+                } catch {
+                    return
+                }
 
                 result = .failure(error)
                 parameterFetched = nil
