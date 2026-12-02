@@ -23,7 +23,7 @@ let package: Package = .init(
     ],
 
     dependencies: [
-        .package(url: "https://github.com/VakhoKontridze/VCore", from: "9.2.0")
+        .package(url: "https://github.com/VakhoKontridze/VCore", branch: "dev")
     ],
 
     targets: [
