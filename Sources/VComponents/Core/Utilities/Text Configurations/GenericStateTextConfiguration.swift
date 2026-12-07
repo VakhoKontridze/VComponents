@@ -104,10 +104,13 @@ public struct GenericStateTextConfiguration<Colors> {
     public func toTextConfiguration(color: Color?) -> TextConfiguration {
         .init(
             lineType: lineType,
+
             color: color,
+
             font: font,
             textCase: textCase,
             dynamicTypeSizeType: dynamicTypeSizeType,
+
             lineSpacing: lineSpacing,
             truncationMode: truncationMode,
             minimumScaleFactor: minimumScaleFactor,
@@ -115,7 +118,9 @@ public struct GenericStateTextConfiguration<Colors> {
             kerning: kerning,
             tracking: tracking,
             baselineOffset: baselineOffset,
+
             strikeThrough: strikeThrough,
+
             underline: underline
         )
     }

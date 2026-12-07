@@ -94,9 +94,9 @@ struct VBottomSheet<Content>: View where Content: View {
                 )
             }
 
-            .onReceive(modalPresenterContext.presentPublisher, perform: onPresent)
-            .onReceive(modalPresenterContext.dismissPublisher, perform: onDismiss)
-            .onReceive(modalPresenterContext.dimmingViewTapActionPublisher, perform: onTapDimmingView)
+            .onReceive(modalPresenterContext.onPresentPublisher, perform: onPresent)
+            .onReceive(modalPresenterContext.onDismissPublisher, perform: onDismiss)
+            .onReceive(modalPresenterContext.onDimmingViewTapActionPublisher, perform: onTapDimmingView)
     }
 
     private var bottomSheetView: some View {

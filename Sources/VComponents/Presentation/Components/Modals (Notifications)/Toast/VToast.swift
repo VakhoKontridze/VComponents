@@ -57,13 +57,13 @@ struct VToast: View {
     // MARK: Body
     var body: some View {
         toastView
-            .onReceive(modalPresenterContext.presentPublisher, perform: onPresent)
-            .onReceive(modalPresenterContext.dismissPublisher, perform: onDismiss)
-            // Not dismissible from the dimming view
             .onDisappear {
                 dismissFromTimeoutTask?.cancel()
                 dismissFromTimeoutTask = nil
             }
+
+            .onReceive(modalPresenterContext.onPresentPublisher, perform: onPresent)
+            .onReceive(modalPresenterContext.onDismissPublisher, perform: onDismiss) // Not dismissible from the dimming view
 
             .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }

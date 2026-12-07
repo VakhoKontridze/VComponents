@@ -84,11 +84,14 @@ public struct GenericStateImageConfiguration<Colors, Opacities> {
         .init(
             interpolation: interpolation,
             isAntialiased: isAntialiased,
+
             color: color,
             opacity: opacity,
+
             aspectRatio: aspectRatio,
             resizable: resizable,
             size: size,
+
             font: font,
             scale: scale,
             dynamicTypeSizeType: dynamicTypeSizeType

@@ -187,10 +187,11 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
         }
         // `onChange(of:initial:)` doesn't re-fire on re-appearance, which would leave the image empty after `removesImageOnDisappear`
         .onAppear { fetch(parameter: parameter) }
-        .onChange(of: parameter) { fetch(parameter: $1) }
         .onDisappear {
             if appearance.removesImageOnDisappear { reset() }
         }
+
+        .onChange(of: parameter) { fetch(parameter: $1) }
     }
 
     private var defaultPlaceholderView: some View {

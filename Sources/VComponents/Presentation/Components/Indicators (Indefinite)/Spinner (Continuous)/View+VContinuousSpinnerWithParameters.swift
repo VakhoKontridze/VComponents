@@ -51,6 +51,11 @@ private struct VContinuousSpinnerModifier: ViewModifier {
                 }
             }
 
+            .onDisappear {
+                visibilityTask?.cancel()
+                visibilityTask = nil
+            }
+
             .onChange(of: parameters.visibilityData, initial: true) { (_, newValue) in
                 visibilityTask?.cancel()
                 visibilityTask = nil
@@ -76,10 +81,6 @@ private struct VContinuousSpinnerModifier: ViewModifier {
                 } else {
                     isVisible = false
                 }
-            }
-            .onDisappear {
-                visibilityTask?.cancel()
-                visibilityTask = nil
             }
     }
 }

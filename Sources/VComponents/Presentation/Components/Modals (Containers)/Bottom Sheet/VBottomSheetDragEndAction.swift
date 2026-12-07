@@ -20,8 +20,11 @@ nonisolated enum VBottomSheetDragEndAction {
     // Velocity is always non-zero, and exceeds the threshold
     static func dragEndedHighVelocityDragEndAction(
         containerHeight: CGFloat,
+
         heights: VBottomSheetAppearance.Heights,
+
         offset: CGFloat,
+
         velocity: CGFloat
     ) -> Self? {
         guard
@@ -44,9 +47,11 @@ nonisolated enum VBottomSheetDragEndAction {
 
     static func dragEndedDragEndAction(
         containerHeight: CGFloat,
+
         heights: VBottomSheetAppearance.Heights,
         canSwipeToDismiss: Bool,
         swipeDismissDistance: CGFloat,
+
         offset: CGFloat,
         offsetBeforeDrag: CGFloat,
         translation: CGFloat
