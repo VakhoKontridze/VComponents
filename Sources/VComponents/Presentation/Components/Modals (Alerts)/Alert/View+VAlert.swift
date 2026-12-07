@@ -186,7 +186,11 @@ extension View {
                 let appearance: VAlertAppearance = item.map(appearance) ?? VAlertAppearance()
                 let title: String = item.flatMap(title) ?? ""
                 let message: String = item.flatMap(message) ?? ""
-                let content: VAlertContent = item.map { item in .content(content: { content(item) }) } ?? .empty
+
+                let content: VAlertContent =
+                    item.map { item in .content(content: { content(item) }) } ??
+                    .empty
+
                 let buttons: [any VAlertButtonProtocol] = item.map(buttons) ?? []
 
                 view
@@ -291,7 +295,11 @@ extension View {
                 let appearance: VAlertAppearance = error.map(appearance) ?? VAlertAppearance()
                 let title: String = error.flatMap(title) ?? ""
                 let message: String = error.flatMap(message) ?? ""
-                let content: VAlertContent = error.map { error in .content(content: { content(error) }) } ?? .empty
+
+                let content: VAlertContent =
+                    error.map { error in .content(content: { content(error) }) } ??
+                    .empty
+
                 let buttons: [any VAlertButtonProtocol] = error.map(buttons) ?? []
 
                 view

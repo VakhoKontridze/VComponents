@@ -40,7 +40,13 @@ struct VStretchedIndicatorStaticPagerTabViewSelectedTabIndicator: View {
 
             .foregroundStyle(appearance.selectedTabIndicatorColor)
 
-            .animation(isAnimationEnabled ? appearance.selectedTabIndicatorAnimation : nil, value: geometry.width)
-            .animation(isAnimationEnabled ? appearance.selectedTabIndicatorAnimation : nil, value: geometry.offset)
+            .animation(
+                isAnimationEnabled ? appearance.selectedTabIndicatorAnimation : nil,
+                value: geometry.width
+            )
+            .animation(
+                isAnimationEnabled ? appearance.selectedTabIndicatorAnimation : nil,
+                value: geometry.offset
+            )
     }
 }
