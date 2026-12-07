@@ -46,7 +46,8 @@ public struct VToastAppearance {
     /// Background surface style.
     ///
     /// To draw background with Liquid Glass, call `applyGlassBackgroundStyle()`.
-    public var backgroundSurfaceStyle: SurfaceStyle = .color(.dynamic(Color(235, 235, 235), Color(60, 60, 60)))
+    public var backgroundSurfaceStyle: SurfaceStyle =
+        .color(.dynamic(Color(235, 235, 235), Color(60, 60, 60)))
 
     // MARK: Properties - Border
     /// Border width.
@@ -203,7 +204,10 @@ public struct VToastAppearance {
             case fixed(width: AbsoluteFractionMeasurement)
 
             case wrapped(margin: AbsoluteFractionMeasurement)
-            case wrappedMaxWidth(maxWidth: AbsoluteFractionMeasurement, margin: AbsoluteFractionMeasurement)
+            case wrappedMaxWidth(
+                maxWidth: AbsoluteFractionMeasurement,
+                margin: AbsoluteFractionMeasurement
+            )
 
             case stretched(margin: AbsoluteFractionMeasurement)
         }

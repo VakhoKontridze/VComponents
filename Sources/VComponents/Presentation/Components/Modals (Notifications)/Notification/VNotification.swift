@@ -22,8 +22,6 @@ struct VNotification<CustomContent>: View where CustomContent: View {
         appearance.widthGroup.current(orientation: modalPresenterContext.interfaceOrientation)
     }
 
-    @State private var height: CGFloat = 0
-
     // MARK: Properties - Presentation
     @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext
 
@@ -33,15 +31,19 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     // MARK: Properties - Content
     private let content: VNotificationContent<CustomContent>
 
+    // MARK: Properties - Layout
+    @State private var height: CGFloat = 0
+
     // MARK: Properties - Swipe
-    // Prevents `dismissFromSwipe` being called multiples times during active drag, which can break the animation
+    // Prevents `dismissFromSwipe` being called multiples times during active drag,
+    // which can break the animation
     @State private var isBeingDismissedFromSwipe: Bool = false
+
+    // MARK: Properties - Timeout Dismiss
+    @State private var dismissFromTimeoutTask: Task<Void, Never>?
 
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
-
-    // MARK: Properties - Subscriptions
-    @State private var dismissFromTimeoutTask: Task<Void, Never>?
 
     // MARK: Initializers
     init(
@@ -66,7 +68,9 @@ struct VNotification<CustomContent>: View where CustomContent: View {
             .onReceive(modalPresenterContext.onDismissPublisher, perform: onDismiss)
             //.onReceive(modalPresenterContext.onDimmingViewTapActionPublisher, perform: onTapDimmingView) // Not dismissible from the dimming view
 
-            .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
+            .applyIfLet(appearance.sensoryFeedback) {
+                $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger)
+            }
     }
 
     private var notificationView: some View {
@@ -76,7 +80,11 @@ struct VNotification<CustomContent>: View where CustomContent: View {
                     switch currentWidth {
                     case .fixed(let width):
                         $0
-                            .frame(width: width.toAbsolute(dimension: modalPresenterContext.containerSize.width))
+                            .frame(
+                                width: width.toAbsolute(
+                                    dimension: modalPresenterContext.containerSize.width
+                                )
+                            )
 
                     case .stretched:
                         $0
@@ -90,7 +98,12 @@ struct VNotification<CustomContent>: View where CustomContent: View {
 
                 .onGeometryChange(of: { $0.size.height }) { height = $0 }
 
-                .padding(.horizontal, currentWidth.margin.toAbsolute(dimension: modalPresenterContext.containerSize.width))
+                .padding(
+                    .horizontal,
+                    currentWidth.margin.toAbsolute(
+                        dimension: modalPresenterContext.containerSize.width
+                    )
+                )
         }
         .offset(y: isPresentedInternally ? presentedOffset : initialOffset)
         .animation(modalPresenterContext.keyboardAnimation, value: keyboardInset) // Follows keyboard
@@ -246,6 +259,19 @@ struct VNotification<CustomContent>: View where CustomContent: View {
         dismissFromSwipe()
     }
 
+    // Presentation Edge Dismiss
+    private func isDraggedInCorrectDirection(_ dragValue: DragGesture.Value) -> Bool {
+        switch appearance.presentationEdge {
+        case .top: dragValue.translation.height <= 0
+        case .bottom: dragValue.translation.height >= 0
+        }
+    }
+
+    private func didExceedSwipeDismissDistance(_ dragValue: DragGesture.Value) -> Bool {
+        abs(dragValue.translation.height) >=
+        appearance.swipeDismissDistance(containerDimension: height)
+    }
+
     // MARK: Presentation
     // Lifecycle Animations
     private func onPresent() {
@@ -266,31 +292,17 @@ struct VNotification<CustomContent>: View where CustomContent: View {
         dismissFromTimeoutTask?.cancel()
         dismissFromTimeoutTask = nil
 
-        let animation: Animation? = {
-            if isBeingDismissedFromSwipe {
-                appearance.swipeDismissAnimation
-            } else {
-                appearance.disappearAnimation
-            }
-        }()
-
         withAnimation(
-            animation,
+            {
+                if isBeingDismissedFromSwipe {
+                    appearance.swipeDismissAnimation
+                } else {
+                    appearance.disappearAnimation
+                }
+            }(),
             { isPresentedInternally = false },
             completion: completion
         )
-    }
-
-    // Presentation Edge Dismiss
-    private func isDraggedInCorrectDirection(_ dragValue: DragGesture.Value) -> Bool {
-        switch appearance.presentationEdge {
-        case .top: dragValue.translation.height <= 0
-        case .bottom: dragValue.translation.height >= 0
-        }
-    }
-
-    private func didExceedSwipeDismissDistance(_ dragValue: DragGesture.Value) -> Bool {
-        abs(dragValue.translation.height) >= appearance.swipeDismissDistance(containerDimension: height)
     }
 
     // MARK: Helpers
@@ -304,8 +316,15 @@ struct VNotification<CustomContent>: View where CustomContent: View {
 
     private var presentedOffset: CGFloat {
         switch appearance.presentationEdge {
-        case .top: modalPresenterContext.safeAreaInsets.top + appearance.marginPresentedEdge
-        case .bottom: -(modalPresenterContext.safeAreaInsets.bottom + keyboardInset + appearance.marginPresentedEdge)
+        case .top:
+            modalPresenterContext.safeAreaInsets.top + appearance.marginPresentedEdge
+
+        case .bottom:
+            -(
+                modalPresenterContext.safeAreaInsets.bottom +
+                keyboardInset +
+                appearance.marginPresentedEdge
+            )
         }
     }
 
@@ -505,7 +524,9 @@ struct VNotification<CustomContent>: View where CustomContent: View {
 @available(anyAppleOS 26.0, *)
 #Preview("Glass") {
     @Previewable @State var isPresented: Bool = true
-    @Previewable @State var appearance: VNotificationAppearance = .init { $0.applyGlassBackgroundStyle() }
+    @Previewable @State var appearance: VNotificationAppearance = .init {
+        $0.applyGlassBackgroundStyle()
+    }
 
     PreviewContainer(layer: .checkered) {
         ModalLauncherView(isPresented: $isPresented)
@@ -581,12 +602,13 @@ struct VNotification<CustomContent>: View where CustomContent: View {
 }
 
 private struct ContentView: View {
-    // MARK: Properties
-    @State private var isPresented: Bool = true
-
+    // MARK: Properties - Parameters
     private let image: Image?
     private let title: String?
     private let message: String?
+
+    // MARK: Properties - State
+    @State private var isPresented: Bool = true
 
     // MARK: Initializers
     init(

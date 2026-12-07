@@ -125,10 +125,9 @@ extension View {
 
         return self
             .withLastNonNil(item.wrappedValue) { (view, item) in
-                let appearance: VNotificationAppearance = item.map(appearance) ?? VNotificationAppearance()
-                let image: Image? = item.flatMap(image)
-                let title: String? = item.flatMap(title)
-                let message: String? = item.flatMap(message)
+                let appearance: VNotificationAppearance =
+                    item.map(appearance) ??
+                    VNotificationAppearance()
 
                 view
                     .modalPresenterLink(
@@ -142,9 +141,9 @@ extension View {
                             appearance: appearance,
                             isPresented: isPresented,
                             content: .imageAndTitleAndMessage(
-                                image: image,
-                                title: title,
-                                message: message
+                                image: item.flatMap(image),
+                                title: item.flatMap(title),
+                                message: item.flatMap(message)
                             )
                         )
                     }
@@ -173,8 +172,9 @@ extension View {
 
         return self
             .withLastNonNil(item.wrappedValue) { (view, item) in
-                let appearance: VNotificationAppearance = item.map(appearance) ?? VNotificationAppearance()
-                let content: VNotificationContent = .custom(builder: { Group { item.map { customContent($0) } } })
+                let appearance: VNotificationAppearance =
+                    item.map(appearance) ??
+                    VNotificationAppearance()
 
                 view
                     .modalPresenterLink(
@@ -187,7 +187,7 @@ extension View {
                         VNotification(
                             appearance: appearance,
                             isPresented: isPresented,
-                            content: content
+                            content: .custom(builder: { Group { item.map { customContent($0) } } })
                         )
                     }
             }

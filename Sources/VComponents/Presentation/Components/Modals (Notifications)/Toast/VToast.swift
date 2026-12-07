@@ -22,8 +22,6 @@ struct VToast: View {
         appearance.widthGroup.current(orientation: modalPresenterContext.interfaceOrientation)
     }
 
-    @State private var height: CGFloat = 0
-
     // MARK: Properties - Presentation
     @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext
 
@@ -33,15 +31,19 @@ struct VToast: View {
     // MARK: Properties - Text
     private let text: String
 
+    // MARK: Properties - Layout
+    @State private var height: CGFloat = 0
+
     // MARK: Properties - Swipe
-    // Prevents `dismissFromSwipe` being called multiples times during active drag, which can break the animation
+    // Prevents `dismissFromSwipe` being called multiples times during active drag,
+    // which can break the animation
     @State private var isBeingDismissedFromSwipe: Bool = false
+
+    // MARK: Properties - Timeout Dismiss
+    @State private var dismissFromTimeoutTask: Task<Void, Never>?
 
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
-
-    // MARK: Properties - Subscriptions
-    @State private var dismissFromTimeoutTask: Task<Void, Never>?
 
     // MARK: Initializers
     init(
@@ -66,7 +68,9 @@ struct VToast: View {
             .onReceive(modalPresenterContext.onDismissPublisher, perform: onDismiss)
             //.onReceive(modalPresenterContext.onDimmingViewTapActionPublisher, perform: onTapDimmingView) // Not dismissible from the dimming view
 
-            .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
+            .applyIfLet(appearance.sensoryFeedback) {
+                $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger)
+            }
     }
 
     private var toastView: some View {
@@ -77,7 +81,9 @@ struct VToast: View {
                     case .fixed(let width):
                         $0
                             .frame(
-                                width: width.toAbsolute(dimension: modalPresenterContext.containerSize.width),
+                                width: width.toAbsolute(
+                                    dimension: modalPresenterContext.containerSize.width
+                                ),
                                 alignment: Alignment(
                                     horizontal: appearance.bodyHorizontalAlignment,
                                     vertical: .center
@@ -128,7 +134,11 @@ struct VToast: View {
 
                     case .wrappedMaxWidth(let maxWidth, _):
                         $0
-                            .frame(maxWidth: maxWidth.toAbsolute(dimension: modalPresenterContext.containerSize.width))
+                            .frame(
+                                maxWidth: maxWidth.toAbsolute(
+                                    dimension: modalPresenterContext.containerSize.width
+                                )
+                            )
 
                     case .stretched:
                         $0
@@ -137,7 +147,12 @@ struct VToast: View {
 
                 .onGeometryChange(of: { $0.size.height }) { height = $0 }
 
-                .padding(.horizontal, currentWidth.margin.toAbsolute(dimension: modalPresenterContext.containerSize.width))
+                .padding(
+                    .horizontal,
+                    currentWidth.margin.toAbsolute(
+                        dimension: modalPresenterContext.containerSize.width
+                    )
+                )
         }
         .offset(y: isPresentedInternally ? presentedOffset : initialOffset)
         .animation(modalPresenterContext.keyboardAnimation, value: keyboardInset) // Follows keyboard
@@ -220,6 +235,19 @@ struct VToast: View {
         dismissFromSwipe()
     }
 
+    // Presentation Edge Dismiss
+    private func isDraggedInCorrectDirection(_ dragValue: DragGesture.Value) -> Bool {
+        switch appearance.presentationEdge {
+        case .top: dragValue.translation.height <= 0
+        case .bottom: dragValue.translation.height >= 0
+        }
+    }
+
+    private func didExceedSwipeDismissDistance(_ dragValue: DragGesture.Value) -> Bool {
+        abs(dragValue.translation.height) >=
+        appearance.swipeDismissDistance(containerDimension: height)
+    }
+
     // MARK: Presentation
     // Lifecycle Animations
     private func onPresent() {
@@ -240,31 +268,17 @@ struct VToast: View {
         dismissFromTimeoutTask?.cancel()
         dismissFromTimeoutTask = nil
 
-        let animation: Animation? = {
-            if isBeingDismissedFromSwipe {
-                appearance.swipeDismissAnimation
-            } else {
-                appearance.disappearAnimation
-            }
-        }()
-
         withAnimation(
-            animation,
+            {
+                if isBeingDismissedFromSwipe {
+                    appearance.swipeDismissAnimation
+                } else {
+                    appearance.disappearAnimation
+                }
+            }(),
             { isPresentedInternally = false },
             completion: completion
         )
-    }
-
-    // Presentation Edge Dismiss
-    private func isDraggedInCorrectDirection(_ dragValue: DragGesture.Value) -> Bool {
-        switch appearance.presentationEdge {
-        case .top: dragValue.translation.height <= 0
-        case .bottom: dragValue.translation.height >= 0
-        }
-    }
-
-    private func didExceedSwipeDismissDistance(_ dragValue: DragGesture.Value) -> Bool {
-        abs(dragValue.translation.height) >= appearance.swipeDismissDistance(containerDimension: height)
     }
 
     // MARK: Helpers
@@ -278,8 +292,15 @@ struct VToast: View {
 
     private var presentedOffset: CGFloat {
         switch appearance.presentationEdge {
-        case .top: modalPresenterContext.safeAreaInsets.top + appearance.marginPresentedEdge
-        case .bottom: -(modalPresenterContext.safeAreaInsets.bottom + keyboardInset + appearance.marginPresentedEdge)
+        case .top:
+            modalPresenterContext.safeAreaInsets.top + appearance.marginPresentedEdge
+
+        case .bottom:
+            -(
+                modalPresenterContext.safeAreaInsets.bottom +
+                keyboardInset +
+                appearance.marginPresentedEdge
+            )
         }
     }
 
