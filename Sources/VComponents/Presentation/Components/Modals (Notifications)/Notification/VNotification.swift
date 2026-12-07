@@ -233,7 +233,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     }
 
     // MARK: Gestures
-    private func onChangeDrag(dragValue: DragGesture.Value) {
+    private func onChangeDrag(_ dragValue: DragGesture.Value) {
         guard
             appearance.dismissType.contains(.swipe),
             !isBeingDismissedFromSwipe,
@@ -263,7 +263,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     }
 
     private func onDismiss(
-        completion: @escaping () -> Void
+        _ completion: @escaping () -> Void
     ) {
         dismissFromTimeoutTask?.cancel()
         dismissFromTimeoutTask = nil

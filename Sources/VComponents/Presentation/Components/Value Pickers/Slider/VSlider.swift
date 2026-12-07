@@ -210,7 +210,7 @@ public struct VSlider: View {
             .onEnded { _ in onEndDrag() }
     }
 
-    private func onChangeDrag(dragValue: DragGesture.Value) {
+    private func onChangeDrag(_ dragValue: DragGesture.Value) {
         let value: Double = dragValue.location.coordinate(isX: appearance.direction.isHorizontal)
 
         guard

@@ -131,7 +131,7 @@ struct VModal<Content>: View where Content: View {
     }
 
     private func onDismiss(
-        completion: @escaping () -> Void
+        _ completion: @escaping () -> Void
     ) {
         withAnimation(
             appearance.disappearAnimation,

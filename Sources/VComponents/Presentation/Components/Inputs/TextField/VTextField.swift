@@ -267,9 +267,9 @@ public struct VTextField: View {
         text = ""
     }
 
-    private func onChangeText(_ text: String) {
+    private func onChangeText(_ newValue: String) {
         withAnimation(appearance.clearButtonAppearDisappearAnimation) {
-            _isClearButtonVisible = !text.isEmpty
+            _isClearButtonVisible = !newValue.isEmpty
         }
     }
 }

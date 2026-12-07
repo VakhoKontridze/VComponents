@@ -114,7 +114,7 @@ struct VSideBar<Content>: View where Content: View {
     }
 
     // MARK: Gestures
-    private func onChangeDrag(dragValue: DragGesture.Value) {
+    private func onChangeDrag(_ dragValue: DragGesture.Value) {
         guard
             appearance.dismissType.contains(.swipe),
             !isBeingDismissedFromSwipe,
@@ -139,7 +139,7 @@ struct VSideBar<Content>: View where Content: View {
     }
 
     private func onDismiss(
-        completion: @escaping () -> Void
+        _ completion: @escaping () -> Void
     ) {
         let animation: Animation? = {
             if isBeingDismissedFromSwipe {

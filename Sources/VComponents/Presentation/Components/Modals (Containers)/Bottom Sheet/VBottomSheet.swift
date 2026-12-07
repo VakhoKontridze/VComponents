@@ -213,7 +213,7 @@ struct VBottomSheet<Content>: View where Content: View {
     }
 
     // MARK: Gestures
-    private func onChangeDrag(dragValue: DragGesture.Value) {
+    private func onChangeDrag(_ dragValue: DragGesture.Value) {
         let offsetBeforeDrag: CGFloat = {
             if let offsetBeforeDrag: CGFloat = self.offsetBeforeDrag { // swiftlint:disable:this redundant_self
                 return offsetBeforeDrag
@@ -247,7 +247,7 @@ struct VBottomSheet<Content>: View where Content: View {
         }
     }
 
-    private func onEndDrag(dragValue: DragGesture.Value) {
+    private func onEndDrag(_ dragValue: DragGesture.Value) {
         defer { offsetBeforeDrag = nil }
 
         let velocityExceedsNextAreaSnapThreshold: Bool =
@@ -308,7 +308,7 @@ struct VBottomSheet<Content>: View where Content: View {
     }
 
     private func onDismiss(
-        completion: @escaping () -> Void
+        _ completion: @escaping () -> Void
     ) {
         let animation: Animation? = {
             if isBeingDismissedFromSwipe {

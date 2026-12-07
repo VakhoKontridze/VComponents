@@ -207,7 +207,7 @@ struct VToast: View {
     }
 
     // MARK: Gestures
-    private func onChangeDrag(dragValue: DragGesture.Value) {
+    private func onChangeDrag(_ dragValue: DragGesture.Value) {
         guard
             appearance.dismissType.contains(.swipe),
             !isBeingDismissedFromSwipe,
@@ -237,7 +237,7 @@ struct VToast: View {
     }
 
     private func onDismiss(
-        completion: @escaping () -> Void
+        _ completion: @escaping () -> Void
     ) {
         dismissFromTimeoutTask?.cancel()
         dismissFromTimeoutTask = nil

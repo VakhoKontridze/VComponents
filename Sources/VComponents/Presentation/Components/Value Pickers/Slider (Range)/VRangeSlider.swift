@@ -188,7 +188,7 @@ public struct VRangeSlider: View {
             )
             .gesture(
                 DragGesture(minimumDistance: 0)
-                    .onChanged { onChangeDrag(dragValue: $0, thumb: thumb) }
+                    .onChanged { onChangeDrag($0, thumb: thumb) }
                     .onEnded { _ in onEndDrag() }
             )
         }
@@ -224,7 +224,7 @@ public struct VRangeSlider: View {
     }
 
     // MARK: Gestures
-    private func onChangeDrag(dragValue: DragGesture.Value, thumb: VRangeSliderThumb) {
+    private func onChangeDrag(_ dragValue: DragGesture.Value, thumb: VRangeSliderThumb) {
         let dragValue: Double = dragValue.location.coordinate(isX: appearance.direction.isHorizontal)
 
         guard

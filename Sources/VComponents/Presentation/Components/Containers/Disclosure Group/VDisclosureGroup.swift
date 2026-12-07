@@ -107,7 +107,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
                 appearance: appearance.plainDisclosureGroupAppearance,
                 isExpanded: Binding(
                     get: { internalState == .expanded },
-                    set: { onTapHeader(isExpanded: $0) }
+                    set: { onTapHeader($0) }
                 ),
                 label: { headerView },
                 content: {
@@ -173,7 +173,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
         expandCollapse()
     }
 
-    private func onTapHeader(isExpanded: Bool) {
+    private func onTapHeader(_ isExpanded: Bool) {
         guard
             appearance.expandsAndCollapsesOnHeaderTap,
             exclusiveOr(isExpanded, internalState == .expanded)
