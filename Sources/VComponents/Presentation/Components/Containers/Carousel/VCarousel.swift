@@ -189,6 +189,7 @@ public struct VCarousel<Data, ID, Content>: View
         )
 
         .containerRelativeFrame(.horizontal)
+
         .scrollTransition { (view, _) in
             view
                 .scaleEffect(y: scaleEffect)

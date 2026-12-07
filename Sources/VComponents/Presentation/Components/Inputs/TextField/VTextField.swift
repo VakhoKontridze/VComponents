@@ -116,7 +116,9 @@ public struct VTextField: View {
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
+
     @FocusState private var isFocused: Bool
+
     private var internalState: VTextFieldInternalState {
         .init(isEnabled: isEnabled, isFocused: isFocused)
     }

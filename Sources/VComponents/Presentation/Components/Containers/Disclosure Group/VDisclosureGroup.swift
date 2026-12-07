@@ -53,11 +53,14 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
 {
     // MARK: Properties - Appearance
     private let appearance: VDisclosureGroupAppearance
+
     @Environment(\.displayScale) private var displayScale: CGFloat
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
+
     @Binding private var state: VDisclosureGroupState
+
     private var internalState: VDisclosureGroupInternalState {
         .init(
             isEnabled: isEnabled,
