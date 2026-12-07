@@ -203,7 +203,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
             action: {},
             title: "Lorem Ipsum"
         )
-        .modifier(StretchedButtonFrameModifier())
+        .stretchedButtonFrame()
     }
 }
 
@@ -214,7 +214,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
                 action: {},
                 title: "Lorem Ipsum"
             )
-            .modifier(StretchedButtonFrameModifier())
+            .stretchedButtonFrame()
         }
 
         PreviewRow("Pressed") {
@@ -230,7 +230,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
                 action: {},
                 title: "Lorem Ipsum"
             )
-            .modifier(StretchedButtonFrameModifier())
+            .stretchedButtonFrame()
         }
 
         PreviewRow("Disabled") {
@@ -238,7 +238,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
                 action: {},
                 title: "Lorem Ipsum"
             )
-            .modifier(StretchedButtonFrameModifier())
+            .stretchedButtonFrame()
             .disabled(true)
         }
     }
@@ -252,7 +252,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
             action: {},
             title: "Lorem Ipsum"
         )
-        .modifier(StretchedButtonFrameModifier())
+        .stretchedButtonFrame()
     }
 }
 
@@ -270,7 +270,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
             title: "Lorem Ipsum",
             image: Image(systemName: "swift")
         )
-        .modifier(StretchedButtonFrameModifier())
+        .stretchedButtonFrame()
         .onAppear { isFirst in
             if isFirst {
                 Task {

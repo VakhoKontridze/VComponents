@@ -275,7 +275,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
             action: {},
             title: "Lorem Ipsum"
         )
-        .modifier(StretchedButtonFrameModifier())
+        .stretchedButtonFrame()
     }
 }
 
@@ -287,7 +287,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
                 action: {},
                 title: "Lorem Ipsum"
             )
-            .modifier(StretchedButtonFrameModifier())
+            .stretchedButtonFrame()
         }
 
         PreviewRow("Pressed") {
@@ -304,7 +304,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
                 action: {},
                 title: "Lorem Ipsum"
             )
-            .modifier(StretchedButtonFrameModifier())
+            .stretchedButtonFrame()
         }
 
         PreviewRow("Loading") {
@@ -313,7 +313,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
                 action: {},
                 title: "Lorem Ipsum"
             )
-            .modifier(StretchedButtonFrameModifier())
+            .stretchedButtonFrame()
         }
 
         PreviewRow("Disabled") {
@@ -322,7 +322,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
                 action: {},
                 title: "Lorem Ipsum"
             )
-            .modifier(StretchedButtonFrameModifier())
+            .stretchedButtonFrame()
             .disabled(true)
         }
     }
@@ -338,7 +338,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
                 action: {},
                 title: "Lorem Ipsum"
             )
-            .modifier(StretchedButtonFrameModifier())
+            .stretchedButtonFrame()
         }
 
         PreviewRow("Loading") {
@@ -348,7 +348,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
                 action: {},
                 title: "Lorem Ipsum"
             )
-            .modifier(StretchedButtonFrameModifier())
+            .stretchedButtonFrame()
         }
     }
 }
@@ -368,7 +368,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
             title: "Lorem Ipsum",
             image: Image(systemName: "swift")
         )
-        .modifier(StretchedButtonFrameModifier())
+        .stretchedButtonFrame()
         .onAppear { isFirst in
             if isFirst {
                 Task {
@@ -453,7 +453,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
             action: {},
             title: "Lorem Ipsum"
         )
-        .modifier(StretchedButtonFrameModifier())
+        .stretchedButtonFrame()
         .onAppear { isFirst in
             if isFirst {
                 Task {

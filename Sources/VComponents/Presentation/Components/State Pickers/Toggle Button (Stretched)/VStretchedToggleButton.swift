@@ -250,7 +250,7 @@ nonisolated extension VStretchedToggleButtonInternalState {
 
     PreviewContainer {
         VStretchedToggleButton(state: $state, title: "Lorem Ipsum")
-            .modifier(StretchedButtonFrameModifier())
+            .stretchedButtonFrame()
     }
 }
 
@@ -261,7 +261,7 @@ nonisolated extension VStretchedToggleButtonInternalState {
                 state: .constant(.off),
                 title: "Lorem Ipsum"
             )
-            .modifier(StretchedButtonFrameModifier())
+            .stretchedButtonFrame()
         }
 
         PreviewRow("Pressed Off") {
@@ -277,7 +277,7 @@ nonisolated extension VStretchedToggleButtonInternalState {
                 state: .constant(.off),
                 title: "Lorem Ipsum"
             )
-            .modifier(StretchedButtonFrameModifier())
+            .stretchedButtonFrame()
         }
 
         PreviewRow("On") {
@@ -285,7 +285,7 @@ nonisolated extension VStretchedToggleButtonInternalState {
                 state: .constant(.on),
                 title: "Lorem Ipsum"
             )
-            .modifier(StretchedButtonFrameModifier())
+            .stretchedButtonFrame()
         }
 
         PreviewRow("Pressed On") {
@@ -301,7 +301,7 @@ nonisolated extension VStretchedToggleButtonInternalState {
                 state: .constant(.on),
                 title: "Lorem Ipsum"
             )
-            .modifier(StretchedButtonFrameModifier())
+            .stretchedButtonFrame()
         }
 
         PreviewRow("Disabled") {
@@ -310,7 +310,7 @@ nonisolated extension VStretchedToggleButtonInternalState {
                 title: "Lorem Ipsum"
             )
             .disabled(true)
-            .modifier(StretchedButtonFrameModifier())
+            .stretchedButtonFrame()
         }
     }
 }
@@ -325,7 +325,7 @@ nonisolated extension VStretchedToggleButtonInternalState {
             state: $state,
             title: "Lorem Ipsum"
         )
-        .modifier(StretchedButtonFrameModifier())
+        .stretchedButtonFrame()
     }
 }
 
@@ -343,7 +343,7 @@ nonisolated extension VStretchedToggleButtonInternalState {
             title: "Lorem Ipsum",
             image: Image(systemName: "swift")
         )
-        .modifier(StretchedButtonFrameModifier())
+        .stretchedButtonFrame()
         .onAppear { isFirst in
             if isFirst {
                 Task {

@@ -1,5 +1,5 @@
 //
-//  StretchedButtonFrameModifier.swift
+//  View+StretchedButtonFrame.swift
 //  VComponents
 //
 //  Created by Vakhtang Kontridze on 21.01.24.
@@ -9,9 +9,9 @@
 
 import SwiftUI
 
-struct StretchedButtonFrameModifier: ViewModifier {
-    func body(content: Content) -> some View {
-        content
+nonisolated extension View {
+    func stretchedButtonFrame() -> some View {
+        self
 #if os(iOS)
             .padding(.horizontal)
 #elseif os(macOS)
