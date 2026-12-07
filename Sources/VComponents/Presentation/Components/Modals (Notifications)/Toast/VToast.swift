@@ -154,7 +154,6 @@ struct VToast: View {
             .textConfiguration(appearance.textConfiguration)
             .padding(appearance.bodyMargins)
     }
-
     private func shapedView(content: some View, shape: some InsettableShape) -> some View {
         content
             .overlay { borderView(shape: shape) }
@@ -205,7 +204,6 @@ struct VToast: View {
     private func dismissFromSwipe() {
         isPresented = false
     }
-
     // MARK: Gestures
     private func onChangeDrag(_ dragValue: DragGesture.Value) {
         guard

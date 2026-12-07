@@ -100,6 +100,7 @@ public struct VRollingCounterAppearance {
         color: .primary,
         font: .body.bold()
     )
+
     /// Decimal separator text margins.
     public var decimalSeparatorTextMargins: EdgeInsets = .init()
 

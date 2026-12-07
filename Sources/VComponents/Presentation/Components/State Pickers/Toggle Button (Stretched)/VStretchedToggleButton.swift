@@ -69,6 +69,7 @@ public struct VStretchedToggleButton<CustomLabel>: View where CustomLabel: View 
             isPressed: baseButtonState == .pressed
         )
     }
+
     // MARK: Properties - Label
     private let label: VStretchedToggleButtonLabel<CustomLabel>
 

@@ -138,6 +138,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
                         .strokeBorder(appearance.borderColors.value(for: internalState), lineWidth: borderWidth)
                 }
 
+
                 RoundedRectangle(cornerRadius: appearance.thumbCornerRadius)
                     .frame(size: appearance.thumbSize)
                     .foregroundStyle(appearance.thumbColors.value(for: internalState))

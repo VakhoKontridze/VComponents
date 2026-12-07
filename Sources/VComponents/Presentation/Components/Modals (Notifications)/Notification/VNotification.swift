@@ -101,7 +101,6 @@ struct VNotification<CustomContent>: View where CustomContent: View {
                 .onChanged(onChangeDrag)
         )
     }
-
     private var contentView: some View {
         Group {
             switch content {
@@ -231,7 +230,6 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     private func dismissFromSwipe() {
         isPresented = false
     }
-
     // MARK: Gestures
     private func onChangeDrag(_ dragValue: DragGesture.Value) {
         guard
