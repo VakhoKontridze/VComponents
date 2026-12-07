@@ -196,6 +196,14 @@ public struct VTextFieldAppearance {
         case search
 
         // MARK: Properties
+        var isSecure: Bool {
+            if case .secure = self {
+                true
+            } else {
+                false
+            }
+        }
+
         var hasSearchImage: Bool {
             switch self {
             case .standard: false

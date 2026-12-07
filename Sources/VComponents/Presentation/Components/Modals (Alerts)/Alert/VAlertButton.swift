@@ -63,6 +63,7 @@ public struct VAlertButton: VAlertButtonProtocol {
     // MARK: Types
     /// Model that describes the purpose of a button.
     nonisolated public enum Role: Int, Sendable, CaseIterable {
+        // MARK: Cases
         /// Primary.
         case primary
 
@@ -74,5 +75,14 @@ public struct VAlertButton: VAlertButtonProtocol {
 
         /// Cancel.
         case cancel
+
+        // MARK: Properties
+        var isCancel: Bool {
+            if case .cancel = self {
+                true
+            } else {
+                false
+            }
+        }
     }
 }

@@ -173,7 +173,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
             ZStack {
                 if
                     internalState == .loading,
-                    appearance.spinnerPlacement == .center
+                    appearance.spinnerPlacement.isCenter
                 {
                     spinnerView
 
