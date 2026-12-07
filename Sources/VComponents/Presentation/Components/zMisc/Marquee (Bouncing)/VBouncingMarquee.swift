@@ -157,7 +157,7 @@ public struct VBouncingMarquee<Content>: View where Content: View {
         case .center: return 0
         case .trailing: return -offset
         default:
-            Logger.default.fault("Unhandled 'HorizontalAlignment' '\(String(describing: appearance.alignmentStationary))' in 'VBouncingMarquee'")
+            Logger.default.error("Unhandled 'HorizontalAlignment' '\(String(describing: appearance.alignmentStationary))' in 'VBouncingMarquee'")
             return 0
         }
     }
