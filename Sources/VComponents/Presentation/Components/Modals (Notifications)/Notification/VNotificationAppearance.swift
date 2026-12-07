@@ -291,7 +291,7 @@ extension VNotificationAppearance {
     public mutating func applyGlassBackgroundStyle() {
         backgroundSurfaceStyle = .glass(.regular)
 
-        imageBackgroundSurfaceStyle = .color(Color.primary.opacity(0.1)) // Not glass, as nested glass is avoided on purpose
+        imageBackgroundSurfaceStyle = .color(.primary.opacity(0.1)) // Not glass, as nested glass is avoided on purpose
 
         shadowColor = .clear
     }

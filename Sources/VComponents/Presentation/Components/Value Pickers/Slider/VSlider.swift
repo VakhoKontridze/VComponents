@@ -169,7 +169,7 @@ public struct VSlider: View {
                 )
             }
             .frame( // Must be put into group, as content already has frame
-                maxWidth: appearance.direction.isHorizontal ? CGFloat.infinity : nil,
+                maxWidth: appearance.direction.isHorizontal ? .infinity : nil,
                 maxHeight: appearance.direction.isHorizontal ? nil : .infinity,
                 alignment: appearance.direction.toAlignment
             )

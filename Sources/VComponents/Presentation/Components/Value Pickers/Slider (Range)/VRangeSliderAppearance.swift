@@ -50,8 +50,8 @@ public struct VRangeSliderAppearance {
         )
 #elseif os(macOS)
         StateColors(
-            enabled: .dynamic(Color.black.opacity(0.05), Color.white.opacity(0.125)),
-            disabled: .dynamic(Color.black.opacity(0.03), Color.white.opacity(0.075))
+            enabled: .dynamic(.black.opacity(0.05), .white.opacity(0.125)),
+            disabled: .dynamic(.black.opacity(0.03), .white.opacity(0.075))
         )
 #else
         fatalError()
@@ -85,8 +85,8 @@ public struct VRangeSliderAppearance {
         StateColors(.clear)
 #elseif os(macOS)
         StateColors(
-            enabled: .dynamic(Color.black.opacity(0.125), .clear),
-            disabled: .dynamic(Color.black.opacity(0.05), .clear)
+            enabled: .dynamic(.black.opacity(0.125), .clear),
+            disabled: .dynamic(.black.opacity(0.05), .clear)
         )
 #else
         fatalError()
@@ -111,7 +111,7 @@ public struct VRangeSliderAppearance {
     /// To hide border, set to `0`.
     public var thumbBorderWidth: PointPixelMeasurement = {
 #if os(iOS)
-        PointPixelMeasurement .points(0)
+        .points(0)
 #elseif os(macOS)
         .pixels(1)
 #else

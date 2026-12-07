@@ -172,7 +172,7 @@ public struct VAlertAppearance {
         $0.labelTextConfiguration.colors = ButtonStateColors(.white)
         $0.labelTextConfiguration.font = {
 #if os(iOS)
-            Font.callout.weight(.semibold)
+            .callout.weight(.semibold)
 #elseif os(macOS)
             .system(size: 13) // No dynamic type on `macOS`
 #else
@@ -215,11 +215,11 @@ public struct VAlertAppearance {
         $0.labelTextConfiguration.colors = ButtonStateColors(
             enabled: .blue,
             pressed: .blue,
-            disabled: .platformDynamic(Color.blue.opacity(0.3), Color.blue.opacity(0.5))
+            disabled: .platformDynamic(.blue.opacity(0.3), .blue.opacity(0.5))
         )
         $0.labelTextConfiguration.font = {
 #if os(iOS)
-            Font.callout.weight(.semibold)
+            .callout.weight(.semibold)
 #elseif os(macOS)
             .system(size: 13) // No dynamic type on `macOS`
 #else
@@ -262,11 +262,11 @@ public struct VAlertAppearance {
         $0.labelTextConfiguration.colors = ButtonStateColors(
             enabled: .red,
             pressed: .red,
-            disabled: .platformDynamic(Color.red.opacity(0.3), Color.red.opacity(0.5))
+            disabled: .platformDynamic(.red.opacity(0.3), .red.opacity(0.5))
         )
         $0.labelTextConfiguration.font = {
 #if os(iOS)
-            Font.callout.weight(.semibold)
+            .callout.weight(.semibold)
 #elseif os(macOS)
             .system(size: 13) // No dynamic type on `macOS`
 #else

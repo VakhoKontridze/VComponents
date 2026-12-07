@@ -139,7 +139,7 @@ public struct VToggleAppearance {
         on: .white,
         pressedOff: .white,
         pressedOn: .white,
-        disabled: .platformDynamic(.white, Color.white.opacity(0.75))
+        disabled: .platformDynamic(.white, .white.opacity(0.75))
     )
 
     // MARK: Properties - Label

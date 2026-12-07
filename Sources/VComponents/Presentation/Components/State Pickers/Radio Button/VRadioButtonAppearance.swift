@@ -54,11 +54,11 @@ public struct VRadioButtonAppearance {
         StateColors(.primaryInverted)
 #elseif os(macOS)
         StateColors(
-            off: .dynamic(.white, Color.black.opacity(0.2)),
-            on: .dynamic(.white, Color.black.opacity(0.2)),
-            pressedOff: .dynamic(.white, Color.black.opacity(0.2)),
-            pressedOn: .dynamic(.white, Color.black.opacity(0.2)),
-            disabled: .dynamic(Color(250, 250, 250), Color.black.opacity(0.05))
+            off: .dynamic(.white, .black.opacity(0.2)),
+            on: .dynamic(.white, .black.opacity(0.2)),
+            pressedOff: .dynamic(.white, .black.opacity(0.2)),
+            pressedOn: .dynamic(.white, .black.opacity(0.2)),
+            disabled: .dynamic(Color(250, 250, 250), .black.opacity(0.05))
         )
 #else
         fatalError()

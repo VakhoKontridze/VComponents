@@ -63,13 +63,13 @@ public struct VCheckBoxAppearance {
         )
 #elseif os(macOS)
         StateColors(
-            off: .dynamic(.white, Color.black.opacity(0.2)),
+            off: .dynamic(.white, .black.opacity(0.2)),
             on: .dynamic(Color(24, 126, 240), Color(25, 131, 255)),
             indeterminate: .dynamic(Color(24, 126, 240), Color(25, 131, 255)),
-            pressedOff: .dynamic(.white, Color.black.opacity(0.2)),
+            pressedOff: .dynamic(.white, .black.opacity(0.2)),
             pressedOn: .dynamic(Color(31, 104, 182), Color(36, 106, 186)),
             pressedIndeterminate: .dynamic(Color(31, 104, 182), Color(36, 106, 186)),
-            disabled: .dynamic(Color(250, 250, 250), Color.black.opacity(0.05))
+            disabled: .dynamic(Color(250, 250, 250), .black.opacity(0.05))
         )
 #else
         fatalError()

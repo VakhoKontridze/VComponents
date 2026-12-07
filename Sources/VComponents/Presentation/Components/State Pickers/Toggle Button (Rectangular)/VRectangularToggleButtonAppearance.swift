@@ -58,11 +58,11 @@ public struct VRectangularToggleButtonAppearance {
 #elseif os(macOS)
         .color(
             StateColors(
-                off: .dynamic(Color.black.opacity(0.1), Color.black.opacity(0.15)),
+                off: .dynamic(.black.opacity(0.1), .black.opacity(0.15)),
                 on: .dynamic(Color(24, 126, 240), Color(25, 131, 255)),
-                pressedOff: .dynamic(Color.black.opacity(0.16), Color.black.opacity(0.3)),
+                pressedOff: .dynamic(.black.opacity(0.16), .black.opacity(0.3)),
                 pressedOn: .dynamic(Color(31, 104, 182), Color(36, 106, 186)),
-                disabled: .dynamic(Color.black.opacity(0.05), Color.black.opacity(0.1))
+                disabled: .dynamic(.black.opacity(0.05), .black.opacity(0.1))
             )
         )
 #elseif os(watchOS)
@@ -105,11 +105,11 @@ public struct VRectangularToggleButtonAppearance {
         ),
         font: {
 #if os(iOS)
-            Font.subheadline.weight(.semibold)
+            .subheadline.weight(.semibold)
 #elseif os(macOS)
             .body
 #elseif os(watchOS)
-            Font.body.weight(.semibold)
+            .body.weight(.semibold)
 #else
             fatalError()
 #endif
