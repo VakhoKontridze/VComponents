@@ -32,8 +32,8 @@ struct PreviewContainer<Content>: View where Content: View {
 
             ScrollView(.vertical) {
                 VStack(spacing: 20, content: content)
-                .padding(.vertical, 20)
-                .frame(maxWidth: .infinity)
+                    .padding(.vertical, 20)
+                    .frame(maxWidth: .infinity)
             }
             .clipped()
             .apply {

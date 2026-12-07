@@ -87,11 +87,10 @@ struct VBottomSheet<Content>: View where Content: View {
             }
             .onChange(of: appearance.sizeGroup) { (_, newValue) in
                 resetHeightFromEnvironmentOrAppearanceChange(
-                    heights:
-                        newValue
-                            .current(orientation: modalPresenterContext.interfaceOrientation)
-                            .heights
-                            .withFixedValues(containerHeight: modalPresenterContext.containerSize.height)
+                    heights: newValue
+                        .current(orientation: modalPresenterContext.interfaceOrientation)
+                        .heights
+                        .withFixedValues(containerHeight: modalPresenterContext.containerSize.height)
                 )
             }
 

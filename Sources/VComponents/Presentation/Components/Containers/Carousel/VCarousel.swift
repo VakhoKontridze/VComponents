@@ -214,10 +214,7 @@ public struct VCarousel<Data, ID, Content>: View
 
     PreviewContainer {
         VStack(spacing: 15) {
-            VCarousel(
-                selection: $selection,
-                data: Weekday.allCases,
-            ) {
+            VCarousel(selection: $selection, data: Weekday.allCases) {
                 $0
                     .color
                     .clipShape(.rect(cornerRadius: itemCornerRadius))

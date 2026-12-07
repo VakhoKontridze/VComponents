@@ -204,10 +204,7 @@ nonisolated private func exclusiveOr(_ lhs: Bool, _ rhs: Bool) -> Bool {
     @Previewable @State var state: VDisclosureGroupState = .expanded
 
     PreviewContainer {
-        VDisclosureGroup(
-            state: $state,
-            headerTitle: "Lorem Ipsum",
-        ) {
+        VDisclosureGroup(state: $state, headerTitle: "Lorem Ipsum") {
             Color.blue.frame(height: 100)
         }
         .padding(.horizontal)
