@@ -104,7 +104,7 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
 
     // MARK: Properties - Tab Indicator
     private let tabBarCoordinateSpaceName: String = "VWrappedIndicatorStaticPagerTabView.TabBar"
-    @State private var tabIndicatorAnimationIsEnabled: Bool = false // Used to disable animations when view appears for the first time
+    @State private var isTabIndicatorAnimationEnabled: Bool = false // Used to disable animations when view appears for the first time
 
     @State private var tabBarWidth: CGFloat = 0
 
@@ -291,7 +291,7 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
             VWrappedIndicatorStaticPagerTabViewSelectedTabIndicator(
                 appearance: appearance,
                 geometry: selectedTabIndicatorGeometry,
-                isAnimationEnabled: tabIndicatorAnimationIsEnabled
+                isAnimationEnabled: isTabIndicatorAnimationEnabled
             )
         }
     }
@@ -399,10 +399,10 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
             selectedTabIndicatorGeometry.offset = value
         }
 
-        if !tabIndicatorAnimationIsEnabled {
+        if !isTabIndicatorAnimationEnabled {
             Task {
                 await Task.yield() // Fixes glitch
-                tabIndicatorAnimationIsEnabled = true
+                isTabIndicatorAnimationEnabled = true
             }
         }
     }

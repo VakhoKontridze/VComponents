@@ -102,7 +102,7 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
     private let tabItemLabel: VStretchedIndicatorStaticPagerTabViewTabItemLabel<Data.Element, CustomTabItemLabel>
 
     // MARK: Properties - Tab Indicator
-    @State private var tabIndicatorAnimationIsEnabled: Bool = false // Used to disable animations when view appears for the first time
+    @State private var isTabIndicatorAnimationEnabled: Bool = false // Used to disable animations when view appears for the first time
 
     // Never read in `body`, as it changes every frame of a swipe
     @State private var selectedTabIndicatorGeometry: VStretchedIndicatorStaticPagerTabViewSelectedTabIndicatorGeometry = .init()
@@ -267,7 +267,7 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
             VStretchedIndicatorStaticPagerTabViewSelectedTabIndicator(
                 appearance: appearance,
                 geometry: selectedTabIndicatorGeometry,
-                isAnimationEnabled: tabIndicatorAnimationIsEnabled
+                isAnimationEnabled: isTabIndicatorAnimationEnabled
             )
         }
     }
@@ -373,10 +373,10 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
                 appearance.selectedTabIndicatorMarginHorizontal
         }()
 
-        if !tabIndicatorAnimationIsEnabled {
+        if !isTabIndicatorAnimationEnabled {
             Task {
                 await Task.yield() // Fixes glitch
-                tabIndicatorAnimationIsEnabled = true
+                isTabIndicatorAnimationEnabled = true
             }
         }
     }
