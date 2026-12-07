@@ -288,6 +288,7 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
         }
 
 #if !(os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)) // No `CheckboxToggleStyle`
+
         PreviewHeader("Native")
 
         PreviewRow("Off") {
@@ -314,6 +315,7 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
             .toggleStyle(.checkbox)
             .disabled(true)
         }
+
 #endif
     }
 }

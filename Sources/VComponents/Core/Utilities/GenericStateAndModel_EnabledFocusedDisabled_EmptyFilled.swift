@@ -87,19 +87,15 @@ nonisolated public struct GenericStateModel_EnabledFocusedDisabled_EmptyFilled<V
     }
 
 #if canImport(UIKit)
-
     /// Initializes `GenericStateModel_EnabledFocusedDisabled_EmptyFilled` with `clear` `UIColor` values.
     public static var clearUIColors: GenericStateModel_EnabledFocusedDisabled_EmptyFilled<UIColor> {
         .init(.clear)
     }
-
 #elseif canImport(AppKit)
-
     /// Initializes `GenericStateModel_EnabledFocusedDisabled_EmptyFilled` with `clear` `NSColor` values.
     public static var clearNSColors: GenericStateModel_EnabledFocusedDisabled_EmptyFilled<NSColor> {
         .init(.clear)
     }
-
 #endif
 
     // MARK: Transforms

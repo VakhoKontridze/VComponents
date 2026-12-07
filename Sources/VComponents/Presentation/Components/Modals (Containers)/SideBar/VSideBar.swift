@@ -280,25 +280,13 @@ struct VSideBar<Content>: View where Content: View {
     SafeAreaContentView()
 }
 
-#endif
-
-#if !os(macOS) // No `UIEdgeInsets`
-
 #Preview("Safe Area Trailing") {
     SafeAreaContentView(appearance: VSideBarAppearance { $0.applyPresentationEdge(.trailing) })
 }
 
-#endif
-
-#if !os(macOS) // No `UIEdgeInsets`
-
 #Preview("Safe Area Top") {
     SafeAreaContentView(appearance: VSideBarAppearance { $0.applyPresentationEdge(.top) })
 }
-
-#endif
-
-#if !os(macOS) // No `UIEdgeInsets`
 
 #Preview("Safe Area Bottom") {
     SafeAreaContentView(appearance: VSideBarAppearance { $0.applyPresentationEdge(.bottom) })

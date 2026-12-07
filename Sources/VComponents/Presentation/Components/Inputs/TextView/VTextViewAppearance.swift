@@ -23,13 +23,13 @@ public struct VTextViewAppearance {
 
     // MARK: Properties - TextView
 #if !(os(macOS) || os(watchOS))
+
     /// Keyboard type.
     public var keyboardType: UIKeyboardType = .default
-#endif
 
-#if !(os(macOS) || os(watchOS))
     /// Text content type.
     public var textContentType: UITextContentType?
+
 #endif
 
     /// Indicates if auto correction is enabled.

@@ -412,10 +412,6 @@ private struct MinIdealMaxContentView: View {
     }
 }
 
-#endif
-
-#if !os(macOS) // Doesn't follow HIG
-
 #Preview("Min & Ideal") {
     MinIdealContentView()
 }
@@ -451,10 +447,6 @@ private struct MinIdealContentView: View {
         .modalPresenterRoot()
     }
 }
-
-#endif
-
-#if !os(macOS) // Doesn't follow HIG
 
 #Preview("Ideal & Max") {
     IdealMaxContentView()
@@ -492,10 +484,6 @@ private struct IdealMaxContentView: View {
     }
 }
 
-#endif
-
-#if !os(macOS) // Doesn't follow HIG
-
 #Preview("Ideal (Small)") {
     IdealSmallContentView()
 }
@@ -531,10 +519,6 @@ private struct IdealSmallContentView: View {
         .modalPresenterRoot()
     }
 }
-
-#endif
-
-#if !os(macOS) // Doesn't follow HIG
 
 #Preview("Ideal (Large)") {
     IdealLargeContentView()
