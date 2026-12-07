@@ -29,12 +29,6 @@ public struct VSlider: View {
 
     @State private var sliderSize: CGSize = .zero
 
-    private var dragGesture: some Gesture {
-        DragGesture(minimumDistance: 0)
-            .onChanged(onChangeDrag)
-            .onEnded { _ in onEndDrag() }
-    }
-
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
 
@@ -210,6 +204,12 @@ public struct VSlider: View {
     }
 
     // MARK: Gestures
+    private var dragGesture: some Gesture {
+        DragGesture(minimumDistance: 0)
+            .onChanged(onChangeDrag)
+            .onEnded { _ in onEndDrag() }
+    }
+
     private func onChangeDrag(dragValue: DragGesture.Value) {
         let value: Double = dragValue.location.coordinate(isX: appearance.direction.isHorizontal)
 

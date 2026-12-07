@@ -63,6 +63,30 @@ public struct VRollingCounter: View {
     // MARK: Properties - Appearance
     private let appearance: VRollingCounterAppearance
 
+    private var highlightedColor: Color? {
+        switch operation {
+        case .none: .clear
+        case .decrement: appearance.decrementHighlightColor
+        case .increment: appearance.incrementHighlightColor
+        }
+    }
+
+    private var digitTextRollingEdge: VerticalEdge? {
+        switch operation {
+        case .none: nil
+        case .decrement: appearance.digitTextDecrementRollingEdge
+        case .increment: appearance.digitTextIncrementRollingEdge
+        }
+    }
+
+    private var fractionDigitTextRollingEdge: VerticalEdge? {
+        switch operation {
+        case .none: nil
+        case .decrement: appearance.fractionDigitTextDecrementRollingEdge
+        case .increment: appearance.fractionDigitTextIncrementRollingEdge
+        }
+    }
+
     // MARK: Properties - Value
     private let value: Double
     @State private var components: [any VRollingCounterComponentProtocol]?
@@ -218,31 +242,6 @@ public struct VRollingCounter: View {
                 )
             }
         )
-    }
-
-    // MARK: Helpers
-    private var highlightedColor: Color? {
-        switch operation {
-        case .none: .clear
-        case .decrement: appearance.decrementHighlightColor
-        case .increment: appearance.incrementHighlightColor
-        }
-    }
-
-    private var digitTextRollingEdge: VerticalEdge? {
-        switch operation {
-        case .none: nil
-        case .decrement: appearance.digitTextDecrementRollingEdge
-        case .increment: appearance.digitTextIncrementRollingEdge
-        }
-    }
-
-    private var fractionDigitTextRollingEdge: VerticalEdge? {
-        switch operation {
-        case .none: nil
-        case .decrement: appearance.fractionDigitTextDecrementRollingEdge
-        case .increment: appearance.fractionDigitTextIncrementRollingEdge
-        }
     }
 
     // MARK: Types

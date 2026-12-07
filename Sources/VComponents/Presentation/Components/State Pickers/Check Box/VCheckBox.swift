@@ -39,6 +39,18 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
 
     @Environment(\.displayScale) private var displayScale: CGFloat
 
+    private func checkmarkImage(internalState: VCheckBoxInternalState) -> Image? {
+        switch internalState {
+        case .off: nil
+        case .on: appearance.checkmarkImageOn
+        case .indeterminate: appearance.checkmarkImageIndeterminate
+        case .pressedOff: nil
+        case .pressedOn: appearance.checkmarkImageOn
+        case .pressedIndeterminate: appearance.checkmarkImageIndeterminate
+        case .disabled: nil
+        }
+    }
+
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
 
@@ -185,20 +197,6 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
                     }
             }
         )
-    }
-
-    // MARK: Helpers
-    // Checkmark Image
-    private func checkmarkImage(internalState: VCheckBoxInternalState) -> Image? {
-        switch internalState {
-        case .off: nil
-        case .on: appearance.checkmarkImageOn
-        case .indeterminate: appearance.checkmarkImageIndeterminate
-        case .pressedOff: nil
-        case .pressedOn: appearance.checkmarkImageOn
-        case .pressedIndeterminate: appearance.checkmarkImageIndeterminate
-        case .disabled: nil
-        }
     }
 }
 

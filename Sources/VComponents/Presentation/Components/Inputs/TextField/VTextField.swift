@@ -106,6 +106,14 @@ public struct VTextField: View {
 
     @Environment(\.displayScale) private var displayScale: CGFloat
 
+    private var visibilityImage: Image {
+        if isSecureTextFieldContentRevealed {
+            appearance.visibilityOnButtonImage
+        } else {
+            appearance.visibilityOffButtonImage
+        }
+    }
+
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
     @FocusState private var isFocused: Bool
@@ -262,16 +270,6 @@ public struct VTextField: View {
     private func onChangeText(_ text: String) {
         withAnimation(appearance.clearButtonAppearDisappearAnimation) {
             _isClearButtonVisible = !text.isEmpty
-        }
-    }
-
-    // MARK: Helpers
-    // Visibility Image
-    private var visibilityImage: Image {
-        if isSecureTextFieldContentRevealed {
-            appearance.visibilityOnButtonImage
-        } else {
-            appearance.visibilityOffButtonImage
         }
     }
 }

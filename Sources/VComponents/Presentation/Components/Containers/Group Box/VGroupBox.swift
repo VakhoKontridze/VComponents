@@ -37,6 +37,16 @@ public struct VGroupBox<Content>: View where Content: View {
     @Environment(\.displayScale) private var displayScale: CGFloat
     @Environment(\.layoutDirection) private var layoutDirection: LayoutDirection
 
+    private var cornerRadii: RectangleCornerRadii {
+        appearance
+            .cornerRadii
+            .horizontalCornersReversed(
+                if:
+                    appearance.reversesHorizontalCornersForRTLLanguages &&
+                    layoutDirection.isRightToLeft
+            )
+    }
+
     // MARK: Properties - Content
     private let content: VGroupBoxContent<Content>
 
@@ -97,17 +107,6 @@ public struct VGroupBox<Content>: View where Content: View {
             UnevenRoundedRectangle(cornerRadii: cornerRadii)
                 .strokeBorder(appearance.borderColor, lineWidth: borderWidth)
         }
-    }
-
-    // MARK: Helpers
-    private var cornerRadii: RectangleCornerRadii {
-        appearance
-            .cornerRadii
-            .horizontalCornersReversed(
-                if:
-                    appearance.reversesHorizontalCornersForRTLLanguages &&
-                    layoutDirection.isRightToLeft
-            )
     }
 }
 

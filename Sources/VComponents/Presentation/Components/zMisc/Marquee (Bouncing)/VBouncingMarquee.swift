@@ -32,6 +32,17 @@ public struct VBouncingMarquee<Content>: View where Content: View {
     @State private var containerWidth: CGFloat = 0
     @State private var contentSize: CGSize = .zero
 
+    private var animation: Animation {
+        BasicAnimation(
+            curve: appearance.animationCurve,
+            duration: appearance.animationDurationType.toDuration(width: animationDistance),
+            delay: appearance.animationDelay
+        )
+        .toSwiftUIAnimation
+        .repeatForever(autoreverses: true)
+        .delay(appearance.animationInitialDelay)
+    }
+
     // MARK: Properties - State
     private var isAnimatable: Bool {
         containerWidth > 0 && // Before measurement, a non-zero `inset` alone would pass the check below
@@ -160,18 +171,6 @@ public struct VBouncingMarquee<Content>: View where Content: View {
             Logger.default.error("Unhandled 'HorizontalAlignment' '\(String(describing: appearance.alignmentStationary))' in 'VBouncingMarquee'")
             return 0
         }
-    }
-
-    // Animations
-    private var animation: Animation {
-        BasicAnimation(
-            curve: appearance.animationCurve,
-            duration: appearance.animationDurationType.toDuration(width: animationDistance),
-            delay: appearance.animationDelay
-        )
-        .toSwiftUIAnimation
-        .repeatForever(autoreverses: true)
-        .delay(appearance.animationInitialDelay)
     }
 }
 
