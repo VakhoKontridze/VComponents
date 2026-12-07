@@ -189,9 +189,7 @@ public struct VNotificationAppearance {
         }
     }
 
-    func swipeDismissDistance(
-        containerDimension: CGFloat
-    ) -> CGFloat {
+    func swipeDismissDistance(containerDimension: CGFloat) -> CGFloat {
         swipeDismissDistanceHeightRatio * containerDimension
     }
 

@@ -97,7 +97,11 @@ public struct VRollingCounter: View {
         ZStack {
             if let components {
                 HStack(alignment: appearance.verticalAlignment, spacing: appearance.spacing) {
-                    ForEach(components, id: \.id, content: digitView)
+                    ForEach(
+                        components,
+                        id: \.id,
+                        content: digitView
+                    )
                 }
                 .clipped() // Prevents clipping from animations
             }
@@ -106,9 +110,7 @@ public struct VRollingCounter: View {
     }
 
     @ViewBuilder
-    private func digitView(
-        _ component: any VRollingCounterComponentProtocol
-    ) -> some View {
+    private func digitView(_ component: any VRollingCounterComponentProtocol) -> some View {
         switch component {
         case let digit as VRollingCounterDigitComponent:
             Text(digit.stringRepresentation)
@@ -177,10 +179,7 @@ public struct VRollingCounter: View {
     }
 
     // MARK: Actions
-    private func onValueChange(
-        _ oldValue: Double,
-        _ newValue: Double
-    ) {
+    private func onValueChange(_ oldValue: Double, _ newValue: Double) {
         let newComponents: [any VRollingCounterComponentProtocol]? = {
             if
                 let components,
@@ -193,10 +192,7 @@ public struct VRollingCounter: View {
             {
                 newComponents
             } else {
-                VRollingCounterFactory.components(
-                    value: newValue,
-                    appearance: appearance
-                )
+                VRollingCounterFactory.components(value: newValue, appearance: appearance)
             }
         }()
 
@@ -257,10 +253,7 @@ public struct VRollingCounter: View {
         case increment
 
         // MARK: Initializers
-        init(
-            oldValue: CGFloat,
-            newValue: CGFloat
-        ) {
+        init(oldValue: CGFloat, newValue: CGFloat) {
             self = {
                 if newValue > oldValue {
                     .increment
@@ -275,9 +268,7 @@ public struct VRollingCounter: View {
 }
 
 nonisolated extension Edge {
-    fileprivate init(
-        verticalEdge: VerticalEdge
-    ) {
+    fileprivate init(verticalEdge: VerticalEdge) {
         switch verticalEdge {
         case .top: self = .top
         case .bottom: self = .bottom
@@ -286,9 +277,7 @@ nonisolated extension Edge {
 }
 
 nonisolated extension TextConfiguration {
-    fileprivate func withColor(
-        _ color: Color?
-    ) -> Self {
+    fileprivate func withColor(_ color: Color?) -> Self {
         if let color {
             var copy: Self = self
             copy.color = color

@@ -205,16 +205,12 @@ public struct VSlider: View {
     }
 
     // MARK: Actions
-    private func setProgress(
-        progress: Double
-    ) {
+    private func setProgress(progress: Double) {
         self.progress = progress
     }
 
     // MARK: Gestures
-    private func onChangeDrag(
-        dragValue: DragGesture.Value
-    ) {
+    private func onChangeDrag(dragValue: DragGesture.Value) {
         let value: Double = dragValue.location.coordinate(isX: appearance.direction.isHorizontal)
 
         guard
@@ -246,9 +242,7 @@ public struct VSlider: View {
     private var progressWidth: CGFloat {
         let progress: CGFloat = progress - range.lowerBound
 
-        guard
-            let boundRange: Double = range.boundRange.nonZero
-        else {
+        guard let boundRange: Double = range.boundRange.nonZero else {
             return 0
         }
 
@@ -371,11 +365,8 @@ public struct VSlider: View {
     @Previewable @State var value: Double = 0.5
 
     PreviewContainer {
-        VSlider(
-            step: 0.1,
-            value: $value
-        )
-        .padding(.horizontal)
+        VSlider(step: 0.1, value: $value)
+            .padding(.horizontal)
     }
 }
 

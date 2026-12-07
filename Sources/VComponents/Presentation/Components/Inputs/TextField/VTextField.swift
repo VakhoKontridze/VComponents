@@ -259,9 +259,7 @@ public struct VTextField: View {
         text = ""
     }
 
-    private func onChangeText(
-        _ text: String
-    ) {
+    private func onChangeText(_ text: String) {
         withAnimation(appearance.clearButtonAppearDisappearAnimation) {
             _isClearButtonVisible = !text.isEmpty
         }
@@ -286,10 +284,7 @@ public struct VTextField: View {
     @Previewable @State var text: String = "Lorem ipsum"
 
     PreviewContainer {
-        VTextField(
-            placeholder: "Lorem ipsum",
-            text: $text
-        )
+        VTextField(placeholder: "Lorem ipsum", text: $text)
         .padding(.horizontal)
     }
 }

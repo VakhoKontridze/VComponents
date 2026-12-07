@@ -116,9 +116,7 @@ public final class VCarouselInfiniteScrollDataSourceManager<Element> where Eleme
             count: data.count,
             groupIndex: initialGroupIndex,
             index: {
-                guard
-                    let index: Int = data.firstIndex(of: initialSelection)
-                else {
+                guard let index: Int = data.firstIndex(of: initialSelection) else {
                     Logger.default.error("Initial selection isn't contained in data in 'VCarouselInfiniteScrollDataSourceManager'")
                     return 0
                 }
@@ -130,9 +128,7 @@ public final class VCarouselInfiniteScrollDataSourceManager<Element> where Eleme
 
     // MARK: Accessors
     /// Retrieves element at an inflated index.
-    public func element(
-        atInflatedIndex indexInflated: Int
-    ) -> Element {
+    public func element(atInflatedIndex indexInflated: Int) -> Element {
         guard !data.isEmpty else {
             Logger.default.critical("Element retrieved from empty data in 'VCarouselInfiniteScrollDataSourceManager'")
             fatalError()
@@ -144,17 +140,11 @@ public final class VCarouselInfiniteScrollDataSourceManager<Element> where Eleme
     }
 
     // MARK: Helpers
-    private static func countInflated(
-        count: Int,
-        numberOfDuplicateGroups: Int
-    ) -> Int {
+    private static func countInflated(count: Int, numberOfDuplicateGroups: Int) -> Int {
         count * numberOfDuplicateGroups
     }
 
-    private static func index(
-        count: Int,
-        indexInflated: Int
-    ) -> Int {
+    private static func index(count: Int, indexInflated: Int) -> Int {
         guard count > 0 else { return 0 }
 
         return (indexInflated % count + count) % count // Wraps a negative index too

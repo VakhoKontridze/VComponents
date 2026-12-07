@@ -321,9 +321,7 @@ extension VTextFieldAppearance {
     }
 
     @available(anyAppleOS 26.0, *)
-    private mutating func applyTintedGlassBackground(
-        tintColor: Color
-    ) {
+    private mutating func applyTintedGlassBackground(tintColor: Color) {
         backgroundSurfaceStyle = .glass(
             .regular
                 .tint(

@@ -167,9 +167,7 @@ public struct VStretchedToggleButton<CustomLabel>: View where CustomLabel: View 
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
 
-    private func labelView(
-        internalState: VStretchedToggleButtonInternalState
-    ) -> some View {
+    private func labelView(internalState: VStretchedToggleButtonInternalState) -> some View {
         Group {
             switch label {
             case .title(let title):
@@ -211,9 +209,7 @@ public struct VStretchedToggleButton<CustomLabel>: View where CustomLabel: View 
     }
 
     @ViewBuilder
-    private func borderView(
-        internalState: VStretchedToggleButtonInternalState
-    ) -> some View {
+    private func borderView(internalState: VStretchedToggleButtonInternalState) -> some View {
         let borderWidth: CGFloat = appearance.borderWidth.toPoints(scale: displayScale)
 
         if borderWidth > 0 {
@@ -246,10 +242,7 @@ nonisolated extension VStretchedToggleButtonInternalState {
     @Previewable @State var state: VStretchedToggleButtonState = .on
 
     PreviewContainer {
-        VStretchedToggleButton(
-            state: $state,
-            title: "Lorem Ipsum"
-        )
+        VStretchedToggleButton(state: $state, title: "Lorem Ipsum")
         .modifier(StretchedButtonFrameModifier())
     }
 }

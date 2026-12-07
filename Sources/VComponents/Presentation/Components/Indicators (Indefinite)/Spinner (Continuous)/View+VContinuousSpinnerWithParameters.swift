@@ -18,9 +18,7 @@ extension View {
     ///             .vContinuousSpinner(parameters: parameters)
     ///     }
     ///
-    public func vContinuousSpinner(
-        parameters: VContinuousSpinnerParameters?
-    ) -> some View {
+    public func vContinuousSpinner(parameters: VContinuousSpinnerParameters?) -> some View {
         self
             .modifier(VContinuousSpinnerModifier(parameters: parameters))
     }
@@ -36,9 +34,7 @@ private struct VContinuousSpinnerModifier: ViewModifier {
     @State private var visibilityTask: Task<Void, Never>?
 
     // MARK: Initializers
-    init(
-        parameters: VContinuousSpinnerParameters?
-    ) {
+    init(parameters: VContinuousSpinnerParameters?) {
         self.parameters = parameters
     }
 

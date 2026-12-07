@@ -131,9 +131,7 @@ public struct VToastAppearance {
         }
     }
 
-    func swipeDismissDistance(
-        containerDimension: CGFloat
-    ) -> CGFloat {
+    func swipeDismissDistance(containerDimension: CGFloat) -> CGFloat {
         swipeDismissDistanceHeightRatio * containerDimension
     }
 
@@ -171,23 +169,17 @@ public struct VToastAppearance {
         }
 
         // MARK: Initializers
-        init(
-            _ storage: Storage
-        ) {
+        init(_ storage: Storage) {
             self.storage = storage
         }
 
         /// Fixed width.
-        public static func fixed(
-            width: AbsoluteFractionMeasurement
-        ) -> Self {
+        public static func fixed(width: AbsoluteFractionMeasurement) -> Self {
             self.init(.fixed(width: width))
         }
 
         /// Wrapped width.
-        public static func wrapped(
-            margin: AbsoluteFractionMeasurement
-        ) -> Self {
+        public static func wrapped(margin: AbsoluteFractionMeasurement) -> Self {
             self.init(.wrapped(margin: margin))
         }
 
@@ -202,9 +194,7 @@ public struct VToastAppearance {
         }
 
         /// Stretched width.
-        public static func stretched(
-            margin: AbsoluteFractionMeasurement
-        ) -> Self {
+        public static func stretched(margin: AbsoluteFractionMeasurement) -> Self {
             self.init(.stretched(margin: margin))
         }
 

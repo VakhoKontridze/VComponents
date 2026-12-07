@@ -9,9 +9,7 @@ import SwiftUI
 import VCore
 
 nonisolated extension RectangleCornerRadii {
-    func cornersAdjustedForDirection(
-        _ direction: LayoutDirectionOmni
-    ) -> Self {
+    func cornersAdjustedForDirection(_ direction: LayoutDirectionOmni) -> Self {
         switch direction {
         case .leftToRight:
             self

@@ -199,9 +199,7 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
 
     // MARK: Actions
     // Fetch
-    private func fetch(
-        parameter: Parameter?
-    ) {
+    private func fetch(parameter: Parameter?) {
         guard let parameter else {
             reset()
             return

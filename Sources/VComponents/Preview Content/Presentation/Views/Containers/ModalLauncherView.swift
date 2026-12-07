@@ -14,9 +14,7 @@ struct ModalLauncherView: View {
     @Binding private var isPresented: Bool
 
     // MARK: Initializers
-    init(
-        isPresented: Binding<Bool>
-    ) {
+    init(isPresented: Binding<Bool>) {
         self._isPresented = isPresented
     }
 

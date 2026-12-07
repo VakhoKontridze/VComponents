@@ -43,9 +43,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
 
     @Binding private var state: VToggleState
 
-    private func internalState(
-        _ baseButtonState: SwiftUIBaseButtonState
-    ) -> VToggleInternalState {
+    private func internalState(_ baseButtonState: SwiftUIBaseButtonState) -> VToggleInternalState {
         .init(
             isEnabled: isEnabled,
             isOn: state == .on,
@@ -186,9 +184,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Helpers
     // Thumb Position
-    private func thumbOffset(
-        internalState: VToggleInternalState
-    ) -> CGFloat {
+    private func thumbOffset(internalState: VToggleInternalState) -> CGFloat {
         let offset: CGFloat = {
             let thumbWidth: CGFloat = appearance.thumbSize.width
             let spacing: CGFloat = (appearance.size.height - thumbWidth)/2
@@ -216,10 +212,7 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
     @Previewable @State var state: VToggleState = .on
 
     PreviewContainer {
-        VToggle(
-            state: $state,
-            title: "Lorem ipsum"
-        )
+        VToggle(state: $state, title: "Lorem ipsum")
     }
 }
 

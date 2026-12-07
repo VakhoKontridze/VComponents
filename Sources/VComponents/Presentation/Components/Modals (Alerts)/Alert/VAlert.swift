@@ -430,7 +430,11 @@ struct VAlert<Content>: View where Content: View {
                 title: "Lorem Ipsum Dolor Sit Amet",
                 message: "Lorem ipsum dolor sit amet",
                 actions: {
-                    VAlertButton(action: nil, title: "OK", role: .secondary)
+                    VAlertButton(
+                        action: nil,
+                        title: "OK",
+                        role: .secondary
+                    )
                 }
             )
     }
@@ -548,7 +552,11 @@ struct VAlert<Content>: View where Content: View {
                         )
                     }
 
-                    VAlertButton(action: nil, title: "Cancel", role: .cancel)
+                    VAlertButton(
+                        action: nil,
+                        title: "Cancel",
+                        role: .cancel
+                    )
                 }
             )
     }

@@ -154,19 +154,14 @@ struct VToast: View {
             .padding(appearance.bodyMargins)
     }
 
-    private func shapedView(
-        content: some View,
-        shape: some InsettableShape
-    ) -> some View {
+    private func shapedView(content: some View, shape: some InsettableShape) -> some View {
         content
             .overlay { borderView(shape: shape) }
             .clipShape(shape)
             .background { backgroundView(shape: shape) } // Outside of clip, so that shadow isn't clipped
     }
 
-    private func backgroundView(
-        shape: some Shape
-    ) -> some View {
+    private func backgroundView(shape: some Shape) -> some View {
         Color.clear
             .surfaceStyle(appearance.backgroundSurfaceStyle, in: shape)
             .shadow(
@@ -177,9 +172,7 @@ struct VToast: View {
     }
 
     @ViewBuilder
-    private func borderView(
-        shape: some InsettableShape
-    ) -> some View {
+    private func borderView(shape: some InsettableShape) -> some View {
         let borderWidth: CGFloat = appearance.borderWidth.toPoints(scale: displayScale)
 
         if borderWidth > 0 {
@@ -213,9 +206,7 @@ struct VToast: View {
     }
 
     // MARK: Gestures
-    private func onChangeDrag(
-        dragValue: DragGesture.Value
-    ) {
+    private func onChangeDrag(dragValue: DragGesture.Value) {
         guard
             appearance.dismissType.contains(.swipe),
             !isBeingDismissedFromSwipe,
@@ -266,18 +257,14 @@ struct VToast: View {
     }
 
     // Presentation Edge Dismiss
-    private func isDraggedInCorrectDirection(
-        _ dragValue: DragGesture.Value
-    ) -> Bool {
+    private func isDraggedInCorrectDirection(_ dragValue: DragGesture.Value) -> Bool {
         switch appearance.presentationEdge {
         case .top: dragValue.translation.height <= 0
         case .bottom: dragValue.translation.height >= 0
         }
     }
 
-    private func didExceedSwipeDismissDistance(
-        _ dragValue: DragGesture.Value
-    ) -> Bool {
+    private func didExceedSwipeDismissDistance(_ dragValue: DragGesture.Value) -> Bool {
         abs(dragValue.translation.height) >= appearance.swipeDismissDistance(containerDimension: height)
     }
 

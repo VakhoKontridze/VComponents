@@ -15,9 +15,7 @@ struct PreviewHeader: View {
     private let title: String
 
     // MARK: Initializers
-    init(
-        _ title: String
-    ) {
+    init(_ title: String) {
         self.title = title
     }
 

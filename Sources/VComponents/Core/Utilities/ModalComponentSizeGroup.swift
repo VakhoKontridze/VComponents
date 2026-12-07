@@ -20,18 +20,14 @@ nonisolated public struct ModalComponentSizeGroup<Size> {
 
     // MARK: Initializers
     /// Initializes `ModalComponentSizeGroup` with size.
-    public init(
-        _ size: Size
-    ) {
+    public init(_ size: Size) {
         self.portrait = size
         self.landscape = size
     }
 
     // MARK: Orientation
     /// Size in current interface orientation.
-    public func current(
-        orientation: PlatformInterfaceOrientation
-    ) -> Size {
+    public func current(orientation: PlatformInterfaceOrientation) -> Size {
         switch orientation {
         case .portrait: portrait
         case .landscape: landscape

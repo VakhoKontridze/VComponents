@@ -164,10 +164,7 @@ public struct VTextView: View {
     @Previewable @State var text: String = "Lorem ipsum"
 
     PreviewContainer {
-        VTextView(
-            placeholder: "Lorem ipsum",
-            text: $text
-        )
+        VTextView(placeholder: "Lorem ipsum", text: $text)
         .padding(.horizontal)
     }
 }

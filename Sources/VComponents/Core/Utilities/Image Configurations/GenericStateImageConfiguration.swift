@@ -80,10 +80,7 @@ public struct GenericStateImageConfiguration<Colors, Opacities> {
 
     // MARK: Mapping
     /// Maps `GenericImageConfiguration` to `ImageConfiguration`.
-    public func toImageConfiguration(
-        color: Color?,
-        opacity: CGFloat?
-    ) -> ImageConfiguration {
+    public func toImageConfiguration(color: Color?, opacity: CGFloat?) -> ImageConfiguration {
         .init(
             interpolation: interpolation,
             isAntialiased: isAntialiased,

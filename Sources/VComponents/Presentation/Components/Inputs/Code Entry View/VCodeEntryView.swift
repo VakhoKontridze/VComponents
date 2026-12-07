@@ -49,9 +49,7 @@ public struct VCodeEntryView: View {
 
     @FocusState private var isFocused: Bool
 
-    private func internalState(
-        _ index: Int
-    ) -> VCodeEntryViewInternalState {
+    private func internalState(_ index: Int) -> VCodeEntryViewInternalState {
         let isEditingCurrentCharacter: Bool =
             index == text.count ||
             (index + 1 == text.count && text.count == appearance.length)
@@ -147,9 +145,7 @@ public struct VCodeEntryView: View {
         }
     }
 
-    private func characterView(
-        index: Int
-    ) -> some View {
+    private func characterView(index: Int) -> some View {
         let internalState: VCodeEntryViewInternalState = internalState(index)
         let isPopulated: Bool = isPopulated(index: index)
 
@@ -190,9 +186,7 @@ public struct VCodeEntryView: View {
     }
 
     // MARK: Actions
-    private func onChangeText(
-        _ newValue: String
-    ) {
+    private func onChangeText(_ newValue: String) {
         text = String(newValue.prefix(appearance.length))
 
         if
@@ -206,15 +200,11 @@ public struct VCodeEntryView: View {
 
     // MARK: Helpers
     // Text Processing
-    private func isPopulated(
-        index: Int
-    ) -> Bool {
+    private func isPopulated(index: Int) -> Bool {
         index < text.count
     }
 
-    private func character(
-        index: Int
-    ) -> String {
+    private func character(index: Int) -> String {
         if isPopulated(index: index) {
             String(text[index]) // Unsafe (checked above)
         } else if let placeholder {

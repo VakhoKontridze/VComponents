@@ -59,9 +59,7 @@ extension Text {
     ///             .textConfiguration(configuration)
     ///     }
     ///
-    public func textConfiguration(
-        _ configuration: BasicTextConfiguration
-    ) -> Text {
+    public func textConfiguration(_ configuration: BasicTextConfiguration) -> Text {
         self
             .applyIfLet_Text(configuration.color) { $0.foregroundStyle($1) }
 

@@ -149,9 +149,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
         .disabled(isLoading)
     }
 
-    private func labelView(
-        internalState: VLoadingStretchedButtonInternalState
-    ) -> some View {
+    private func labelView(internalState: VLoadingStretchedButtonInternalState) -> some View {
         HStack(spacing: 0) {
             if !appearance.labelAndSpinnerSpacingType.hasFlexibleSpacing {
                 Spacer()
@@ -250,9 +248,7 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
     }
 
     @ViewBuilder
-    private func borderView(
-        internalState: VLoadingStretchedButtonInternalState
-    ) -> some View {
+    private func borderView(internalState: VLoadingStretchedButtonInternalState) -> some View {
         let borderWidth: CGFloat = appearance.borderWidth.toPoints(scale: displayScale)
 
         if borderWidth > 0 {

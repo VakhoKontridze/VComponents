@@ -66,9 +66,7 @@ nonisolated public struct GenericStateModel_EnabledFocusedDisabled_EmptyFilled<V
 
     // MARK: Initializers
     /// Initializes `GenericStateModel_EnabledFocusedDisabled_EmptyFilled` with value.
-    public init(
-        _ value: Value
-    ) {
+    public init(_ value: Value) {
         self.enabledEmpty = value
         self.enabledFilled = value
         self.focusedEmpty = value
@@ -127,9 +125,7 @@ nonisolated extension GenericStateModel_EnabledFocusedDisabled_EmptyFilled: Send
 
 nonisolated extension GenericStateModel_EnabledFocusedDisabled_EmptyFilled {
     /// Maps state to model.
-    public func value(
-        for state: GenericState_EnabledFocusedDisabled_EmptyFilled
-    ) -> Value {
+    public func value(for state: GenericState_EnabledFocusedDisabled_EmptyFilled) -> Value {
         switch state {
         case .enabledEmpty: enabledEmpty
         case .enabledFilled: enabledFilled

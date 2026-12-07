@@ -135,9 +135,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
 
-    private func labelView(
-        internalState: VStretchedButtonInternalState
-    ) -> some View {
+    private func labelView(internalState: VStretchedButtonInternalState) -> some View {
         Group {
             switch label {
             case .title(let title):
@@ -179,9 +177,7 @@ public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {
     }
 
     @ViewBuilder
-    private func borderView(
-        internalState: VStretchedButtonInternalState
-    ) -> some View {
+    private func borderView(internalState: VStretchedButtonInternalState) -> some View {
         let borderWidth: CGFloat = appearance.borderWidth.toPoints(scale: displayScale)
 
         if borderWidth > 0 {

@@ -114,9 +114,7 @@ public struct VPlainButton<CustomLabel>: View where CustomLabel: View {
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
 
-    private func labelView(
-        internalState: VPlainButtonInternalState
-    ) -> some View {
+    private func labelView(internalState: VPlainButtonInternalState) -> some View {
         Group {
             switch label {
             case .title(let title):

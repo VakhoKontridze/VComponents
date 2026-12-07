@@ -8,9 +8,7 @@
 import SwiftUI
 
 nonisolated extension CGPoint {
-    func coordinate(
-        isX: Bool
-    ) -> CGFloat {
+    func coordinate(isX: Bool) -> CGFloat {
         if isX {
             x
         } else {

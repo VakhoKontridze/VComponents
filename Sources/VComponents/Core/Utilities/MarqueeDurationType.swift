@@ -17,9 +17,7 @@ nonisolated public enum MarqueeDurationType: Equatable, Sendable {
     case velocity(CGFloat)
 
     // MARK: Properties
-    func toDuration(
-        width: CGFloat
-    ) -> Double {
+    func toDuration(width: CGFloat) -> Double {
         switch self {
         case .duration(let duration):
             duration

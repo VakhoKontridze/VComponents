@@ -151,9 +151,7 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
 
-    private func labelView(
-        internalState: VRectangularToggleButtonInternalState
-    ) -> some View {
+    private func labelView(internalState: VRectangularToggleButtonInternalState) -> some View {
         Group {
             switch label {
             case .title(let title):
@@ -186,9 +184,7 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
     }
 
     @ViewBuilder
-    private func borderView(
-        internalState: VRectangularToggleButtonInternalState
-    ) -> some View {
+    private func borderView(internalState: VRectangularToggleButtonInternalState) -> some View {
         let borderWidth: CGFloat = appearance.borderWidth.toPoints(scale: displayScale)
 
         if borderWidth > 0 {
@@ -220,10 +216,7 @@ nonisolated extension VRectangularToggleButtonInternalState {
     @Previewable @State var state: VRectangularToggleButtonState = .on
 
     PreviewContainer {
-        VRectangularToggleButton(
-            state: $state,
-            title: "ABC"
-        )
+        VRectangularToggleButton(state: $state, title: "ABC")
 
         VRectangularToggleButton(
             state: $state,

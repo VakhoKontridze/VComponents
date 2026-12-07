@@ -99,12 +99,8 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
     private let appearance: VPageIndicatorAppearance
 
     // MARK: Properties - State
-    private func dotInternalState(
-        _ index: Int
-    ) -> VPageIndicatorDotInternalState {
-        .init(
-            isSelected: index == current
-        )
+    private func dotInternalState(_ index: Int) -> VPageIndicatorDotInternalState {
+        .init(isSelected: index == current)
     }
 
     // MARK: Properties - Parameters
@@ -165,14 +161,16 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
             .stackLayout(spacing: appearance.spacing)
 
         return layout {
-            ForEach(range, id: \.self, content: dotContentView)
+            ForEach(
+                range,
+                id: \.self,
+                content: dotContentView
+            )
         }
         .applyIf(appearance.appliesTransitionAnimation) { $0.animation(appearance.transitionAnimation, value: current) }
     }
 
-    private func dotContentView(
-        index: Int
-    ) -> some View {
+    private func dotContentView(index: Int) -> some View {
         let internalState: VPageIndicatorDotInternalState = dotInternalState(index)
 
         return Group {

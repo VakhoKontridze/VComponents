@@ -147,9 +147,7 @@ public struct VSideBarAppearance {
         }
     }
 
-    func swipeDismissDistance(
-        containerDimension: CGFloat
-    ) -> CGFloat {
+    func swipeDismissDistance(containerDimension: CGFloat) -> CGFloat {
         swipeDismissDistanceWidthRatio * containerDimension
     }
 
@@ -245,9 +243,7 @@ extension VSideBarAppearance {
     /// Applies presentation edge, alongside size group and corner radii that support it.
     ///
     /// Default value is `leading`.
-    public mutating func applyPresentationEdge(
-        _ edge: Edge
-    ) {
+    public mutating func applyPresentationEdge(_ edge: Edge) {
         presentationEdge = edge
 
         switch edge {
@@ -334,9 +330,7 @@ extension VSideBarAppearance {
         shadowColor = .clear
     }
 
-    private mutating func applyCornerRadii(
-        _ radii: RectangleCornerRadii
-    ) {
+    private mutating func applyCornerRadii(_ radii: RectangleCornerRadii) {
 #if os(iOS)
         cornerRadii = radii
 #elseif os(macOS)

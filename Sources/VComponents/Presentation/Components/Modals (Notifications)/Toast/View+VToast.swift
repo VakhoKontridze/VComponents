@@ -56,7 +56,11 @@ extension View {
                 onPresent: onPresent,
                 onDismiss: onDismiss
             ) {
-                VToast(appearance: appearance, isPresented: isPresented, text: text)
+                VToast(
+                    appearance: appearance,
+                    isPresented: isPresented,
+                    text: text
+                )
             }
     }
 }
@@ -97,7 +101,11 @@ extension View {
                         onPresent: onPresent,
                         onDismiss: onDismiss
                     ) {
-                        VToast(appearance: appearance, isPresented: isPresented, text: text)
+                        VToast(
+                            appearance: appearance,
+                            isPresented: isPresented,
+                            text: text
+                        )
                     }
             }
     }
@@ -140,7 +148,11 @@ extension View {
                         onPresent: onPresent,
                         onDismiss: onDismiss
                     ) {
-                        VToast(appearance: appearance, isPresented: isPresented, text: text)
+                        VToast(
+                            appearance: appearance,
+                            isPresented: isPresented,
+                            text: text
+                        )
                     }
             }
     }

@@ -174,9 +174,7 @@ public struct VDisclosureGroupAppearance {
         }
     }
 
-    func groupBoxAppearance(
-        internalState: VDisclosureGroupInternalState
-    ) -> VGroupBoxAppearance {
+    func groupBoxAppearance(internalState: VDisclosureGroupInternalState) -> VGroupBoxAppearance {
         .init {
             $0.cornerRadii = cornerRadii
             $0.reversesHorizontalCornersForRTLLanguages = reversesHorizontalCornersForRTLLanguages

@@ -173,9 +173,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
         expandCollapse()
     }
 
-    private func onTapHeader(
-        isExpanded: Bool
-    ) {
+    private func onTapHeader(isExpanded: Bool) {
         guard
             appearance.expandsAndCollapsesOnHeaderTap,
             exclusiveOr(isExpanded, internalState == .expanded)
@@ -194,10 +192,7 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
     }
 }
 
-nonisolated private func exclusiveOr(
-    _ lhs: Bool,
-    _ rhs: Bool
-) -> Bool {
+nonisolated private func exclusiveOr(_ lhs: Bool, _ rhs: Bool) -> Bool {
     lhs != rhs
 }
 

@@ -166,7 +166,11 @@ extension View {
                         onPresent: onPresent,
                         onDismiss: onDismiss
                     ) {
-                        VModal(appearance: appearance, isPresented: isPresented, content: content)
+                        VModal(
+                            appearance: appearance,
+                            isPresented: isPresented,
+                            content: content
+                        )
                     }
             }
     }

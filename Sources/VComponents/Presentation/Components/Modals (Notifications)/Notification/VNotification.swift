@@ -118,9 +118,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     }
 
     @ViewBuilder
-    private func imageView(
-        image: Image?
-    ) -> some View {
+    private func imageView(image: Image?) -> some View {
         if let image {
             ZStack {
                 Color.clear
@@ -136,25 +134,16 @@ struct VNotification<CustomContent>: View where CustomContent: View {
         }
     }
 
-    private func spaceReservingTitleAndMessageView(
-        title: String?,
-        message: String?
-    ) -> some View {
+    private func spaceReservingTitleAndMessageView(title: String?, message: String?) -> some View {
         // Space should still be reserved for both title and message, even if they are `nil`
-        titleAndMessageView(
-            title: title ?? "A",
-            message: message ?? "A"
-        )
+        titleAndMessageView(title: title ?? "A", message: message ?? "A")
         .opacity(0)
         .overlay {
             titleAndMessageView(title: title, message: message)
         }
     }
 
-    private func titleAndMessageView(
-        title: String?,
-        message: String?
-    ) -> some View {
+    private func titleAndMessageView(title: String?, message: String?) -> some View {
         VStack(alignment: .leading, spacing: appearance.titleTextAndMessageTextSpacing) {
             titleText(title: title)
             messageText(message: message)
@@ -162,9 +151,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     }
 
     @ViewBuilder
-    private func titleText(
-        title: String?
-    ) -> some View {
+    private func titleText(title: String?) -> some View {
         if let title {
             Text(title)
                 .textConfiguration(appearance.titleTextConfiguration)
@@ -181,9 +168,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     }
 
     @ViewBuilder
-    private func messageText(
-        message: String?
-    ) -> some View {
+    private func messageText(message: String?) -> some View {
         if let message {
             Text(message)
                 .textConfiguration(appearance.messageTextConfiguration)
@@ -247,9 +232,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     }
 
     // MARK: Gestures
-    private func onChangeDrag(
-        dragValue: DragGesture.Value
-    ) {
+    private func onChangeDrag(dragValue: DragGesture.Value) {
         guard
             appearance.dismissType.contains(.swipe),
             !isBeingDismissedFromSwipe,
@@ -300,18 +283,14 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     }
 
     // Presentation Edge Dismiss
-    private func isDraggedInCorrectDirection(
-        _ dragValue: DragGesture.Value
-    ) -> Bool {
+    private func isDraggedInCorrectDirection(_ dragValue: DragGesture.Value) -> Bool {
         switch appearance.presentationEdge {
         case .top: dragValue.translation.height <= 0
         case .bottom: dragValue.translation.height >= 0
         }
     }
 
-    private func didExceedSwipeDismissDistance(
-        _ dragValue: DragGesture.Value
-    ) -> Bool {
+    private func didExceedSwipeDismissDistance(_ dragValue: DragGesture.Value) -> Bool {
         abs(dragValue.translation.height) >= appearance.swipeDismissDistance(containerDimension: height)
     }
 

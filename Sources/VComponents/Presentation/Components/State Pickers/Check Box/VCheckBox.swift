@@ -189,9 +189,7 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
 
     // MARK: Helpers
     // Checkmark Image
-    private func checkmarkImage(
-        internalState: VCheckBoxInternalState
-    ) -> Image? {
+    private func checkmarkImage(internalState: VCheckBoxInternalState) -> Image? {
         switch internalState {
         case .off: nil
         case .on: appearance.checkmarkImageOn
@@ -212,10 +210,7 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
     @Previewable @State var state: VCheckBoxState = .on
 
     PreviewContainer {
-        VCheckBox(
-            state: $state,
-            title: "Lorem ipsum"
-        )
+        VCheckBox(state: $state, title: "Lorem ipsum")
     }
 }
 

@@ -60,9 +60,7 @@ public struct VCarousel<Data, ID, Content>: View
     private let appearance: VCarouselAppearance
 
     // MARK: Properties - State - Card
-    private func cardInternalState(
-        _ isSelected: Bool
-    ) -> VCarouselCardInternalState {
+    private func cardInternalState(_ isSelected: Bool) -> VCarouselCardInternalState {
         .init(isSelected: isSelected)
     }
 
@@ -138,7 +136,7 @@ public struct VCarousel<Data, ID, Content>: View
                     ) {
                         ForEach(data, id: id) { element in
                             cardView(geometryProxy: geometryProxy, element: element)
-                            .id(element[keyPath: id])
+                                .id(element[keyPath: id])
                         }
                     }
                     .scrollTargetLayout()
@@ -168,10 +166,7 @@ public struct VCarousel<Data, ID, Content>: View
         .clipped() // Clips off-bound content that appears on some platforms. Also clips shadows.
     }
 
-    private func cardView(
-        geometryProxy: GeometryProxy,
-        element: Data.Element
-    ) -> some View {
+    private func cardView(geometryProxy: GeometryProxy, element: Data.Element) -> some View {
         // These properties cannot be extracted within `scrollTransition(transition:)`,
         // as they are `MainActor`, while method is not
         let cardState: VCarouselCardInternalState = cardInternalState(selection == element)
@@ -229,10 +224,7 @@ public struct VCarousel<Data, ID, Content>: View
             }
             .frame(height: carouselHeight)
 
-            VPageIndicator(
-                current: selectedIndex ?? 0,
-                total: 7
-            )
+            VPageIndicator(current: selectedIndex ?? 0, total: 7)
         }
     }
 }
@@ -241,10 +233,7 @@ public struct VCarousel<Data, ID, Content>: View
     @Previewable @State var selection: Weekday = .monday
 
     PreviewContainer {
-        VCarousel(
-            selection: $selection,
-            data: []
-        ) {
+        VCarousel(selection: $selection, data: []) {
             $0
                 .color
                 .clipShape(.rect(cornerRadius: itemCornerRadius))

@@ -131,9 +131,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
         .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
 
-    private func rectangleView(
-        internalState: VRectangularCaptionButtonInternalState
-    ) -> some View {
+    private func rectangleView(internalState: VRectangularCaptionButtonInternalState) -> some View {
         ZStack { // Used for additional frame
             labelImageView(internalState: internalState)
         }
@@ -177,9 +175,7 @@ public struct VRectangularCaptionButton<CustomCaption>: View where CustomCaption
         }
     }
 
-    private func captionView(
-        internalState: VRectangularCaptionButtonInternalState
-    ) -> some View {
+    private func captionView(internalState: VRectangularCaptionButtonInternalState) -> some View {
         Group {
             switch caption {
             case .title(let title):

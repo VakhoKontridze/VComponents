@@ -165,10 +165,7 @@ public struct VBottomSheetAppearance {
         }
     }
 
-    func swipeDismissDistance(
-        containerHeight: CGFloat,
-        heights: Heights
-    ) -> CGFloat {
+    func swipeDismissDistance(containerHeight: CGFloat, heights: Heights) -> CGFloat {
         swipeDismissDistanceMinHeightRatio * heights.min.toAbsolute(dimension: containerHeight)
     }
 
@@ -241,9 +238,7 @@ public struct VBottomSheetAppearance {
         }
 
         /// Initializes `Heights` with absolute values.
-        public static func absolute(
-            _ value: CGFloat
-        ) -> Self {
+        public static func absolute(_ value: CGFloat) -> Self {
             self.init(
                 min: .absolute(value),
                 ideal: .absolute(value),
@@ -265,9 +260,7 @@ public struct VBottomSheetAppearance {
         }
 
         /// Initializes `Heights` with fractional values, relative to container.
-        public static func fraction(
-            _ value: CGFloat
-        ) -> Self {
+        public static func fraction(_ value: CGFloat) -> Self {
             self.init(
                 min: .fraction(value),
                 ideal: .fraction(value),
@@ -280,49 +273,35 @@ public struct VBottomSheetAppearance {
         }
 
         // MARK: Flags
-        func isResizable(
-            containerHeight: CGFloat
-        ) -> Bool {
+        func isResizable(containerHeight: CGFloat) -> Bool {
             min.toAbsolute(dimension: containerHeight) != ideal.toAbsolute(dimension: containerHeight) ||
             ideal.toAbsolute(dimension: containerHeight) != max.toAbsolute(dimension: containerHeight)
         }
 
-        func isFixed(
-            containerHeight: CGFloat
-        ) -> Bool {
+        func isFixed(containerHeight: CGFloat) -> Bool {
             min.toAbsolute(dimension: containerHeight) == ideal.toAbsolute(dimension: containerHeight) &&
             ideal.toAbsolute(dimension: containerHeight) == max.toAbsolute(dimension: containerHeight)
         }
 
         // MARK: Offsets
-        func minOffset(
-            containerHeight: CGFloat
-        ) -> CGFloat {
+        func minOffset(containerHeight: CGFloat) -> CGFloat {
             containerHeight - min.toAbsolute(dimension: containerHeight)
         }
 
-        func idealOffset(
-            containerHeight: CGFloat
-        ) -> CGFloat {
+        func idealOffset(containerHeight: CGFloat) -> CGFloat {
             containerHeight - ideal.toAbsolute(dimension: containerHeight)
         }
 
-        func maxOffset(
-            containerHeight: CGFloat
-        ) -> CGFloat {
+        func maxOffset(containerHeight: CGFloat) -> CGFloat {
             containerHeight - max.toAbsolute(dimension: containerHeight)
         }
 
-        func hiddenOffset(
-            containerHeight: CGFloat
-        ) -> CGFloat {
+        func hiddenOffset(containerHeight: CGFloat) -> CGFloat {
             containerHeight
         }
 
         // MARK: Value Fixing
-        func withFixedValues(
-            containerHeight: CGFloat
-        ) -> Self {
+        func withFixedValues(containerHeight: CGFloat) -> Self {
             let maxFixed: AbsoluteFractionMeasurement = max
 
             let idealFixed: AbsoluteFractionMeasurement = {
@@ -341,7 +320,11 @@ public struct VBottomSheetAppearance {
                 }
             }()
 
-            return Self(min: minFixed, ideal: idealFixed, max: maxFixed)
+            return Self(
+                min: minFixed,
+                ideal: idealFixed,
+                max: maxFixed
+            )
         }
     }
 

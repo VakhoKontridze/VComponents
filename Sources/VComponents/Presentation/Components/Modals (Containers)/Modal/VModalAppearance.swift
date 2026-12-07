@@ -215,9 +215,7 @@ extension VModalAppearance {
     ///
     /// It's important to ensure that large content doesn't overflow beyond the container edges.
     /// Use `ScrollView` or `List` whenever appropriate.
-    public func contentWrappingHeight(
-        contentHeight: CGFloat
-    ) -> CGFloat {
+    public func contentWrappingHeight(contentHeight: CGFloat) -> CGFloat {
         contentMargins.verticalSum +
         contentHeight
     }

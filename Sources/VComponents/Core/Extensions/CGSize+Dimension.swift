@@ -8,9 +8,7 @@
 import SwiftUI
 
 nonisolated extension CGSize {
-    func dimension(
-        isWidth: Bool
-    ) -> CGFloat {
+    func dimension(isWidth: Bool) -> CGFloat {
         if isWidth {
             width
         } else {

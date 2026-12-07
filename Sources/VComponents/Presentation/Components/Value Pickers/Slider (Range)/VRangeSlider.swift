@@ -153,9 +153,7 @@ public struct VRangeSlider: View {
     }
 
     @ViewBuilder
-    private func thumbView(
-        _ thumb: VRangeSliderThumb
-    ) -> some View {
+    private func thumbView(_ thumb: VRangeSliderThumb) -> some View {
         if
             appearance.thumbSize.width > 0,
             appearance.thumbSize.height > 0
@@ -217,23 +215,16 @@ public struct VRangeSlider: View {
     }
 
     // MARK: Actions
-    private func setProgressLow(
-        progress: Double
-    ) {
+    private func setProgressLow(progress: Double) {
         self.progress = progress...self.progress.upperBound
     }
 
-    private func setProgressHigh(
-        progress: Double
-    ) {
+    private func setProgressHigh(progress: Double) {
         self.progress = self.progress.lowerBound...progress
     }
 
     // MARK: Gestures
-    private func onChangeDrag(
-        dragValue: DragGesture.Value,
-        thumb: VRangeSliderThumb
-    ) {
+    private func onChangeDrag(dragValue: DragGesture.Value, thumb: VRangeSliderThumb) {
         let dragValue: Double = dragValue.location.coordinate(isX: appearance.direction.isHorizontal)
 
         guard
@@ -290,9 +281,7 @@ public struct VRangeSlider: View {
 
     // MARK: Helpers
     // Progress Width
-    private func progressWidth(
-        _ thumb: VRangeSliderThumb
-    ) -> CGFloat {
+    private func progressWidth(_ thumb: VRangeSliderThumb) -> CGFloat {
         let value: CGFloat = {
             // swiftlint:disable redundant_self
             switch thumb {
@@ -302,9 +291,7 @@ public struct VRangeSlider: View {
             // swiftlint:enable redundant_self
         }()
 
-        guard
-            let boundRange: Double = range.boundRange.nonZero
-        else {
+        guard let boundRange: Double = range.boundRange.nonZero else {
             return 0
         }
 
@@ -323,9 +310,7 @@ public struct VRangeSlider: View {
     }
 
     // Thumb Offset
-    private func thumbOffset(
-        _ thumb: VRangeSliderThumb
-    ) -> CGFloat {
+    private func thumbOffset(_ thumb: VRangeSliderThumb) -> CGFloat {
         let progressWidth: CGFloat = progressWidth(thumb)
 
         guard
@@ -366,18 +351,12 @@ public struct VRangeSlider: View {
 
 nonisolated extension Double {
     // `base` anchors the step grid to `range.lowerBound`, matching `clamped(to:step:)`
-    fileprivate func roundedUpWithStep(
-        _ step: Double?,
-        base: Double
-    ) -> Double {
+    fileprivate func roundedUpWithStep(_ step: Double?, base: Double) -> Double {
         guard let step else { return self }
         return base + ceil((self - base) / step) * step
     }
 
-    fileprivate func roundedDownWithStep(
-        _ step: Double?,
-        base: Double
-    ) -> Double {
+    fileprivate func roundedDownWithStep(_ step: Double?, base: Double) -> Double {
         guard let step else { return self }
         return base + floor((self - base) / step) * step
     }
@@ -391,11 +370,8 @@ nonisolated extension Double {
     @Previewable @State var value: ClosedRange<Double> = 0.1...0.8
 
     PreviewContainer {
-        VRangeSlider(
-            difference: 0.1,
-            value: $value
-        )
-        .padding(.horizontal)
+        VRangeSlider(difference: 0.1, value: $value)
+            .padding(.horizontal)
     }
 }
 

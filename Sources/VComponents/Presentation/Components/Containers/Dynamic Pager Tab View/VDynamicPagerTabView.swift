@@ -307,9 +307,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
         )
     }
 
-    private func selectedTabIndicatorViewSlice(
-        element: Data.Element
-    ) -> some View {
+    private func selectedTabIndicatorViewSlice(element: Data.Element) -> some View {
         ZStack {
             ZStack {
                 if selection == element {
@@ -378,19 +376,14 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
 
     // MARK: Actions
     // Selected Tab Indicator Frame
-    private func onAppearTabBar(
-        scrollViewProxy: ScrollViewProxy
-    ) {
+    private func onAppearTabBar(scrollViewProxy: ScrollViewProxy) {
         guard !didPositionSelectionIndicatorInitially else { return }
         didPositionSelectionIndicatorInitially = true
 
         positionSelectedTabIndicator(element: selection, scrollViewProxy: scrollViewProxy)
     }
 
-    private func onChangeSelection(
-        _ newElement: Data.Element,
-        scrollViewProxy: ScrollViewProxy
-    ) {
+    private func onChangeSelection(_ newElement: Data.Element, scrollViewProxy: ScrollViewProxy) {
         withAnimation( // Needed alongside `animation(_:value:)` to maintain proper `ScrollView` offset
             appearance.selectedTabIndicatorAnimation,
             { positionSelectedTabIndicator(element: newElement, scrollViewProxy: scrollViewProxy) }
@@ -405,15 +398,11 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
     }
 
     // MARK: Helpers
-    private func isFirstElement(
-        _ element: Data.Element
-    ) -> Bool {
+    private func isFirstElement(_ element: Data.Element) -> Bool {
         data.firstIndex(of: element) == data.startIndex
     }
 
-    private func isLastElement(
-        _ element: Data.Element
-    ) -> Bool {
+    private func isLastElement(_ element: Data.Element) -> Bool {
         data.lastIndex(of: element) == data.index(before: data.endIndex)
     }
 }

@@ -208,10 +208,7 @@ nonisolated extension VRadioButtonState {
     @Previewable @State var state: VRadioButtonState = .on
 
     PreviewContainer {
-        VRadioButton(
-            state: $state,
-            title: "Lorem ipsum"
-        )
+        VRadioButton(state: $state, title: "Lorem ipsum")
 
         VPlainButton(
             action: { state.setNextState() },

@@ -18,9 +18,7 @@ struct VRollingCounterFactory {
     ) -> [any VRollingCounterComponentProtocol]? {
         let numberFormatter: NumberFormatter = numberFormatter(appearance: appearance)
 
-        guard
-            let valueString: String = numberFormatter.string(fromDouble: value)
-        else {
+        guard let valueString: String = numberFormatter.string(fromDouble: value) else {
             Logger.default.error("Failed to convert '\(String(describing: type(of: value)))' to 'String' in 'VRollingCounter'")
             return nil
         }
@@ -211,9 +209,7 @@ struct VRollingCounterFactory {
     }
 
     // MARK: Helpers
-    private static func numberFormatter(
-        appearance: VRollingCounterAppearance
-    ) -> NumberFormatter {
+    private static func numberFormatter(appearance: VRollingCounterAppearance) -> NumberFormatter {
         let formatter: NumberFormatter = .init()
 
         formatter.locale = Locale(identifier: "en") // Prevents issues when casting non-Arabic numbers to `Int`
@@ -234,9 +230,7 @@ struct VRollingCounterFactory {
 }
 
 nonisolated extension NumberFormatter {
-    fileprivate func string(
-        fromDouble double: Double
-    ) -> String? {
+    fileprivate func string(fromDouble double: Double) -> String? {
         string(
             from: NSDecimalNumber(decimal: Decimal(double))
         )

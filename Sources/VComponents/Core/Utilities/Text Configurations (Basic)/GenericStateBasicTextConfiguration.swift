@@ -63,9 +63,7 @@ public struct GenericStateBasicTextConfiguration<Colors> {
 
     // MARK: Mapping
     /// Maps `GenericBasicTextConfiguration` to `BasicTextConfiguration`.
-    public func toBasicTextConfiguration(
-        color: Color?
-    ) -> BasicTextConfiguration {
+    public func toBasicTextConfiguration(color: Color?) -> BasicTextConfiguration {
         .init(
             color: color,
             font: font,
