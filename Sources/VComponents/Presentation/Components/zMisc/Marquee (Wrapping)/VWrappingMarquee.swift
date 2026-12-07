@@ -49,9 +49,6 @@ public struct VWrappingMarquee<Content>: View where Content: View {
     private let appearance: VWrappingMarqueeAppearance
     private let resettingAnimation: Animation = .linear(duration: 0)
 
-    @State private var containerWidth: CGFloat = 0
-    @State private var contentSize: CGSize = .zero
-
     private var animation: Animation {
         BasicAnimation(
             curve: appearance.animationCurve,
@@ -70,19 +67,19 @@ public struct VWrappingMarquee<Content>: View where Content: View {
         (contentSize.width + 2*appearance.inset) > containerWidth
     }
 
-    // A `repeatForever(autoreverses:)` animation keeps its original bounds after a re-measure, leaving the copies overlapping.
-    // Tying the animation to the distance it was started for restarts it whenever the distance changes.
+    // A `repeatForever(autoreverses:)` animation keeps its original bounds
+    // after a re-measure, leaving the copies overlapping.
+    // Tying the animation to the distance it was started for
+    // restarts it whenever the distance changes.
     @State private var animatingDistance: CGFloat?
     private var isAnimating: Bool { animatingDistance == animationDistance }
 
-    private var animationDistance: CGFloat { // Not dependent on container width
-        contentSize.width +
-        appearance.inset +
-        appearance.wrappedContentSpacing
-    }
-
     // MARK: Properties - Content
     private let content: () -> Content
+
+    // MARK: Properties - Layout
+    @State private var containerWidth: CGFloat = 0
+    @State private var contentSize: CGSize = .zero
 
     // MARK: Initializers
     /// Initializes `VWrappingMarquee` with content.
@@ -172,6 +169,11 @@ public struct VWrappingMarquee<Content>: View where Content: View {
     }
 
     // MARK: Helpers
+    // Animation Distance
+    private var animationDistance: CGFloat { // Not dependent on container width
+        contentSize.width + appearance.inset + appearance.wrappedContentSpacing
+    }
+
     // Offsets
     private var offsetDynamic: CGFloat {
         let offset: CGFloat = (contentSize.width - containerWidth)/2 + appearance.inset
@@ -180,13 +182,16 @@ public struct VWrappingMarquee<Content>: View where Content: View {
         case .leftToRight: return offset
         case .rightToLeft: return -offset
         @unknown default:
-            Logger.default.fault("Unhandled 'LayoutDirection' '\(String(describing: appearance.scrollDirection))' in 'VWrappingMarquee'")
+            Logger.default.fault(
+                "Unhandled 'LayoutDirection' '\(String(describing: appearance.scrollDirection))' in 'VWrappingMarquee'"
+            )
             return 0
         }
     }
 
     private var offsetDynamicFirst: CGFloat {
-        let offset: CGFloat = -(contentSize.width + appearance.inset + appearance.wrappedContentSpacing)
+        let offset: CGFloat =
+            -(contentSize.width + appearance.inset + appearance.wrappedContentSpacing)
 
         switch (appearance.scrollDirection, isAnimating) {
         case (.leftToRight, false): return 0
@@ -194,7 +199,9 @@ public struct VWrappingMarquee<Content>: View where Content: View {
         case (.rightToLeft, false): return offset
         case (.rightToLeft, true): return 0
         @unknown default:
-            Logger.default.fault("Unhandled 'LayoutDirection' '\(String(describing: appearance.scrollDirection))' in 'VWrappingMarquee'")
+            Logger.default.fault(
+                "Unhandled 'LayoutDirection' '\(String(describing: appearance.scrollDirection))' in 'VWrappingMarquee'"
+            )
             return 0
         }
     }
@@ -208,7 +215,9 @@ public struct VWrappingMarquee<Content>: View where Content: View {
         case (.rightToLeft, false): return 0
         case (.rightToLeft, true): return offset
         @unknown default:
-            Logger.default.fault("Unhandled 'LayoutDirection' '\(String(describing: appearance.scrollDirection))' in 'VWrappingMarquee'")
+            Logger.default.fault(
+                "Unhandled 'LayoutDirection' '\(String(describing: appearance.scrollDirection))' in 'VWrappingMarquee'"
+            )
             return 0
         }
     }
@@ -221,7 +230,9 @@ public struct VWrappingMarquee<Content>: View where Content: View {
         case .center: return 0
         case .trailing: return -offset
         default:
-            Logger.default.error("Unhandled 'HorizontalAlignment' '\(String(describing: appearance.alignmentStationary))' in 'VWrappingMarquee'")
+            Logger.default.error(
+                "Unhandled 'HorizontalAlignment' '\(String(describing: appearance.alignmentStationary))' in 'VWrappingMarquee'"
+            )
             return 0
         }
     }
@@ -258,15 +269,15 @@ public struct VWrappingMarquee<Content>: View where Content: View {
                 marqueeContent
             }
         }
-    }
 
-    PreviewRow("Right-to-Left") {
-        VWrappingMarquee(
-            appearance: VWrappingMarqueeAppearance {
-                $0.scrollDirection = .rightToLeft
+        PreviewRow("Right-to-Left") {
+            VWrappingMarquee(
+                appearance: VWrappingMarqueeAppearance {
+                    $0.scrollDirection = .rightToLeft
+                }
+            ) {
+                marqueeContent
             }
-        ) {
-            marqueeContent
         }
     }
 }

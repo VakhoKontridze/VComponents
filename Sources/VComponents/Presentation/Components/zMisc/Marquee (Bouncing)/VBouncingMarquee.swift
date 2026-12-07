@@ -29,9 +29,6 @@ public struct VBouncingMarquee<Content>: View where Content: View {
     // MARK: Properties - Appearance
     private let appearance: VBouncingMarqueeAppearance
 
-    @State private var containerWidth: CGFloat = 0
-    @State private var contentSize: CGSize = .zero
-
     private var animation: Animation {
         BasicAnimation(
             curve: appearance.animationCurve,
@@ -50,18 +47,19 @@ public struct VBouncingMarquee<Content>: View where Content: View {
         animationDistance > 0
     }
 
-    // A `repeatForever(autoreverses:)` animation keeps its original bounds after a re-measure or a container resize.
-    // Tying the animation to the distance it was started for restarts it whenever the distance changes.
+    // A `repeatForever(autoreverses:)` animation keeps its original bounds
+    // after a re-measure or a container resize.
+    // Tying the animation to the distance it was started for
+    // restarts it whenever the distance changes.
     @State private var animatingDistance: CGFloat?
     private var isAnimating: Bool { animatingDistance == animationDistance }
 
-    private var animationDistance: CGFloat {
-        (contentSize.width + 2*appearance.inset) -
-        containerWidth
-    }
-
     // MARK: Properties - Content
     private let content: () -> Content
+
+    // MARK: Properties - Layout
+    @State private var containerWidth: CGFloat = 0
+    @State private var contentSize: CGSize = .zero
 
     // MARK: Initializers
     /// Initializes `VBouncingMarquee` content.
@@ -145,6 +143,11 @@ public struct VBouncingMarquee<Content>: View where Content: View {
     }
 
     // MARK: Helpers
+    // Animation Distance
+    private var animationDistance: CGFloat {
+        (contentSize.width + 2*appearance.inset) - containerWidth
+    }
+
     // Offsets
     private var offsetDynamic: CGFloat {
         let offset: CGFloat = (contentSize.width - containerWidth)/2 + appearance.inset
@@ -155,7 +158,9 @@ public struct VBouncingMarquee<Content>: View where Content: View {
         case (.rightToLeft, false): return -offset
         case (.rightToLeft, true): return offset
         @unknown default:
-            Logger.default.fault("Unhandled 'LayoutDirection' '\(String(describing: appearance.scrollDirection))' in 'VBouncingMarquee'")
+            Logger.default.fault(
+                "Unhandled 'LayoutDirection' '\(String(describing: appearance.scrollDirection))' in 'VBouncingMarquee'"
+            )
             return 0
         }
     }
@@ -168,7 +173,9 @@ public struct VBouncingMarquee<Content>: View where Content: View {
         case .center: return 0
         case .trailing: return -offset
         default:
-            Logger.default.error("Unhandled 'HorizontalAlignment' '\(String(describing: appearance.alignmentStationary))' in 'VBouncingMarquee'")
+            Logger.default.error(
+                "Unhandled 'HorizontalAlignment' '\(String(describing: appearance.alignmentStationary))' in 'VBouncingMarquee'"
+            )
             return 0
         }
     }
