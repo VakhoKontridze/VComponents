@@ -19,7 +19,7 @@ public import VCore
 ///
 ///             VDisclosureGroup(
 ///                 appearance: VDisclosureGroupAppearance {
-///                     $0.applySystemBackgroundColor()
+///                     $0.applySystemBackgroundStyle()
 ///                 },
 ///                 state: $state,
 ///                 headerTitle: "Lorem Ipsum"
@@ -220,7 +220,7 @@ nonisolated private func exclusiveOr(_ lhs: Bool, _ rhs: Bool) -> Bool {
 #Preview("States (System Background Color)") {
     StatesContentView(
         layer: .secondary,
-        appearance: VDisclosureGroupAppearance { $0.applySystemBackgroundColor() }
+        appearance: VDisclosureGroupAppearance { $0.applySystemBackgroundStyle() }
     )
 }
 

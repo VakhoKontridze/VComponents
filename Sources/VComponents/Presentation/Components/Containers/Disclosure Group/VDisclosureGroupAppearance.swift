@@ -220,7 +220,7 @@ public struct VDisclosureGroupAppearance {
 @available(visionOS, unavailable)
 extension VDisclosureGroupAppearance {
     /// Applies `UIColor.systemBackground`, to be used on `UIColor.secondarySystemBackground`.
-    public mutating func applySystemBackgroundColor() {
+    public mutating func applySystemBackgroundStyle() {
 #if os(iOS)
         backgroundSurfaceStyle = .color(Color(uiColor: .systemBackground))
 #endif

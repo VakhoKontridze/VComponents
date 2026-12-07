@@ -20,7 +20,7 @@ import VCore
 ///
 ///             VGroupBox(
 ///                 appearance: VGroupBoxAppearance {
-///                     $0.applySystemBackgroundColor()
+///                     $0.applySystemBackgroundStyle()
 ///                 }
 ///             ) {
 ///                 Text("...")
@@ -120,7 +120,7 @@ public struct VGroupBox<Content>: View where Content: View {
 
 #Preview("System Background Color") {
     ContentView(
-        appearance: VGroupBoxAppearance { $0.applySystemBackgroundColor() },
+        appearance: VGroupBoxAppearance { $0.applySystemBackgroundStyle() },
         layer: .secondary
     )
 }

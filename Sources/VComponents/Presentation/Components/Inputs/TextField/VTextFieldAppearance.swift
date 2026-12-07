@@ -259,16 +259,6 @@ public struct VTextFieldAppearance {
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
 extension VTextFieldAppearance {
-    /// Applies secure style.
-    public mutating func applySecureStyle() {
-        style = .secure
-    }
-
-    /// Applies search style.
-    public mutating func applySearchStyle() {
-        style = .search
-    }
-
     /// Applies success style.
     public mutating func applySuccessStyle() {
         applyBorder()

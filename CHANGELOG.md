@@ -1,6 +1,6 @@
 # Change Log
 
-### 9.2.1(85)
+### 9.3.0(85)
 
 VRectangularCaptionButton
 
@@ -65,10 +65,16 @@ VStretchedIndicatorStaticPagerTabView
 VGroupBox
 
 - Issue where Liquid Glass background has its edge clipped is fixed, as only content is now clipped
+- `applySystemBackgroundColor()` is renamed to `applySystemBackgroundStyle()`, as it's an alternative to `applyGlassBackgroundStyle()`
+
+VDisclosureGroup
+
+- `applySystemBackgroundColor()` is renamed to `applySystemBackgroundStyle()`, as it's an alternative to `applyGlassBackgroundStyle()`
 
 VTextField
 
 - Issue where Liquid Glass background has its edge clipped is fixed, as only content is now clipped
+- `applySecureStyle()` and `applySearchStyle()` are deprecated, as they only set `style`, which can be set directly
 
 VTextView
 

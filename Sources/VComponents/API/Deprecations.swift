@@ -191,6 +191,16 @@ extension VTextFieldAppearance {
         get { backgroundSurfaceStyle.colors ?? .clearColors }
         set { backgroundSurfaceStyle = .color(newValue) }
     }
+
+    @available(*, deprecated, message: "Use 'style' with '.secure'")
+    public mutating func applySecureStyle() {
+        style = .secure
+    }
+
+    @available(*, deprecated, message: "Use 'style' with '.search'")
+    public mutating func applySearchStyle() {
+        style = .search
+    }
 }
 
 @available(macOS, unavailable)
@@ -223,6 +233,15 @@ extension VGroupBoxAppearance {
         get { backgroundSurfaceStyle.color ?? .clear }
         set { backgroundSurfaceStyle = .color(newValue) }
     }
+
+    @available(macOS, unavailable)
+    @available(tvOS, unavailable)
+    @available(watchOS, unavailable)
+    @available(visionOS, unavailable)
+    @available(*, deprecated, renamed: "applySystemBackgroundStyle")
+    public mutating func applySystemBackgroundColor() {
+        applySystemBackgroundStyle()
+    }
 }
 
 @available(tvOS, unavailable)
@@ -233,6 +252,11 @@ extension VDisclosureGroupAppearance {
     public var backgroundColor: Color {
         get { backgroundSurfaceStyle.color ?? .clear }
         set { backgroundSurfaceStyle = .color(newValue) }
+    }
+
+    @available(*, deprecated, renamed: "applySystemBackgroundStyle")
+    public mutating func applySystemBackgroundColor() {
+        applySystemBackgroundStyle()
     }
 }
 

@@ -116,7 +116,7 @@ extension VGroupBoxAppearance {
     @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     @available(visionOS, unavailable)
-    public mutating func applySystemBackgroundColor() {
+    public mutating func applySystemBackgroundStyle() {
 #if os(iOS)
         backgroundSurfaceStyle = .color(Color(uiColor: .systemBackground))
 #endif

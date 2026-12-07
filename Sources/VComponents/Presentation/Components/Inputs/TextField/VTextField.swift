@@ -74,7 +74,7 @@ import VCore
 ///     var body: some View {
 ///         VTextField(
 ///             appearance: VTextFieldAppearance {
-///                 $0.applySecureStyle()
+///                 $0.style = .secure
 ///             },
 ///             text: $text
 ///         )
@@ -88,7 +88,7 @@ import VCore
 ///     var body: some View {
 ///         VTextField(
 ///             appearance: VTextFieldAppearance {
-///                 $0.applySearchStyle()
+///                 $0.style = .search
 ///             },
 ///             text: $text
 ///         )
