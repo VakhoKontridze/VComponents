@@ -24,10 +24,7 @@ public struct VSlider: View {
     // MARK: Properties - Appearance
     private let appearance: VSliderAppearance
 
-    @Environment(\.layoutDirection) private var layoutDirection: LayoutDirection
     @Environment(\.displayScale) private var displayScale: CGFloat
-
-    @State private var sliderSize: CGSize = .zero
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
@@ -42,6 +39,12 @@ public struct VSlider: View {
     private let range: ClosedRange<Double>
     private let step: Double?
     private let onChange: ((Bool) -> Void)?
+
+    // MARK: Properties - Layout
+    @State private var sliderSize: CGSize = .zero
+
+    // MARK: Properties - Drag
+    @Environment(\.layoutDirection) private var layoutDirection: LayoutDirection
 
     // MARK: Initializers
     /// Initializes `VSlider` with value.
@@ -58,7 +61,7 @@ public struct VSlider: View {
     {
         self.appearance = appearance
 
-        let range: ClosedRange = .init(
+        let range: ClosedRange<Double> = .init(
             lower: Double(range.lowerBound),
             upper: Double(range.upperBound)
         )
@@ -107,7 +110,9 @@ public struct VSlider: View {
         }
         .onGeometryChange(of: { $0.size }) { sliderSize = $0 }
         .gesture(dragGesture, isEnabled: appearance.bodyIsDraggable)
-        .applyIf(appearance.appliesProgressAnimation) { $0.animation(appearance.progressAnimation, value: progress) }
+        .applyIf(appearance.appliesProgressAnimation) {
+            $0.animation(appearance.progressAnimation, value: progress)
+        }
     }
 
     private var trackView: some View {
@@ -118,7 +123,13 @@ public struct VSlider: View {
     private var progressView: some View {
         UnevenRoundedRectangle(
             cornerRadii: RectangleCornerRadii(
-                trailingCorners: appearance.roundsProgressViewTrailingCorners ? appearance.cornerRadius : 0
+                trailingCorners: {
+                    if appearance.roundsProgressViewTrailingCorners {
+                        appearance.cornerRadius
+                    } else {
+                        0
+                    }
+                }()
             )
             .cornersAdjustedForDirection(appearance.direction)
         )
@@ -135,7 +146,10 @@ public struct VSlider: View {
 
         if borderWidth > 0 {
             RoundedRectangle(cornerRadius: appearance.cornerRadius)
-                .strokeBorder(appearance.borderColors.value(for: internalState), lineWidth: borderWidth)
+                .strokeBorder(
+                    appearance.borderColors.value(for: internalState),
+                    lineWidth: borderWidth
+                )
         }
     }
 
@@ -194,7 +208,10 @@ public struct VSlider: View {
 
         if borderWidth > 0 {
             RoundedRectangle(cornerRadius: appearance.thumbCornerRadius)
-                .strokeBorder(appearance.thumbBorderColors.value(for: internalState), lineWidth: borderWidth)
+                .strokeBorder(
+                    appearance.thumbBorderColors.value(for: internalState),
+                    lineWidth: borderWidth
+                )
         }
     }
 
@@ -214,13 +231,17 @@ public struct VSlider: View {
         let value: Double = dragValue.location.coordinate(isX: appearance.direction.isHorizontal)
 
         guard
-            let width: CGFloat = sliderSize.dimension(isWidth: appearance.direction.isHorizontal).nonZero
+            let width: CGFloat = sliderSize
+                .dimension(isWidth: appearance.direction.isHorizontal)
+                .nonZero
         else {
             return
         }
 
         // Drag coordinates are physical, and only horizontal directions mirror in RTL
-        let isReversed: Bool = appearance.direction.isReversed != (appearance.direction.isHorizontal && layoutDirection.isRightToLeft)
+        let isReversed: Bool =
+            appearance.direction.isReversed !=
+            (appearance.direction.isHorizontal && layoutDirection.isRightToLeft)
 
         // Ratio is inverted, as inverting value breaks a non-zero `range.lowerBound`
         let ratio: Double = (value / width).invertedFromMax(1, if: isReversed)
@@ -256,7 +277,9 @@ public struct VSlider: View {
 
     // Thumb Offset
     private var thumbOffset: CGFloat {
-        let thumbWidth: CGFloat = appearance.thumbSize.dimension(isWidth: appearance.direction.isHorizontal)
+        let thumbWidth: CGFloat = appearance.thumbSize.dimension(
+            isWidth: appearance.direction.isHorizontal
+        )
 
         return progressWidth - thumbWidth/2
     }

@@ -27,10 +27,7 @@ public struct VRangeSlider: View {
     // MARK: Properties - Appearance
     private let appearance: VRangeSliderAppearance
 
-    @Environment(\.layoutDirection) private var layoutDirection: LayoutDirection
     @Environment(\.displayScale) private var displayScale: CGFloat
-
-    @State private var sliderSize: CGSize = .zero
 
     // MARK: Properties - State
     @Environment(\.isEnabled) private var isEnabled: Bool
@@ -46,6 +43,12 @@ public struct VRangeSlider: View {
     private let difference: Double
     private let step: Double?
     private let onChange: ((Bool) -> Void)?
+
+    // MARK: Properties - Layout
+    @State private var sliderSize: CGSize = .zero
+
+    // MARK: Properties - Drag
+    @Environment(\.layoutDirection) private var layoutDirection: LayoutDirection
 
     // MARK: Initializers
     /// Initializes `VRangeSlider` with difference, and low and high values.
@@ -65,7 +68,7 @@ public struct VRangeSlider: View {
 
         self.appearance = appearance
 
-        let range: ClosedRange = .init(
+        let range: ClosedRange<Double> = .init(
             lower: Double(range.lowerBound),
             upper: Double(range.upperBound)
         )
@@ -127,7 +130,9 @@ public struct VRangeSlider: View {
             thumbView(.high)
         }
         .onGeometryChange(of: { $0.size }) { sliderSize = $0 }
-        .applyIf(appearance.appliesProgressAnimation) { $0.animation(appearance.progressAnimation, value: progress) }
+        .applyIf(appearance.appliesProgressAnimation) {
+            $0.animation(appearance.progressAnimation, value: progress)
+        }
     }
 
     private var trackView: some View {
@@ -148,7 +153,10 @@ public struct VRangeSlider: View {
 
         if borderWidth > 0 {
             RoundedRectangle(cornerRadius: appearance.cornerRadius)
-                .strokeBorder(appearance.borderColors.value(for: internalState), lineWidth: borderWidth)
+                .strokeBorder(
+                    appearance.borderColors.value(for: internalState),
+                    lineWidth: borderWidth
+                )
         }
     }
 
@@ -210,7 +218,10 @@ public struct VRangeSlider: View {
 
         if borderWidth > 0 {
             RoundedRectangle(cornerRadius: appearance.thumbCornerRadius)
-                .strokeBorder(appearance.thumbBorderColors.value(for: internalState), lineWidth: borderWidth)
+                .strokeBorder(
+                    appearance.thumbBorderColors.value(for: internalState),
+                    lineWidth: borderWidth
+                )
         }
     }
 
@@ -228,13 +239,17 @@ public struct VRangeSlider: View {
         let dragValue: Double = dragValue.location.coordinate(isX: appearance.direction.isHorizontal)
 
         guard
-            let width: CGFloat = sliderSize.dimension(isWidth: appearance.direction.isHorizontal).nonZero
+            let width: CGFloat = sliderSize
+                .dimension(isWidth: appearance.direction.isHorizontal)
+                .nonZero
         else {
             return
         }
 
         // Drag coordinates are physical, and only horizontal directions mirror in RTL
-        let isReversed: Bool = appearance.direction.isReversed != (appearance.direction.isHorizontal && layoutDirection.isRightToLeft)
+        let isReversed: Bool =
+            appearance.direction.isReversed !=
+            (appearance.direction.isHorizontal && layoutDirection.isRightToLeft)
 
         // Ratio is inverted, as inverting value breaks a non-zero `range.lowerBound`
         let ratio: Double = (dragValue / width).invertedFromMax(1, if: isReversed)
@@ -244,7 +259,8 @@ public struct VRangeSlider: View {
         switch thumb {
         case .low:
             let maxProgress: Double = min(
-                (self.progress.upperBound - difference).roundedDownWithStep(step, base: range.lowerBound),
+                (self.progress.upperBound - difference)
+                    .roundedDownWithStep(step, base: range.lowerBound),
                 range.upperBound
             )
 
@@ -256,7 +272,8 @@ public struct VRangeSlider: View {
 
         case .high:
             let minProgress: Double = max(
-                (self.progress.lowerBound + difference).roundedUpWithStep(step, base: range.lowerBound),
+                (self.progress.lowerBound + difference)
+                    .roundedUpWithStep(step, base: range.lowerBound),
                 range.lowerBound
             )
 
@@ -283,12 +300,10 @@ public struct VRangeSlider: View {
     // Progress Width
     private func progressWidth(_ thumb: VRangeSliderThumb) -> CGFloat {
         let value: CGFloat = {
-            // swiftlint:disable redundant_self
             switch thumb {
-            case .low: self.progress.lowerBound - self.range.lowerBound
-            case .high: self.progress.upperBound - self.range.lowerBound
+            case .low: progress.lowerBound - range.lowerBound
+            case .high: progress.upperBound - range.lowerBound
             }
-            // swiftlint:enable redundant_self
         }()
 
         guard let boundRange: Double = range.boundRange.nonZero else {
@@ -314,7 +329,10 @@ public struct VRangeSlider: View {
         let progressWidth: CGFloat = progressWidth(thumb)
 
         guard
-            let thumbWidth: CGFloat = appearance.thumbSize.dimension(isWidth: appearance.direction.isHorizontal).nonZero
+            let thumbWidth: CGFloat = appearance
+                .thumbSize
+                .dimension(isWidth: appearance.direction.isHorizontal)
+                .nonZero
         else {
             return 0
         }
@@ -338,7 +356,9 @@ public struct VRangeSlider: View {
             V.Stride: BinaryFloatingPoint
     {
         guard value.boundRange >= difference - V.ulpOfOne else {
-            Logger.default.critical("Difference between 'value.upperBound' and 'value.lowerBound' must be greater than or equal to 'difference' in 'VRangeSlider'")
+            Logger.default.critical(
+                "Difference between 'value.upperBound' and 'value.lowerBound' must be greater than or equal to 'difference' in 'VRangeSlider'"
+            )
             fatalError()
         }
 
