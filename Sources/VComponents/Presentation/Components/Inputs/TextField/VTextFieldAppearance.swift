@@ -259,22 +259,22 @@ public struct VTextFieldAppearance {
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
 extension VTextFieldAppearance {
-    /// Applies success style.
-    public mutating func applySuccessStyle() {
+    /// Applies success color scheme.
+    public mutating func applySuccessColorScheme() {
         applyBorder()
         borderColors.enabled = .platformDynamic(Color(85, 195, 135), Color(45, 150, 75))
         borderColors.focused = .platformDynamic(Color(85, 195, 135), Color(45, 150, 75))
     }
 
-    /// Applies warning style.
-    public mutating func applyWarningStyle() {
+    /// Applies warning color scheme.
+    public mutating func applyWarningColorScheme() {
         applyBorder()
         borderColors.enabled = .platformDynamic(Color(255, 190, 35), Color(240, 150, 20))
         borderColors.focused = .platformDynamic(Color(255, 190, 35), Color(240, 150, 20))
     }
 
-    /// Applies error style.
-    public mutating func applyErrorStyle() {
+    /// Applies error color scheme.
+    public mutating func applyErrorColorScheme() {
         applyBorder()
         borderColors.enabled = .platformDynamic(Color(235, 110, 105), Color(215, 60, 55))
         borderColors.focused = .platformDynamic(Color(235, 110, 105), Color(215, 60, 55))

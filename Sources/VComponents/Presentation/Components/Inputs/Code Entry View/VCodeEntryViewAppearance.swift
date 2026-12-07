@@ -149,8 +149,8 @@ public struct VCodeEntryViewAppearance {
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
 extension VCodeEntryViewAppearance {
-    /// Applies success style.
-    public mutating func applySuccessStyle() {
+    /// Applies success color scheme.
+    public mutating func applySuccessColorScheme() {
         applyCharacterBackgroundBorder()
         characterBackgroundBorderColors.enabledEmpty = .platformDynamic(Color(85, 195, 135), Color(45, 150, 75))
         characterBackgroundBorderColors.enabledFilled = characterBackgroundBorderColors.enabledEmpty
@@ -158,8 +158,8 @@ extension VCodeEntryViewAppearance {
         characterBackgroundBorderColors.focusedFilled = characterBackgroundBorderColors.focusedEmpty
     }
 
-    /// Applies warning style.
-    public mutating func applyWarningStyle() {
+    /// Applies warning color scheme.
+    public mutating func applyWarningColorScheme() {
         applyCharacterBackgroundBorder()
         characterBackgroundBorderColors.enabledEmpty = .platformDynamic(Color(255, 190, 35), Color(240, 150, 20))
         characterBackgroundBorderColors.enabledFilled = characterBackgroundBorderColors.enabledEmpty
@@ -167,8 +167,8 @@ extension VCodeEntryViewAppearance {
         characterBackgroundBorderColors.focusedFilled = characterBackgroundBorderColors.focusedEmpty
     }
 
-    /// Applies error style.
-    public mutating func applyErrorStyle() {
+    /// Applies error color scheme.
+    public mutating func applyErrorColorScheme() {
         applyCharacterBackgroundBorder()
         characterBackgroundBorderColors.enabledEmpty = .platformDynamic(Color(235, 110, 105), Color(215, 60, 55))
         characterBackgroundBorderColors.enabledFilled = characterBackgroundBorderColors.enabledEmpty

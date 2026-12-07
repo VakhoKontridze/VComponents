@@ -31,7 +31,7 @@ import VCore
 ///         }
 ///     }
 ///
-/// Highlights can be applied with `applySuccessStyle()`, `applyWarningStyle()`, and `applyErrorStyle()` on `VCodeEntryViewAppearance`.
+/// Highlights can be applied with `applySuccessColorScheme()`, `applyWarningColorScheme()`, and `applyErrorColorScheme()` on `VCodeEntryViewAppearance`.
 ///
 /// When running in `SwiftUI` previews or simulators, `mac` keyboard may cause the hidden `TextField` decoration to appear.
 @available(macOS, unavailable) // Doesn't follow HIG
@@ -268,15 +268,15 @@ public struct VCodeEntryView: View {
 }
 
 #Preview("Success") {
-    StatesContentView(appearance: VCodeEntryViewAppearance { $0.applySuccessStyle() })
+    StatesContentView(appearance: VCodeEntryViewAppearance { $0.applySuccessColorScheme() })
 }
 
 #Preview("Warning") {
-    StatesContentView(appearance: VCodeEntryViewAppearance { $0.applyWarningStyle() })
+    StatesContentView(appearance: VCodeEntryViewAppearance { $0.applyWarningColorScheme() })
 }
 
 #Preview("Error") {
-    StatesContentView(appearance: VCodeEntryViewAppearance { $0.applyErrorStyle() })
+    StatesContentView(appearance: VCodeEntryViewAppearance { $0.applyErrorColorScheme() })
 }
 
 @available(anyAppleOS 26.0, *)

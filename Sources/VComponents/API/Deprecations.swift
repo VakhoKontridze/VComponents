@@ -421,22 +421,19 @@ extension VTextFieldAppearance {
         return appearance
     }
 
-    @available(*, deprecated, message: "Use new mutating API")
-    public mutating func applySuccessColorScheme() {
-        borderColors.enabled = Color.platformDynamic(Color(85, 195, 135), Color(45, 150, 75))
-        borderColors.focused = Color.platformDynamic(Color(85, 195, 135), Color(45, 150, 75))
+    @available(*, deprecated, renamed: "applySuccessColorScheme")
+    public mutating func applySuccessStyle() {
+        applySuccessColorScheme()
     }
 
-    @available(*, deprecated, message: "Use new mutating API")
-    public mutating func applyWarningColorScheme() {
-        borderColors.enabled = Color.platformDynamic(Color(255, 190, 35), Color(240, 150, 20))
-        borderColors.focused = Color.platformDynamic(Color(255, 190, 35), Color(240, 150, 20))
+    @available(*, deprecated, renamed: "applyWarningColorScheme")
+    public mutating func applyWarningStyle() {
+        applyWarningColorScheme()
     }
 
-    @available(*, deprecated, message: "Use new mutating API")
-    public mutating func applyErrorColorScheme() {
-        borderColors.enabled = Color.platformDynamic(Color(235, 110, 105), Color(215, 60, 55))
-        borderColors.focused = Color.platformDynamic(Color(235, 110, 105), Color(215, 60, 55))
+    @available(*, deprecated, renamed: "applyErrorColorScheme")
+    public mutating func applyErrorStyle() {
+        applyErrorColorScheme()
     }
 }
 
@@ -475,22 +472,19 @@ extension VTextViewAppearance {
         return appearance
     }
 
-    @available(*, deprecated, message: "Use new mutating API")
-    public mutating func applySuccessColorScheme() {
-        borderColors.enabled = Color.platformDynamic(Color(85, 195, 135), Color(45, 150, 75))
-        borderColors.focused = Color.platformDynamic(Color(85, 195, 135), Color(45, 150, 75))
+    @available(*, deprecated, renamed: "applySuccessColorScheme")
+    public mutating func applySuccessStyle() {
+        applySuccessColorScheme()
     }
 
-    @available(*, deprecated, message: "Use new mutating API")
-    public mutating func applyWarningColorScheme() {
-        borderColors.enabled = Color.platformDynamic(Color(255, 190, 35), Color(240, 150, 20))
-        borderColors.focused = Color.platformDynamic(Color(255, 190, 35), Color(240, 150, 20))
+    @available(*, deprecated, renamed: "applyWarningColorScheme")
+    public mutating func applyWarningStyle() {
+        applyWarningColorScheme()
     }
 
-    @available(*, deprecated, message: "Use new mutating API")
-    public mutating func applyErrorColorScheme() {
-        borderColors.enabled = Color.platformDynamic(Color(235, 110, 105), Color(215, 60, 55))
-        borderColors.focused = Color.platformDynamic(Color(235, 110, 105), Color(215, 60, 55))
+    @available(*, deprecated, renamed: "applyErrorColorScheme")
+    public mutating func applyErrorStyle() {
+        applyErrorColorScheme()
     }
 }
 
@@ -529,28 +523,19 @@ extension VCodeEntryViewAppearance {
         return appearance
     }
 
-    @available(*, deprecated, message: "Use new mutating API")
-    public mutating func applySuccessColorScheme() {
-        characterBackgroundBorderColors.enabledEmpty = Color.platformDynamic(Color(85, 195, 135), Color(45, 150, 75))
-        characterBackgroundBorderColors.enabledFilled = characterBackgroundBorderColors.enabledEmpty
-        characterBackgroundBorderColors.focusedEmpty = Color.platformDynamic(Color(85, 195, 135), Color(45, 150, 75))
-        characterBackgroundBorderColors.focusedFilled = characterBackgroundBorderColors.focusedEmpty
+    @available(*, deprecated, renamed: "applySuccessColorScheme")
+    public mutating func applySuccessStyle() {
+        applySuccessColorScheme()
     }
 
-    @available(*, deprecated, message: "Use new mutating API")
-    public mutating func applyWarningColorScheme() {
-        characterBackgroundBorderColors.enabledEmpty = Color.platformDynamic(Color(255, 190, 35), Color(240, 150, 20))
-        characterBackgroundBorderColors.enabledFilled = characterBackgroundBorderColors.enabledEmpty
-        characterBackgroundBorderColors.focusedEmpty = Color.platformDynamic(Color(255, 190, 35), Color(240, 150, 20))
-        characterBackgroundBorderColors.focusedFilled = characterBackgroundBorderColors.focusedEmpty
+    @available(*, deprecated, renamed: "applyWarningColorScheme")
+    public mutating func applyWarningStyle() {
+        applyWarningColorScheme()
     }
 
-    @available(*, deprecated, message: "Use new mutating API")
-    public mutating func applyErrorColorScheme() {
-        characterBackgroundBorderColors.enabledEmpty = Color.platformDynamic(Color(235, 110, 105), Color(215, 60, 55))
-        characterBackgroundBorderColors.enabledFilled = characterBackgroundBorderColors.enabledEmpty
-        characterBackgroundBorderColors.focusedEmpty = Color.platformDynamic(Color(235, 110, 105), Color(215, 60, 55))
-        characterBackgroundBorderColors.focusedFilled = characterBackgroundBorderColors.focusedEmpty
+    @available(*, deprecated, renamed: "applyErrorColorScheme")
+    public mutating func applyErrorStyle() {
+        applyErrorColorScheme()
     }
 }
 

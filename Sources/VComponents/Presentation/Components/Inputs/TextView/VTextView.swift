@@ -65,7 +65,7 @@ import VCore
 ///             }
 ///     }
 ///
-/// Highlights can be applied with `applySuccessStyle()`, `applyWarningStyle()`, and `applyErrorStyle()` on `VTextViewAppearance`, or their Liquid Glass counterparts.
+/// Highlights can be applied with `applySuccessColorScheme()`, `applyWarningColorScheme()`, and `applyErrorColorScheme()` on `VTextViewAppearance`. A Liquid Glass background can be tinted with `applySuccessGlassStyle()`, `applyWarningGlassStyle()`, and `applyErrorGlassStyle()`.
 @available(macOS, unavailable) // Doesn't follow HIG
 @available(tvOS, unavailable) // Doesn't follow HIG
 @available(watchOS, unavailable) // Doesn't follow HIG
@@ -174,15 +174,15 @@ public struct VTextView: View {
 }
 
 #Preview("Success") {
-    StatesContentView(appearance: VTextViewAppearance { $0.applySuccessStyle() })
+    StatesContentView(appearance: VTextViewAppearance { $0.applySuccessColorScheme() })
 }
 
 #Preview("Warning") {
-    StatesContentView(appearance: VTextViewAppearance { $0.applyWarningStyle() })
+    StatesContentView(appearance: VTextViewAppearance { $0.applyWarningColorScheme() })
 }
 
 #Preview("Error") {
-    StatesContentView(appearance: VTextViewAppearance { $0.applyErrorStyle() })
+    StatesContentView(appearance: VTextViewAppearance { $0.applyErrorColorScheme() })
 }
 
 @available(anyAppleOS 26.0, *)

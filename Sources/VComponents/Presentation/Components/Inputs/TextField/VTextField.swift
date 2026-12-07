@@ -95,7 +95,7 @@ import VCore
 ///         .padding()
 ///     }
 ///
-/// Highlights can be applied with `applySuccessStyle()`, `applyWarningStyle()`, and `applyErrorStyle()` on `VTextFieldAppearance`, or their Liquid Glass counterparts.
+/// Highlights can be applied with `applySuccessColorScheme()`, `applyWarningColorScheme()`, and `applyErrorColorScheme()` on `VTextFieldAppearance`. A Liquid Glass background can be tinted with `applySuccessGlassStyle()`, `applyWarningGlassStyle()`, and `applyErrorGlassStyle()`.
 @available(macOS, unavailable) // Doesn't follow HIG
 @available(tvOS, unavailable) // Doesn't follow HIG
 @available(watchOS, unavailable) // Doesn't follow HIG
@@ -315,21 +315,21 @@ public struct VTextField: View {
 
 #Preview("Success") {
     StatesContentView(
-        appearance: VTextFieldAppearance { $0.applySuccessStyle() },
+        appearance: VTextFieldAppearance { $0.applySuccessColorScheme() },
         showsNative: false
     )
 }
 
 #Preview("Warning") {
     StatesContentView(
-        appearance: VTextFieldAppearance { $0.applyWarningStyle() },
+        appearance: VTextFieldAppearance { $0.applyWarningColorScheme() },
         showsNative: false
     )
 }
 
 #Preview("Error") {
     StatesContentView(
-        appearance: VTextFieldAppearance { $0.applyErrorStyle() },
+        appearance: VTextFieldAppearance { $0.applyErrorColorScheme() },
         showsNative: false
     )
 }

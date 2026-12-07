@@ -75,14 +75,17 @@ VTextField
 
 - Issue where Liquid Glass background has its edge clipped is fixed, as only content is now clipped
 - `applySecureStyle()` and `applySearchStyle()` are deprecated, as they only set `style`, which can be set directly
+- `applySuccessStyle()`, `applyWarningStyle()`, and `applyErrorStyle()` are renamed to `applySuccessColorScheme()`, `applyWarningColorScheme()`, and `applyErrorColorScheme()`, as they only set border, and stack with `style` and the other presets
 
 VTextView
 
 - Issue where Liquid Glass background has its edge clipped is fixed, as only content is now clipped
+- `applySuccessStyle()`, `applyWarningStyle()`, and `applyErrorStyle()` are renamed to `applySuccessColorScheme()`, `applyWarningColorScheme()`, and `applyErrorColorScheme()`, as they only set border, and stack with the other presets
 
 VCodeEntryView
 
 - Issue where Liquid Glass background has its edge clipped is fixed, as only content is now clipped
+- `applySuccessStyle()`, `applyWarningStyle()`, and `applyErrorStyle()` are renamed to `applySuccessColorScheme()`, `applyWarningColorScheme()`, and `applyErrorColorScheme()`, as they only set border, and stack with the other presets
 
 Core - Utilities
 
