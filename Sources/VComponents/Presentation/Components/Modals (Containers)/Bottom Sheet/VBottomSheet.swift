@@ -190,6 +190,7 @@ struct VBottomSheet<Content>: View where Content: View {
                             modalPresenterContext.containerSize.height - offset - dragIndicatorHeight,
                             currentHeights.min.toAbsolute(dimension: modalPresenterContext.containerSize.height) - dragIndicatorHeight
                         )
+
                     } else {
                         nil
                     }

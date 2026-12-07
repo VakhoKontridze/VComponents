@@ -268,7 +268,6 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
                         // `min` and `max` start from left side of the screen, regardless of layout direction.
                         // So, mapping is required.
                         tabBarWidth - frame.maxX
-
                     } else {
                         frame.minX
                     }

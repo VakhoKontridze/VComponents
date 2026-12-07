@@ -18,6 +18,7 @@ nonisolated extension RectangleCornerRadii {
                 bottomTrailing: bottomLeading,
                 topTrailing: topLeading
             )
+
         } else {
             self
         }
