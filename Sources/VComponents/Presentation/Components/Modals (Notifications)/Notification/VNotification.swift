@@ -63,7 +63,8 @@ struct VNotification<CustomContent>: View where CustomContent: View {
             }
 
             .onReceive(modalPresenterContext.onPresentPublisher, perform: onPresent)
-            .onReceive(modalPresenterContext.onDismissPublisher, perform: onDismiss) // Not dismissible from the dimming view
+            .onReceive(modalPresenterContext.onDismissPublisher, perform: onDismiss)
+            //.onReceive(modalPresenterContext.onDimmingViewTapActionPublisher, perform: onTapDimmingView) // Not dismissible from the dimming view
 
             .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
     }
