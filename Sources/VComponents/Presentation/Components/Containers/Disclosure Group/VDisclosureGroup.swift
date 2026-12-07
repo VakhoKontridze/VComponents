@@ -219,8 +219,8 @@ nonisolated private func exclusiveOr(_ lhs: Bool, _ rhs: Bool) -> Bool {
 
 #Preview("States (System Background Color)") {
     StatesContentView(
-        layer: .secondary,
-        appearance: VDisclosureGroupAppearance { $0.applySystemBackgroundStyle() }
+        appearance: VDisclosureGroupAppearance { $0.applySystemBackgroundStyle() },
+        layer: .secondary
     )
 }
 
@@ -254,9 +254,20 @@ nonisolated private func exclusiveOr(_ lhs: Bool, _ rhs: Bool) -> Bool {
 }
 
 private struct StatesContentView: View {
-    // MARK: Properties
-    var layer: PreviewContainerLayer = .primary
-    var appearance: VDisclosureGroupAppearance = .init()
+    // MARK: Properties - Appearance
+    private let appearance: VDisclosureGroupAppearance
+
+    // MARK: Properties - Parameters
+    private let layer: PreviewContainerLayer
+
+    // MARK: Initializers
+    init(
+        appearance: VDisclosureGroupAppearance = .init(),
+        layer: PreviewContainerLayer = .primary
+    ) {
+        self.appearance = appearance
+        self.layer = layer
+    }
 
     // MARK: Body
     var body: some View {

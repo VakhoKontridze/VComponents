@@ -140,9 +140,20 @@ public struct VGroupBox<Content>: View where Content: View {
 #endif
 
 private struct ContentView: View {
-    // MARK: Properties
-    var appearance: VGroupBoxAppearance = .init()
-    var layer: PreviewContainerLayer = .primary
+    // MARK: Properties - Appearance
+    private let appearance: VGroupBoxAppearance
+
+    // MARK: Properties - Parameters
+    private let layer: PreviewContainerLayer
+
+    // MARK: Initializers
+    init(
+        appearance: VGroupBoxAppearance = .init(),
+        layer: PreviewContainerLayer = .primary
+    ) {
+        self.appearance = appearance
+        self.layer = layer
+    }
 
     // MARK: Body
     var body: some View {
