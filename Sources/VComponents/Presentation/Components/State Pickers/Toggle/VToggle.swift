@@ -133,11 +133,11 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
                     .foregroundStyle(appearance.fillColors.value(for: internalState))
 
                 let borderWidth: CGFloat = appearance.borderWidth.toPoints(scale: displayScale)
+
                 if borderWidth > 0 {
                     RoundedRectangle(cornerRadius: appearance.cornerRadius)
                         .strokeBorder(appearance.borderColors.value(for: internalState), lineWidth: borderWidth)
                 }
-
 
                 RoundedRectangle(cornerRadius: appearance.thumbCornerRadius)
                     .frame(size: appearance.thumbSize)

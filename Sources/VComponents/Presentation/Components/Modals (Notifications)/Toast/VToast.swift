@@ -139,7 +139,6 @@ struct VToast: View {
 
                 .padding(.horizontal, currentWidth.margin.toAbsolute(dimension: modalPresenterContext.containerSize.width))
         }
-
         .offset(y: isPresentedInternally ? presentedOffset : initialOffset)
         .animation(modalPresenterContext.keyboardAnimation, value: keyboardInset) // Follows keyboard
 
@@ -154,6 +153,7 @@ struct VToast: View {
             .textConfiguration(appearance.textConfiguration)
             .padding(appearance.bodyMargins)
     }
+
     private func shapedView(content: some View, shape: some InsettableShape) -> some View {
         content
             .overlay { borderView(shape: shape) }
@@ -190,7 +190,6 @@ struct VToast: View {
             do {
                 try await Task.sleep(for: .seconds(appearance.timeoutDuration))
                 try Task.checkCancellation()
-
             } catch {
                 return
             }
@@ -204,6 +203,7 @@ struct VToast: View {
     private func dismissFromSwipe() {
         isPresented = false
     }
+
     // MARK: Gestures
     private func onChangeDrag(_ dragValue: DragGesture.Value) {
         guard
