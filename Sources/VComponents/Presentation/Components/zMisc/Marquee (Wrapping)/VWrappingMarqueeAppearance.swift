@@ -16,13 +16,13 @@ public struct VWrappingMarqueeAppearance {
 
     /// Spacing between wrapped content.
     ///
-    /// If `inset` is set to non-`0` value or `VWrappingMarqueeAppearance.insettedGradientMask` is used,
+    /// If `inset` is set to non-`0` value or `applyInsettedGradientMask()` is called,
     /// it's better to set this to `0`.
     public var wrappedContentSpacing: CGFloat = 20
 
     /// Content inset.
     ///
-    /// Alternately, use `insettedGradientMask` instance of `VWrappingMarqueeAppearance`.
+    /// Alternately, call `applyInsettedGradientMask()` on `VWrappingMarqueeAppearance`.
     ///
     /// For best result, should be greater than or equal to `gradientMaskWidth`.
     ///
@@ -37,7 +37,7 @@ public struct VWrappingMarqueeAppearance {
     ///
     /// To hide gradient mask, set to `0`.
     ///
-    /// Alternately, use `insettedGradientMask` instance of `VBouncingMarqueeAppearance`.
+    /// Alternately, call `applyInsettedGradientMask()` on `VWrappingMarqueeAppearance`.
     ///
     /// For best result, should be less than or equal to `inset`.
     public var gradientMaskWidth: CGFloat = 0

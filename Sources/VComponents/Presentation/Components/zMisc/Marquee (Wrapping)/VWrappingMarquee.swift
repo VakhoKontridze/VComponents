@@ -9,7 +9,7 @@ import OSLog
 public import SwiftUI
 import VCore
 
-/// Container component that automatically scrolls and wraps it's content edge-to-edge.
+/// Container component that automatically scrolls and wraps its content edge-to-edge.
 ///
 ///     var body: some View {
 ///         VWrappingMarquee(

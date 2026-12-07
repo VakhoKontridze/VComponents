@@ -39,7 +39,7 @@ public struct VRollingCounterAppearance {
     public var digitTextDecrementRollingEdge: VerticalEdge? = .top
 
     // MARK: Properties - Fraction Digits
-    /// Indicates of counter has fraction digits.
+    /// Indicates if counter has fraction digits.
     public var hasFractionDigits: Bool = true
 
     /// Minimum number of fraction digits.
@@ -113,7 +113,7 @@ public struct VRollingCounterAppearance {
     /// Indicates if decimal separator text is highlightable.
     public var decimalSeparatorTextIsHighlightable: Bool = false
 
-    /// Indicate if only the affected characters are highlighted.
+    /// Indicates if only the affected characters are highlighted.
     public var highlightsOnlyTheAffectedCharacters: Bool = true
 
     /// Increment highlight color.

@@ -46,7 +46,7 @@ extension View {
     ///         .modalPresenterRoot() // Or declare in `App` on a `WindowScene`-level
     ///     }
     ///
-    /// Bottom sheet can also wrap it's content by reading geometry size.
+    /// Bottom sheet can also wrap its content by reading geometry size.
     /// Although, the possibility of smaller screen sizes should be considered.
     ///
     ///     @State private var safeAreaInsets: EdgeInsets = .init()
@@ -78,7 +78,7 @@ extension View {
     ///                         )
     ///
     ///                         $0.sizeGroup.portrait.heights = .absolute(height)
-    ///                         $0.sizeGroup.portrait.heights = .absolute(height)
+    ///                         $0.sizeGroup.landscape.heights = .absolute(height)
     ///                     }
     ///                 },
     ///                 isPresented: $isPresented
@@ -138,7 +138,7 @@ extension View {
     ///         var body: some View {
     ///             NavigationLink("To Destination") {
     ///                 DestinationView(isPresented: $isPresented)
-    ///             )
+    ///             }
     ///             .inlineNavigationTitle("Home")
     ///             .toolbar {
     ///                 VPlainButton(

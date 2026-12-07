@@ -17,7 +17,7 @@ public struct VBouncingMarqueeAppearance {
     /// Content inset.
     ///
     /// Ideal for text content.
-    /// Alternately, use `insettedGradientMask` instance of `VBouncingMarqueeAppearance`.
+    /// Alternately, call `applyInsettedGradientMask()` on `VBouncingMarqueeAppearance`.
     ///
     /// For best result, should be greater than or equal to `gradientMaskWidth`.
     public var inset: CGFloat = 0
@@ -30,7 +30,7 @@ public struct VBouncingMarqueeAppearance {
     ///
     /// To hide gradient mask, set to `0`.
     ///
-    /// Alternately, use `insettedGradientMask` instance of `VBouncingMarqueeAppearance`.
+    /// Alternately, call `applyInsettedGradientMask()` on `VBouncingMarqueeAppearance`.
     ///
     /// For best result, should be less than or equal to `inset`.
     public var gradientMaskWidth: CGFloat = 0

@@ -64,10 +64,10 @@ public struct VNotificationAppearance {
     /// Body margins.
     public var bodyMargins: EdgeInsets = .init(15)
 
-    /// Spacing between image, and title and messages texts.
+    /// Spacing between image, and title and message texts.
     public var imageAndTextsSpacing: CGFloat = 12
 
-    /// Spacing between tile and message.
+    /// Spacing between title and message.
     public var titleTextAndMessageTextSpacing: CGFloat = 2
 
     // MARK: Properties - Notification Content - Image
@@ -131,7 +131,7 @@ public struct VNotificationAppearance {
     public var messageTextFrameAlignment: HorizontalAlignment = .leading
 
     // MARK: Properties - Dismiss Type
-    /// Method of dismissing side bar.
+    /// Method of dismissing notification.
     public var dismissType: DismissType = .default
 
     // MARK: Properties - Transition - Appear

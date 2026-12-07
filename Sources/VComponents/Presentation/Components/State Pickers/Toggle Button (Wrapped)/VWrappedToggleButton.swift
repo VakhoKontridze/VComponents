@@ -35,7 +35,7 @@ public import VCore
 ///     @State private var state: VWrappedToggleButtonState = .on
 ///
 ///     var body: some View {
-///         VWrappedToggleButtonState(
+///         VWrappedToggleButton(
 ///             state: Binding(
 ///                 get: { state },
 ///                 set: { if $0 == .on { state = $0 } }

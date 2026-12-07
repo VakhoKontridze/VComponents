@@ -73,7 +73,7 @@ public struct VToastAppearance {
     )
 
     // MARK: Properties - Dismiss Type
-    /// Method of dismissing side bar.
+    /// Method of dismissing toast.
     public var dismissType: DismissType = .default
 
     // MARK: Properties - Transition - Appear

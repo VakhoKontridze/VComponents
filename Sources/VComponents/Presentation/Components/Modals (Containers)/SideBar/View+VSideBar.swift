@@ -36,8 +36,8 @@ extension View {
     ///     }
     ///
     /// Due to a Modal Presenter API, side bar loses its intrinsic safe area properties, and requires custom handling and implementation.
-    /// Appearance contains `contentSafeAreaEdges`, that inserts `Spacer` with the dimension of safe area on specified edges.
-    /// However, these insets are presents even if side bar content doesn't need them.
+    /// Appearance contains `contentSafeAreaEdges`, that pads content with the safe area insets on specified edges.
+    /// However, these insets are present even if side bar content doesn't need them.
     /// Therefore, a custom implementation is needed per use-case.
     /// By default, `defaultContentSafeAreaEdges(interfaceOrientation:)` method is provided that serves that purpose.
     ///
@@ -50,7 +50,7 @@ extension View {
     ///                 action: { isPresented = true },
     ///                 title: "Present"
     ///             )
-    ///             .getInterfaceOrientation { interfaceOrientation = $0 }
+    ///             .onInterfaceOrientationChange { interfaceOrientation = $0 }
     ///             .vSideBar(
     ///                 link: ModalPresenterLink(linkID: "side_bar"),
     ///                 appearance: VSideBarAppearance {

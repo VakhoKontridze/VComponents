@@ -10,7 +10,7 @@ public import VCore
 
 @available(watchOS, unavailable)
 extension View {
-    /// Modal component that hosts slide-able content on the edge of the container.
+    /// Modal component that hosts content in the center of the container.
     ///
     ///     @State private var isPresented: Bool = false
     ///
@@ -54,7 +54,6 @@ extension View {
     ///                         .transaction {
     ///                             if !modalDidAppear { $0.animation = nil }
     ///                         }
-    ///                     }
     ///                 }
     ///             }
     ///         }
@@ -133,7 +132,7 @@ extension View {
 
 @available(watchOS, unavailable)
 extension View {
-    /// Modal component that hosts slide-able content on the edge of the container.
+    /// Modal component that hosts content in the center of the container.
     ///
     /// For additional info, refer to method with `Bool` presentation flag.
     public func vModal<Item, Content>(
