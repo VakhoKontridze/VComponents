@@ -26,6 +26,8 @@ public struct VProgressBarAppearance {
         13.5
 #elseif os(visionOS)
         10
+#else
+        fatalError()
 #endif
     }()
 
@@ -42,6 +44,8 @@ public struct VProgressBarAppearance {
         6.75
 #elseif os(visionOS)
         5
+#else
+        fatalError()
 #endif
     }()
 
@@ -61,6 +65,8 @@ public struct VProgressBarAppearance {
         Color(90, 90, 90)
 #elseif os(visionOS)
         Color.white.opacity(0.2)
+#else
+        fatalError()
 #endif
     }()
 
@@ -77,6 +83,8 @@ public struct VProgressBarAppearance {
         .white
 #elseif os(visionOS)
         .blue
+#else
+        fatalError()
 #endif
     }()
 
@@ -95,6 +103,8 @@ public struct VProgressBarAppearance {
         .points(0)
 #elseif os(visionOS)
         .points(0)
+#else
+        fatalError()
 #endif
     }()
 
@@ -110,6 +120,8 @@ public struct VProgressBarAppearance {
         .clear
 #elseif os(visionOS)
         .clear
+#else
+        fatalError()
 #endif
     }()
 

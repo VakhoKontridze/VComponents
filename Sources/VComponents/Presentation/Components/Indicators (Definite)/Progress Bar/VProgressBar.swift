@@ -168,6 +168,8 @@ public struct VProgressBar: View {
 #elseif os(visionOS)
         250
 #endif
+#else
+        fatalError()
     }()
 
     PreviewContainer {

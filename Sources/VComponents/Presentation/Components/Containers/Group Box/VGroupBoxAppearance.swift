@@ -23,6 +23,8 @@ public struct VGroupBoxAppearance {
         RectangleCornerRadii(10)
 #elseif os(visionOS)
         RectangleCornerRadii(15)
+#else
+        fatalError()
 #endif
     }()
 
@@ -44,6 +46,8 @@ public struct VGroupBoxAppearance {
         .color(Color.white.opacity(0.1))
 #elseif os(visionOS)
         .color(Color.white.opacity(0.2))
+#else
+        fatalError()
 #endif
     }()
 
@@ -62,6 +66,8 @@ public struct VGroupBoxAppearance {
         .points(0)
 #elseif os(visionOS)
         .points(0)
+#else
+        fatalError()
 #endif
     }()
 
@@ -77,6 +83,8 @@ public struct VGroupBoxAppearance {
         .clear
 #elseif os(visionOS)
         .clear
+#else
+        fatalError()
 #endif
     }()
 
@@ -93,6 +101,8 @@ public struct VGroupBoxAppearance {
         EdgeInsets(10)
 #elseif os(visionOS)
         EdgeInsets(15)
+#else
+        fatalError()
 #endif
     }()
 

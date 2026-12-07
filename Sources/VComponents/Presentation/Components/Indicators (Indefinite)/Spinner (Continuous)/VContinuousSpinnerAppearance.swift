@@ -22,6 +22,8 @@ public struct VContinuousSpinnerAppearance {
         15
 #elseif os(visionOS)
         30
+#else
+        fatalError()
 #endif
     }()
 
@@ -40,6 +42,8 @@ public struct VContinuousSpinnerAppearance {
         2
 #elseif os(visionOS)
         4
+#else
+        fatalError()
 #endif
     }()
 
@@ -55,6 +59,8 @@ public struct VContinuousSpinnerAppearance {
         .gray
 #elseif os(visionOS)
         .gray
+#else
+        fatalError()
 #endif
     }()
 

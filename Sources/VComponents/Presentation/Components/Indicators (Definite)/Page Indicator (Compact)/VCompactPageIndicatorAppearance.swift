@@ -28,6 +28,8 @@ public struct VCompactPageIndicatorAppearance {
         4
 #elseif os(visionOS)
         10
+#else
+        fatalError()
 #endif
     }()
 
@@ -60,6 +62,8 @@ public struct VCompactPageIndicatorAppearance {
         4
 #elseif os(visionOS)
         10
+#else
+        fatalError()
 #endif
     }()
 
@@ -75,6 +79,8 @@ public struct VCompactPageIndicatorAppearance {
         4
 #elseif os(visionOS)
         10
+#else
+        fatalError()
 #endif
     }()
 
@@ -97,6 +103,8 @@ public struct VCompactPageIndicatorAppearance {
         DotStateDimensions(2)
 #elseif os(visionOS)
         DotStateDimensions(5)
+#else
+        fatalError()
 #endif
     }()
 
@@ -127,6 +135,8 @@ public struct VCompactPageIndicatorAppearance {
             deselected: .white.opacity(0.5),
             selected: .white
         )
+#else
+        fatalError()
 #endif
     }()
 
