@@ -111,7 +111,10 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
                 labeledToggleView {
                     baseButtonView { internalState in
                         Text(title)
-                            .textConfiguration(appearance.labelTextConfiguration, state: internalState)
+                            .textConfiguration(
+                                appearance.labelTextConfiguration,
+                                state: internalState
+                            )
                     }
                     .blocksHitTesting(!appearance.labelIsClickable)
                 }
@@ -123,7 +126,9 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
                 }
             }
         }
-        .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
+        .applyIfLet(appearance.sensoryFeedback) {
+            $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger)
+        }
     }
 
     private var toggleView: some View {
@@ -136,7 +141,10 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
 
                 if borderWidth > 0 {
                     RoundedRectangle(cornerRadius: appearance.cornerRadius)
-                        .strokeBorder(appearance.borderColors.value(for: internalState), lineWidth: borderWidth)
+                        .strokeBorder(
+                            appearance.borderColors.value(for: internalState),
+                            lineWidth: borderWidth
+                        )
                 }
 
                 RoundedRectangle(cornerRadius: appearance.thumbCornerRadius)
@@ -190,9 +198,8 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
             let thumbWidth: CGFloat = appearance.thumbSize.width
             let spacing: CGFloat = (appearance.size.height - thumbWidth)/2
             let thumbStartPoint: CGFloat = (appearance.size.width - thumbWidth)/2
-            let offset: CGFloat = thumbStartPoint - spacing
 
-            return offset
+            return thumbStartPoint - spacing
         }()
 
         switch internalState {
@@ -232,7 +239,9 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
                     $0.fillColors.off = $0.fillColors.pressedOff
                     $0.borderColors.off = $0.borderColors.pressedOff
                     $0.thumbColors.off = $0.thumbColors.pressedOff
-                    $0.labelTextConfiguration.colors!.off = $0.labelTextConfiguration.colors!.pressedOff  // Unsafe (DEBUG)
+
+                    $0.labelTextConfiguration.colors!.off = // Unsafe (DEBUG)
+                        $0.labelTextConfiguration.colors!.pressedOff // Unsafe (DEBUG)
                 },
                 state: .constant(.off),
                 title: "Lorem ipsum"
@@ -252,7 +261,9 @@ public struct VToggle<CustomLabel>: View where CustomLabel: View {
                     $0.fillColors.on = $0.fillColors.pressedOn
                     $0.borderColors.on = $0.borderColors.pressedOn
                     $0.thumbColors.on = $0.thumbColors.pressedOn
-                    $0.labelTextConfiguration.colors!.on = $0.labelTextConfiguration.colors!.pressedOn  // Unsafe (DEBUG)
+
+                    $0.labelTextConfiguration.colors!.on = // Unsafe (DEBUG)
+                        $0.labelTextConfiguration.colors!.pressedOn // Unsafe (DEBUG)
                 },
                 state: .constant(.on),
                 title: "Lorem ipsum"

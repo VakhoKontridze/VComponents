@@ -120,14 +120,16 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
                 sensoryFeedbackTrigger()
             },
             label: { baseButtonState in
-                let internalState: VRectangularToggleButtonInternalState = internalState(baseButtonState)
+                let internalState: VRectangularToggleButtonInternalState =
+                    internalState(baseButtonState)
 
                 labelView(internalState: internalState)
                     .frame(size: appearance.size)
 
                     .contentShape(.rect) // Registers gestures even when clear
 
-                    // On the content rather than a background sibling, so the whole button scales and casts shadow as one layer,
+                    // On the content rather than a background sibling,
+                    // so the whole button scales and casts shadow as one layer,
                     // and interactive Liquid Glass reacts to touches
                     .surfaceStyle(
                         appearance.backgroundSurfaceStyle,
@@ -139,7 +141,8 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
 
                     .scaleEffect(internalState.isPressedOffPressedOn ? appearance.pressedScale : 1)
 
-                    // One shadow rather than one per label child, and skipped for Liquid Glass, which renders the content behind it
+                    // One shadow rather than one per label child,
+                    // and skipped for Liquid Glass, which renders the content behind it
                     .applyIf(!appearance.backgroundSurfaceStyle.isGlass) { $0.compositingGroup() }
 
                     .shadow(
@@ -155,17 +158,19 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
                     }
             }
         )
-        .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
+        .applyIfLet(appearance.sensoryFeedback) {
+            $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger)
+        }
     }
 
     private func labelView(internalState: VRectangularToggleButtonInternalState) -> some View {
         Group {
             switch label {
             case .title(let title):
-                labelTextElement(internalState: internalState, title: title)
+                labelTextElement(title: title, internalState: internalState)
 
             case .image(let image):
-                labelImageElement(internalState: internalState, image: image)
+                labelImageElement(image: image, internalState: internalState)
 
             case .custom(let builder):
                 builder(internalState)
@@ -175,16 +180,16 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
     }
 
     private func labelTextElement(
-        internalState: VRectangularToggleButtonInternalState,
-        title: String
+        title: String,
+        internalState: VRectangularToggleButtonInternalState
     ) -> some View {
         Text(title)
             .textConfiguration(appearance.labelTextConfiguration, state: internalState)
     }
 
     private func labelImageElement(
-        internalState: VRectangularToggleButtonInternalState,
-        image: Image
+        image: Image,
+        internalState: VRectangularToggleButtonInternalState
     ) -> some View {
         image
             .imageConfiguration(appearance.labelImageConfiguration, state: internalState)
@@ -196,7 +201,10 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
 
         if borderWidth > 0 {
             RoundedRectangle(cornerRadius: appearance.cornerRadius)
-                .strokeBorder(appearance.borderColors.value(for: internalState), lineWidth: borderWidth)
+                .strokeBorder(
+                    appearance.borderColors.value(for: internalState),
+                    lineWidth: borderWidth
+                )
         }
     }
 }
@@ -249,7 +257,9 @@ nonisolated extension VRectangularToggleButtonInternalState {
                             $0.backgroundSurfaceStyle.colors!.pressedOff // Unsafe (DEBUG)
                         )
                     )
-                    $0.labelImageConfiguration.colors!.off = $0.labelImageConfiguration.colors!.pressedOff // Unsafe (DEBUG)
+
+                    $0.labelImageConfiguration.colors!.off = // Unsafe (DEBUG)
+                        $0.labelImageConfiguration.colors!.pressedOff // Unsafe (DEBUG)
                 },
                 state: .constant(.off),
                 image: Image(systemName: "swift")
@@ -271,7 +281,9 @@ nonisolated extension VRectangularToggleButtonInternalState {
                             $0.backgroundSurfaceStyle.colors!.pressedOn // Unsafe (DEBUG)
                         )
                     )
-                    $0.labelImageConfiguration.colors!.on = $0.labelImageConfiguration.colors!.pressedOn // Unsafe (DEBUG)
+
+                    $0.labelImageConfiguration.colors!.on = // Unsafe (DEBUG)
+                        $0.labelImageConfiguration.colors!.pressedOn // Unsafe (DEBUG)
                 },
                 state: .constant(.on),
                 image: Image(systemName: "swift")

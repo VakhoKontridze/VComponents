@@ -1,6 +1,6 @@
 //
 //  VWrappedToggleButtonAppearance.swift
-//  VComponent
+//  VComponents
 //
 //  Created by Vakhtang Kontridze on 25.08.23.
 //

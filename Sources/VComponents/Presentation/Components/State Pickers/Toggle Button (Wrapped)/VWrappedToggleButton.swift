@@ -134,14 +134,16 @@ public struct VWrappedToggleButton<CustomLabel>: View where CustomLabel: View {
                 sensoryFeedbackTrigger()
             },
             label: { baseButtonState in
-                let internalState: VWrappedToggleButtonInternalState = internalState(baseButtonState)
+                let internalState: VWrappedToggleButtonInternalState =
+                    internalState(baseButtonState)
 
                 labelView(internalState: internalState)
                     .frame(height: appearance.height)
 
                     .contentShape(.rect) // Registers gestures even when clear
 
-                    // On the content rather than a background sibling, so the whole button scales and casts shadow as one layer,
+                    // On the content rather than a background sibling,
+                    // so the whole button scales and casts shadow as one layer,
                     // and interactive Liquid Glass reacts to touches
                     .surfaceStyle(
                         appearance.backgroundSurfaceStyle,
@@ -153,7 +155,8 @@ public struct VWrappedToggleButton<CustomLabel>: View where CustomLabel: View {
 
                     .scaleEffect(internalState.isPressedOffPressedOn ? appearance.pressedScale : 1)
 
-                    // One shadow rather than one per label child, and skipped for Liquid Glass, which renders the content behind it
+                    // One shadow rather than one per label child,
+                    // and skipped for Liquid Glass, which renders the content behind it
                     .applyIf(!appearance.backgroundSurfaceStyle.isGlass) { $0.compositingGroup() }
 
                     .shadow(
@@ -169,30 +172,32 @@ public struct VWrappedToggleButton<CustomLabel>: View where CustomLabel: View {
                     }
             }
         )
-        .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
+        .applyIfLet(appearance.sensoryFeedback) {
+            $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger)
+        }
     }
 
     private func labelView(internalState: VWrappedToggleButtonInternalState) -> some View {
         Group {
             switch label {
             case .title(let title):
-                labelTextElement(internalState: internalState, title: title)
+                labelTextElement(title: title, internalState: internalState)
 
             case .image(let image):
-                labelImageElement(internalState: internalState, image: image)
+                labelImageElement(image: image, internalState: internalState)
 
             case .titleAndImage(let title, let image):
                 switch appearance.labelTextAndLabelImagePlacement {
                 case .textAndImage:
                     HStack(spacing: appearance.labelSpacing) {
-                        labelTextElement(internalState: internalState, title: title)
-                        labelImageElement(internalState: internalState, image: image)
+                        labelTextElement(title: title, internalState: internalState)
+                        labelImageElement(image: image, internalState: internalState)
                     }
 
                 case .imageAndText:
                     HStack(spacing: appearance.labelSpacing) {
-                        labelImageElement(internalState: internalState, image: image)
-                        labelTextElement(internalState: internalState, title: title)
+                        labelImageElement(image: image, internalState: internalState)
+                        labelTextElement(title: title, internalState: internalState)
                     }
                 }
 
@@ -204,16 +209,16 @@ public struct VWrappedToggleButton<CustomLabel>: View where CustomLabel: View {
     }
 
     private func labelTextElement(
-        internalState: VWrappedToggleButtonInternalState,
-        title: String
+        title: String,
+        internalState: VWrappedToggleButtonInternalState
     ) -> some View {
         Text(title)
             .textConfiguration(appearance.labelTextConfiguration, state: internalState)
     }
 
     private func labelImageElement(
-        internalState: VWrappedToggleButtonInternalState,
-        image: Image
+        image: Image,
+        internalState: VWrappedToggleButtonInternalState
     ) -> some View {
         image
             .imageConfiguration(appearance.labelImageConfiguration, state: internalState)
@@ -225,7 +230,10 @@ public struct VWrappedToggleButton<CustomLabel>: View where CustomLabel: View {
 
         if borderWidth > 0 {
             RoundedRectangle(cornerRadius: appearance.cornerRadius)
-                .strokeBorder(appearance.borderColors.value(for: internalState), lineWidth: borderWidth)
+                .strokeBorder(
+                    appearance.borderColors.value(for: internalState),
+                    lineWidth: borderWidth
+                )
         }
     }
 }
@@ -273,7 +281,9 @@ nonisolated extension VWrappedToggleButtonInternalState {
                             $0.backgroundSurfaceStyle.colors!.pressedOff // Unsafe (DEBUG)
                         )
                     )
-                    $0.labelTextConfiguration.colors!.off = $0.labelTextConfiguration.colors!.pressedOff  // Unsafe (DEBUG)
+
+                    $0.labelTextConfiguration.colors!.off = // Unsafe (DEBUG)
+                        $0.labelTextConfiguration.colors!.pressedOff // Unsafe (DEBUG)
                 },
                 state: .constant(.off),
                 title: "Lorem Ipsum"
@@ -295,7 +305,9 @@ nonisolated extension VWrappedToggleButtonInternalState {
                             $0.backgroundSurfaceStyle.colors!.pressedOn // Unsafe (DEBUG)
                         )
                     )
-                    $0.labelTextConfiguration.colors!.on = $0.labelTextConfiguration.colors!.pressedOn  // Unsafe (DEBUG)
+
+                    $0.labelTextConfiguration.colors!.on = // Unsafe (DEBUG)
+                        $0.labelTextConfiguration.colors!.pressedOn // Unsafe (DEBUG)
                 },
                 state: .constant(.on),
                 title: "Lorem Ipsum"

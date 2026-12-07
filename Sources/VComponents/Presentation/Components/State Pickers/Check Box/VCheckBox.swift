@@ -126,7 +126,10 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
                 labeledCheckBoxView {
                     baseButtonView { internalState in
                         Text(title)
-                            .textConfiguration(appearance.labelTextConfiguration, state: internalState)
+                            .textConfiguration(
+                                appearance.labelTextConfiguration,
+                                state: internalState
+                            )
                     }
                     .blocksHitTesting(!appearance.labelIsClickable)
                 }
@@ -138,7 +141,9 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
                 }
             }
         }
-        .applyIfLet(appearance.sensoryFeedback) { $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger) }
+        .applyIfLet(appearance.sensoryFeedback) {
+            $0.sensoryFeedback($1, trigger: sensoryFeedbackTrigger)
+        }
     }
 
     private var checkBoxView: some View {
@@ -151,12 +156,18 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
 
                 if borderWidth > 0 {
                     RoundedRectangle(cornerRadius: appearance.cornerRadius)
-                        .strokeBorder(appearance.borderColors.value(for: internalState), lineWidth: borderWidth)
+                        .strokeBorder(
+                            appearance.borderColors.value(for: internalState),
+                            lineWidth: borderWidth
+                        )
                 }
 
                 if let checkmarkImage: Image = checkmarkImage(internalState: internalState) {
                     checkmarkImage
-                        .imageConfiguration(appearance.checkmarkImageConfiguration, state: internalState)
+                        .imageConfiguration(
+                            appearance.checkmarkImageConfiguration,
+                            state: internalState
+                        )
                 }
             }
             .frame(size: appearance.size)
@@ -226,8 +237,12 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
                 appearance: VCheckBoxAppearance {
                     $0.fillColors.off = $0.fillColors.pressedOff
                     $0.borderColors.off = $0.borderColors.pressedOff
-                    $0.checkmarkImageConfiguration.colors!.off = $0.checkmarkImageConfiguration.colors!.pressedOff // Unsafe (DEBUG)
-                    $0.labelTextConfiguration.colors!.off = $0.labelTextConfiguration.colors!.pressedOff  // Unsafe (DEBUG)
+
+                    $0.checkmarkImageConfiguration.colors!.off = // Unsafe (DEBUG)
+                        $0.checkmarkImageConfiguration.colors!.pressedOff // Unsafe (DEBUG)
+
+                    $0.labelTextConfiguration.colors!.off = // Unsafe (DEBUG)
+                        $0.labelTextConfiguration.colors!.pressedOff // Unsafe (DEBUG)
                 },
                 state: .constant(.off),
                 title: "Lorem ipsum"
@@ -246,8 +261,12 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
                 appearance: VCheckBoxAppearance {
                     $0.fillColors.on = $0.fillColors.pressedOn
                     $0.borderColors.on = $0.borderColors.pressedOn
-                    $0.checkmarkImageConfiguration.colors!.on = $0.checkmarkImageConfiguration.colors!.pressedOn // Unsafe (DEBUG)
-                    $0.labelTextConfiguration.colors!.on = $0.labelTextConfiguration.colors!.pressedOn  // Unsafe (DEBUG)
+
+                    $0.checkmarkImageConfiguration.colors!.on = // Unsafe (DEBUG)
+                        $0.checkmarkImageConfiguration.colors!.pressedOn // Unsafe (DEBUG)
+
+                    $0.labelTextConfiguration.colors!.on = // Unsafe (DEBUG)
+                        $0.labelTextConfiguration.colors!.pressedOn // Unsafe (DEBUG)
                 },
                 state: .constant(.on),
                 title: "Lorem ipsum"
@@ -270,7 +289,8 @@ public struct VCheckBox<CustomLabel>: View where CustomLabel: View {
                     $0.checkmarkImageConfiguration.colors!.indeterminate = // Unsafe (DEBUG)
                         $0.checkmarkImageConfiguration.colors!.pressedIndeterminate // Unsafe (DEBUG)
 
-                    $0.labelTextConfiguration.colors!.indeterminate = $0.labelTextConfiguration.colors!.pressedIndeterminate // Unsafe (DEBUG)
+                    $0.labelTextConfiguration.colors!.indeterminate = // Unsafe (DEBUG)
+                        $0.labelTextConfiguration.colors!.pressedIndeterminate // Unsafe (DEBUG)
                 },
                 state: .constant(.indeterminate),
                 title: "Lorem ipsum"
