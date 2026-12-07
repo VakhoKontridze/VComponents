@@ -103,7 +103,7 @@ extension Image {
             .opacity(configuration.opacity ?? 1)
 
             .applyIfLet(configuration.aspectRatio) { $0.aspectRatio($1.aspectRatio, contentMode: $1.contentMode) }
-            //.applyIfLet(configuration.resizable) { $0.resizable(...) }
+            //.applyIfLet(configuration.resizable) { $0.resizable(...) } // Applied first, above
             .frame(size: configuration.size)
             .font(configuration.font)
             .applyIfLet(configuration.scale) { $0.imageScale($1) }

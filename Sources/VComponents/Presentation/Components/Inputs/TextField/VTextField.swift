@@ -173,6 +173,7 @@ public struct VTextField: View {
                 isSecureTextFieldContentRevealed = false
             }
         }
+
         .onChange(of: text, initial: true) { onChangeText($1) }
     }
 
