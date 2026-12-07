@@ -283,7 +283,7 @@ public struct VTextField: View {
 
     PreviewContainer {
         VTextField(placeholder: "Lorem ipsum", text: $text)
-        .padding(.horizontal)
+            .padding(.horizontal)
     }
 }
 

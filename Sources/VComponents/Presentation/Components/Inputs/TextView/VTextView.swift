@@ -165,7 +165,7 @@ public struct VTextView: View {
 
     PreviewContainer {
         VTextView(placeholder: "Lorem ipsum", text: $text)
-        .padding(.horizontal)
+            .padding(.horizontal)
     }
 }
 

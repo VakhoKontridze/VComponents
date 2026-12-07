@@ -250,7 +250,7 @@ nonisolated extension VStretchedToggleButtonInternalState {
 
     PreviewContainer {
         VStretchedToggleButton(state: $state, title: "Lorem Ipsum")
-        .modifier(StretchedButtonFrameModifier())
+            .modifier(StretchedButtonFrameModifier())
     }
 }
 

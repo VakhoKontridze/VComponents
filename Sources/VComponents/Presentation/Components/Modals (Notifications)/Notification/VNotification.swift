@@ -138,10 +138,10 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     private func spaceReservingTitleAndMessageView(title: String?, message: String?) -> some View {
         // Space should still be reserved for both title and message, even if they are `nil`
         titleAndMessageView(title: title ?? "A", message: message ?? "A")
-        .opacity(0)
-        .overlay {
-            titleAndMessageView(title: title, message: message)
-        }
+            .opacity(0)
+            .overlay {
+                titleAndMessageView(title: title, message: message)
+            }
     }
 
     private func titleAndMessageView(title: String?, message: String?) -> some View {
