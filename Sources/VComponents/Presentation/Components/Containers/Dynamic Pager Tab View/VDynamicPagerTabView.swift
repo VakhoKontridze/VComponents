@@ -225,7 +225,10 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
                                 SwiftUIBaseButton(
                                     action: { selection = element },
                                     label: { baseButtonState in
-                                        let tabItemInternalState: VDynamicPagerTabViewTabItemInternalState = tabItemInternalState(baseButtonState: baseButtonState, element: element)
+                                        let tabItemInternalState: VDynamicPagerTabViewTabItemInternalState = tabItemInternalState(
+                                            baseButtonState: baseButtonState,
+                                            element: element
+                                        )
 
                                         tabItemView(
                                             tabItemInternalState: tabItemInternalState,

@@ -234,7 +234,10 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
                 SwiftUIBaseButton(
                     action: { selection = element },
                     label: { baseButtonState in
-                        let tabItemInternalState: VWrappedIndicatorStaticPagerTabViewTabItemInternalState = tabItemInternalState(baseButtonState: baseButtonState, element: element)
+                        let tabItemInternalState: VWrappedIndicatorStaticPagerTabViewTabItemInternalState = tabItemInternalState(
+                            baseButtonState: baseButtonState,
+                            element: element
+                        )
 
                         tabItemView(tabItemInternalState: tabItemInternalState, element: element)
                     }
