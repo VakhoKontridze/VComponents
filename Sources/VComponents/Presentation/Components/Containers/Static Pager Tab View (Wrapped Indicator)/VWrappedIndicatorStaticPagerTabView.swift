@@ -453,7 +453,9 @@ nonisolated extension FloatingPoint {
     ) -> Self {
         let denominator: Self = y2 - y1
         let numerator: Self = x2 - x1
-        return y1 + (denominator / numerator) * (self - x1)
+        let interpolatedValue: Self = y1 + (denominator / numerator) * (self - x1)
+
+        return interpolatedValue
     }
 }
 

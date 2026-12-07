@@ -353,12 +353,18 @@ nonisolated extension Double {
     // `base` anchors the step grid to `range.lowerBound`, matching `clamped(to:step:)`
     fileprivate func roundedUpWithStep(_ step: Double?, base: Double) -> Double {
         guard let step else { return self }
-        return base + ceil((self - base) / step) * step
+
+        let roundedValue: Double = base + ceil((self - base) / step) * step
+
+        return roundedValue
     }
 
     fileprivate func roundedDownWithStep(_ step: Double?, base: Double) -> Double {
         guard let step else { return self }
-        return base + floor((self - base) / step) * step
+
+        let roundedValue: Double = base + floor((self - base) / step) * step
+
+        return roundedValue
     }
 }
 
