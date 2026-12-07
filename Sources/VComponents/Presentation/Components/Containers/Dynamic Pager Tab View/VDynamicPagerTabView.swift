@@ -105,8 +105,6 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
     @Namespace private var selectedTabIndicatorNamespace: Namespace.ID
     private let selectedTabIndicatorNamespaceName: String = "VDynamicPagerTabView.SelectedTabIndicator"
 
-    @State private var didPositionSelectionIndicatorInitially: Bool = false
-
     // MARK: Properties - Content
     private let content: (Data.Element) -> Content
 
@@ -247,7 +245,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
 
                 .scrollDisabled(!appearance.isTabBarScrollingEnabled)
 
-                .onAppear { onAppearTabBar(scrollViewProxy: scrollViewProxy) }
+                .onAppear { onAppearTabBar($0, scrollViewProxy: scrollViewProxy) }
 
                 .onChange(of: selection) { onChangeSelection($1, scrollViewProxy: scrollViewProxy) }
             }
@@ -379,20 +377,19 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
         }
     }
 
-    // MARK: Actions
-    // Selected Tab Indicator Frame
-    private func onAppearTabBar(scrollViewProxy: ScrollViewProxy) {
-        guard !didPositionSelectionIndicatorInitially else { return }
-        didPositionSelectionIndicatorInitially = true
-
-        positionSelectedTabIndicator(element: selection, scrollViewProxy: scrollViewProxy)
+    // MARK: Lifecycle
+    private func onAppearTabBar(_ isFirst: Bool, scrollViewProxy: ScrollViewProxy) {
+        if isFirst {
+            positionSelectedTabIndicator(element: selection, scrollViewProxy: scrollViewProxy)
+        }
     }
 
+    // MARK: Actions
+    // Selected Tab Indicator Frame
     private func onChangeSelection(_ newValue: Data.Element, scrollViewProxy: ScrollViewProxy) {
-        withAnimation( // Needed alongside `animation(_:value:)` to maintain proper `ScrollView` offset
-            appearance.selectedTabIndicatorAnimation,
-            { positionSelectedTabIndicator(element: newValue, scrollViewProxy: scrollViewProxy) }
-        )
+        withAnimation(appearance.selectedTabIndicatorAnimation) { // Needed alongside `animation(_:value:)` to maintain proper `ScrollView` offset
+            positionSelectedTabIndicator(element: newValue, scrollViewProxy: scrollViewProxy)
+        }
     }
 
     private func positionSelectedTabIndicator(
