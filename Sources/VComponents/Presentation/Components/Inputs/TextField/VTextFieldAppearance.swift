@@ -180,7 +180,7 @@ public struct VTextFieldAppearance {
 
     // MARK: Types
     /// Style.
-    nonisolated public enum Style: Int, Equatable, Sendable, CaseIterable {
+    nonisolated public enum Style: Int, Equatable, Sendable, CaseIterable { // TODO: VComponents 10.0 - Remove the unused 'Int' raw value
         // MARK: Cases
         /// Standard.
         case standard

@@ -120,7 +120,7 @@ public struct VDynamicPagerTabViewAppearance {
 
     // MARK: Types
     /// Tab selection indicator width type.
-    nonisolated public enum TabSelectionIndicatorWidthType: Int, Sendable, CaseIterable {
+    nonisolated public enum TabSelectionIndicatorWidthType: Int, Sendable, CaseIterable { // TODO: VComponents 10.0 - Remove the unused 'Int' raw value
         // MARK: Cases
         /// Selection indicator stretches to the width of the label of tab item.
         case wrapped
