@@ -237,7 +237,7 @@ public struct VLoadingStretchedButtonAppearance {
     }
 
     /// Spinner placement.
-    nonisolated public enum SpinnerPlacement: Int, Sendable, CaseIterable { // TODO: VComponents 10.0 - Remove the unused 'Int' raw value
+    nonisolated public enum SpinnerPlacement: Int, Sendable, CaseIterable { // TODO: VComponents 10.0 - Remove the unused `Int` raw value
         // MARK: Cases
         /// Leading.
         case leading

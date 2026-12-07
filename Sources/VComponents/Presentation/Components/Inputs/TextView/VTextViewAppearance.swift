@@ -44,7 +44,7 @@ public struct VTextViewAppearance {
     public var submitButton: SubmitLabel = .return
 
     // MARK: Properties - Corners
-    /// Textview orner radius.
+    /// Corner radius.
     public var cornerRadius: CGFloat = 12
 
     // MARK: Properties - Background
@@ -110,7 +110,7 @@ public struct VTextViewAppearance {
     /// State-bound text configuration.
     public typealias StateTextConfiguration = GenericStateTextConfiguration<StateColors>
 
-    /// State-bound text configuration.
+    /// State-bound placeholder text configuration.
     public typealias PlaceholderStateTextConfiguration = GenericStateBasicTextConfiguration<StateColors>
 }
 

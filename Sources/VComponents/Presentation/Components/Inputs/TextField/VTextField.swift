@@ -20,7 +20,7 @@ import VCore
 ///         .padding()
 ///     }
 ///
-/// Textfield can be focused externally by applied `focused(_:) modifier`.
+/// Textfield can be focused externally by applying the `focused(_:)` modifier.
 ///
 ///     @FocusState private var isFocused: Bool
 ///     @State private var text: String = ""
@@ -46,7 +46,7 @@ import VCore
 ///             }
 ///     }
 ///
-/// Editing states can be observed by using `onChange(of:perform:)` modifiers.
+/// Editing states can be observed by using `onChange(of:initial:_:)` modifiers.
 ///
 ///     @FocusState private var isFocused: Bool
 ///     @State private var text: String = "Lorem ipsum"
@@ -56,9 +56,9 @@ import VCore
 ///             .padding()
 ///
 ///             .focused($isFocused)
-///             .onChange(of: text) { _ in print("Editing Changed") }
-///             .onChange(of: isFocused) {
-///                 if $0 {
+///             .onChange(of: text) { print("Editing Changed") }
+///             .onChange(of: isFocused) { (_, newValue) in
+///                 if newValue {
 ///                     print("Editing Began")
 ///                 } else {
 ///                     print("Editing Ended")

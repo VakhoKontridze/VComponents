@@ -156,7 +156,7 @@ public struct VDisclosureGroupAppearance {
     ///
     /// This property doesn't affect internal expand/collapse button press.
     ///
-    /// If  animation is set to `nil`, a `nil` animation is still applied.
+    /// If animation is set to `nil`, a `nil` animation is still applied.
     /// If this property is set to `false`, then no animation is applied.
     ///
     /// One use-case for this property is to externally mutate state using `withAnimation(_:completionCriteria:_:completion:)` function.

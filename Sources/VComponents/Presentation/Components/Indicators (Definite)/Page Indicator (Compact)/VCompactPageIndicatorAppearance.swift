@@ -91,7 +91,7 @@ public struct VCompactPageIndicatorAppearance {
 
     /// Dot corner radii.
     ///
-    /// applicable only when `init` without dot content is used.
+    /// Applicable only when `init` without dot content is used.
     public var dotCornerRadii: DotStateDimensions = {
 #if os(iOS)
         DotStateDimensions(4)
@@ -145,18 +145,18 @@ public struct VCompactPageIndicatorAppearance {
     ///
     /// To hide border, set to `zero`.
     ///
-    /// applicable only when `init` without dot content is used.
+    /// Applicable only when `init` without dot content is used.
     public var dotBorderWidths: DotStateDimensions = .zero
 
     /// Dot border colors.
     ///
-    /// applicable only when `init` without dot content is used.
+    /// Applicable only when `init` without dot content is used.
     public var dotBorderColors: DotStateColors = .clearColors
 
     // MARK: Properties - Transition
     /// Indicates if `transition` animation is applied.
     ///
-    /// If  animation is set to `nil`, a `nil` animation is still applied.
+    /// If animation is set to `nil`, a `nil` animation is still applied.
     /// If this property is set to `false`, then no animation is applied.
     ///
     /// One use-case for this property is to externally mutate state using `withAnimation(_:completionCriteria:_:completion:)` function.
@@ -195,7 +195,7 @@ public struct VCompactPageIndicatorAppearance {
     }
 
     // MARK: Types
-    /// State-bound dimensions .
+    /// State-bound dimensions.
     public typealias DotStateDimensions = GenericStateModel_DeselectedSelected<CGFloat>
 
     /// State-bound colors.

@@ -20,14 +20,14 @@ import VCore
 ///         .padding()
 ///     }
 ///
-/// Height can be changed via `textLineType` in Appearance.
+/// Height can be changed via `textConfiguration.lineType` in Appearance.
 ///
 ///     @State private var text: String = ""
 ///
 ///     var body: some View {
 ///         VTextView(
 ///             appearance: VTextViewAppearance {
-///                 $0.textLineType = .multiLine(
+///                 $0.textConfiguration.lineType = .multiLine(
 ///                     alignment: .leading,
 ///                     lineLimit: 7,
 ///                     reservesSpace: true
@@ -39,7 +39,7 @@ import VCore
 ///         .padding()
 ///     }
 ///
-/// TextView can be focused externally by applied `focused(_:) modifier`.
+/// TextView can be focused externally by applying the `focused(_:)` modifier.
 ///
 ///     @FocusState private var isFocused: Bool
 ///     @State private var text: String = ""

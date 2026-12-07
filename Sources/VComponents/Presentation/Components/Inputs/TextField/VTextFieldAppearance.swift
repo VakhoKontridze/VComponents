@@ -180,7 +180,7 @@ public struct VTextFieldAppearance {
 
     // MARK: Types
     /// Style.
-    nonisolated public enum Style: Int, Equatable, Sendable, CaseIterable { // TODO: VComponents 10.0 - Remove the unused 'Int' raw value
+    nonisolated public enum Style: Int, Equatable, Sendable, CaseIterable { // TODO: VComponents 10.0 - Remove the unused `Int` raw value
         // MARK: Cases
         /// Standard.
         case standard
@@ -247,7 +247,7 @@ public struct VTextFieldAppearance {
     /// State-bound text configuration.
     public typealias StateTextConfiguration = GenericStateTextConfiguration<StateColors>
 
-    /// State-bound text configuration.
+    /// State-bound placeholder text configuration.
     public typealias PlaceholderStateTextConfiguration = GenericStateBasicTextConfiguration<StateColors>
 
     /// State-bound image configuration.

@@ -34,7 +34,7 @@ public struct VWrappedIndicatorStaticPagerTabViewAppearance {
     }()
 
     // MARK: Properties - Tab Bar - Tab Item
-    /// Tab bar margins.
+    /// Tab item margins.
     public var tabItemMargins: EdgeInsetsVertical = .init(10)
 
     // MARK: Properties - Tab Bar - Tab Item - Text

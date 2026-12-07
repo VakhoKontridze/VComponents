@@ -46,7 +46,7 @@ public struct VDynamicPagerTabViewAppearance {
     public var tabItemSpacing: CGFloat = 0
 
     // MARK: Properties - Tab Bar - Tab Item
-    /// Tab bar margins.
+    /// Tab item margins.
     public var tabItemMargins: EdgeInsets = .init(10)
 
     // MARK: Properties - Tab Bar - Tab Item - Text
@@ -120,7 +120,7 @@ public struct VDynamicPagerTabViewAppearance {
 
     // MARK: Types
     /// Tab selection indicator width type.
-    nonisolated public enum TabSelectionIndicatorWidthType: Int, Sendable, CaseIterable { // TODO: VComponents 10.0 - Remove the unused 'Int' raw value
+    nonisolated public enum TabSelectionIndicatorWidthType: Int, Sendable, CaseIterable { // TODO: VComponents 10.0 - Remove the unused `Int` raw value
         // MARK: Cases
         /// Selection indicator stretches to the width of the label of tab item.
         case wrapped

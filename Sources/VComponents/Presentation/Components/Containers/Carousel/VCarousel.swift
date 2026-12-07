@@ -32,7 +32,7 @@ import VCore
 ///         VStack(spacing: 15) {
 ///             VCarousel(
 ///                 selection: $selection,
-///                 data: WeekDay.allCases,
+///                 data: WeekDay.allCases
 ///             ) {
 ///                 $0
 ///                     .color
@@ -41,13 +41,13 @@ import VCore
 ///             .frame(height: 200)
 ///
 ///             VPageIndicator(
-///                 current: selectedIndex ?? 0
+///                 current: selectedIndex ?? 0,
 ///                 total: 7
 ///             )
 ///         }
 ///     }
 ///
-/// `VCarousel` also supports infinite scroll. Fore more info, refer to `VCarouselInfiniteScrollDataSourceManager`.
+/// `VCarousel` also supports infinite scroll. For more info, refer to `VCarouselInfiniteScrollDataSourceManager`.
 @available(tvOS, unavailable) // `scrollPosition(id:)` API doesn't work
 public struct VCarousel<Data, ID, Content>: View
     where

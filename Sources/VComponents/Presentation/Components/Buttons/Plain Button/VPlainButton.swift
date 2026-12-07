@@ -11,7 +11,7 @@ public import VCore
 /// Plain button component that performs action when triggered.
 ///
 ///     var body: some View {
-///         VPlain(
+///         VPlainButton(
 ///             action: { print("Clicked") },
 ///             title: "Lorem Ipsum"
 ///         )

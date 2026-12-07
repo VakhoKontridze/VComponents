@@ -8,7 +8,7 @@
 import SwiftUI
 import VCore
 
-/// Parameters for presenting an `VContinuousSpinner`.
+/// Parameters for presenting a `VContinuousSpinner`.
 ///
 ///     @State private var parameters: VContinuousSpinnerParameters = .init()
 ///

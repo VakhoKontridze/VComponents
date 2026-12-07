@@ -59,9 +59,9 @@ public import VCore
 ///     var body: some View {
 ///         VPageIndicator(
 ///             appearance: pageIndicatorAppearance,
-///             current: current),
+///             current: current,
 ///             total: total
-///          ) { (internalState, _) in
+///         ) { (internalState, _) in
 ///             ZStack {
 ///                 Circle()
 ///                     .stroke(lineWidth: 1)
