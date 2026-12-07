@@ -19,7 +19,9 @@ struct VRollingCounterFactory {
         let numberFormatter: NumberFormatter = numberFormatter(appearance: appearance)
 
         guard let valueString: String = numberFormatter.string(fromDouble: value) else {
-            Logger.default.error("Failed to convert '\(String(describing: type(of: value)))' to 'String' in 'VRollingCounter'")
+            Logger.default.error(
+                "Failed to convert '\(String(describing: type(of: value)))' to 'String' in 'VRollingCounter'"
+            )
             return nil
         }
 
@@ -217,13 +219,39 @@ struct VRollingCounterFactory {
         formatter.numberStyle = .decimal
         formatter.generatesDecimalNumbers = true
 
-        formatter.minimumFractionDigits = appearance.hasFractionDigits ? appearance.minFractionDigits : 0
-        formatter.maximumFractionDigits = appearance.hasFractionDigits ? appearance.maxFractionDigits : 0
+        formatter.minimumFractionDigits = {
+            if appearance.hasFractionDigits {
+                appearance.minFractionDigits
+            } else {
+                0
+            }
+        }()
+
+        formatter.maximumFractionDigits = {
+            if appearance.hasFractionDigits {
+                appearance.maxFractionDigits
+            } else {
+                0
+            }
+        }()
 
         formatter.usesGroupingSeparator = appearance.hasGroupingSeparator
-        formatter.groupingSeparator = appearance.hasGroupingSeparator ? appearance.groupingSeparator : nil
 
-        formatter.decimalSeparator = appearance.hasFractionDigits ? appearance.decimalSeparator : nil
+        formatter.groupingSeparator = {
+            if appearance.hasGroupingSeparator {
+                appearance.groupingSeparator
+            } else {
+                nil
+            }
+        }()
+
+        formatter.decimalSeparator = {
+            if appearance.hasFractionDigits {
+                appearance.decimalSeparator
+            } else {
+                nil
+            }
+        }()
 
         return formatter
     }

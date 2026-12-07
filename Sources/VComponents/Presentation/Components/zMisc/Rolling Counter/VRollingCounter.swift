@@ -138,11 +138,11 @@ public struct VRollingCounter: View {
         switch component {
         case let digit as VRollingCounterDigitComponent:
             Text(digit.stringRepresentation)
-                .textConfiguration({
-                    var configuration: TextConfiguration = appearance.digitTextConfiguration
-                    if digit.isHighlighted, let highlightedColor { configuration.color = highlightedColor }
-                    return configuration
-                }())
+                .textConfiguration(
+                    appearance
+                        .digitTextConfiguration
+                        .withColor(digit.isHighlighted ? highlightedColor : nil)
+                )
                 .padding(appearance.digitTextMargins)
                 .offset(y: appearance.digitTextOffsetY)
                 .transition({
@@ -155,11 +155,11 @@ public struct VRollingCounter: View {
 
         case let fractionDigit as VRollingCounterFractionDigitComponent:
             Text(fractionDigit.stringRepresentation)
-                .textConfiguration({
-                    var configuration: TextConfiguration = appearance.fractionDigitTextConfiguration
-                    if fractionDigit.isHighlighted, let highlightedColor { configuration.color = highlightedColor }
-                    return configuration
-                }())
+                .textConfiguration(
+                    appearance
+                        .fractionDigitTextConfiguration
+                        .withColor(fractionDigit.isHighlighted ? highlightedColor : nil)
+                )
                 .padding(appearance.fractionDigitTextMargins)
                 .offset(y: appearance.fractionDigitTextOffsetY)
                 .transition({
@@ -172,22 +172,22 @@ public struct VRollingCounter: View {
 
         case let groupingSeparator as VRollingCounterGroupingSeparatorComponent:
             Text(groupingSeparator.stringRepresentation)
-                .textConfiguration({
-                    var configuration: TextConfiguration = appearance.groupingSeparatorTextConfiguration
-                    if groupingSeparator.isHighlighted, let highlightedColor { configuration.color = highlightedColor }
-                    return configuration
-                }())
+                .textConfiguration(
+                    appearance
+                        .groupingSeparatorTextConfiguration
+                        .withColor(groupingSeparator.isHighlighted ? highlightedColor : nil)
+                )
                 .padding(appearance.groupingSeparatorTextMargins)
                 .offset(y: appearance.groupingSeparatorTextOffsetY)
                 .transition(.identity)
 
         case let decimalSeparator as VRollingCounterDecimalSeparatorComponent:
             Text(decimalSeparator.stringRepresentation)
-                .textConfiguration({
-                    var configuration: TextConfiguration = appearance.decimalSeparatorTextConfiguration
-                    if decimalSeparator.isHighlighted, let highlightedColor { configuration.color = highlightedColor }
-                    return configuration
-                }())
+                .textConfiguration(
+                    appearance
+                        .decimalSeparatorTextConfiguration
+                        .withColor(decimalSeparator.isHighlighted ? highlightedColor : nil)
+                )
                 .padding(appearance.decimalSeparatorTextMargins)
                 .offset(y: appearance.decimalSeparatorTextOffsetY)
                 .transition(.identity)
@@ -196,7 +196,9 @@ public struct VRollingCounter: View {
             EmptyView()
                 .onAppear { isFirst in
                     if isFirst {
-                        Logger.default.fault("Unsupported 'VRollingCounterComponentProtocol' '\(String(describing: type(of: component)))' in 'VRollingCounter'")
+                        Logger.default.fault(
+                            "Unsupported 'VRollingCounterComponentProtocol' '\(String(describing: type(of: component)))' in 'VRollingCounter'"
+                        )
                     }
                 }
         }
@@ -207,12 +209,13 @@ public struct VRollingCounter: View {
         let newComponents: [any VRollingCounterComponentProtocol]? = {
             if
                 let components,
-                let newComponents: [any VRollingCounterComponentProtocol] = VRollingCounterFactory.components(
-                    oldValue: oldValue,
-                    oldComponents: components,
-                    newValue: newValue,
-                    appearance: appearance
-                )
+                let newComponents: [any VRollingCounterComponentProtocol] =
+                    VRollingCounterFactory.components(
+                        oldValue: oldValue,
+                        oldComponents: components,
+                        newValue: newValue,
+                        appearance: appearance
+                    )
             {
                 newComponents
             } else {
@@ -228,18 +231,15 @@ public struct VRollingCounter: View {
                 operation = Operation(oldValue: oldValue, newValue: newValue)
             },
             completion: {
-                withAnimation(
-                    appearance.dehighlightAnimation,
-                    {
-                        operation = .none
+                withAnimation(appearance.dehighlightAnimation) {
+                    operation = .none
 
-                        if let components {
-                            for i in components.indices {
-                                self.components?[i].isHighlighted = false
-                            }
+                    if let components {
+                        for i in components.indices {
+                            self.components?[i].isHighlighted = false
                         }
                     }
-                )
+                }
             }
         )
     }
@@ -268,10 +268,12 @@ public struct VRollingCounter: View {
 
 nonisolated extension Edge {
     fileprivate init(verticalEdge: VerticalEdge) {
-        switch verticalEdge {
-        case .top: self = .top
-        case .bottom: self = .bottom
-        }
+        self = {
+            switch verticalEdge {
+            case .top: .top
+            case .bottom: .bottom
+            }
+        }()
     }
 }
 
