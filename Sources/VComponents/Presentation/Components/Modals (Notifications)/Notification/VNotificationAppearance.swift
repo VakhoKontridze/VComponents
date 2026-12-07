@@ -108,7 +108,7 @@ public struct VNotificationAppearance {
             lineLimit: 1...2
         ),
         color: .primary,
-        font: Font.callout.weight(.semibold),
+        font: .callout.weight(.semibold),
         minimumScaleFactor: 0.75
     )
 

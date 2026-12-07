@@ -124,7 +124,7 @@ public struct VCompactPageIndicatorAppearance {
         )
 #elseif os(visionOS)
         DotStateColors(
-            deselected: Color.white.opacity(0.5),
+            deselected: .white.opacity(0.5),
             selected: .white
         )
 #endif

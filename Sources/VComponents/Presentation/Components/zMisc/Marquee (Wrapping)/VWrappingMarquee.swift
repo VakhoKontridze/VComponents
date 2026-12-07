@@ -135,19 +135,19 @@ public struct VWrappingMarquee<Content>: View where Content: View {
             LinearGradient(
                 stops: [
                     Gradient.Stop(
-                        color: Color.black.opacity(appearance.gradientMaskOpacityContainerEdge),
+                        color: .black.opacity(appearance.gradientMaskOpacityContainerEdge),
                         location: 0
                     ),
                     Gradient.Stop(
-                        color: Color.black.opacity(appearance.gradientMaskOpacityContentEdge),
+                        color: .black.opacity(appearance.gradientMaskOpacityContentEdge),
                         location: appearance.gradientMaskWidth/containerWidth
                     ),
                     Gradient.Stop(
-                        color: Color.black.opacity(appearance.gradientMaskOpacityContentEdge),
+                        color: .black.opacity(appearance.gradientMaskOpacityContentEdge),
                         location: 1 - appearance.gradientMaskWidth/containerWidth
                     ),
                     Gradient.Stop(
-                        color: Color.black.opacity(appearance.gradientMaskOpacityContainerEdge),
+                        color: .black.opacity(appearance.gradientMaskOpacityContainerEdge),
                         location: 1
                     )
                 ],

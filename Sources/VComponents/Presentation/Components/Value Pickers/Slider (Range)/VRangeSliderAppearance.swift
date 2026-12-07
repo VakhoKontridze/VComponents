@@ -62,7 +62,7 @@ public struct VRangeSliderAppearance {
     /// Slider progress colors.
     public var progressColors: StateColors = .init(
         enabled: .blue,
-        disabled: Color.blue.opacity(0.3)
+        disabled: .blue.opacity(0.3)
     )
 
     // MARK: Properties - Border

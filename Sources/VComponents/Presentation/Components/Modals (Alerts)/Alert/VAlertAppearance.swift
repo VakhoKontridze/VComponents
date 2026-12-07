@@ -94,7 +94,7 @@ public struct VAlertAppearance {
             lineLimit: 1...2
         ),
         color: .primary,
-        font: Font.headline.weight(.bold)
+        font: .headline.weight(.bold)
     )
 
     /// Title text frame alignment.
@@ -403,7 +403,7 @@ extension VAlertAppearance {
         secondaryButtonAppearance.backgroundSurfaceStyle = .color(
             ButtonStateColors(
                 enabled: .clear,
-                pressed: Color.primary.opacity(0.1),
+                pressed: .primary.opacity(0.1),
                 disabled: .clear
             )
         )

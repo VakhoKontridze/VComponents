@@ -96,7 +96,7 @@ public struct VStretchedToggleButtonAppearance {
             on: .white,
             pressedOff: .primary,
             pressedOn: .white,
-            disabled: Color.primary.opacity(0.3)
+            disabled: .primary.opacity(0.3)
         ),
         font: {
 #if os(iOS)
@@ -118,7 +118,7 @@ public struct VStretchedToggleButtonAppearance {
             on: .white,
             pressedOff: .primary,
             pressedOn: .white,
-            disabled: Color.primary.opacity(0.3)
+            disabled: .primary.opacity(0.3)
         ),
         aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),

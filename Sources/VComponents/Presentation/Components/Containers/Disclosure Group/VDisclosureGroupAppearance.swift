@@ -76,9 +76,9 @@ public struct VDisclosureGroupAppearance {
         colors: StateColors(
             collapsed: .primary,
             expanded: .primary,
-            disabled: Color.primary.opacity(0.3)
+            disabled: .primary.opacity(0.3)
         ),
-        font: Font.headline.weight(.bold)
+        font: .headline.weight(.bold)
     )
 
     // MARK: Properties - Disclosure Button
@@ -116,7 +116,7 @@ public struct VDisclosureGroupAppearance {
             colors: VRectangularButtonAppearance.StateColors(
                 enabled: .primary,
                 pressed: .primary,
-                disabled: Color.primary.opacity(0.3)
+                disabled: .primary.opacity(0.3)
             ),
             aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
             resizable: ImageConfiguration.Resizable(),
@@ -128,9 +128,9 @@ public struct VDisclosureGroupAppearance {
 
     /// Disclosure button angles in radians.
     public var disclosureButtonAngles: StateAngles = .init(
-        collapsed: CGFloat.pi/2,
+        collapsed: .pi/2,
         expanded: .pi,
-        disabled: CGFloat.pi/2
+        disabled: .pi/2
     )
 
     // MARK: Properties - Divider
@@ -242,9 +242,9 @@ extension VDisclosureGroupAppearance {
         // Not glass, as nested glass is avoided on purpose
         disclosureButtonAppearance.backgroundSurfaceStyle = .color(
             VRectangularButtonAppearance.StateColors(
-                enabled: Color.primary.opacity(0.1),
-                pressed: Color.primary.opacity(0.2),
-                disabled: Color.primary.opacity(0.05)
+                enabled: .primary.opacity(0.1),
+                pressed: .primary.opacity(0.2),
+                disabled: .primary.opacity(0.05)
             )
         )
 

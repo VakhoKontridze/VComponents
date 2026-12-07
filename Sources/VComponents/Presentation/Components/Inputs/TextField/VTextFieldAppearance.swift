@@ -80,7 +80,7 @@ public struct VTextFieldAppearance {
         colors: StateColors(
             enabled: .primary,
             focused: .primary,
-            disabled: Color.primary.opacity(0.3)
+            disabled: .primary.opacity(0.3)
         ),
         font: .body
     )
@@ -138,8 +138,8 @@ public struct VTextFieldAppearance {
         $0.labelImageConfiguration = VPlainButtonAppearance.StateImageConfiguration(
             colors: VPlainButtonAppearance.StateColors(
                 enabled: .platformDynamic(Color(70, 70, 70), Color(240, 240, 240)),
-                pressed: Color.primary.opacity(0.3),
-                disabled: Color.primary.opacity(0.3)
+                pressed: .primary.opacity(0.3),
+                disabled: .primary.opacity(0.3)
             ),
             aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
             resizable: ImageConfiguration.Resizable(),
@@ -155,7 +155,7 @@ public struct VTextFieldAppearance {
         colors: StateColors(
             enabled: .platformDynamic(Color(70, 70, 70), Color(240, 240, 240)),
             focused: .platformDynamic(Color(70, 70, 70), Color(240, 240, 240)),
-            disabled: Color.primary.opacity(0.3)
+            disabled: .primary.opacity(0.3)
         ),
         aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),
@@ -300,9 +300,9 @@ extension VTextFieldAppearance {
         // Not glass, as nested glass is avoided on purpose
         clearButtonAppearance.backgroundSurfaceStyle = .color(
             VRectangularButtonAppearance.StateColors(
-                enabled: Color.primary.opacity(0.1),
-                pressed: Color.primary.opacity(0.2),
-                disabled: Color.primary.opacity(0.05)
+                enabled: .primary.opacity(0.1),
+                pressed: .primary.opacity(0.2),
+                disabled: .primary.opacity(0.05)
             )
         )
     }

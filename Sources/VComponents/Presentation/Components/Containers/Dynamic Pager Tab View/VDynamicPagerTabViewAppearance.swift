@@ -55,9 +55,9 @@ public struct VDynamicPagerTabViewAppearance {
         colors: TabItemStateColors(
             deselected: .primary,
             selected: .blue,
-            pressedDeselected: Color.primary.opacity(0.3),
+            pressedDeselected: .primary.opacity(0.3),
             pressedSelected: .platformDynamic(Color(31, 104, 182), Color(36, 106, 186)),
-            disabled: Color.primary.opacity(0.3)
+            disabled: .primary.opacity(0.3)
         ),
         font: .body
     )

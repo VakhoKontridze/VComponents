@@ -75,7 +75,7 @@ public struct VTextViewAppearance {
         colors: StateColors(
             enabled: .primary,
             focused: .primary,
-            disabled: Color.primary.opacity(0.3)
+            disabled: .primary.opacity(0.3)
         ),
         font: .body
     )

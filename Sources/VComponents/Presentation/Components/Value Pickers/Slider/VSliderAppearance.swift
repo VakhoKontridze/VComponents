@@ -74,7 +74,7 @@ public struct VSliderAppearance {
     /// Slider progress colors.
     public var progressColors: StateColors = .init(
         enabled: .blue,
-        disabled: Color.blue.opacity(0.3)
+        disabled: .blue.opacity(0.3)
     )
 
     /// Indicates if slider bar rounds progress view trailing corners.

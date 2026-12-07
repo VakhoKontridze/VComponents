@@ -84,7 +84,7 @@ public struct VCodeEntryViewAppearance {
             enabledFilled: .primary,
             focusedEmpty: .primary,
             focusedFilled: .primary,
-            disabled: Color.primary.opacity(0.3)
+            disabled: .primary.opacity(0.3)
         ),
         font: .body
     )
@@ -184,9 +184,9 @@ extension VCodeEntryViewAppearance {
                 .tint(
                     StateColors(
                         enabledEmpty: .clear, // Untinted, as opaque colors would turn glass into a solid slab
-                        enabledFilled: Color.primary.opacity(0.1),
-                        focusedEmpty: Color.primary.opacity(0.2),
-                        focusedFilled: Color.primary.opacity(0.3),
+                        enabledFilled: .primary.opacity(0.1),
+                        focusedEmpty: .primary.opacity(0.2),
+                        focusedFilled: .primary.opacity(0.3),
                         disabled: .clear
                     )
                 )

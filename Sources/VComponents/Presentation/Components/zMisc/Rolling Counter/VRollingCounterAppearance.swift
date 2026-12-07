@@ -23,7 +23,7 @@ public struct VRollingCounterAppearance {
     /// Digit text configuration.
     public var digitTextConfiguration: TextConfiguration = .init(
         color: .primary,
-        font: Font.body.bold()
+        font: .body.bold()
     )
 
     /// Digit text margins.
@@ -55,7 +55,7 @@ public struct VRollingCounterAppearance {
     /// Fraction digit text configuration.
     public var fractionDigitTextConfiguration: TextConfiguration = .init(
         color: .primary,
-        font: Font.body.bold()
+        font: .body.bold()
     )
 
     /// Fraction digit text margins.
@@ -82,7 +82,7 @@ public struct VRollingCounterAppearance {
     /// Grouping separator text configuration.
     public var groupingSeparatorTextConfiguration: TextConfiguration = .init(
         color: .primary,
-        font: Font.body.bold()
+        font: .body.bold()
     )
 
     /// Grouping separator text margins.
@@ -98,7 +98,7 @@ public struct VRollingCounterAppearance {
     /// Decimal separator text configuration.
     public var decimalSeparatorTextConfiguration: TextConfiguration = .init(
         color: .primary,
-        font: Font.body.bold()
+        font: .body.bold()
     )
     /// Decimal separator text margins.
     public var decimalSeparatorTextMargins: EdgeInsets = .init()

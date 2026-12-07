@@ -52,11 +52,11 @@ public struct VToggleAppearance {
         )
 #elseif os(macOS)
         StateColors(
-            off: Color.primary.opacity(0.1),
+            off: .primary.opacity(0.1),
             on: .dynamic(Color(24, 126, 240), Color(25, 131, 255)),
-            pressedOff: Color.primary.opacity(0.16),
+            pressedOff: .primary.opacity(0.16),
             pressedOn: .dynamic(Color(31, 104, 182), Color(36, 106, 186)),
-            disabled: Color.primary.opacity(0.03)
+            disabled: .primary.opacity(0.03)
         )
 #elseif os(watchOS)
         StateColors(
@@ -160,15 +160,15 @@ public struct VToggleAppearance {
                 on: .primary,
                 pressedOff: .primary,
                 pressedOn: .primary,
-                disabled: Color.primary.opacity(0.3)
+                disabled: .primary.opacity(0.3)
             )
 #elseif os(macOS)
             StateColors(
-                off: Color.primary.opacity(0.85),
-                on: Color.primary.opacity(0.85),
-                pressedOff: Color.primary.opacity(0.85),
-                pressedOn: Color.primary.opacity(0.85),
-                disabled: Color.primary.opacity(0.85 * 0.3)
+                off: .primary.opacity(0.85),
+                on: .primary.opacity(0.85),
+                pressedOff: .primary.opacity(0.85),
+                pressedOn: .primary.opacity(0.85),
+                disabled: .primary.opacity(0.85 * 0.3)
             )
 #elseif os(watchOS)
             StateColors(
@@ -176,7 +176,7 @@ public struct VToggleAppearance {
                 on: .white,
                 pressedOff: .white,
                 pressedOn: .white,
-                disabled: Color.white.opacity(0.3)
+                disabled: .white.opacity(0.3)
             )
 #else
             fatalError()

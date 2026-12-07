@@ -139,8 +139,8 @@ public struct VRectangularCaptionButtonAppearance {
         }(),
         colors: StateColors(
             enabled: .primary,
-            pressed: Color.primary.opacity(0.3),
-            disabled: Color.primary.opacity(0.3)
+            pressed: .primary.opacity(0.3),
+            disabled: .primary.opacity(0.3)
         ),
         font: {
 #if os(iOS)
@@ -159,8 +159,8 @@ public struct VRectangularCaptionButtonAppearance {
     public var captionImageConfiguration: StateImageConfiguration = .init(
         colors: StateColors(
             enabled: .primary,
-            pressed: Color.primary.opacity(0.3),
-            disabled: Color.primary.opacity(0.3)
+            pressed: .primary.opacity(0.3),
+            disabled: .primary.opacity(0.3)
         ),
         aspectRatio: ImageConfiguration.AspectRatio(contentMode: .fit),
         resizable: ImageConfiguration.Resizable(),

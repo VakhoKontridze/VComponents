@@ -680,7 +680,7 @@ extension VGroupBoxAppearance {
         var appearance: Self = .init()
 
 #if os(iOS)
-        appearance.backgroundColor = Color(uiColor: UIColor.systemBackground)
+        appearance.backgroundColor = Color(uiColor: .systemBackground)
 #endif
 
         return appearance
@@ -711,13 +711,13 @@ extension VDisclosureGroupAppearance {
         var appearance: Self = .init()
 
 #if os(iOS)
-        appearance.backgroundColor = Color(uiColor: UIColor.systemBackground)
+        appearance.backgroundColor = Color(uiColor: .systemBackground)
 #endif
 
         appearance.disclosureButtonAppearance.backgroundColors = VRectangularButtonAppearance.StateColors(
-            enabled: Color.platformDynamic(Color(230, 230, 230), Color(60, 60, 60)),
-            pressed: Color.platformDynamic(Color(210, 210, 210), Color(40, 40, 40)),
-            disabled: Color.platformDynamic(Color(240, 240, 240), Color(40, 40, 40))
+            enabled: .platformDynamic(Color(230, 230, 230), Color(60, 60, 60)),
+            pressed: .platformDynamic(Color(210, 210, 210), Color(40, 40, 40)),
+            disabled: .platformDynamic(Color(240, 240, 240), Color(40, 40, 40))
         )
 
         return appearance
