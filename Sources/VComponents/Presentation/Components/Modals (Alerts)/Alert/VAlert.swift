@@ -20,10 +20,6 @@ struct VAlert<Content>: View where Content: View {
         appearance.widthGroup.current(orientation: modalPresenterContext.interfaceOrientation)
     }
 
-    @State private var alertHeight: CGFloat = 0
-    @State private var titleMessageContentHeight: CGFloat = 0
-    @State private var buttonsStackHeight: CGFloat = 0
-
     // MARK: Properties - Presentation
     @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext
 
@@ -35,6 +31,10 @@ struct VAlert<Content>: View where Content: View {
     private let message: String?
     private let content: VAlertContent<Content>
     private let buttons: [any VAlertButtonProtocol]
+
+    // MARK: Properties - Layout
+    @State private var titleMessageContentHeight: CGFloat = 0
+    @State private var buttonsStackHeight: CGFloat = 0
 
     // MARK: Initializers
     init(
@@ -81,7 +81,11 @@ struct VAlert<Content>: View where Content: View {
                 switch currentWidth {
                 case .fixed(let width):
                     $0
-                        .frame(width: width.toAbsolute(dimension: modalPresenterContext.containerSize.width))
+                        .frame(
+                            width: width.toAbsolute(
+                                dimension: modalPresenterContext.containerSize.width
+                            )
+                        )
 
                 case .stretched:
                     $0
@@ -97,7 +101,10 @@ struct VAlert<Content>: View where Content: View {
             offset: appearance.shadowOffset
         )
 
-        .padding(.horizontal, currentWidth.margin.toAbsolute(dimension: modalPresenterContext.containerSize.width))
+        .padding(
+            .horizontal,
+            currentWidth.margin.toAbsolute(dimension: modalPresenterContext.containerSize.width)
+        )
         .padding(.vertical, appearance.marginVertical)
 
         // Since alert doesn't have an explicit height, prevents clipping into safe areas
@@ -118,12 +125,11 @@ struct VAlert<Content>: View where Content: View {
 
             buttonsScrollView
         }
-        .onGeometryChange(of: { $0.size.height }) { alertHeight = $0 }
     }
 
     @ViewBuilder
     private var titleText: some View {
-        if let title = title?.nonEmpty {
+        if let title: String = title?.nonEmpty {
             Text(title)
                 .textConfiguration(appearance.titleTextConfiguration)
 
@@ -142,7 +148,7 @@ struct VAlert<Content>: View where Content: View {
 
     @ViewBuilder
     private var messageText: some View {
-        if let message = message?.nonEmpty {
+        if let message: String = message?.nonEmpty {
             Text(message)
                 .textConfiguration(appearance.messageTextConfiguration)
 
@@ -159,16 +165,15 @@ struct VAlert<Content>: View where Content: View {
         }
     }
 
+    @ViewBuilder
     private var contentView: some View {
-        Group {
-            switch content {
-            case .empty:
-                EmptyView()
+        switch content {
+        case .empty:
+            EmptyView()
 
-            case .content(let content):
-                content()
-                    .padding(appearance.contentMargins)
-            }
+        case .content(let content):
+            content()
+                .padding(appearance.contentMargins)
         }
     }
 
@@ -203,7 +208,9 @@ struct VAlert<Content>: View where Content: View {
                 EmptyView()
                     .onAppear { isFirst in
                         if isFirst {
-                            Logger.default.fault("Invalid number of buttons '\(buttons.count)' in 'VAlert'")
+                            Logger.default.fault(
+                                "Invalid number of buttons '\(buttons.count)' in 'VAlert'"
+                            )
                         }
                     }
             }
@@ -215,10 +222,8 @@ struct VAlert<Content>: View where Content: View {
     private func buttonContentView(
         reversesOrder: Bool = false
     ) -> some View {
-        let buttons: [any VAlertButtonProtocol] = self.buttons.reversed(reversesOrder)
-
         // Native `View.alert(...)` doesn't react to changes, so using `offset` as ID is okay
-        return ForEach(buttons.enumeratedArray(), id: \.offset) { (_, button) in
+        ForEach(buttons.reversed(reversesOrder).enumeratedArray(), id: \.offset) { (_, button) in
             button.makeBody(
                 appearance: appearance,
                 animateOut: { completion in
@@ -231,10 +236,7 @@ struct VAlert<Content>: View where Content: View {
 
     // MARK: Presentation
     private func onPresent() {
-        withAnimation(
-            appearance.appearAnimation,
-            { isPresentedInternally = true }
-        )
+        withAnimation(appearance.appearAnimation) { isPresentedInternally = true }
     }
 
     private func onDismiss(

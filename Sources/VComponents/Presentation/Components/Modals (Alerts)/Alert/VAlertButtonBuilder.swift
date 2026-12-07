@@ -50,7 +50,7 @@ public struct VAlertButtonBuilder {
     // MARK: Processing
     // If there are multiple `cancel` `VAlertButton`s, only the last one will be kept.
     // `cancel` `VAlertButton` will be moved to the end of the stack.
-    // If there are no buttons, `VAlertOKButton` will be added.
+    // If there are no buttons, a `secondary` `VAlertButton` with the localized OK title will be added.
     static func process(_ buttons: [any VAlertButtonProtocol]) -> [any VAlertButtonProtocol] {
         var result: [any VAlertButtonProtocol] = []
 
@@ -63,7 +63,9 @@ public struct VAlertButtonBuilder {
         }
 
         if
-            let cancelButtonIndex: Int = result.firstIndex(where: { ($0 as? VAlertButton)?.role.isCancel == true })
+            let cancelButtonIndex: Int = result.firstIndex(
+                where: { ($0 as? VAlertButton)?.role.isCancel == true }
+            )
         {
             result.append(result.remove(at: cancelButtonIndex))
         }
@@ -72,7 +74,9 @@ public struct VAlertButtonBuilder {
             result.append(
                 VAlertButton(
                     action: nil,
-                    title: VComponentsLocalizationManager.shared.localizationProvider.vAlertOKButtonTitle,
+                    title: VComponentsLocalizationManager.shared
+                        .localizationProvider
+                        .vAlertOKButtonTitle,
                     role: .secondary
                 )
             )

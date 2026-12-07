@@ -68,7 +68,9 @@ public struct VAlertParameters: Identifiable {
             actions: {
                 VAlertButton(
                     action: completion,
-                    title: VComponentsLocalizationManager.shared.localizationProvider.vAlertCancelButtonTitle,
+                    title: VComponentsLocalizationManager.shared
+                        .localizationProvider
+                        .vAlertCancelButtonTitle,
                     role: .cancel
                 )
             },
@@ -92,7 +94,9 @@ public struct VAlertParameters: Identifiable {
             actions: {
                 VAlertButton(
                     action: completion,
-                    title: VComponentsLocalizationManager.shared.localizationProvider.vAlertOKButtonTitle,
+                    title: VComponentsLocalizationManager.shared
+                        .localizationProvider
+                        .vAlertOKButtonTitle,
                     role: .secondary
                 )
             },

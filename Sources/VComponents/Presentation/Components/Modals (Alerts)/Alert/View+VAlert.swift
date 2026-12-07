@@ -134,9 +134,6 @@ extension View {
         return self
             .withLastNonNil(item.wrappedValue) { (view, item) in
                 let appearance: VAlertAppearance = item.map(appearance) ?? VAlertAppearance()
-                let title: String = item.flatMap(title) ?? ""
-                let message: String = item.flatMap(message) ?? ""
-                let buttons: [any VAlertButtonProtocol] = item.map(buttons) ?? []
 
                 view
                     .modalPresenterLink(
@@ -149,10 +146,10 @@ extension View {
                         VAlert<Never>(
                             appearance: appearance,
                             isPresented: isPresented,
-                            title: title,
-                            message: message,
-                            content: VAlertContent.empty,
-                            buttons: buttons
+                            title: item.flatMap(title) ?? "",
+                            message: item.flatMap(message) ?? "",
+                            content: .empty,
+                            buttons: item.map(buttons) ?? []
                         )
                     }
             }
@@ -184,14 +181,6 @@ extension View {
         return self
             .withLastNonNil(item.wrappedValue) { (view, item) in
                 let appearance: VAlertAppearance = item.map(appearance) ?? VAlertAppearance()
-                let title: String = item.flatMap(title) ?? ""
-                let message: String = item.flatMap(message) ?? ""
-
-                let content: VAlertContent =
-                    item.map { item in .content(content: { content(item) }) } ??
-                    .empty
-
-                let buttons: [any VAlertButtonProtocol] = item.map(buttons) ?? []
 
                 view
                     .modalPresenterLink(
@@ -204,10 +193,12 @@ extension View {
                         VAlert(
                             appearance: appearance,
                             isPresented: isPresented,
-                            title: title,
-                            message: message,
-                            content: content,
-                            buttons: buttons
+                            title: item.flatMap(title) ?? "",
+                            message: item.flatMap(message) ?? "",
+                            content:
+                                item.map { item in .content(content: { content(item) }) } ??
+                                .empty,
+                            buttons: item.map(buttons) ?? []
                         )
                     }
             }
@@ -242,9 +233,6 @@ extension View {
         return self
             .withLastNonNil(error) { (view, error) in
                 let appearance: VAlertAppearance = error.map(appearance) ?? VAlertAppearance()
-                let title: String = error.flatMap(title) ?? ""
-                let message: String = error.flatMap(message) ?? ""
-                let buttons: [any VAlertButtonProtocol] = error.map(buttons) ?? []
 
                 view
                     .modalPresenterLink(
@@ -257,10 +245,10 @@ extension View {
                         VAlert<Never>(
                             appearance: appearance,
                             isPresented: isPresented,
-                            title: title,
-                            message: message,
-                            content: VAlertContent.empty,
-                            buttons: buttons
+                            title: error.flatMap(title) ?? "",
+                            message: error.flatMap(message) ?? "",
+                            content: .empty,
+                            buttons: error.map(buttons) ?? []
                         )
                     }
             }
@@ -293,14 +281,6 @@ extension View {
         return self
             .withLastNonNil(error) { (view, error) in
                 let appearance: VAlertAppearance = error.map(appearance) ?? VAlertAppearance()
-                let title: String = error.flatMap(title) ?? ""
-                let message: String = error.flatMap(message) ?? ""
-
-                let content: VAlertContent =
-                    error.map { error in .content(content: { content(error) }) } ??
-                    .empty
-
-                let buttons: [any VAlertButtonProtocol] = error.map(buttons) ?? []
 
                 view
                     .modalPresenterLink(
@@ -313,10 +293,12 @@ extension View {
                         VAlert(
                             appearance: appearance,
                             isPresented: isPresented,
-                            title: title,
-                            message: message,
-                            content: content,
-                            buttons: buttons
+                            title: error.flatMap(title) ?? "",
+                            message: error.flatMap(message) ?? "",
+                            content:
+                                error.map { error in .content(content: { content(error) }) } ??
+                                .empty,
+                            buttons: error.map(buttons) ?? []
                         )
                     }
             }

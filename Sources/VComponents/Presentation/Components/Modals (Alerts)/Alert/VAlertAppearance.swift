@@ -407,7 +407,8 @@ extension VAlertAppearance {
                 disabled: .clear
             )
         )
-        destructiveButtonAppearance.backgroundSurfaceStyle = secondaryButtonAppearance.backgroundSurfaceStyle
+        destructiveButtonAppearance.backgroundSurfaceStyle =
+            secondaryButtonAppearance.backgroundSurfaceStyle
 
         shadowColor = .clear
     }
