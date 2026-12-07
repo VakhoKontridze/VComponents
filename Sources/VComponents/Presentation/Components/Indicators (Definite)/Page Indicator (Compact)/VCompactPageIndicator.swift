@@ -79,7 +79,11 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     private var middle: Int { appearance.middleDots }
 
     private var region: Region {
-        .init(current: current, total: total, middle: middle)
+        .init(
+            current: current,
+            total: total,
+            middle: middle
+        )
     }
 
     // MARK: Properties - Dot Content

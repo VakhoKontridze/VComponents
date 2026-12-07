@@ -62,7 +62,9 @@ public struct VAlertButtonBuilder {
             result.append(button)
         }
 
-        if let cancelButtonIndex: Int = result.firstIndex(where: { ($0 as? VAlertButton)?.role.isCancel == true }) {
+        if
+            let cancelButtonIndex: Int = result.firstIndex(where: { ($0 as? VAlertButton)?.role.isCancel == true })
+        {
             result.append(result.remove(at: cancelButtonIndex))
         }
 

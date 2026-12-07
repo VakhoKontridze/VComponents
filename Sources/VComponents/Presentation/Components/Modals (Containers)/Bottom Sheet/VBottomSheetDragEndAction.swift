@@ -28,7 +28,11 @@ nonisolated enum VBottomSheetDragEndAction {
         velocity: CGFloat
     ) -> Self? {
         guard
-            let region: VBottomSheetRegion = .init(containerHeight: containerHeight, heights: heights, offset: offset)
+            let region: VBottomSheetRegion = .init(
+                containerHeight: containerHeight,
+                heights: heights,
+                offset: offset
+            )
         else {
             return nil
         }
@@ -66,7 +70,11 @@ nonisolated enum VBottomSheetDragEndAction {
 
         } else {
             guard
-                let region: VBottomSheetRegion = .init(containerHeight: containerHeight, heights: heights, offset: offset)
+                let region: VBottomSheetRegion = .init(
+                    containerHeight: containerHeight,
+                    heights: heights,
+                    offset: offset
+                )
             else {
                 return nil
             }
