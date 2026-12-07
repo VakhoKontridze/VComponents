@@ -42,7 +42,10 @@ public struct VSideBarAppearance {
                 width: .fraction(0.33),
                 height: .fraction(1)
             ),
-            landscape: Size(width: .zero, height: .zero)
+            landscape: Size(
+                width: .zero,
+                height: .zero
+            )
         )
 #else
         fatalError()
@@ -284,7 +287,10 @@ extension VSideBarAppearance {
                     width: .fraction(0.33),
                     height: .fraction(1)
                 ),
-                landscape: Size(width: .zero, height: .zero)
+                landscape: Size(
+                    width: .zero,
+                    height: .zero
+                )
             )
 #else
             fatalError()

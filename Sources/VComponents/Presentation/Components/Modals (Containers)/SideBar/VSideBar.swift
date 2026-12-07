@@ -16,8 +16,6 @@ struct VSideBar<Content>: View where Content: View {
     // MARK: Properties - Appearance
     private let appearance: VSideBarAppearance
 
-    @Environment(\.layoutDirection) private var layoutDirection: LayoutDirection
-
     private var currentWidth: CGFloat {
         appearance
             .sizeGroup
@@ -44,7 +42,10 @@ struct VSideBar<Content>: View where Content: View {
     private let content: () -> Content
 
     // MARK: Properties - Swipe
-    // Prevents `dismissFromDrag` being called multiples times during active drag, which can break the animation
+    @Environment(\.layoutDirection) private var layoutDirection: LayoutDirection
+
+    // Prevents `dismissFromDrag` being called multiples times during active drag,
+    // which can break the animation
     @State private var isBeingDismissedFromSwipe: Bool = false
 
     // MARK: Initializers
@@ -74,7 +75,10 @@ struct VSideBar<Content>: View where Content: View {
 
             .onReceive(modalPresenterContext.onPresentPublisher, perform: onPresent)
             .onReceive(modalPresenterContext.onDismissPublisher, perform: onDismiss)
-            .onReceive(modalPresenterContext.onDimmingViewTapActionPublisher, perform: onTapDimmingView)
+            .onReceive(
+                modalPresenterContext.onDimmingViewTapActionPublisher,
+                perform: onTapDimmingView
+            )
     }
 
     private var sideBarView: some View {
@@ -99,7 +103,10 @@ struct VSideBar<Content>: View where Content: View {
     private var contentView: some View {
         content()
             .padding(appearance.contentMargins)
-            .safeAreaPaddings(edges: appearance.contentSafeAreaEdges, insets: modalPresenterContext.safeAreaInsets)
+            .safeAreaPaddings(
+                edges: appearance.contentSafeAreaEdges,
+                insets: modalPresenterContext.safeAreaInsets
+            )
     }
 
     // MARK: Actions
@@ -129,33 +136,6 @@ struct VSideBar<Content>: View where Content: View {
         dismissFromDrag()
     }
 
-    // MARK: Presentation
-    // Lifecycle Animations
-    private func onPresent() {
-        withAnimation(
-            appearance.appearAnimation,
-            { isPresentedInternally = true }
-        )
-    }
-
-    private func onDismiss(
-        _ completion: @escaping () -> Void
-    ) {
-        let animation: Animation? = {
-            if isBeingDismissedFromSwipe {
-                appearance.swipeDismissAnimation
-            } else {
-                appearance.disappearAnimation
-            }
-        }()
-
-        withAnimation(
-            animation,
-            { isPresentedInternally = false },
-            completion: completion
-        )
-    }
-
     // Presentation Edge Dismiss
     private func isDraggedInCorrectDirection(_ dragValue: DragGesture.Value) -> Bool {
         switch appearance.presentationEdge {
@@ -168,7 +148,9 @@ struct VSideBar<Content>: View where Content: View {
                 return dragValue.translation.width >= 0
 
             @unknown default:
-                Logger.default.fault("Unhandled 'LayoutDirection' '\(String(describing: layoutDirection))' in 'VSideBar'")
+                Logger.default.fault(
+                    "Unhandled 'LayoutDirection' '\(String(describing: layoutDirection))' in 'VSideBar'"
+                )
                 return false
             }
 
@@ -181,7 +163,9 @@ struct VSideBar<Content>: View where Content: View {
                 return dragValue.translation.width <= 0
 
             @unknown default:
-                Logger.default.fault("Unhandled 'LayoutDirection' '\(String(describing: layoutDirection))' in 'VSideBar'")
+                Logger.default.fault(
+                    "Unhandled 'LayoutDirection' '\(String(describing: layoutDirection))' in 'VSideBar'"
+                )
                 return false
             }
 
@@ -196,17 +180,43 @@ struct VSideBar<Content>: View where Content: View {
     private func didExceedSwipeDismissDistance(_ dragValue: DragGesture.Value) -> Bool {
         switch appearance.presentationEdge {
         case .leading:
-            abs(dragValue.translation.width) >= appearance.swipeDismissDistance(containerDimension: currentWidth)
+            abs(dragValue.translation.width) >=
+            appearance.swipeDismissDistance(containerDimension: currentWidth)
 
         case .trailing:
-            abs(dragValue.translation.width) >= appearance.swipeDismissDistance(containerDimension: currentWidth)
+            abs(dragValue.translation.width) >=
+            appearance.swipeDismissDistance(containerDimension: currentWidth)
 
         case .top:
-            abs(dragValue.translation.height) >= appearance.swipeDismissDistance(containerDimension: currentHeight)
+            abs(dragValue.translation.height) >=
+            appearance.swipeDismissDistance(containerDimension: currentHeight)
 
         case .bottom:
-            abs(dragValue.translation.height) >= appearance.swipeDismissDistance(containerDimension: currentHeight)
+            abs(dragValue.translation.height) >=
+            appearance.swipeDismissDistance(containerDimension: currentHeight)
         }
+    }
+
+    // MARK: Presentation
+    // Lifecycle Animations
+    private func onPresent() {
+        withAnimation(appearance.appearAnimation) { isPresentedInternally = true }
+    }
+
+    private func onDismiss(
+        _ completion: @escaping () -> Void
+    ) {
+        withAnimation(
+            {
+                if isBeingDismissedFromSwipe {
+                    appearance.swipeDismissAnimation
+                } else {
+                    appearance.disappearAnimation
+                }
+            }(),
+            { isPresentedInternally = false },
+            completion: completion
+        )
     }
 
     // MARK: Helpers
@@ -295,8 +305,10 @@ struct VSideBar<Content>: View where Content: View {
 #endif
 
 private struct ContentView: View {
-    // MARK: Properties
+    // MARK: Properties - Appearance
     private let appearance: VSideBarAppearance
+
+    // MARK: Properties - State
     @State private var isPresented: Bool = true
 
     // MARK: Initializers
@@ -332,8 +344,10 @@ private struct ContentView: View {
 #if !os(macOS) // No `UIEdgeInsets`
 
 private struct SafeAreaContentView: View {
-    // MARK: Properties
+    // MARK: Properties - Appearance
     private let appearance: VSideBarAppearance
+
+    // MARK: Properties - State
     @State private var isPresented: Bool = true
     @State private var interfaceOrientation: UIInterfaceOrientation = .unknown
 
@@ -352,7 +366,8 @@ private struct SafeAreaContentView: View {
                 .vSideBar(
                     link: ModalPresenterLink(linkID: "preview"),
                     appearance: VSideBarAppearance(appearance) {
-                        $0.contentSafeAreaEdges = $0.defaultContentSafeAreaEdges(interfaceOrientation: interfaceOrientation)
+                        $0.contentSafeAreaEdges =
+                            $0.defaultContentSafeAreaEdges(interfaceOrientation: interfaceOrientation)
                     },
                     isPresented: $isPresented
                 ) {
