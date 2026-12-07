@@ -124,7 +124,9 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
 
                 labelView(internalState: internalState)
                     .frame(size: appearance.size)
+
                     .contentShape(.rect) // Registers gestures even when clear
+
                     // On the content rather than a background sibling, so the whole button scales and casts shadow as one layer,
                     // and interactive Liquid Glass reacts to touches
                     .surfaceStyle(
@@ -132,15 +134,20 @@ public struct VRectangularToggleButton<CustomLabel>: View where CustomLabel: Vie
                         state: internalState,
                         in: .rect(cornerRadius: appearance.cornerRadius)
                     )
+
                     .overlay { borderView(internalState: internalState) }
+
                     .scaleEffect(internalState.isPressedOffPressedOn ? appearance.pressedScale : 1)
+
                     // One shadow rather than one per label child, and skipped for Liquid Glass, which renders the content behind it
                     .applyIf(!appearance.backgroundSurfaceStyle.isGlass) { $0.compositingGroup() }
+
                     .shadow(
                         color: appearance.shadowColors.value(for: internalState),
                         radius: appearance.shadowRadius,
                         offset: appearance.shadowOffset
                     )
+
                     .applyIf(appearance.appliesStateChangeAnimation) {
                         $0
                             .animation(appearance.stateChangeAnimation, value: state)

@@ -311,8 +311,10 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
                             content(element)
                         }
                         .tag(element)
+
                         .frame(width: geometryProxy.size.width) // Ensures that small content doesn't break page indicator calculation
                         .frame(maxHeight: .infinity)
+
                         // `selectedIndexInt` needs to be captured as well
                         .onGeometryChange(of: { $0.frame(in: .global) }) { [selection, selectedIndexInt] frame in
                             guard element == selection else { return }

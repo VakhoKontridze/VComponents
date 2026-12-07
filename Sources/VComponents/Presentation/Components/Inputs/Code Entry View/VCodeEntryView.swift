@@ -112,6 +112,7 @@ public struct VCodeEntryView: View {
             //.tint(.clear) // Disabled, as it makes toolbar items invisible
 
             .blocksHitTesting() // Blocks hit testing for gestures, to ensure that highlighting doesn't occur, and that menu isn't opened
+
             .focused($isFocused)
 
 #if !(os(macOS) || os(watchOS))

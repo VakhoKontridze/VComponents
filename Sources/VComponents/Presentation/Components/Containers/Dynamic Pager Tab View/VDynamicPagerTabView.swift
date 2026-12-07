@@ -317,6 +317,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
                 }
             }
             .frame(height: appearance.selectedTabIndicatorHeight)
+
             .padding(
                 .leading,
                 {
@@ -329,6 +330,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
                     }
                 }()
             )
+
             .padding(
                 .trailing,
                 {
@@ -341,7 +343,9 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
                     }
                 }()
             )
+
             .foregroundStyle(appearance.selectedTabIndicatorColor)
+
             // Needed alongside `withAnimation(_:completionCriteria:_:completion:)`
             .animation(appearance.selectedTabIndicatorAnimation, value: selection)
         }
