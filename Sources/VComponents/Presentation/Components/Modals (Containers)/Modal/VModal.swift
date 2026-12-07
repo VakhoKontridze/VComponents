@@ -63,7 +63,10 @@ struct VModal<Content>: View where Content: View {
 
             .onReceive(modalPresenterContext.onPresentPublisher, perform: onPresent)
             .onReceive(modalPresenterContext.onDismissPublisher, perform: onDismiss)
-            .onReceive(modalPresenterContext.onDimmingViewTapActionPublisher, perform: onTapDimmingView)
+            .onReceive(
+                modalPresenterContext.onDimmingViewTapActionPublisher,
+                perform: onTapDimmingView
+            )
     }
 
     private var modalView: some View {
@@ -73,7 +76,11 @@ struct VModal<Content>: View where Content: View {
                     switch currentWidth {
                     case .fixed(let dimension):
                         $0
-                            .frame(width: dimension.toAbsolute(dimension: modalPresenterContext.containerSize.width))
+                            .frame(
+                                width: dimension.toAbsolute(
+                                    dimension: modalPresenterContext.containerSize.width
+                                )
+                            )
 
                     case .wrapped:
                         $0
@@ -87,7 +94,11 @@ struct VModal<Content>: View where Content: View {
                     switch currentHeight {
                     case .fixed(let dimension):
                         $0
-                            .frame(height: dimension.toAbsolute(dimension: modalPresenterContext.containerSize.height))
+                            .frame(
+                                height: dimension.toAbsolute(
+                                    dimension: modalPresenterContext.containerSize.height
+                                )
+                            )
 
                     case .wrapped:
                         $0
@@ -104,8 +115,14 @@ struct VModal<Content>: View where Content: View {
             offset: appearance.shadowOffset
         )
 
-        .padding(.horizontal, currentWidth.margin.toAbsolute(dimension: modalPresenterContext.containerSize.width))
-        .padding(.vertical, currentHeight.margin.toAbsolute(dimension: modalPresenterContext.containerSize.height))
+        .padding(
+            .horizontal,
+            currentWidth.margin.toAbsolute(dimension: modalPresenterContext.containerSize.width)
+        )
+        .padding(
+            .vertical,
+            currentHeight.margin.toAbsolute(dimension: modalPresenterContext.containerSize.height)
+        )
 
         .scaleEffect(isPresentedInternally ? 1 : appearance.scaleEffect)
     }
@@ -124,10 +141,7 @@ struct VModal<Content>: View where Content: View {
 
     // MARK: Presentation
     private func onPresent() {
-        withAnimation(
-            appearance.appearAnimation,
-            { isPresentedInternally = true }
-        )
+        withAnimation(appearance.appearAnimation) { isPresentedInternally = true }
     }
 
     private func onDismiss(

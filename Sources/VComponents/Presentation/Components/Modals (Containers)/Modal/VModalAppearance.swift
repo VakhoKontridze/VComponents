@@ -34,7 +34,10 @@ public struct VModalAppearance {
                 width: .fixed(dimension: .fraction(0.5)),
                 height: .fixed(dimension: .fraction(0.8))
             ),
-            landscape: Size(width: .zero, height: .zero)
+            landscape: Size(
+                width: .zero,
+                height: .zero
+            )
         )
 #elseif os(tvOS)
         SizeGroup(
@@ -42,7 +45,10 @@ public struct VModalAppearance {
                 width: .fixed(dimension: .fraction(0.85)),
                 height: .fixed(dimension: .fraction(0.8))
             ),
-            landscape: Size(width: .zero, height: .zero)
+            landscape: Size(
+                width: .zero,
+                height: .zero
+            )
         )
 #elseif os(visionOS)
         SizeGroup(
@@ -50,7 +56,10 @@ public struct VModalAppearance {
                 width: .fixed(dimension: .fraction(0.5)),
                 height: .fixed(dimension: .fraction(0.8))
             ),
-            landscape: Size(width: .zero, height: .zero)
+            landscape: Size(
+                width: .zero,
+                height: .zero
+            )
         )
 #else
         fatalError()
@@ -146,6 +155,14 @@ public struct VModalAppearance {
         }
     }
 
+    /// Calculates modal height that wraps content.
+    ///
+    /// It's important to ensure that large content doesn't overflow beyond the container edges.
+    /// Use `ScrollView` or `List` whenever appropriate.
+    public func contentWrappingHeight(contentHeight: CGFloat) -> CGFloat {
+        contentMargins.verticalSum + contentHeight
+    }
+
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
@@ -206,18 +223,6 @@ public struct VModalAppearance {
         nonisolated private enum Options: Int {
             case backTap
         }
-    }
-}
-
-@available(watchOS, unavailable)
-extension VModalAppearance {
-    /// Calculates modal height that wraps content.
-    ///
-    /// It's important to ensure that large content doesn't overflow beyond the container edges.
-    /// Use `ScrollView` or `List` whenever appropriate.
-    public func contentWrappingHeight(contentHeight: CGFloat) -> CGFloat {
-        contentMargins.verticalSum +
-        contentHeight
     }
 }
 

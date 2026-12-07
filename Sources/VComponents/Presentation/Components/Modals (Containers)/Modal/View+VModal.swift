@@ -125,7 +125,11 @@ extension View {
                 onPresent: onPresent,
                 onDismiss: onDismiss
             ) {
-                VModal<Content>(appearance: appearance, isPresented: isPresented, content: content)
+                VModal<Content>(
+                    appearance: appearance,
+                    isPresented: isPresented,
+                    content: content
+                )
             }
     }
 }
@@ -155,8 +159,6 @@ extension View {
         return self
             .withLastNonNil(item.wrappedValue) { (view, item) in
                 let appearance: VModalAppearance = item.map(appearance) ?? VModalAppearance()
-                let content: () -> Content? = { item.map(content) }
-
                 view
                     .modalPresenterLink(
                         link: link,
@@ -168,7 +170,7 @@ extension View {
                         VModal(
                             appearance: appearance,
                             isPresented: isPresented,
-                            content: content
+                            content: { item.map(content) }
                         )
                     }
             }
