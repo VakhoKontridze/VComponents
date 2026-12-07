@@ -408,7 +408,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
     }
 
     private func isLastElement(_ element: Data.Element) -> Bool {
-        data.lastIndex(of: element) == data.index(before: data.endIndex)
+        data.lastIndex(of: element) == data.index(before: data.endIndex) // Unsafe (checked above), as `body` checks non-emptiness
     }
 }
 

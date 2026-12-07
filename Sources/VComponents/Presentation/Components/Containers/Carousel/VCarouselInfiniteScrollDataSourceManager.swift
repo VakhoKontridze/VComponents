@@ -147,7 +147,7 @@ public final class VCarouselInfiniteScrollDataSourceManager<Element> where Eleme
     private static func index(count: Int, indexInflated: Int) -> Int {
         guard count > 0 else { return 0 }
 
-        let index: Int = (indexInflated % count + count) % count // Wraps a negative index too
+        let index: Int = (indexInflated % count + count) % count // Unsafe (checked above), wraps a negative index too
 
         return index
     }
