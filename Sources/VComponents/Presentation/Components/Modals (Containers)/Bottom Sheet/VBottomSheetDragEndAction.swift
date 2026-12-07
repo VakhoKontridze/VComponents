@@ -63,7 +63,8 @@ nonisolated enum VBottomSheetDragEndAction {
         let shouldDismiss: Bool =
             canSwipeToDismiss &&
             translation > 0 && // Dragged down
-            offsetBeforeDrag + translation - heights.minOffset(containerHeight: containerHeight) >= abs(swipeDismissDistance)
+            offsetBeforeDrag + translation - heights.minOffset(containerHeight: containerHeight) >=
+                abs(swipeDismissDistance)
 
         if shouldDismiss {
             return .dismiss
@@ -80,34 +81,44 @@ nonisolated enum VBottomSheetDragEndAction {
             }
 
             func snapBetweenMinAndIdeal() -> Self {
-                let minDiff: CGFloat = abs(heights.minOffset(containerHeight: containerHeight) - offset)
-                let idealDiff: CGFloat = abs(heights.idealOffset(containerHeight: containerHeight) - offset)
+                let minDiff: CGFloat = abs(
+                    heights.minOffset(containerHeight: containerHeight) - offset
+                )
 
-                let newOffset: CGFloat = {
-                    if minDiff < idealDiff {
-                        heights.minOffset(containerHeight: containerHeight)
-                    } else {
-                        heights.idealOffset(containerHeight: containerHeight)
-                    }
-                }()
+                let idealDiff: CGFloat = abs(
+                    heights.idealOffset(containerHeight: containerHeight) - offset
+                )
 
-                return .snap(newOffset)
+                return .snap(
+                    {
+                        if minDiff < idealDiff {
+                            heights.minOffset(containerHeight: containerHeight)
+                        } else {
+                            heights.idealOffset(containerHeight: containerHeight)
+                        }
+                    }()
+                )
             }
 
             switch region {
             case .idealToMax:
-                let idealDiff: CGFloat = abs(heights.idealOffset(containerHeight: containerHeight) - offset)
-                let maxDiff: CGFloat = abs(heights.maxOffset(containerHeight: containerHeight) - offset)
+                let idealDiff: CGFloat = abs(
+                    heights.idealOffset(containerHeight: containerHeight) - offset
+                )
 
-                let newOffset: CGFloat = {
-                    if idealDiff < maxDiff {
-                        heights.idealOffset(containerHeight: containerHeight)
-                    } else {
-                        heights.maxOffset(containerHeight: containerHeight)
-                    }
-                }()
+                let maxDiff: CGFloat = abs(
+                    heights.maxOffset(containerHeight: containerHeight) - offset
+                )
 
-                return .snap(newOffset)
+                return .snap(
+                    {
+                        if idealDiff < maxDiff {
+                            heights.idealOffset(containerHeight: containerHeight)
+                        } else {
+                            heights.maxOffset(containerHeight: containerHeight)
+                        }
+                    }()
+                )
 
             case .minToIdeal:
                 return snapBetweenMinAndIdeal()

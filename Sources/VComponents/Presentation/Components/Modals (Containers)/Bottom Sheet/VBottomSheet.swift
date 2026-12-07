@@ -31,10 +31,19 @@ struct VBottomSheet<Content>: View where Content: View {
             .withFixedValues(containerHeight: modalPresenterContext.containerSize.height)
     }
 
+    // MARK: Properties - Presentation
+    @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext
+
+    @Binding private var isPresented: Bool
+    @State private var isPresentedInternally: Bool = false
+
+    // MARK: Properties - Content
+    private let content: () -> Content
+
+    // MARK: Properties - Layout
     @State private var dragIndicatorHeight: CGFloat = 0
 
-    private var hasUnifiedDragGesture: Bool { appearance.contentIsDraggable }
-
+    // MARK: Properties - Offset
     @State private var _offset: CGFloat? // If `nil`, will be set from body render
 
     private var offset: CGFloat {
@@ -45,16 +54,10 @@ struct VBottomSheet<Content>: View where Content: View {
         }
     }
 
+    // MARK: Properties - Drag
+    private var hasUnifiedDragGesture: Bool { appearance.contentIsDraggable }
+
     @State private var offsetBeforeDrag: CGFloat?
-
-    // MARK: Properties - Presentation
-    @Environment(ModalPresenterContext.self) private var modalPresenterContext: ModalPresenterContext
-
-    @Binding private var isPresented: Bool
-    @State private var isPresentedInternally: Bool = false
-
-    // MARK: Properties - Content
-    private let content: () -> Content
 
     // MARK: Properties - Swipe
     @State private var isBeingDismissedFromSwipe: Bool = false
@@ -96,17 +99,24 @@ struct VBottomSheet<Content>: View where Content: View {
 
             .onReceive(modalPresenterContext.onPresentPublisher, perform: onPresent)
             .onReceive(modalPresenterContext.onDismissPublisher, perform: onDismiss)
-            .onReceive(modalPresenterContext.onDimmingViewTapActionPublisher, perform: onTapDimmingView)
+            .onReceive(
+                modalPresenterContext.onDimmingViewTapActionPublisher,
+                perform: onTapDimmingView
+            )
     }
 
     private var bottomSheetView: some View {
-        let height: CGFloat = currentHeights.max.toAbsolute(dimension: modalPresenterContext.containerSize.height)
+        let height: CGFloat = currentHeights
+            .max
+            .toAbsolute(dimension: modalPresenterContext.containerSize.height)
 
         let offset: CGFloat = {
             if isPresentedInternally {
                 offset
             } else {
-                currentHeights.hiddenOffset(containerHeight: modalPresenterContext.containerSize.height)
+                currentHeights.hiddenOffset(
+                    containerHeight: modalPresenterContext.containerSize.height
+                )
             }
         }()
 
@@ -180,15 +190,21 @@ struct VBottomSheet<Content>: View where Content: View {
                     content()
                         .padding(appearance.contentMargins)
                 }
-                .safeAreaPaddings(edges: appearance.contentSafeAreaEdges, insets: modalPresenterContext.safeAreaInsets)
+                .safeAreaPaddings(
+                    edges: appearance.contentSafeAreaEdges,
+                    insets: modalPresenterContext.safeAreaInsets
+                )
                 .frame(maxWidth: .infinity, maxHeight: .infinity) // Height 1 - Gives max frame to content, if needed
             }
             .frame(
                 height: { // Height 2 - Limits height to visible frame, if autoresizing is enabled
                     if autoresizesContent {
-                        max( // Autoresized content shouldn't get smaller that the `min` height
+                        max( // Autoresized content shouldn't get smaller than the `min` height
                             modalPresenterContext.containerSize.height - offset - dragIndicatorHeight,
-                            currentHeights.min.toAbsolute(dimension: modalPresenterContext.containerSize.height) - dragIndicatorHeight
+                            currentHeights
+                                .min
+                                .toAbsolute(dimension: modalPresenterContext.containerSize.height) -
+                                dragIndicatorHeight
                         )
 
                     } else {
@@ -227,17 +243,19 @@ struct VBottomSheet<Content>: View where Content: View {
 
         let newOffset: CGFloat = offsetBeforeDrag + dragValue.translation.height
 
+        let containerHeight: CGFloat = modalPresenterContext.containerSize.height
+
         withAnimation(.linear(duration: 0.1)) { // Gets rid of stuttering
             _offset = {
                 switch newOffset {
-                case ...currentHeights.maxOffset(containerHeight: modalPresenterContext.containerSize.height):
-                    return currentHeights.maxOffset(containerHeight: modalPresenterContext.containerSize.height)
+                case ...currentHeights.maxOffset(containerHeight: containerHeight):
+                    return currentHeights.maxOffset(containerHeight: containerHeight)
 
-                case currentHeights.minOffset(containerHeight: modalPresenterContext.containerSize.height)...:
+                case currentHeights.minOffset(containerHeight: containerHeight)...:
                     if appearance.dismissType.contains(.swipe) {
                         return newOffset
                     } else {
-                        return currentHeights.minOffset(containerHeight: modalPresenterContext.containerSize.height)
+                        return currentHeights.minOffset(containerHeight: containerHeight)
                     }
 
                 default:
@@ -301,25 +319,20 @@ struct VBottomSheet<Content>: View where Content: View {
 
     // MARK: Presentation
     private func onPresent() {
-        withAnimation(
-            appearance.appearAnimation,
-            { isPresentedInternally = true }
-        )
+        withAnimation(appearance.appearAnimation) { isPresentedInternally = true }
     }
 
     private func onDismiss(
         _ completion: @escaping () -> Void
     ) {
-        let animation: Animation? = {
-            if isBeingDismissedFromSwipe {
-                appearance.swipeDismissAnimation
-            } else {
-                appearance.disappearAnimation
-            }
-        }()
-
         withAnimation(
-            animation,
+            {
+                if isBeingDismissedFromSwipe {
+                    appearance.swipeDismissAnimation
+                } else {
+                    appearance.disappearAnimation
+                }
+            }(),
             { isPresentedInternally = false },
             completion: completion
         )
@@ -631,14 +644,16 @@ private struct ContentAutoresizingContentView: View {
                             )
 
                             $0.sizeGroup.portrait.heights = .absolute(height)
-                            $0.sizeGroup.portrait.heights = .absolute(height)
+                            $0.sizeGroup.landscape.heights = .absolute(height)
                         }
                     },
                     isPresented: $isPresented
                 ) {
                     VStack(spacing: 20) {
                         ForEach(0..<count, id: \.self) { _ in
-                            Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce posuere sem consequat felis imperdiet, eu ornare velit tincidunt. Praesent viverra sem lacus, sed gravida dui cursus sit amet.")
+                            Text(
+                                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce posuere sem consequat felis imperdiet, eu ornare velit tincidunt. Praesent viverra sem lacus, sed gravida dui cursus sit amet."
+                            )
                         }
 
                         VPlainButton(

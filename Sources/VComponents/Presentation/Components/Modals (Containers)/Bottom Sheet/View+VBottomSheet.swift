@@ -226,8 +226,9 @@ extension View {
 
         return self
             .withLastNonNil(item.wrappedValue) { (view, item) in
-                let appearance: VBottomSheetAppearance = item.map(appearance) ?? VBottomSheetAppearance()
-                let content: () -> Content? = { item.map(content) }
+                let appearance: VBottomSheetAppearance =
+                    item.map(appearance) ??
+                    VBottomSheetAppearance()
 
                 view
                     .modalPresenterLink(
@@ -240,7 +241,7 @@ extension View {
                         VBottomSheet(
                             appearance: appearance,
                             isPresented: isPresented,
-                            content: content
+                            content: { item.map(content) }
                         )
                     }
             }

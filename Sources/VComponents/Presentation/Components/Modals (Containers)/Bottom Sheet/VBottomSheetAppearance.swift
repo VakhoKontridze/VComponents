@@ -36,7 +36,10 @@ public struct VBottomSheetAppearance {
                 width: .fraction(0.8),
                 heights: .fraction(0.8)
             ),
-            landscape: Size(width: .zero, heights: .zero)
+            landscape: Size(
+                width: .zero,
+                heights: .zero
+            )
         )
 #else
         fatalError()
@@ -126,7 +129,12 @@ public struct VBottomSheetAppearance {
     public var velocityToSnapToNextHeight: CGFloat = 600
 
     /// Height snapping animation between `min`, `ideal`, and `max` states.
-    public var heightSnapAnimation: Animation = .interpolatingSpring(mass: 1, stiffness: 300, damping: 30, initialVelocity: 1)
+    public var heightSnapAnimation: Animation = .interpolatingSpring(
+        mass: 1,
+        stiffness: 300,
+        damping: 30,
+        initialVelocity: 1
+    )
 
     // MARK: Properties - Keyboard Responsiveness
     /// Indicates if keyboard is dismissed when interface orientation changes.
@@ -169,6 +177,36 @@ public struct VBottomSheetAppearance {
         swipeDismissDistanceMinHeightRatio * heights.min.toAbsolute(dimension: containerHeight)
     }
 
+    /// Calculates bottom sheet height that wraps content.
+    ///
+    /// It's important to ensure that large content doesn't overflow beyond the container edges.
+    /// Use `ScrollView` or `List` whenever appropriate.
+    public func contentWrappingHeight(
+        contentHeight: CGFloat,
+        safeAreaInsets: EdgeInsets
+    ) -> CGFloat {
+        let dragIndicatorHeight: CGFloat = {
+            if dragIndicatorSize.height > 0 {
+                dragIndicatorSize.height + dragIndicatorMargins.verticalSum
+            } else {
+                0
+            }
+        }()
+
+        let contentSafeAreaEdgesVerticalSum: CGFloat = {
+            var result: CGFloat = 0
+            if contentSafeAreaEdges.contains(.top) { result += safeAreaInsets.top }
+            if contentSafeAreaEdges.contains(.bottom) { result += safeAreaInsets.bottom }
+            return result
+        }()
+
+        return
+            dragIndicatorHeight +
+            contentMargins.verticalSum +
+            contentSafeAreaEdgesVerticalSum +
+            contentHeight
+    }
+
     // MARK: Initializers
     /// Initializes appearance with default values.
     public init() {}
@@ -187,7 +225,9 @@ public struct VBottomSheetAppearance {
     public typealias SizeGroup = ModalComponentSizeGroup<Size>
 
     /// Size.
-    @MemberwiseInitializable(comment: "/// Initializes `Size`.")
+    @MemberwiseInitializable(
+        comment: "/// Initializes `Size`."
+    )
     nonisolated public struct Size: Equatable, Sendable {
         /// Width.
         public var width: AbsoluteFractionMeasurement
@@ -274,13 +314,17 @@ public struct VBottomSheetAppearance {
 
         // MARK: Flags
         func isResizable(containerHeight: CGFloat) -> Bool {
-            min.toAbsolute(dimension: containerHeight) != ideal.toAbsolute(dimension: containerHeight) ||
-            ideal.toAbsolute(dimension: containerHeight) != max.toAbsolute(dimension: containerHeight)
+            min.toAbsolute(dimension: containerHeight) !=
+                ideal.toAbsolute(dimension: containerHeight) ||
+            ideal.toAbsolute(dimension: containerHeight) !=
+                max.toAbsolute(dimension: containerHeight)
         }
 
         func isFixed(containerHeight: CGFloat) -> Bool {
-            min.toAbsolute(dimension: containerHeight) == ideal.toAbsolute(dimension: containerHeight) &&
-            ideal.toAbsolute(dimension: containerHeight) == max.toAbsolute(dimension: containerHeight)
+            min.toAbsolute(dimension: containerHeight) ==
+                ideal.toAbsolute(dimension: containerHeight) &&
+            ideal.toAbsolute(dimension: containerHeight) ==
+                max.toAbsolute(dimension: containerHeight)
         }
 
         // MARK: Offsets
@@ -305,7 +349,10 @@ public struct VBottomSheetAppearance {
             let maxFixed: AbsoluteFractionMeasurement = max
 
             let idealFixed: AbsoluteFractionMeasurement = {
-                if ideal.toAbsolute(dimension: containerHeight) <= maxFixed.toAbsolute(dimension: containerHeight) {
+                if
+                    ideal.toAbsolute(dimension: containerHeight) <=
+                    maxFixed.toAbsolute(dimension: containerHeight)
+                {
                     ideal
                 } else {
                     maxFixed
@@ -313,7 +360,10 @@ public struct VBottomSheetAppearance {
             }()
 
             let minFixed: AbsoluteFractionMeasurement = {
-                if min.toAbsolute(dimension: containerHeight) <= idealFixed.toAbsolute(dimension: containerHeight) {
+                if
+                    min.toAbsolute(dimension: containerHeight) <=
+                    idealFixed.toAbsolute(dimension: containerHeight)
+                {
                     min
                 } else {
                     idealFixed
@@ -345,41 +395,6 @@ public struct VBottomSheetAppearance {
             case backTap
             case swipe
         }
-    }
-}
-
-@available(tvOS, unavailable)
-@available(watchOS, unavailable)
-@available(visionOS, unavailable)
-extension VBottomSheetAppearance {
-    /// Calculates bottom sheet height that wraps content.
-    ///
-    /// It's important to ensure that large content doesn't overflow beyond the container edges.
-    /// Use `ScrollView` or `List` whenever appropriate.
-    public func contentWrappingHeight(
-        contentHeight: CGFloat,
-        safeAreaInsets: EdgeInsets
-    ) -> CGFloat {
-        let dragIndicatorHeight: CGFloat = {
-            if dragIndicatorSize.height > 0 {
-                dragIndicatorSize.height + dragIndicatorMargins.verticalSum
-            } else {
-                0
-            }
-        }()
-
-        let contentSafeAreaEdgesVerticalSum: CGFloat = {
-            var result: CGFloat = 0
-            if contentSafeAreaEdges.contains(.top) { result += safeAreaInsets.top }
-            if contentSafeAreaEdges.contains(.bottom) { result += safeAreaInsets.bottom }
-            return result
-        }()
-
-        return
-            dragIndicatorHeight +
-            contentMargins.verticalSum +
-            contentSafeAreaEdgesVerticalSum +
-            contentHeight
     }
 }
 
