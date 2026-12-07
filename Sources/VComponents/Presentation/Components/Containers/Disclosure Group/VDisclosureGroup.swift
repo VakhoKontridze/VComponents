@@ -157,9 +157,11 @@ public struct VDisclosureGroup<CustomHeaderLabel, Content>: View
 
     @ViewBuilder
     private var dividerView: some View {
-        if appearance.dividerHeight.toPoints(scale: displayScale) > 0 {
+        let dividerHeight: CGFloat = appearance.dividerHeight.toPoints(scale: displayScale)
+
+        if dividerHeight > 0 {
             Rectangle()
-                .frame(height: appearance.dividerHeight.toPoints(scale: displayScale))
+                .frame(height: dividerHeight)
                 .padding(appearance.dividerMargins)
                 .foregroundStyle(appearance.dividerColor)
         }

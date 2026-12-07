@@ -295,9 +295,7 @@ public struct VTextField: View {
 
     PreviewContainer {
         ForEach(VTextFieldAppearance.Style.allCases, id: \.self) { style in
-            let title: String = .init(describing: style).capitalized
-
-            PreviewRow(title) {
+            PreviewRow(String(describing: style).capitalized) {
                 VTextField(
                     appearance: VTextFieldAppearance {
                         $0.style = style

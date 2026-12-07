@@ -150,11 +150,10 @@ public struct VCodeEntryView: View {
 
     private func characterView(index: Int) -> some View {
         let internalState: VCodeEntryViewInternalState = internalState(index)
-        let isPopulated: Bool = isPopulated(index: index)
 
         return Text(character(index: index))
             .textConfiguration(
-                isPopulated ? appearance.textConfiguration : appearance.placeholderTextConfiguration,
+                isPopulated(index: index) ? appearance.textConfiguration : appearance.placeholderTextConfiguration,
                 state: internalState
             )
 

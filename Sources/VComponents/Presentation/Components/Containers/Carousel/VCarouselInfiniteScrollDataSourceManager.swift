@@ -134,9 +134,7 @@ public final class VCarouselInfiniteScrollDataSourceManager<Element> where Eleme
             fatalError()
         }
 
-        let index: Int = Self.index(count: count, indexInflated: indexInflated)
-
-        return data[index] // Unsafe (checked above)
+        return data[Self.index(count: count, indexInflated: indexInflated)] // Unsafe (checked above)
     }
 
     // MARK: Helpers
