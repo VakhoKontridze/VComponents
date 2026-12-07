@@ -333,16 +333,9 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
             }
             .scrollTargetBehavior(.paging)
             .scrollPosition(id: selectionIDBinding)
-            .apply {
-                if #available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *) {
-                    $0
-                        .onScrollPhaseChange { (_, newValue) in
-                            isBeingScrolled = newValue == .interacting
-                        }
 
-                } else {
-                    $0
-                }
+            .onScrollPhaseChange { (_, newValue) in
+                isBeingScrolled = newValue == .interacting
             }
 
             .background(appearance.tabViewBackgroundColor)
