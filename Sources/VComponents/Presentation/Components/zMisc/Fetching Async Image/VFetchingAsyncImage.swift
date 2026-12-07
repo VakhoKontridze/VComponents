@@ -70,12 +70,10 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
 
     @State private var parameterFetched: Parameter? // Skips refetching a fetched image, and is cleared on failure so the next appearance retries
     @State private var result: Result<Image, any Error>?
+    @State private var task: Task<Void, Never>?
 
     // MARK: Properties - Content
     private let content: VFetchingAsyncImageContent<CustomContent, CustomPlaceholderContent>
-
-    // MARK: Properties - Subscriptions
-    @State private var task: Task<Void, Never>?
 
     // MARK: Initializers
     /// Initializes `VFetchingAsyncImage` with parameter, cached image, and fetch method.
@@ -185,7 +183,8 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
                 }())
             }
         }
-        // `onChange(of:initial:)` doesn't re-fire on re-appearance, which would leave the image empty after `removesImageOnDisappear`
+        // `onChange(of:initial:)` doesn't re-fire on re-appearance,
+        // which would leave the image empty after `removesImageOnDisappear`
         .onAppear { fetch(parameter: parameter) }
         .onDisappear {
             if appearance.removesImageOnDisappear { reset() }
@@ -213,7 +212,8 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
         task?.cancel()
         task = nil
 
-        // Assigned synchronously, so the placeholder isn't rendered for a frame while a `Task` is scheduled
+        // Assigned synchronously,
+        // so the placeholder isn't rendered for a frame while a `Task` is scheduled
         if let image: Image = cachedImage?(parameter) {
             result = .success(image)
             return
@@ -234,12 +234,14 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
                 try Task.checkCancellation() // `fetch` may ignore cancellation, and return an image for a stale parameter
 
             } catch is CancellationError {
-                // Shared work, such as a deduplicated fetch, was cancelled, so the next appearance or change retries
+                // Shared work, such as a deduplicated fetch, was cancelled,
+                // so the next appearance or change retries
                 if !Task.isCancelled { parameterFetched = nil }
                 return
 
             } catch {
-                // `fetch` may throw another error once cancelled, which shouldn't override state of a newer parameter
+                // `fetch` may throw another error once cancelled,
+                // which shouldn't override state of a newer parameter
                 do {
                     try Task.checkCancellation()
                 } catch {
