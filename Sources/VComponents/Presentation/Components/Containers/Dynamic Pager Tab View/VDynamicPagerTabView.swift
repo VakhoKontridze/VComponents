@@ -248,6 +248,7 @@ public struct VDynamicPagerTabView<Data, ID, CustomTabItemLabel, Content>: View
                 .scrollDisabled(!appearance.isTabBarScrollingEnabled)
 
                 .onAppear { onAppearTabBar(scrollViewProxy: scrollViewProxy) }
+
                 .onChange(of: selection) { onChangeSelection($1, scrollViewProxy: scrollViewProxy) }
             }
         }
