@@ -28,6 +28,7 @@ private struct VContinuousSpinnerModifier: ViewModifier {
     // MARK: Properties - Parameters
     private let parameters: VContinuousSpinnerParameters?
 
+    // MARK: Properties - State
     @State private var isVisible: Bool = false
 
     // MARK: Properties - Subscriptions

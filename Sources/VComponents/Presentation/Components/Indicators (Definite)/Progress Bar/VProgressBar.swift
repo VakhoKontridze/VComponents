@@ -23,10 +23,11 @@ public struct VProgressBar: View {
 
     @Environment(\.displayScale) private var displayScale: CGFloat
 
-    @State private var progressBarSize: CGSize = .zero
-
     // MARK: Properties - Parameters
     private let progress: Double
+
+    // MARK: Properties - Progress
+    @State private var progressBarSize: CGSize = .zero
 
     // MARK: Initializers
     /// Initializes `VProgressBar` with value.
