@@ -50,6 +50,7 @@ VSideBar
 
 - Issue where keyboard isn't dismissed when interface orientation changes, despite `dismissesKeyboardWhenInterfaceOrientationChanges`, is fixed
 - `applyGlassBackgroundStyle()` no longer casts a shadow
+- `swipeDismissDistanceWidthRatio` is renamed to `swipeDismissDistanceRatio`, as it applies to height for `top` and `bottom` edges
 
 VBottomSheet
 

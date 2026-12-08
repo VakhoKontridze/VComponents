@@ -289,6 +289,12 @@ extension VSideBarAppearance {
         get { backgroundSurfaceStyle.color ?? .clear }
         set { backgroundSurfaceStyle = .color(newValue) }
     }
+
+    @available(*, deprecated, renamed: "swipeDismissDistanceRatio")
+    public var swipeDismissDistanceWidthRatio: CGFloat {
+        get { swipeDismissDistanceRatio }
+        set { swipeDismissDistanceRatio = newValue }
+    }
 }
 
 @available(tvOS, unavailable)

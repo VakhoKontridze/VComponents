@@ -103,12 +103,12 @@ public struct VSideBarAppearance {
     public var disappearAnimation: Animation? = .easeInOut(duration: 0.3)
 
     // MARK: Properties - Transition - Swipe Dismiss
-    /// Ratio of width to drag side bar by to initiate dismiss.
+    /// Ratio of width, or of height for `top` and `bottom` edges, to drag side bar by to initiate dismiss.
     ///
     /// Transition is non-interactive. Threshold has to be passed for dismiss to occur.
     ///
     /// Has no effect unless `dismissType` includes `swipe`.
-    public var swipeDismissDistanceWidthRatio: CGFloat = 0.1
+    public var swipeDismissDistanceRatio: CGFloat = 0.1
 
     /// Swipe dismiss animation.
     ///
@@ -151,7 +151,7 @@ public struct VSideBarAppearance {
     }
 
     func swipeDismissDistance(containerDimension: CGFloat) -> CGFloat {
-        swipeDismissDistanceWidthRatio * containerDimension
+        swipeDismissDistanceRatio * containerDimension
     }
 
     // MARK: Initializers
