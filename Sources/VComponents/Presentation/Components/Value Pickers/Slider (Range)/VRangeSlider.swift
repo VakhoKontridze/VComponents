@@ -137,7 +137,7 @@ public struct VRangeSlider: View {
 
     private var trackView: some View {
         Rectangle()
-            .foregroundStyle( appearance.trackColors.value(for: internalState))
+            .foregroundStyle(appearance.trackColors.value(for: internalState))
     }
 
     private var progressView: some View {
