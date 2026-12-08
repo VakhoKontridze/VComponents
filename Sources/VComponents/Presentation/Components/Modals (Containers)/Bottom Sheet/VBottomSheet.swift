@@ -76,26 +76,8 @@ struct VBottomSheet<Content>: View where Content: View {
     // MARK: Body
     var body: some View {
         bottomSheetView
-            .onChange(of: modalPresenterContext.interfaceOrientation) { (_, newValue) in
-                if
-                    appearance.dismissesKeyboardWhenInterfaceOrientationChanges,
-                    newValue != modalPresenterContext.interfaceOrientation
-                {
-#if canImport(UIKit) && !os(watchOS)
-                    UIApplication.shared.sendResignFirstResponderAction()
-#endif
-                }
-
-                resetHeightFromEnvironmentOrAppearanceChange(heights: currentHeights)
-            }
-            .onChange(of: appearance.sizeGroup) { (_, newValue) in
-                resetHeightFromEnvironmentOrAppearanceChange(
-                    heights: newValue
-                        .current(orientation: modalPresenterContext.interfaceOrientation)
-                        .heights
-                        .withFixedValues(containerHeight: modalPresenterContext.containerSize.height)
-                )
-            }
+            .onChange(of: modalPresenterContext.interfaceOrientation, onChangeInterfaceOrientation)
+            .onChange(of: appearance.sizeGroup) { onChangeSizeGroup($1) }
 
             .onReceive(modalPresenterContext.onPresentPublisher, perform: onPresent)
             .onReceive(modalPresenterContext.onDismissPublisher, perform: onDismiss)
@@ -226,6 +208,31 @@ struct VBottomSheet<Content>: View where Content: View {
 
     private func dismissFromSwipe() {
         isPresented = false
+    }
+
+    private func onChangeInterfaceOrientation(
+        _ oldValue: PlatformInterfaceOrientation,
+        _ newValue: PlatformInterfaceOrientation
+    ) {
+        if
+            appearance.dismissesKeyboardWhenInterfaceOrientationChanges,
+            oldValue != newValue
+        {
+#if canImport(UIKit) && !os(watchOS)
+            UIApplication.shared.sendResignFirstResponderAction()
+#endif
+        }
+
+        resetHeightFromEnvironmentOrAppearanceChange(heights: currentHeights)
+    }
+
+    private func onChangeSizeGroup(_ newValue: VBottomSheetAppearance.SizeGroup) {
+        resetHeightFromEnvironmentOrAppearanceChange(
+            heights: newValue
+                .current(orientation: modalPresenterContext.interfaceOrientation)
+                .heights
+                .withFixedValues(containerHeight: modalPresenterContext.containerSize.height)
+        )
     }
 
     // MARK: Gestures

@@ -42,13 +42,23 @@ VToast
 - Issue where timeout keeps running after toast is dismissed or disappears, and dismisses the next presentation, is fixed
 - Liquid Glass presets no longer cast a shadow
 
+VModal
+
+- Issue where keyboard isn't dismissed when interface orientation changes, despite `dismissesKeyboardWhenInterfaceOrientationChanges`, is fixed
+
 VSideBar
 
+- Issue where keyboard isn't dismissed when interface orientation changes, despite `dismissesKeyboardWhenInterfaceOrientationChanges`, is fixed
 - `applyGlassBackgroundStyle()` no longer casts a shadow
 
 VBottomSheet
 
+- Issue where keyboard isn't dismissed when interface orientation changes, despite `dismissesKeyboardWhenInterfaceOrientationChanges`, is fixed
 - `applyGlassBackgroundStyle()` no longer casts a shadow
+
+VAlert
+
+- Issue where keyboard isn't dismissed when interface orientation changes, despite `dismissesKeyboardWhenInterfaceOrientationChanges`, is fixed
 
 VContinuousSpinner
 

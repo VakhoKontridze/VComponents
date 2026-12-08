@@ -56,16 +56,7 @@ struct VAlert<Content>: View where Content: View {
     // MARK: Body
     var body: some View {
         alertView
-            .onChange(of: modalPresenterContext.interfaceOrientation) { (_, newValue) in
-                if
-                    appearance.dismissesKeyboardWhenInterfaceOrientationChanges,
-                    newValue != modalPresenterContext.interfaceOrientation
-                {
-#if canImport(UIKit) && !os(watchOS)
-                    UIApplication.shared.sendResignFirstResponderAction()
-#endif
-                }
-            }
+            .onChange(of: modalPresenterContext.interfaceOrientation, onChangeInterfaceOrientation)
 
             .onReceive(modalPresenterContext.onPresentPublisher, perform: onPresent)
             .onReceive(modalPresenterContext.onDismissPublisher, perform: onDismiss)
@@ -231,6 +222,21 @@ struct VAlert<Content>: View where Content: View {
                     completion?()
                 }
             )
+        }
+    }
+
+    // MARK: Actions
+    private func onChangeInterfaceOrientation(
+        _ oldValue: PlatformInterfaceOrientation,
+        _ newValue: PlatformInterfaceOrientation
+    ) {
+        if
+            appearance.dismissesKeyboardWhenInterfaceOrientationChanges,
+            oldValue != newValue
+        {
+#if canImport(UIKit) && !os(watchOS)
+            UIApplication.shared.sendResignFirstResponderAction()
+#endif
         }
     }
 
