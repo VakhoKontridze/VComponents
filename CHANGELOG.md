@@ -2,10 +2,27 @@
 
 ### 9.3.0(85)
 
+VStretchedButton
+
+- `applyGlassBackgroundStyle()` now clears `shadowColors`, as Liquid Glass draws its own depth
+
+VLoadingStretchedButton
+
+- `applyGlassBackgroundStyle()` now clears `shadowColors`, as Liquid Glass draws its own depth
+
+VWrappedButton
+
+- `applyGlassBackgroundStyle()` now clears `shadowColors`, as Liquid Glass draws its own depth
+
+VRectangularButton
+
+- `applyGlassBackgroundStyle()` now clears `shadowColors`, as Liquid Glass draws its own depth
+
 VRectangularCaptionButton
 
 - Issue where rectangle's interactive Liquid Glass doesn't react to touches across its whole area is fixed
 - `applyGlassRectangleStyle()`'s disabled tint is now derived from the accent color at half opacity, and follows dark mode
+- `applyGlassRectangleStyle()` now clears `shadowColors`, as Liquid Glass draws its own depth
 
 VCarousel
 

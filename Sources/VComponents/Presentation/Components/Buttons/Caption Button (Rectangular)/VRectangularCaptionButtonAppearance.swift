@@ -241,7 +241,7 @@ public struct VRectangularCaptionButtonAppearance {
 @available(tvOS, unavailable)
 @available(visionOS, unavailable)
 extension VRectangularCaptionButtonAppearance {
-    /// Draws rectangle with Liquid Glass tinted with accent color, with pressed feedback from interactive glass.
+    /// Draws rectangle with Liquid Glass tinted with accent color, with pressed feedback from interactive glass, and removes shadow.
     @available(anyAppleOS 26.0, *)
     public mutating func applyGlassRectangleStyle() {
         let color: Color = .platformDynamic(Color(24, 126, 240, 0.25), Color(25, 131, 255, 0.35))
@@ -257,5 +257,7 @@ extension VRectangularCaptionButtonAppearance {
                 )
                 .interactive()
         )
+
+        shadowColors = .clearColors
     }
 }

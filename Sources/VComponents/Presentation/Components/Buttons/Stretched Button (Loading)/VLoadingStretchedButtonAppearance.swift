@@ -271,7 +271,7 @@ public struct VLoadingStretchedButtonAppearance {
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
 extension VLoadingStretchedButtonAppearance {
-    /// Draws background with Liquid Glass tinted with accent color, with pressed feedback from interactive glass.
+    /// Draws background with Liquid Glass tinted with accent color, with pressed feedback from interactive glass, and removes shadow.
     @available(anyAppleOS 26.0, *)
     public mutating func applyGlassBackgroundStyle() {
         let color: Color = .platformDynamic(Color(24, 126, 240), Color(25, 131, 255))
@@ -288,5 +288,7 @@ extension VLoadingStretchedButtonAppearance {
                 )
                 .interactive()
         )
+
+        shadowColors = .clearColors
     }
 }
