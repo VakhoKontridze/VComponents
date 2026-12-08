@@ -318,6 +318,16 @@ extension VToastAppearance {
         get { backgroundSurfaceStyle.color ?? .clear }
         set { backgroundSurfaceStyle = .color(newValue) }
     }
+
+    @available(*, deprecated, message: "Use 'textConfiguration.lineType'")
+    nonisolated public enum TextLineType: Equatable, Sendable {
+        case singleLine
+        case multiLine(alignment: TextAlignment, lineLimit: Int?)
+
+        public static var `default`: Self {
+            .singleLine
+        }
+    }
 }
 
 @available(macOS, unavailable)

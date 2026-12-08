@@ -41,6 +41,7 @@ VToast
 
 - Issue where timeout keeps running after toast is dismissed or disappears, and dismisses the next presentation, is fixed
 - Liquid Glass presets no longer cast a shadow
+- `TextLineType` is deprecated, as it's unused, and line type is set through `textConfiguration.lineType`
 
 VModal
 

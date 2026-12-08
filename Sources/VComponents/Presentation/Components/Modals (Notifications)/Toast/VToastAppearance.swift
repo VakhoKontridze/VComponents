@@ -231,33 +231,6 @@ public struct VToastAppearance {
         }
     }
 
-    /// Text line type.
-    nonisolated public enum TextLineType: Equatable, Sendable {
-        // MARK: Cases
-        /// Single-line.
-        case singleLine
-
-        /// Multi-line.
-        case multiLine(alignment: TextAlignment, lineLimit: Int?)
-
-        // MARK: Mapping
-        var toVCoreTextLineType: VCore.TextLineType {
-            switch self {
-            case .singleLine:
-                .singleLine
-
-            case .multiLine(let alignment, let lineLimit):
-                .multiLine(alignment: alignment, lineLimit: lineLimit)
-            }
-        }
-
-        // MARK: Initializers
-        /// Default value.
-        public static var `default`: Self {
-            .singleLine
-        }
-    }
-
     /// Dismiss type.
     @OptionSetRepresentation
     nonisolated public struct DismissType: Equatable, Sendable {
