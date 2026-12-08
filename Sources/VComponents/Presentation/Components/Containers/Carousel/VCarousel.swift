@@ -269,7 +269,7 @@ public struct VCarousel<Data, ID, Content>: View
     }
 }
 
-private var carouselHeight: CGFloat {
+private let carouselHeight: CGFloat = {
 #if os(iOS)
     200
 #elseif os(macOS)
@@ -281,9 +281,9 @@ private var carouselHeight: CGFloat {
 #else
     fatalError()
 #endif
-}
+}()
 
-private var itemCornerRadius: CGFloat {
+private let itemCornerRadius: CGFloat = {
 #if os(iOS)
     15
 #elseif os(macOS)
@@ -295,7 +295,7 @@ private var itemCornerRadius: CGFloat {
 #else
     fatalError()
 #endif
-}
+}()
 
 #endif
 
