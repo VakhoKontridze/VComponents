@@ -18,7 +18,7 @@ public import VCore
 ///         .padding(.horizontal)
 ///     }
 ///
-/// On `macOS` and `watchOS`, an explicit width should be provided.
+/// On macOS and watchOS, an explicit width should be provided.
 @available(tvOS, unavailable) // Doesn't follow HIG
 @available(visionOS, unavailable)
 public struct VStretchedButton<CustomLabel>: View where CustomLabel: View {

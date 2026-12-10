@@ -9,7 +9,7 @@
 
 ## Intro
 
-Components are not meant to be customized with view modifiers, the same way you would customize a `SwiftUI` component. All components have a Appearances that they take in initializers. All Appearance have default values, and all properties within those Appearances have default values as well.
+Components are not meant to be customized with view modifiers, the same way you would customize a SwiftUI component. All components have a Appearances that they take in initializers. All Appearance have default values, and all properties within those Appearances have default values as well.
 
 ## Example
 

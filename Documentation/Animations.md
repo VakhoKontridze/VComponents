@@ -8,7 +8,7 @@
 
 ## Intro
 
-`VComponents` associates animations directly with components and their Appearances, rather than with an external state.
+VComponents associates animations directly with components and their Appearances, rather than with an external state.
 
 ```swift
 @State private var isOn: Bool = false

@@ -174,7 +174,7 @@ public struct VAlertAppearance {
 #if os(iOS)
             .callout.weight(.semibold)
 #elseif os(macOS)
-            .system(size: 13) // No dynamic type on `macOS`
+            .system(size: 13) // No dynamic type on macOS
 #else
             fatalError()
 #endif
@@ -221,7 +221,7 @@ public struct VAlertAppearance {
 #if os(iOS)
             .callout.weight(.semibold)
 #elseif os(macOS)
-            .system(size: 13) // No dynamic type on `macOS`
+            .system(size: 13) // No dynamic type on macOS
 #else
             fatalError()
 #endif
@@ -268,7 +268,7 @@ public struct VAlertAppearance {
 #if os(iOS)
             .callout.weight(.semibold)
 #elseif os(macOS)
-            .system(size: 13) // No dynamic type on `macOS`
+            .system(size: 13) // No dynamic type on macOS
 #else
             fatalError()
 #endif

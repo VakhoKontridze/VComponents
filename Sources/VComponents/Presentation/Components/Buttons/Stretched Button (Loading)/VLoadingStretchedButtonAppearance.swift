@@ -84,7 +84,7 @@ public struct VLoadingStretchedButtonAppearance {
 #if os(iOS)
             Font.callout.weight(.semibold)
 #elseif os(macOS)
-            .system(size: 16, weight: .semibold) // No dynamic type on `macOS`
+            .system(size: 16, weight: .semibold) // No dynamic type on macOS
 #else
             fatalError()
 #endif

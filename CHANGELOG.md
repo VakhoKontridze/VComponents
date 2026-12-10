@@ -217,19 +217,19 @@ VBottomSheet
 
 - `backgroundColor` is replaced with `backgroundSurfaceStyle`, a `SurfaceStyle` that draws a solid `Color` or Liquid Glass
 - `applyGlassBackgroundStyle()` method is added, that draws background with untinted Liquid Glass
-- Content no longer pads its bottom edge in `contentSafeAreaEdges` by keyboard height while it's shown, following the change to `ModalPresenterContext.safeAreaInsets` in `VCore`
+- Content no longer pads its bottom edge in `contentSafeAreaEdges` by keyboard height while it's shown, following the change to `ModalPresenterContext.safeAreaInsets` in VCore
 
 VSideBar
 
 - `backgroundColor` is replaced with `backgroundSurfaceStyle`, a `SurfaceStyle` that draws a solid `Color` or Liquid Glass
 - `applyGlassBackgroundStyle()` method is added, that draws background with untinted Liquid Glass
-- Content no longer pads its bottom edge in `contentSafeAreaEdges` by keyboard height while it's shown, following the change to `ModalPresenterContext.safeAreaInsets` in `VCore`
+- Content no longer pads its bottom edge in `contentSafeAreaEdges` by keyboard height while it's shown, following the change to `ModalPresenterContext.safeAreaInsets` in VCore
 
 VAlert
 
 - `backgroundColor` is replaced with `backgroundSurfaceStyle`, a `SurfaceStyle` that draws a solid `Color` or Liquid Glass
 - `applyGlassBackgroundStyle()` method is added, that draws background with untinted Liquid Glass, gives secondary and destructive buttons a translucent pressed color, and removes shadow
-- Alert no longer pads its vertical edges by keyboard height while it's shown, which also lifted an alert with a focused text field twice, following the change to `ModalPresenterContext.safeAreaInsets` in `VCore`
+- Alert no longer pads its vertical edges by keyboard height while it's shown, which also lifted an alert with a focused text field twice, following the change to `ModalPresenterContext.safeAreaInsets` in VCore
 
 VToast
 
@@ -237,7 +237,7 @@ VToast
 - `applyGlassBackgroundStyle()`, `applyInfoGlassStyle()`, `applySuccessGlassStyle()`, `applyWarningGlassStyle()`, and `applyErrorGlassStyle()` methods are added, that draw background with Liquid Glass
 - Shadow is now applied to background only
 - `avoidsKeyboard` property is added, that keeps toast presented from bottom edge above keyboard, and animates with it
-- Toast presented from bottom edge no longer jumps by keyboard height on top of its margin, following the change to `ModalPresenterContext.safeAreaInsets` in `VCore`
+- Toast presented from bottom edge no longer jumps by keyboard height on top of its margin, following the change to `ModalPresenterContext.safeAreaInsets` in VCore
 
 VNotification
 
@@ -245,7 +245,7 @@ VNotification
 - `applyGlassBackgroundStyle()`, `applyInfoGlassStyle()`, `applySuccessGlassStyle()`, `applyWarningGlassStyle()`, and `applyErrorGlassStyle()` methods are added, that draw background with Liquid Glass and image background with a translucent color
 - Shadow is now applied to background only
 - `avoidsKeyboard` property is added, that keeps notification presented from bottom edge above keyboard, and animates with it
-- Notification presented from bottom edge no longer jumps by keyboard height on top of its margin, following the change to `ModalPresenterContext.safeAreaInsets` in `VCore`
+- Notification presented from bottom edge no longer jumps by keyboard height on top of its margin, following the change to `ModalPresenterContext.safeAreaInsets` in VCore
 
 VDynamicPagerTabView
 
@@ -313,7 +313,7 @@ VRangeSlider
 
 General
 
-- Minimum SDK version is increased to `iOS` `18.0`, `macOS` `15.0`, `tvOS` `18.0`, `watchOS` `11.0`, and `visionOS` `2.0`
+- Minimum SDK version is increased to iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, and visionOS 2.0
 - Previously deprecated symbols are removed
 
 ### [8.1.0(79)](https://github.com/VakhoKontridze/VComponents/releases/tag/8.1.0) — 2026 06 03
@@ -347,14 +347,14 @@ Presentation
 
 General
 
-- Compiler crash caused by `Swift` `6.3` is fixed
+- Compiler crash caused by Swift 6.3 is fixed
 
 ### [8.0.0(77)](https://github.com/VakhoKontridze/VComponents/releases/tag/8.0.0) — 2026 04 09
 
 General
 
-- Minimum `Swift` language version is increased to `6.3`
-- Minimum SDK version is increased to `iOS` `17.0`, `macOS` `14.0`, `tvOS` `17.0`, and `watchOS` `10.0`
+- Minimum Swift language version is increased to `6.3`
+- Minimum SDK version is increased to iOS 17.0, macOS 14.0, tvOS 17.0, and watchOS 10.0
 - Previously deprecated symbols are removed
 - UI Models are renamed to Appearances
 - `Text` and `Image` configurations are overhauled in Appearances, and are now handled via dedicated Configuration objects
@@ -457,7 +457,7 @@ Helpers - Architectural Pattern Helpers
 
 General
 
-- Minimum `Swift` language version is increased to `6.1`
+- Minimum Swift language version is increased to `6.1`
 
 ### [7.2.4(75)](https://github.com/VakhoKontridze/VComponents/releases/tag/7.2.4) — 2025 05 25
 
@@ -550,8 +550,8 @@ VAlert
 
 General
 
-- Minimum `Swift` language version is increased to `6.0`
-- Minimum SDK version is increased to `iOS` `16.0`, `macOS` `13.0`, `tvOS` `16.0`, and `watchOS` `9.0`
+- Minimum Swift language version is increased to `6.0`
+- Minimum SDK version is increased to iOS 16.0, macOS 13.0, tvOS 16.0, and watchOS 9.0
 - Previously deprecated symbols are removed
 - All border properties are now represented with `PointPixelMeasurement` instead of `CGFloat`
 - All `Font` properties now have `DynamicTypeSizeType` properties in UI models
@@ -574,7 +574,7 @@ VModal
 
 - Presentation API is overhauled
 - Size API is extended
-- Modal now supports `macOS`, `tvOS`, and `visionOS`
+- Modal now supports macOS, tvOS, and visionOS
 - Modal now has border configuration
 - Modal no longer requires `ColorScheme` as parameter when it's overridden in the root
 - `roundedCorners` and `cornerRadius` are replaced with `cornerRadii`
@@ -582,14 +582,14 @@ VModal
 VBottomSheet
 
 - Presentation API is overhauled
-- BottomSheet now supports `macOS`
+- BottomSheet now supports macOS
 - BottomSheet no longer requires `ColorScheme` as parameter when it's overridden in the root
 
 VSideBar
 
 - Presentation API is overhauled
 - Size API is extended
-- SideBar now supports `macOS`
+- SideBar now supports macOS
 - SideBar no longer requires `ColorScheme` as parameter when it's overridden in the root
 - `roundedCorners` and `cornerRadius` are replaced with `cornerRadii`
 
@@ -597,7 +597,7 @@ VAlert
 
 - Presentation API is overhauled
 - Width API is extended
-- Alert now supports `macOS`
+- Alert now supports macOS
 - `buttonTitleTextFont` is added in UI model
 - Alert now has border configuration
 - Alert no longer requires `ColorScheme` as parameter when it's overridden in the root
@@ -625,7 +625,7 @@ VDashedSpinner
 
 Other
 
-- Build issue caused by unsafe flags in `Swift` settings is fixed
+- Build issue caused by unsafe flags in Swift settings is fixed
 
 ### [6.0.7(67)](https://github.com/VakhoKontridze/VComponents/releases/tag/6.0.7) — 2024 07 09
 
@@ -683,7 +683,7 @@ VBouncingMarquee
 
 General
 
-- Minimum `Swift` language version is increased to `5.10`
+- Minimum Swift language version is increased to `5.10`
 
 VTextField
 
@@ -694,7 +694,7 @@ VTextField
 
 General
 
-- Package now partially supports `visionOS` `1.0`
+- Package now partially supports visionOS 1.0
 - Colors are overhauled to better support other platforms
 - Previously deprecated symbols are removed
 
@@ -726,14 +726,14 @@ VPlainButton
 
 VToggle
 
-- Toggle now supports `watchOS`
+- Toggle now supports watchOS
 - `thumbDimension` is replaced with `thumbSize`
 - `thumbCornerRadius` is added to UI model
 - `borderWidth` and `borderColors` properties are added to UI model
 
 VCheckBox
 
-- CheckBox is redesigned for `iOS` with larger, more circular design
+- CheckBox is redesigned for iOS with larger, more circular design
 - `hitBox` is set to `zero`, and `checkBoxAndLabelSpacing` is set to `5`, as CheckBox now has native extended hit areas
 - `dimension` is replaced with `size`
 - `bulletDimension` is replaced with `bulletSize`
@@ -743,7 +743,7 @@ VCheckBox
 
 VRadioButton
 
-- Radio Button is redesigned for `iOS` with larger design
+- Radio Button is redesigned for iOS with larger design
 - `hitBox` is set to `zero`, and `checkBoxAndLabelSpacing` is set to `5`, as CheckBox now has native extended hit areas
 - `dimension` is replaced with `size`
 - `cornerRadius` and `bulletCornerRadius` are added to UI model
@@ -754,12 +754,12 @@ VStretchedToggleButton
 
 VWrappedToggleButton
 
-- Toggle button now supports `watchOS`
+- Toggle button now supports watchOS
 - Button now supports icon `Font` customization when `init` with icon or title and icon is used. `isIconResizable`, `iconContentMode`, and `iconFont` properties are added. Also, `iconColors`, `iconOpacities`, and `iconSize` are made `Optional`.
 
 VRectangularToggleButton
 
-- Toggle button now supports `watchOS`
+- Toggle button now supports watchOS
 - Button now supports icon `Font` customization when `init` with icon is used. `isIconResizable`, `iconContentMode`, and `iconFont` properties are added. Also, `iconColors`, `iconOpacities`, and `iconSize` are made `Optional`.
 
 VStepper
@@ -784,11 +784,11 @@ VTextField
 
 VGroupBox
 
-- `backgroundColor` is changed to `UIColor.secondarySystemBackground` on `iOS`. `VGroupBoxUIModel.systemBackgroundColor` can be used to support previous configuration.
+- `backgroundColor` is changed to `UIColor.secondarySystemBackground` on iOS. `VGroupBoxUIModel.systemBackgroundColor` can be used to support previous configuration.
 
 VDisclosureGroup
 
-- `backgroundColor` is changed to `UIColor.secondarySystemBackground` on `iOS`. `VDisclosureGroupUIModel.systemBackgroundColor` can be used to support previous configuration.
+- `backgroundColor` is changed to `UIColor.secondarySystemBackground` on iOS. `VDisclosureGroupUIModel.systemBackgroundColor` can be used to support previous configuration.
 
 VModal
 
@@ -824,7 +824,7 @@ VTextView
 
 VBouncingMarquee
 
-- Rendering issue in `iOS` `17.0` is fixed
+- Rendering issue in iOS 17.0 is fixed
 
 VCodeEntryView
 
@@ -927,8 +927,8 @@ Other
 
 General
 
-- Minimum `Swift` language version is increased to `5.9`
-- Minimum SDK version is increased to `iOS` `15.0`, `macOS` `12.0`, `tvOS` `15.0`, and `watchOS` `8.0`
+- Minimum Swift language version is increased to `5.9`
+- Minimum SDK version is increased to iOS 15.0, macOS 12.0, tvOS 15.0, and watchOS 8.0
 - Previously deprecated symbols are removed
 - Button components will now register gestures even if the background is clear
 - UIModels are re-structured and no longer depend on sub UI models
@@ -1006,7 +1006,7 @@ VStepper
 
 VSlider
 
-- `isBodyDraggable` is added, and default value is set to `false` for `iOS`, changing the default behavior of the slider
+- `isBodyDraggable` is added, and default value is set to `false` for iOS, changing the default behavior of the slider
 
 VTextField
 
@@ -1153,7 +1153,7 @@ VSegmentedPicker
 
 VRoundedButton
 
-- `iconSize` is changed to `24x24` on `iOS` and to `26x26` on `watchOS`
+- `iconSize` is changed to `24x24` on iOS and to `26x26` on watchOS
 
 ### [4.3.0(46)](https://github.com/VakhoKontridze/VComponents/releases/tag/4.3.0) — 2023 05 06
 
@@ -1217,7 +1217,7 @@ Other
 
 VBottomSheet
 
-- BottomSheet now supports `iOS` `14.0`
+- BottomSheet now supports iOS 14.0
 - Issue with header title not being visible under some conditions is fixed
 
 Other
@@ -1251,7 +1251,7 @@ VContextMenu
 
 VModal
 
-- Modal now supports `iOS` `14.0`
+- Modal now supports iOS 14.0
 - Issue with screen-sized modal in landscape is fixed
 
 VBottomSheet
@@ -1260,7 +1260,7 @@ VBottomSheet
 
 VSideBar
 
-- SideBar now supports `iOS` `14.0`
+- SideBar now supports iOS 14.0
 - Issue with screen-sized modal in landscape is fixed
 
 ### [4.0.7(40)](https://github.com/VakhoKontridze/VComponents/releases/tag/4.0.7) — 2023 04 20
@@ -1309,9 +1309,9 @@ General
 
 General
 
-- Minimum SDK version is decreased to `iOS` `13.0`
-- Package now partially supports `macOS` `10.15`, `tvOS` `13.0`, and `watchOS` `6.0`
-- Minimum `Swift` language version is increased to `5.8`
+- Minimum SDK version is decreased to iOS 13.0
+- Package now partially supports macOS 10.15, tvOS 13.0, and watchOS 6.0
+- Minimum Swift language version is increased to `5.8`
 - Previously deprecated symbols are removed
 - Package now supports RTL languages
 - Fonts now support dynamic sizing
@@ -1533,8 +1533,8 @@ API
 
 General
 
-- Minimum `Swift` language version is increased to `5.7`
-- Minimum SDK version is increased to `iOS` `16.0`
+- Minimum Swift language version is increased to `5.7`
+- Minimum SDK version is increased to iOS 16.0
 - Previously deprecated symbols are removed
 
 VPrimaryButton
@@ -1799,13 +1799,13 @@ Other
 
 General
 
-- Project is migrated from `XCFramework` to `Swift` Package
-- Minimum SDK version is increased to `iOS` `15.0`
+- Project is migrated from XCFramework to Swift Package
+- Minimum SDK version is increased to iOS 15.0
 - Previously deprecated symbols are removed
 - Components are reworked
 - Colors are reworked
 - Button, state, and value picker components' state enums are removed, and `disabled` modifier can be used instead
-- Generic type `Content` is renamed to `Label` in button and state pickers as per `SwiftUI`'s guidelines
+- Generic type `Content` is renamed to `Label` in button and state pickers as per SwiftUI's guidelines
 - `blinder` is renamed to `dimmingView`
 
 VPrimaryButton
@@ -1850,7 +1850,7 @@ VSegmentedPicker
 
 VMenuPicker
 
-- Label issue with `iOS` `15` is fixed
+- Label issue with iOS 15 is fixed
 
 VWheelPicker
 
@@ -1862,7 +1862,7 @@ VRangeSlider
 
 VBaseTextField
 
-- TextField is obsoleted by native `TextField` since SwiftUI `3.0`, and is removed
+- TextField is obsoleted by native `TextField` since SwiftUI 3.0, and is removed
 
 VTextField
 
@@ -1906,7 +1906,7 @@ VNavigationView
 
 VModal
 
-- Modal is migrated to new `SwiftUI` `3.0` API
+- Modal is migrated to new SwiftUI 3.0 API
 - Modal now supports landscape mode
 - `headerAlignment` is added to `VModalModel`
 - Modal margins are changed from `10` to `15`
@@ -1915,7 +1915,7 @@ VModal
 VHalfModal
 
 - `VHalfModal` is renamed to `VBottomSheet
-- BottomSheet is migrated to new `SwiftUI` `3.0` API`
+- BottomSheet is migrated to new SwiftUI 3.0 API
 - BottomSheet now supports landscape mode
 - `headerAlignment` is added to `VBottomSheetModel`
 - BottomSheet can now be snapped to height by dragging it at high velocities
@@ -1928,7 +1928,7 @@ VHalfModal
 
 VSideBar
 
-- SideBar is migrated to new `SwiftUI` `3.0` API`
+- SideBar is migrated to new SwiftUI 3.0 API
 - SideBar now supports landscape mode
 - SideBar margins are changed from `10` to `15`
 - SideBar now has option for adding shadow
@@ -1936,7 +1936,7 @@ VSideBar
 VDialog
 
 - `VDialog` is renamed to `VAlert`
-- Alert is migrated to new `SwiftUI` `3.0` API`
+- Alert is migrated to new SwiftUI 3.0 API
 - Alert now supports landscape mode
 - Alert can now be created with `Error`
 - Alert now has option for adding shadow
@@ -1945,16 +1945,16 @@ VDialog
 VActionSheet
 
 - `VActionSheet` is renamed to `VConfirmationDialog`
-- ConfirmationDialog is migrated to new `SwiftUI` `3.0` API`
+- ConfirmationDialog is migrated to new SwiftUI 3.0 API
 - `description` is renamed to `message`
 
 VMenu
 
-- Label issue with `iOS` `15` is fixed
+- Label issue with iOS 15 is fixed
 
 VToast
 
-- Toast is migrated to new `SwiftUI` `3.0` API`
+- Toast is migrated to new SwiftUI 3.0 API
 - `rounded` `VToast.Layout.CornerRadiusType` is renamed to `capsule`
 - `custom` `VToast.Layout.CornerRadiusType` is renamed to `rounded`
 - `VToastType` `oneLine` is renamed to `singleLine`
@@ -2063,7 +2063,7 @@ Bug fixes and improvements
 
 VSpinner
 
-- Issue with `continuous` spinner breaking in `NavigationView` in `SwiftUI` `3.0` is fixed
+- Issue with `continuous` spinner breaking in `NavigationView` in SwiftUI 3.0 is fixed
 
 ### [1.4.1(9)](https://github.com/VakhoKontridze/VComponents/releases/tag/1.4.1) — 2021 08 29
 

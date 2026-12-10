@@ -81,7 +81,7 @@ public struct VStretchedButtonAppearance {
 #if os(iOS)
             Font.callout.weight(.semibold)
 #elseif os(macOS)
-            .system(size: 16, weight: .semibold) // No dynamic type on `macOS`
+            .system(size: 16, weight: .semibold) // No dynamic type on macOS
 #elseif os(watchOS)
             Font.title3.weight(.semibold)
 #else

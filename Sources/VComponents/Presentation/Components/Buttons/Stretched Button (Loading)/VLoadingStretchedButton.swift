@@ -19,7 +19,7 @@ public import VCore
 ///         .padding(.horizontal)
 ///     }
 ///
-/// On `macOS`, an explicit width should be provided.
+/// On macOS, an explicit width should be provided.
 @available(tvOS, unavailable) // Doesn't follow HIG
 @available(watchOS, unavailable) // Doesn't follow HIG
 @available(visionOS, unavailable) // Doesn't follow HIG

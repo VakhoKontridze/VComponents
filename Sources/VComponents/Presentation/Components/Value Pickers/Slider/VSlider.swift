@@ -99,7 +99,7 @@ public struct VSlider: View {
             trackView
                 .overlay(alignment: appearance.direction.toAlignment) { progressView }
                 .overlay { borderView }
-                .compositingGroup() // Prevents `iOS` `27.0` from resolving `progressView`'s corner mask as the final clip
+                .compositingGroup() // Prevents iOS 27.0 from resolving `progressView`'s corner mask as the final clip
                 .clipShape(.rect(cornerRadius: appearance.cornerRadius))
                 .frame(
                     width: appearance.direction.isHorizontal ? nil : appearance.height,
