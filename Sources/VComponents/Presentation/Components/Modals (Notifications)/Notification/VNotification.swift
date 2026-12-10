@@ -373,7 +373,11 @@ struct VNotification<CustomContent>: View where CustomContent: View {
 }
 
 #Preview("No Content") {
-    ContentView(image: nil, title: nil, message: nil)
+    ContentView(
+        image: nil,
+        title: nil,
+        message: nil
+    )
 }
 
 #Preview("Bottom") {
