@@ -920,7 +920,7 @@ Helpers - Architectural Pattern Helpers
 
 Other
 
-- Issue with XCode previews in modal components is fixed
+- Issue with Xcode previews in modal components is fixed
 - Redundant `Identifiable` conformances are removed
 
 ### [5.0.0(55)](https://github.com/VakhoKontridze/VComponents/releases/tag/5.0.0) — 2023 10 08
