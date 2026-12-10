@@ -39,11 +39,11 @@ struct VNotification<CustomContent>: View where CustomContent: View {
     // which can break the animation
     @State private var isBeingDismissedFromSwipe: Bool = false
 
-    // MARK: Properties - Timeout Dismiss
-    @State private var dismissFromTimeoutTask: Task<Void, Never>?
-
     // MARK: Properties - Sensory Feedback
     @State private var sensoryFeedbackTrigger: SensoryFeedbackTrigger = .init()
+
+    // MARK: Properties - Subscriptions
+    @State private var dismissFromTimeoutTask: Task<Void, Never>?
 
     // MARK: Initializers
     init(

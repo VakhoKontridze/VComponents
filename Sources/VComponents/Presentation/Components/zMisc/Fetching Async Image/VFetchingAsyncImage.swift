@@ -70,10 +70,12 @@ public struct VFetchingAsyncImage<Parameter, CustomContent, CustomPlaceholderCon
 
     @State private var parameterFetched: Parameter? // Skips refetching a fetched image, and is cleared on failure so the next appearance retries
     @State private var result: Result<Image, any Error>?
-    @State private var task: Task<Void, Never>?
 
     // MARK: Properties - Content
     private let content: VFetchingAsyncImageContent<CustomContent, CustomPlaceholderContent>
+
+    // MARK: Properties - Subscriptions
+    @State private var task: Task<Void, Never>?
 
     // MARK: Initializers
     /// Initializes `VFetchingAsyncImage` with parameter, cached image, and fetch method.
