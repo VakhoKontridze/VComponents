@@ -20,7 +20,7 @@ import VCore
 ///         .padding()
 ///     }
 ///
-/// Textfield can be focused externally by applying the `focused(_:)` modifier.
+/// `VTextField` can be focused externally by applying the `focused(_:)` modifier.
 ///
 ///     @FocusState private var isFocused: Bool
 ///     @State private var text: String = ""
@@ -67,7 +67,7 @@ import VCore
 ///             .onSubmit { print("Submitted") }
 ///     }
 ///
-/// TextField can be configured as secure by passing Appearance.
+/// `VTextField` can be configured as secure by passing Appearance.
 ///
 ///     @State private var text: String = ""
 ///
@@ -81,7 +81,7 @@ import VCore
 ///         .padding()
 ///     }
 ///
-/// TextField can be configured as search by passing Appearance.
+/// `VTextField` can be configured as search by passing Appearance.
 ///
 ///     @State private var text: String = ""
 ///
@@ -222,7 +222,7 @@ public struct VTextField: View {
                 )
                 .opacity(isClearButtonVisible ? 1 : 0)
             }
-            // Occupies full height to prevent touches from accidentally focusing the TextField
+            // Occupies full height to prevent touches from accidentally focusing the `TextField`
             .frame(maxHeight: .infinity)
             .background { Color.clear.contentShape(.rect) }
         }
@@ -238,7 +238,7 @@ public struct VTextField: View {
                     image: visibilityImage
                 )
             }
-            // Occupies full height to prevent touches from accidentally focusing the TextField
+            // Occupies full height to prevent touches from accidentally focusing the `TextField`
             .frame(maxHeight: .infinity)
             .background { Color.clear.contentShape(.rect) }
         }

@@ -12,7 +12,7 @@ public import VCore
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
 extension View {
-    /// Presents side bar when boolean is `true`.
+    /// Presents side bar when `isPresented` is `true`.
     ///
     /// Side bar component that draws from an edge with background, and hosts content.
     ///

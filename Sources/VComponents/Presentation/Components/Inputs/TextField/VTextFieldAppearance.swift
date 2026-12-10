@@ -93,7 +93,7 @@ public struct VTextFieldAppearance {
     )
 
     // MARK: Properties - Clear Button
-    /// Indicates if textfield has clear button.
+    /// Indicates if `VTextField` has clear button.
     public var hasClearButton: Bool = true
 
     /// Clear button image.
