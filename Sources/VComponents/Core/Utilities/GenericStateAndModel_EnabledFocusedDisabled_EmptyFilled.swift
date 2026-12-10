@@ -33,13 +33,15 @@ nonisolated public enum GenericState_EnabledFocusedDisabled_EmptyFilled: Int, Se
         isFocused: Bool,
         isFilled: Bool
     ) {
-        switch (isEnabled, isFocused, isFilled) {
-        case (false, _, _): self = .disabled
-        case (true, false, false): self = .enabledEmpty
-        case (true, false, true): self = .enabledFilled
-        case (true, true, false): self = .focusedEmpty
-        case (true, true, true): self = .focusedFilled
-        }
+        self = {
+            switch (isEnabled, isFocused, isFilled) {
+            case (false, _, _): .disabled
+            case (true, false, false): .enabledEmpty
+            case (true, false, true): .enabledFilled
+            case (true, true, false): .focusedEmpty
+            case (true, true, true): .focusedFilled
+            }
+        }()
     }
 }
 
