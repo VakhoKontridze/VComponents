@@ -85,6 +85,8 @@ VCodeEntryView
 
 VRollingCounter
 
+- Issue where component crashes when `visibleDots` and `centerDots` are negative is fixed, as a negative one is now treated as the smallest valid count, by `sideDots` and `middleDots` too
+- Issue where dots slide out of bounds when `current` is negative or past the last index is fixed, as it's now treated as the first or the last one, so that shrinking `total` to `current` or below it is animated
 - Issue where component crashes when value is infinite is fixed, as it now shows nothing, as it does for `nan`
 - Issue where component shows nothing for a negative value is fixed, as it now shows the minus sign, drawn with digit text configuration
 - Issue where digits are laid out right to left in a right-to-left layout direction is fixed, as the digits' row is now always left to right

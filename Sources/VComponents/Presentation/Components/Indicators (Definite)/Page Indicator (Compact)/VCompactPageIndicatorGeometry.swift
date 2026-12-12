@@ -13,10 +13,11 @@ nonisolated struct VCompactPageIndicatorGeometry {
     let current: Int
     let total: Int
 
-    let visible: Int
-    let center: Int
-    let side: Int
-    let middle: Int
+    private let dotCounts: VCompactPageIndicatorDotCounts
+    var visible: Int { dotCounts.visible }
+    var center: Int { dotCounts.center }
+    var side: Int { dotCounts.side }
+    var middle: Int { dotCounts.middle }
 
     let dotWidth: CGFloat
     let spacing: CGFloat
@@ -90,19 +91,16 @@ nonisolated struct VCompactPageIndicatorGeometry {
         total: Int,
         visible: Int,
         center: Int,
-        side: Int,
-        middle: Int,
         dotWidth: CGFloat,
         spacing: CGFloat,
         edgeDotScale: CGFloat,
         direction: LayoutDirectionOmni
     ) {
-        self.current = current
         self.total = max(0, total) // Negative total acts as `0`
-        self.visible = visible
-        self.center = center
-        self.side = side
-        self.middle = middle
+        self.current = current.clamped(to: 0...max(0, self.total-1)) // Index out of bounds acts as the nearest one
+
+        self.dotCounts = VCompactPageIndicatorDotCounts(visible: visible, center: center)
+
         self.dotWidth = dotWidth
         self.spacing = spacing
         self.edgeDotScale = edgeDotScale

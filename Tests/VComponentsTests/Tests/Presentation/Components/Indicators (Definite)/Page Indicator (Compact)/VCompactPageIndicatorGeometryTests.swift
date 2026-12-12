@@ -254,12 +254,12 @@ struct VCompactPageIndicatorGeometryTests {
             (
                 center: 1,
                 edgeDotScale: CGFloat(0),
-                expectedWindow: [0, 0.333_333, 0.666_667, 1, 0.666_667, 0.333_333, 0]
+                expectedWindow: [0, 0.333333, 0.666667, 1, 0.666667, 0.333333, 0]
             ),
             (
                 center: 1,
                 edgeDotScale: CGFloat(0.5),
-                expectedWindow: [0.5, 0.666_667, 0.833_333, 1, 0.833_333, 0.666_667, 0.5]
+                expectedWindow: [0.5, 0.666667, 0.833333, 1, 0.833333, 0.666667, 0.5]
             ),
             (
                 center: 1,
@@ -308,6 +308,28 @@ struct VCompactPageIndicatorGeometryTests {
         #expect(Self.scales(geometry) == Self.ones(10))
     }
 
+    // MARK: Tests - Current
+    @Test(
+        arguments: [
+            (current: -5, nearestCurrent: 0),
+            (current: -1, nearestCurrent: 0),
+            (current: 10, nearestCurrent: 9),
+            (current: 14, nearestCurrent: 9)
+        ]
+    )
+    func drawsCurrentOutOfBoundsAsTheNearestPage(
+        current: Int,
+        nearestCurrent: Int
+    ) {
+        let geometry: VCompactPageIndicatorGeometry = Self.makeGeometry(current: current)
+        let nearestGeometry: VCompactPageIndicatorGeometry = Self.makeGeometry(current: nearestCurrent)
+
+        #expect(geometry.current == nearestCurrent)
+        #expect(geometry.region == nearestGeometry.region)
+        #expect(geometry.offset == nearestGeometry.offset)
+        #expect(Self.scales(geometry) == Self.scales(nearestGeometry))
+    }
+
     // MARK: Tests - Total
     @Test(
         arguments: [
@@ -318,12 +340,70 @@ struct VCompactPageIndicatorGeometryTests {
     )
     func treatsNegativeAndZeroTotalAsNoDots(total: Int) {
         let geometry: VCompactPageIndicatorGeometry = Self.makeGeometry(
-            current: 0,
+            current: 2,
             total: total
         )
 
+        #expect(geometry.current == 0)
         #expect(geometry.total == 0)
         #expect(Self.scales(geometry).isEmpty)
+    }
+
+    // MARK: Tests - Visible and Center
+    @Test(
+        arguments: [
+            (visible: -1, center: 3, expectedVisible: 5, expectedCenter: 3),
+            (visible: -4, center: 3, expectedVisible: 5, expectedCenter: 3),
+            (visible: 7, center: -1, expectedVisible: 7, expectedCenter: 1),
+            (visible: 7, center: -4, expectedVisible: 7, expectedCenter: 1),
+            (visible: -1, center: -3, expectedVisible: 3, expectedCenter: 1),
+            (visible: -3, center: -1, expectedVisible: 3, expectedCenter: 1)
+        ]
+    )
+    func treatsNegativeVisibleAndCenterAsSmallestCountsThatDraw(
+        visible: Int,
+        center: Int,
+        expectedVisible: Int,
+        expectedCenter: Int
+    ) {
+        let geometry: VCompactPageIndicatorGeometry = Self.makeGeometry(
+            current: 0,
+            visible: visible,
+            center: center
+        )
+
+        #expect(geometry.visible == expectedVisible)
+        #expect(geometry.center == expectedCenter)
+        #expect(geometry.validationFailure == nil)
+    }
+
+    @Test(
+        arguments: [
+            (
+                current: 0,
+                expectedOutput: [1, 1, 0.5, 1, 1, 1, 1, 1, 1, 1]
+            ),
+            (
+                current: 4,
+                expectedOutput: [1, 1, 1, 0.5, 1, 0.5, 1, 1, 1, 1]
+            ),
+            (
+                current: 9,
+                expectedOutput: [1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1]
+            )
+        ]
+    )
+    func scalesEveryRegionForNegativeVisibleAndCenter(
+        current: Int,
+        expectedOutput: [CGFloat]
+    ) {
+        let geometry: VCompactPageIndicatorGeometry = Self.makeGeometry(
+            current: current,
+            visible: -1,
+            center: -3
+        )
+
+        #expect(Self.scales(geometry) == expectedOutput)
     }
 
     // MARK: Tests - Validation
@@ -398,8 +478,6 @@ struct VCompactPageIndicatorGeometryTests {
             total: total,
             visible: appearance.visibleDots,
             center: appearance.centerDots,
-            side: appearance.sideDots,
-            middle: appearance.middleDots,
             dotWidth: appearance.dotWidth,
             spacing: appearance.spacing,
             edgeDotScale: appearance.edgeDotScale,

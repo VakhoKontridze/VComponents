@@ -51,18 +51,24 @@ public struct VCompactPageIndicatorAppearance {
     /// Number of visible dots.
     ///
     /// Must be odd and greater than `centerDots`.
+    /// Negative value is treated as the smallest valid one, which is `centerDots + 2`.
     public var visibleDots: Int = 7
 
     /// Number of center dots.
     ///
     /// Must be odd and less than `visibleDots`.
+    /// Negative value is treated as the smallest valid one, which is `1`.
     public var centerDots: Int = 3
 
     /// Number of side dots.
-    public var sideDots: Int { (visibleDots - centerDots) / 2 }
+    public var sideDots: Int { dotCounts.side }
 
     /// Number of middle dots.
-    public var middleDots: Int { visibleDots / 2 }
+    public var middleDots: Int { dotCounts.middle }
+
+    private var dotCounts: VCompactPageIndicatorDotCounts {
+        .init(visible: visibleDots, center: centerDots)
+    }
 
     // MARK: Properties - Dot
     /// Dot width, but height for vertical layout.

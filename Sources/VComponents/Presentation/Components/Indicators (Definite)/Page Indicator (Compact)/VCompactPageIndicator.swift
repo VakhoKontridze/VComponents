@@ -66,14 +66,12 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
 
     // MARK: Properties - State
     private func dotInternalState(_ index: Int) -> VCompactPageIndicatorDotInternalState {
-        .init(isSelected: index == current)
+        .init(isSelected: index == geometry.current)
     }
 
     // MARK: Properties - Parameters
     private let current: Int
     private let total: Int
-
-    private var visible: Int { appearance.visibleDots }
 
     // MARK: Properties - Dot Content
     private let dotContent: VCompactPageIndicatorDotContent<CustomDotContent>
@@ -82,6 +80,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     /// Initializes `VCompactPageIndicator` with total and current index.
     ///
     /// Negative `total` is treated as `0`.
+    /// Negative `current` is treated as the first index, and one past the last as the last.
     public init(
         appearance: VCompactPageIndicatorAppearance = .init(),
         current: Int,
@@ -98,6 +97,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     /// Initializes `VCompactPageIndicator` with current index, total number, and custom dot content.
     ///
     /// Negative `total` is treated as `0`.
+    /// Negative `current` is treated as the first index, and one past the last as the last.
     public init(
         appearance: VCompactPageIndicatorAppearance = .init(),
         current: Int,
@@ -115,13 +115,13 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
         if isValid {
             // `VPageIndicator` is needed, because if total number of dots are not more that visible,
             // `0`-sized dots would offset the page indicator
-            if geometry.total > visible {
+            if geometry.total > geometry.visible {
                 compactBody
 
             } else {
                 VPageIndicator<CustomDotContent>(
                     appearance: appearance.standardPageIndicatorAppearance,
-                    current: current,
+                    current: geometry.current,
                     total: geometry.total,
                     dotContent: {
                         switch dotContent {
@@ -158,7 +158,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
             y: appearance.direction.isHorizontal ? 0 : geometry.offset
         )
         .clipped() // Clips off-bound dots
-        .applyIf(appearance.appliesTransitionAnimation) { $0.animation(appearance.transitionAnimation, value: current) }
+        .applyIf(appearance.appliesTransitionAnimation) { $0.animation(appearance.transitionAnimation, value: geometry.current) }
     }
 
     private func dotContentView(index: Int) -> some View {
@@ -196,8 +196,6 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
             total: total,
             visible: appearance.visibleDots,
             center: appearance.centerDots,
-            side: appearance.sideDots,
-            middle: appearance.middleDots,
             dotWidth: appearance.dotWidth,
             spacing: appearance.spacing,
             edgeDotScale: appearance.edgeDotScale,
