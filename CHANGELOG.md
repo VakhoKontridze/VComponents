@@ -69,22 +69,24 @@ VContinuousSpinner
 - Issue where spinner with `appearanceDelay` appears after being hidden, when its parameters change during the delay, is fixed
 - Issue where spinner with `appearanceDelay` appears after being hidden, when it's hidden just as the delay ends, is fixed
 
-VPageIndicator
 VRangeSlider
 
 - Issue where component crashes when a thumb is dragged past the other one with a negative `difference` is fixed, as it's now treated as `0`
 - Issue where component crashes when a thumb is dragged up to the other one with a negative `step` is fixed, as it's now treated as a positive one
 
+VPageIndicator
 
 - Issue where component crashes when `total` is negative is fixed, as it's now treated as `0`
-
 - `current` that's negative or past the last index now selects the first or the last dot, instead of none, so that shrinking `total` to `current` or below it is animated
+
 VCompactPageIndicator
 
 - Issue where edge dots at the start are scaled by `1 - edgeDotScale` rather than `edgeDotScale`, which differs from the center and end edge dots unless `edgeDotScale` is `0.5`, is fixed
 - Issue where edge dots reach full size only when `edgeDotScale` is `0.5` is fixed, as they now scale evenly from `edgeDotScale` at the outermost dot to `1` at the first full-size one
 - Issue where center edge dots are scaled from the wrong position when `centerDots` isn't `3` is fixed
 - Issue where component crashes when `total` is negative is fixed, as it's now treated as `0`
+- Issue where component crashes when `visibleDots` and `centerDots` are negative is fixed, as a negative one is now treated as the smallest valid count, by `sideDots` and `middleDots` too
+- Issue where dots slide out of bounds when `current` is negative or past the last index is fixed, as it's now treated as the first or the last one, so that shrinking `total` to `current` or below it is animated
 
 VCodeEntryView
 
@@ -92,10 +94,11 @@ VCodeEntryView
 
 VRollingCounter
 
-- Issue where component crashes when `visibleDots` and `centerDots` are negative is fixed, as a negative one is now treated as the smallest valid count, by `sideDots` and `middleDots` too
-- Issue where dots slide out of bounds when `current` is negative or past the last index is fixed, as it's now treated as the first or the last one, so that shrinking `total` to `current` or below it is animated
 - Issue where component crashes when value is infinite is fixed, as it now shows nothing, as it does for `nan`
 - Issue where component shows nothing for a negative value is fixed, as it now shows the minus sign, drawn with digit text configuration
+- Value that rounds to zero at the shown fraction digits never shows a minus sign, such as `0.00` for `-0.001`
+- Issue where component shows nothing for a value very close to zero, such as `1e-200`, is fixed, as it now shows zero
+- Issue where a negative `minFractionDigits` or `maxFractionDigits` shows the wrong number of fraction digits is fixed, as it's now treated as `0`
 - Issue where digits are laid out right to left in a right-to-left layout direction is fixed, as the digits' row is now always left to right
 - Issue where component crashes when value's formatted string gets shorter while keeping its leading characters, such as `100` to `10`, is fixed
 - Issue where component crashes when value's formatted string grows by more than one character, such as `1` to `100`, is fixed
@@ -105,9 +108,6 @@ VRollingCounter
 VFetchingAsyncImage
 
 - Issue where a cancelled `URLSession` request in `fetch`, reported as `URLError.cancelled`, shows the failure phase is fixed, as it's now treated as cancellation
-- Value that rounds to zero at the shown fraction digits never shows a minus sign, such as `0.00` for `-0.001`
-- Issue where component shows nothing for a value very close to zero, such as `1e-200`, is fixed, as it now shows zero
-- Issue where a negative `minFractionDigits` or `maxFractionDigits` shows the wrong number of fraction digits is fixed, as it's now treated as `0`
 - Issue where image is never fetched again after `fetch` throws `CancellationError` from shared work, such as a deduplicated fetch, while the view stays on the same parameter is fixed
 
 VDynamicPagerTabView
