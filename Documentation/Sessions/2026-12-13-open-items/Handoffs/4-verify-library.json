@@ -1,0 +1,75 @@
+{
+  "completed": [
+    "Counter, unchanged for valid values: 3000 random pairs of values, with random digit counts and separators, gave the same components, IDs aside, and the same highlights as HEAD's factory. A minimum over the maximum formats as before.",
+    "Counter at its edges: values that round to zero while changing show 0.00 with unique IDs and the right digits. Tiny values show 0.00, where HEAD showed nothing. Huge ones fail, see the first finding. The component has no currency or percent appearance.",
+    "Range slider: 40000 drags with valid values matched HEAD. With a negative difference or step, or a difference wider than the range, no thumb crossed the other or left the range.",
+    "Carousel: every valid group and selection, for 1 to 4 items and 1 to 5 groups, and the wraparound from -20 to 20, matched HEAD.",
+    "Page indicators: the compact geometry matched HEAD for every valid current, for totals of 0 to 14. Both indicators drew an out-of-bounds current with the same pixels as the nearest page, drew with no pages, and kept up without a trap while total shrank under current.",
+    "Public API: nothing public was renamed or removed, and each change in meaning has a changelog line.",
+    "Changelog: each new line is true. HEAD trapped for the negative difference, step, and dot counts, and put the carousel's start at -2, 10, and 298 of 9 items. The style matches the file's.",
+    "Platforms: against the local VCore change, the library builds for tvOS, watchOS, visionOS, iOS, and macOS, and its tests build for tvOS, watchOS, and visionOS. The #if and availability in the touched files hold.",
+    "Tests can fail: with every clamp and the zero check undone in a copy, the tests for each touched math, limits, manager, and factory type failed or trapped.",
+    "Skills read: swift-comments, swift-view, swift-testing, swift-safety, swift-explicit-types, swift-code-organization, swift-control-flow, swift-formatting, swift-spacing, swift-logging, swift-idioms, swift-component, swift-lint, swift-swiftui-pitfalls, and swift-concurrency whole. swift-naming but for the end of its parameter order section. swift-project-structure only in its opening."
+  ],
+  "files": [
+    "Documentation/Sessions/2026-12-13-open-items/Handoffs/4-verify-library.json"
+  ],
+  "leftUndone": [
+    "What a counter shows for a value too large to format, nothing as before or its digits, is a product question. The first finding asks only that it isn't 0.00.",
+    "Not run: tests on an iOS, tvOS, watchOS, or visionOS simulator. They were only built there, and not for iOS.",
+    "Not built for the other platforms against VCore's pushed dev. Only the macOS tests ran against it.",
+    "Not checked by hand: dragging a slider or a carousel, and how the animations look."
+  ],
+  "notesForNext": [
+    "Sources/VComponents/Presentation/Components/zMisc/Rolling Counter/VRollingCounterFactory.swift:317 -- [reproduced] a finite value too large for Decimal, such as 1e160, 1e200, or -1e200, formats as 'NaN', which has no digit, so the counter now shows 0.00 where it showed nothing and logged before. 1e145 is still right -- packet check 2 -- put zero in only when the text holds digits and all are 0, and handle tiny values, which format as 'NaN' too, by their magnitude. Add a test for a huge value",
+    "Tests/VComponentsTests/Tests/Presentation/Components/Containers/Carousel/VCarouselInfiniteScrollDataSourceManagerTests.swift:11 -- [reproduced] [adjacent] @testable import isn't needed, as the suite builds and passes with a plain one -- a test imports plainly what is public (swift-testing) -- drop @testable",
+    "Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicatorAppearance.swift:64 and :67 -- [read] no rule broken: the public sideDots and middleDots still count from raw negative values, while the docs above now say those are read as the smallest valid ones, and the library no longer reads either property. The builder left them on purpose",
+    "[read] Both indicators now animate on the clamped current, so dots removed while total shrinks under current animate, where they didn't before. No changelog line says so.",
+    "No test covers the views' wiring, that the dots' selection and the animation read the clamped current. My pixel comparison did, and isn't kept.",
+    "[cross-unit] VCore's change has a grid regression at a width of 0, in its own 4-verify-library.json."
+  ],
+  "commandsResult": [
+    {
+      "command": "swift test (copy, against VCore's pushed dev)",
+      "exitCode": 0,
+      "summary": "159 tests in 22 suites passed"
+    },
+    {
+      "command": "swift test --skip ProbeVC (copy, against the local VCore change)",
+      "exitCode": 0,
+      "summary": "161 tests in 23 suites passed, two of them my probes"
+    },
+    {
+      "command": "swift test --filter ProbeVC (copy, against the local VCore change)",
+      "exitCode": 0,
+      "summary": "6 probes against HEAD's code passed, and printed the huge-value regression"
+    },
+    {
+      "command": "swift test --filter 'ProbeV3|VCarouselInf' (copy)",
+      "exitCode": 0,
+      "summary": "15 tests passed: HEAD traps as the changelog says, and the carousel suite passes with a plain import"
+    },
+    {
+      "command": "swift test (copy with the changes undone)",
+      "exitCode": 1,
+      "summary": "failed as wanted. It trapped partway, so the counter and compact indicator suites were run again by themselves, and failed too"
+    },
+    {
+      "command": "xcodebuild build, for tvOS, watchOS, visionOS, iOS Simulator, and macOS (copy, local VCore)",
+      "exitCode": 0,
+      "summary": "all five succeeded, with no warnings in touched files"
+    },
+    {
+      "command": "xcodebuild build-for-testing, for tvOS, watchOS, and visionOS Simulator (copy, local VCore)",
+      "exitCode": 0,
+      "summary": "all three succeeded"
+    },
+    {
+      "command": "swiftlint --fix and the ten custom rules, on a copy of the 17 touched Swift files",
+      "exitCode": 0,
+      "summary": "nothing to fix, 0 violations"
+    }
+  ],
+  "rulings": [],
+  "skillQuestions": []
+}

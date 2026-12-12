@@ -1,0 +1,112 @@
+{
+  "completed": [
+    "G4: a value that rounds to zero is formatted as zero itself, so -0.001 shows 0.00, -0.4 without fraction digits shows 0, and -0.006 still shows -0.01. The check reads the digits of the formatter's own text, so it follows its rounding and any fraction digit counts. It sits in the one helper that formats the first value, the old value, and the new value, so a change into such a value, out of it, or from 0 to it reads it as zero: 0 to -0.001 highlights nothing, and -0.001 to -5 highlights the sign and the digits. Every value type is converted to Double before this, and a Float and a CGFloat are tested beside a Double.",
+    "G4, values Decimal can't hold, fixed after verification: they all format as NaN. A huge one, such as 1e160 or -1e160, shows nothing and logs, as before G4, rather than the 0.00 that G4 gave it at first. A tiny one, such as 1e-200 or -1e-200, shows 0.00 with no sign, where the release showed nothing. The two are told apart by whether the magnitude is under 1. Both signs of both are tested.",
+    "G5, fraction digits: VRollingCounterFractionDigitLimits, a new internal type, reads a negative minFractionDigits or maxFractionDigits as 0, and a minimum over the maximum as the maximum. Neither trapped before: NumberFormatter took a negative minimum of -1 with a maximum of 2 as 2 and 2, and dropped the limit for a negative maximum. A minimum over the maximum already formatted with the maximum, and still does.",
+    "G5, compact page indicator: a negative centerDots is read as 1, and a negative visibleDots as centerDots + 2, the smallest counts that pass validation, clamped in the initializer of VCompactPageIndicatorDotCounts, a new internal type. The geometry and the Appearance's public sideDots and middleDots all read that type, so there is one clamp and the properties agree with the docs above them, and the view reads geometry.visible rather than the Appearance's. Two negative counts, such as -1 and -3, passed validation and trapped. visibleDots and centerDots in the wrong order still draw nothing and log, as before.",
+    "G5, found beside the list: VRangeSlider trapped on a negative difference and on a negative step, as the low thumb could be dragged past the high one, and the view then built a range from the two. A negative difference is read as 0, and a negative step as a positive one, in VRangeSliderValueMath's initializer.",
+    "G5, the rest of the search: every public Int and range, and every place in Sources that builds a range, an array, or a format. VPageIndicator, VCodeEntryView, and numberOfDuplicateGroups are fixed already. VProgressBar guards its total, VBottomSheet puts its heights in order, VSlider snaps alike for a negative step, and a negative line limit was measured as one line with no trap. No other one traps on a negative value.",
+    "G5, VCompactPageIndicator's current, added on the coordinator's follow-up: a negative current is drawn as the first page and one past the end as the last, as both slid the window off the dots. VCompactPageIndicatorGeometry's initializer clamps it, and the dots' selection, the animation's value, and the VPageIndicator it shows for a small total all read the clamped one.",
+    "G5, VPageIndicator's current: it has no window to slide, but selected no dot on either side, so it isn't the same fault. It's clamped the same way, in VPageIndicatorMath's initializer, so the two indicators read a current alike. See rulings.",
+    "G5, initialGroupIndex: a negative one is read as 0, and one past the last group as the last, as neither start had an item. With no groups it's 0. It's clamped in VCarouselInfiniteScrollDataSourceManager's initializer. Int.max, which trapped on overflow, now starts in the last group.",
+    "G5 against swift-view's rule on a public count: total, current, visibleDots, centerDots, length, both fraction digit counts, difference, and step are each clamped in the initializer of the component's math, geometry, rules, or limits type, and numberOfDuplicateGroups in its observable object's setter and initializer. Outside those types, an Appearance's count is read raw only where it's handed to one. One thing stays raw: VRangeSlider's validation of the values it's given, which passes and fails alike for a negative difference or step and its clamped one. No G5 change was needed.",
+    "G4, a locale with its own digits: nothing to change. The factory's numberFormatter(appearance:) sets formatter.locale to Locale(identifier: \"en\"), so the text holds only Latin digits whatever the device's locale is, and the component takes no locale. The same Int(_:) cast that the locale is fixed for would fail on other digits before the zero check mattered.",
+    "Docs: the two dot counts, the two fraction digit counts, and the initializers of VRangeSlider, both page indicators, and the carousel's manager say how such a value is read.",
+    "Rendered with ImageRenderer in a scratch copy: VCompactPageIndicator for five pairs of counts at pages -2, 0, 4, and 9 draws the expected number of dots, and VRollingCounter is as wide for -0.001 as for 0. Both page indicators draw a current of -5, -1, or past the end with the same pixels as the nearest page, for a total of 4 and of 10, and it fails when a view reads the raw current.",
+    "Every new test was seen to fail, or to trap, without its change. The wrong-order row of treatsNegativeFractionDigitCountsAsZeroAndPrefersTheMaximum passes either way, as that output didn't change, while the same row of VRollingCounterFractionDigitLimitsTests fails without the limit.",
+    "CHANGELOG: lines added under VCarousel, VRangeSlider, a section new to the open 9.3.0(85), VPageIndicator, VCompactPageIndicator, and VRollingCounter, which says a value very close to zero shows zero now.",
+    "After verification: the carousel manager's suite imports VComponents plainly, and the changelog says that shrinking total to current or below it is animated now, for both page indicators."
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "Sources/VComponents/Presentation/Components/Containers/Carousel/VCarouselInfiniteScrollDataSourceManager.swift",
+    "Tests/VComponentsTests/Tests/Presentation/Components/Containers/Carousel/VCarouselInfiniteScrollDataSourceManagerTests.swift",
+    "Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator/VPageIndicator.swift",
+    "Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator/VPageIndicatorMath.swift",
+    "Tests/VComponentsTests/Tests/Presentation/Components/Indicators (Definite)/Page Indicator/VPageIndicatorMathTests.swift",
+    "Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicator.swift",
+    "Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicatorAppearance.swift",
+    "Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicatorDotCounts.swift",
+    "Tests/VComponentsTests/Tests/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicatorDotCountsTests.swift",
+    "Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicatorGeometry.swift",
+    "Tests/VComponentsTests/Tests/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicatorGeometryTests.swift",
+    "Sources/VComponents/Presentation/Components/Value Pickers/Slider (Range)/VRangeSlider.swift",
+    "Sources/VComponents/Presentation/Components/Value Pickers/Slider (Range)/VRangeSliderValueMath.swift",
+    "Tests/VComponentsTests/Tests/Presentation/Components/Value Pickers/Slider (Range)/VRangeSliderValueMathTests.swift",
+    "Sources/VComponents/Presentation/Components/zMisc/Rolling Counter/VRollingCounterAppearance.swift",
+    "Sources/VComponents/Presentation/Components/zMisc/Rolling Counter/VRollingCounterFactory.swift",
+    "Sources/VComponents/Presentation/Components/zMisc/Rolling Counter/VRollingCounterFractionDigitLimits.swift",
+    "Tests/VComponentsTests/Tests/Presentation/Components/zMisc/Rolling Counter/VRollingCounterFactoryTests.swift",
+    "Tests/VComponentsTests/Tests/Presentation/Components/zMisc/Rolling Counter/VRollingCounterFractionDigitLimitsTests.swift",
+    "Documentation/Sessions/2026-12-13-open-items/Handoffs/3-library.json"
+  ],
+  "leftUndone": [
+    "Not run: tvOS and visionOS builds, as CLAUDE.md names only macOS and iOS. The verifier built both before these fixes. The test target was built for watchOS, and not run there.",
+    "That both page indicators' bodies read the clamped current, rather than the one given, has no test in the repo, as views aren't tested. Only the throwaway render suite, which isn't kept, covered it."
+  ],
+  "notesForNext": [
+    "COMMIT 1 -- 'Show no minus sign in VRollingCounter for a value that rounds to zero, and read a negative fraction digit count as zero' -- Sources/VComponents/Presentation/Components/zMisc/Rolling Counter/VRollingCounterAppearance.swift, Sources/VComponents/Presentation/Components/zMisc/Rolling Counter/VRollingCounterFactory.swift, Sources/VComponents/Presentation/Components/zMisc/Rolling Counter/VRollingCounterFractionDigitLimits.swift, Tests/VComponentsTests/Tests/Presentation/Components/zMisc/Rolling Counter/VRollingCounterFactoryTests.swift, Tests/VComponentsTests/Tests/Presentation/Components/zMisc/Rolling Counter/VRollingCounterFractionDigitLimitsTests.swift, its three lines of CHANGELOG.md. The two halves share VRollingCounterFactory.swift and its tests, so splitting them needs staging by hunk.",
+    "COMMIT 2 -- 'Read a negative dot count in VCompactPageIndicator as the smallest valid one, and a current out of bounds as the nearest page' -- Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicator.swift, Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicatorAppearance.swift, Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicatorGeometry.swift, Tests/VComponentsTests/Tests/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicatorGeometryTests.swift, Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicatorDotCounts.swift, Tests/VComponentsTests/Tests/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicatorDotCountsTests.swift, its two lines of CHANGELOG.md",
+    "COMMIT 3 -- 'Keep VRangeSlider's thumbs from crossing with a negative difference or step' -- Sources/VComponents/Presentation/Components/Value Pickers/Slider (Range)/VRangeSlider.swift, Sources/VComponents/Presentation/Components/Value Pickers/Slider (Range)/VRangeSliderValueMath.swift, Tests/VComponentsTests/Tests/Presentation/Components/Value Pickers/Slider (Range)/VRangeSliderValueMathTests.swift, the VRangeSlider section of CHANGELOG.md",
+    "COMMIT 4 -- 'Select the nearest page in VPageIndicator for a current out of bounds' -- Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator/VPageIndicator.swift, Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator/VPageIndicatorMath.swift, Tests/VComponentsTests/Tests/Presentation/Components/Indicators (Definite)/Page Indicator/VPageIndicatorMathTests.swift, its line of CHANGELOG.md. It can be dropped alone.",
+    "COMMIT 5 -- 'Start the infinite carousel in the nearest group for an initialGroupIndex out of bounds' -- Sources/VComponents/Presentation/Components/Containers/Carousel/VCarouselInfiniteScrollDataSourceManager.swift, Tests/VComponentsTests/Tests/Presentation/Components/Containers/Carousel/VCarouselInfiniteScrollDataSourceManagerTests.swift, its line of CHANGELOG.md",
+    "CHANGELOG.md is shared by the five commits, so it needs staging by hunk. The session's folder is the orchestrator's.",
+    "The tests ran in a scratch copy of the working tree with no Package.resolved, so that VCore resolved to its pushed dev, 896f8b1. The repo's own ignored Package.resolved still pins 01e0715, an older dev, and wasn't touched.",
+    "Two literals in VCompactPageIndicatorGeometryTests.swift, such as 0.333_333, lost their underscores to the lint fix.",
+    "What to try by hand: VRollingCounter stepping from 0.01 down through -0.001 to -0.01, where the sign appears only at the last. VRangeSlider with difference -0.1, dragging the low thumb past the high one, where it stops at it. VPageIndicator and VCompactPageIndicator with a current of -1 and of the total, where the first and the last dot are selected. VCarousel's 'Infinite Items' preview with initialGroupIndex -1 and 9, where it opens on a red card. Device-only: none."
+  ],
+  "commandsResult": [
+    {
+      "command": "xcodebuild -scheme VComponents -destination 'platform=macOS' test",
+      "exitCode": 0,
+      "summary": "TEST SUCCEEDED, 162 tests in 23 suites passed, 373 cases counting each argument, 0 failed, 0 warnings in the repo's files"
+    },
+    {
+      "command": "xcodebuild -scheme VComponents -destination 'platform=iOS Simulator' (a temporary iPhone 18 Pro, iOS 27.2, since deleted) -parallel-testing-enabled NO test",
+      "exitCode": 0,
+      "summary": "162 tests in 23 suites passed, 0 warnings in the repo's files. A first run was killed before any test started, while the other library's suite ran on the same simulator, and passed alone"
+    },
+    {
+      "command": "xcodebuild -scheme VComponents -destination 'generic/platform=iOS Simulator' build -quiet",
+      "exitCode": 0,
+      "summary": "build succeeded, 0 warnings"
+    },
+    {
+      "command": "xcodebuild -scheme VComponents -destination 'generic/platform=watchOS Simulator' build-for-testing",
+      "exitCode": 0,
+      "summary": "TEST BUILD SUCCEEDED, 0 warnings in the repo's files"
+    },
+    {
+      "command": "xcodebuild -destination 'platform=macOS' -only-testing, in the scratch copy, with each change undone in nine rounds",
+      "exitCode": 65,
+      "summary": "failed as intended, only in the tests that cover the undone change. An unclamped initialGroupIndex was also undone to a wide clamp, as its Int.max row traps and ends the run before the others report. These ran before verification"
+    },
+    {
+      "command": "swift test --filter, in a scratch copy, with each change made after verification undone in four rounds",
+      "exitCode": 1,
+      "summary": "failed as intended: 6 issues for a huge value, 4 for a tiny one, 2 for the Appearance's counts, and 9 for the clamp"
+    },
+    {
+      "command": "the same, with a throwaway suite that renders the two components",
+      "exitCode": 0,
+      "summary": "28 test cases passed over two suites: 21 for the counts, before the follow-up, and 7 for a current out of bounds, before verification"
+    },
+    {
+      "command": "swiftlint --fix and the ten --only-rule checks on the 19 touched Swift files",
+      "exitCode": 0,
+      "summary": "number literals fixed in one test file, 0 violations"
+    }
+  ],
+  "rulings": [
+    "Only a negative dot count is replaced, while 0 still draws nothing and logs -- 0 is a positive-side mistake that validation already reports, and the plan is about negatives -- -1 draws where 0 doesn't, which a max(1, ...) would even out",
+    "A negative visibleDots becomes centerDots + 2, rather than a plain 3 -- 3 isn't valid beside the default 3 center dots, so nothing would draw -- none visible otherwise",
+    "The Appearance keeps visibleDots and centerDots as given, while its sideDots and middleDots read the clamped counts through VCompactPageIndicatorDotCounts -- one type holds the one clamp, and the geometry reads it too -- a caller who read the raw numbers for a negative count gets the drawn ones",
+    "A negative step in VRangeSlider is read as a positive one, rather than as no step -- it makes the same grid, and VSlider already snaps that way -- if no step was meant, one line in VRangeSliderValueMath changes",
+    "A minimum over the maximum gives way to the maximum -- NumberFormatter did the same, so nothing changes on screen -- a caller who meant the minimum gets fewer digits",
+    "The fraction digit limits got a type of their own, rather than a clamp in the factory's helper -- swift-view puts the clamp in an initializer a test reaches, and the factory has none -- one small file more",
+    "VPageIndicator clamps current too, though it only showed no selected dot -- VCompactPageIndicator hands a small total to it, so the two would otherwise draw the same current differently -- a caller who passes -1 to select nothing now gets the first dot, and no app that uses the indicators passes one",
+    "With no groups, initialGroupIndex is read as 0 -- no start has an item then, and selection still reads the initial selection -- none visible",
+    "A tiny value is told from a huge one by a magnitude under 1 -- Decimal gives NaN for both, and nothing in between -- a value under about 1e-112 shown with over 112 fraction digits reads as zero"
+  ],
+  "skillQuestions": []
+}

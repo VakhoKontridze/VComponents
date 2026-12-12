@@ -260,9 +260,14 @@ struct VRollingCounterFactory {
         formatter.numberStyle = .decimal
         formatter.generatesDecimalNumbers = true
 
+        let fractionDigitLimits: VRollingCounterFractionDigitLimits = .init(
+            minimum: appearance.minFractionDigits,
+            maximum: appearance.maxFractionDigits
+        )
+
         formatter.minimumFractionDigits = {
             if appearance.hasFractionDigits {
-                appearance.minFractionDigits
+                fractionDigitLimits.minimum
             } else {
                 0
             }
@@ -270,7 +275,7 @@ struct VRollingCounterFactory {
 
         formatter.maximumFractionDigits = {
             if appearance.hasFractionDigits {
-                appearance.maxFractionDigits
+                fractionDigitLimits.maximum
             } else {
                 0
             }
@@ -300,8 +305,23 @@ struct VRollingCounterFactory {
 
 nonisolated extension NumberFormatter {
     fileprivate func string(fromDouble double: Double) -> String? {
-        string(
-            from: NSDecimalNumber(decimal: Decimal(double))
-        )
+        let decimal: Decimal = .init(double)
+
+        guard let valueString: String = string(from: NSDecimalNumber(decimal: decimal)) else { return nil }
+
+        let roundsToZero: Bool = {
+            if decimal.isNaN { // `Decimal` can hold neither a huge value nor a tiny one
+                abs(double) < 1
+            } else {
+                !valueString.contains { $0.isNumber && $0 != "0" }
+            }
+        }()
+
+        // A negative value that rounds to zero is formatted as `-0.00`, so zero is formatted in its place
+        if roundsToZero {
+            return string(from: NSDecimalNumber.zero)
+        } else {
+            return valueString
+        }
     }
 }

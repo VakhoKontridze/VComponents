@@ -96,6 +96,9 @@ VRollingCounter
 VFetchingAsyncImage
 
 - Issue where a cancelled `URLSession` request in `fetch`, reported as `URLError.cancelled`, shows the failure phase is fixed, as it's now treated as cancellation
+- Value that rounds to zero at the shown fraction digits never shows a minus sign, such as `0.00` for `-0.001`
+- Issue where component shows nothing for a value very close to zero, such as `1e-200`, is fixed, as it now shows zero
+- Issue where a negative `minFractionDigits` or `maxFractionDigits` shows the wrong number of fraction digits is fixed, as it's now treated as `0`
 - Issue where image is never fetched again after `fetch` throws `CancellationError` from shared work, such as a deduplicated fetch, while the view stays on the same parameter is fixed
 
 VDynamicPagerTabView

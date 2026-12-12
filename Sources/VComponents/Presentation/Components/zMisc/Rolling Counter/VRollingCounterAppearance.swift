@@ -50,10 +50,14 @@ public struct VRollingCounterAppearance {
 
     /// Minimum number of fraction digits.
     ///
+    /// Negative value is treated as `0`, and value greater than `maxFractionDigits` as `maxFractionDigits`.
+    ///
     /// To hide fractions, set `hasFractionDigits` to `false`.
     public var minFractionDigits: Int = 2
 
     /// Maximum number of fraction digits.
+    ///
+    /// Negative value is treated as `0`.
     ///
     /// To hide fractions, set `hasFractionDigits` to `false`.
     public var maxFractionDigits: Int = 2

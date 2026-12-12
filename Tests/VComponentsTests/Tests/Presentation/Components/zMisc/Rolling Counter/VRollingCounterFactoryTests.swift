@@ -5,6 +5,7 @@
 //  Created by Vakhtang Kontridze on 12.12.26.
 //
 
+import CoreGraphics
 import Testing
 @testable import VComponents
 
@@ -160,6 +161,82 @@ struct VRollingCounterFactoryTests {
         #expect(Self.descriptions(output) == ["sign -", "digit 7"])
     }
 
+    @Test(
+        arguments: [
+            (
+                minFractionDigits: -1,
+                maxFractionDigits: 2,
+                expectedOutput: ["digit 7", "decimal .", "fraction 5"]
+            ),
+            (
+                minFractionDigits: 2,
+                maxFractionDigits: -1,
+                expectedOutput: ["digit 8"]
+            ),
+            (
+                minFractionDigits: 3,
+                maxFractionDigits: 1,
+                expectedOutput: ["digit 7", "decimal .", "fraction 5"]
+            )
+        ]
+    )
+    func treatsNegativeFractionDigitCountsAsZeroAndPrefersTheMaximum(
+        minFractionDigits: Int,
+        maxFractionDigits: Int,
+        expectedOutput: [String]
+    ) throws {
+        let output: [any VRollingCounterComponentProtocol] = try #require(
+            VRollingCounterFactory.components(
+                value: 7.5,
+                appearance: VRollingCounterAppearance {
+                    $0.minFractionDigits = minFractionDigits
+                    $0.maxFractionDigits = maxFractionDigits
+                }
+            )
+        )
+
+        #expect(Self.descriptions(output) == expectedOutput)
+    }
+
+    @Test(
+        arguments: [
+            -0.001,
+            -0.0049,
+            Double(Float(-0.001)),
+            Double(CGFloat(-0.001)),
+            1e-200, // Too small for `Decimal`
+            -1e-200,
+            -Double.leastNonzeroMagnitude,
+            -0.0
+        ]
+    )
+    func buildsZeroWithNoMinusSignForValueThatRoundsToZero(value: Double) throws {
+        let output: [any VRollingCounterComponentProtocol] = try #require(
+            VRollingCounterFactory.components(value: value, appearance: VRollingCounterAppearance())
+        )
+
+        #expect(
+            Self.descriptions(output) == [
+                "digit 0",
+                "decimal .",
+                "fraction 0",
+                "fraction 0"
+            ]
+        )
+    }
+
+    @Test
+    func buildsNoMinusSignForNegativeValueThatRoundsToZeroWithoutFractionDigits() throws {
+        let output: [any VRollingCounterComponentProtocol] = try #require(
+            VRollingCounterFactory.components(
+                value: -0.4,
+                appearance: VRollingCounterAppearance { $0.hasFractionDigits = false }
+            )
+        )
+
+        #expect(Self.descriptions(output) == ["digit 0"])
+    }
+
     @Test
     func startsWithNoHighlightedComponents() throws {
         let output: [any VRollingCounterComponentProtocol] = try #require(
@@ -180,6 +257,20 @@ struct VRollingCounterFactoryTests {
         ]
     )
     func givesNoComponentsForNonFiniteValue(value: Double) {
+        let appearance: VRollingCounterAppearance = .init()
+
+        #expect(VRollingCounterFactory.components(value: value, appearance: appearance) == nil)
+    }
+
+    @Test(
+        arguments: [
+            1e160,
+            -1e160,
+            Double.greatestFiniteMagnitude,
+            -Double.greatestFiniteMagnitude
+        ]
+    )
+    func givesNoComponentsForValueTooLargeToFormat(value: Double) {
         let appearance: VRollingCounterAppearance = .init()
 
         #expect(VRollingCounterFactory.components(value: value, appearance: appearance) == nil)
@@ -339,6 +430,77 @@ struct VRollingCounterFactoryTests {
         #expect(Set(output.map { $0.id }).count == output.count)
     }
 
+    @Test(
+        arguments: [
+            (
+                oldValue: -5.0,
+                newValue: -0.001,
+                expectedOutput: ["digit 0", "decimal .", "fraction 0", "fraction 0"],
+                expectedHighlights: [true, false, true, true]
+            ),
+            (
+                oldValue: 0.0,
+                newValue: -0.001,
+                expectedOutput: ["digit 0", "decimal .", "fraction 0", "fraction 0"],
+                expectedHighlights: [false, false, false, false]
+            ),
+            (
+                oldValue: -0.001,
+                newValue: 0.0,
+                expectedOutput: ["digit 0", "decimal .", "fraction 0", "fraction 0"],
+                expectedHighlights: [false, false, false, false]
+            ),
+            (
+                oldValue: 1e-200,
+                newValue: -1e-200,
+                expectedOutput: ["digit 0", "decimal .", "fraction 0", "fraction 0"],
+                expectedHighlights: [false, false, false, false]
+            ),
+            (
+                oldValue: -0.001,
+                newValue: 0.01,
+                expectedOutput: ["digit 0", "decimal .", "fraction 0", "fraction 1"],
+                expectedHighlights: [false, false, false, true]
+            ),
+            (
+                oldValue: -0.001,
+                newValue: -0.006,
+                expectedOutput: ["sign -", "digit 0", "decimal .", "fraction 0", "fraction 1"],
+                expectedHighlights: [true, true, false, true, true]
+            ),
+            (
+                oldValue: -0.001,
+                newValue: -5.0,
+                expectedOutput: ["sign -", "digit 5", "decimal .", "fraction 0", "fraction 0"],
+                expectedHighlights: [true, true, false, true, true]
+            )
+        ]
+    )
+    func readsValueThatRoundsToZeroAsZeroInChanges(
+        oldValue: Double,
+        newValue: Double,
+        expectedOutput: [String],
+        expectedHighlights: [Bool]
+    ) throws {
+        let appearance: VRollingCounterAppearance = .init()
+
+        let oldComponents: [any VRollingCounterComponentProtocol] = try #require(
+            VRollingCounterFactory.components(value: oldValue, appearance: appearance)
+        )
+
+        let output: [any VRollingCounterComponentProtocol] = try #require(
+            VRollingCounterFactory.components(
+                oldValue: oldValue,
+                oldComponents: oldComponents,
+                newValue: newValue,
+                appearance: appearance
+            )
+        )
+
+        #expect(Self.descriptions(output) == expectedOutput)
+        #expect(output.map { $0.isHighlighted } == expectedHighlights)
+    }
+
     @Test
     func highlightsNothingWhenValueIsUnchanged() throws {
         let appearance: VRollingCounterAppearance = .init()
@@ -447,10 +609,12 @@ struct VRollingCounterFactoryTests {
         arguments: [
             Double.nan,
             Double.infinity,
-            -Double.infinity
+            -Double.infinity,
+            1e160,
+            -1e160
         ]
     )
-    func givesNoComponentsWhenNewValueIsNonFinite(newValue: Double) throws {
+    func givesNoComponentsWhenNewValueIsNonFiniteOrTooLargeToFormat(newValue: Double) throws {
         let appearance: VRollingCounterAppearance = .init()
 
         let oldComponents: [any VRollingCounterComponentProtocol] = try #require(
