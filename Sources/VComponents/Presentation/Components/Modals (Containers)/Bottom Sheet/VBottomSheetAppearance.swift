@@ -343,6 +343,27 @@ public struct VBottomSheetAppearance {
             containerHeight
         }
 
+        func draggedOffset(
+            _ newOffset: CGFloat,
+            containerHeight: CGFloat,
+            canSwipeToDismiss: Bool
+        ) -> CGFloat {
+            switch newOffset {
+            case ...maxOffset(containerHeight: containerHeight):
+                return maxOffset(containerHeight: containerHeight)
+
+            case minOffset(containerHeight: containerHeight)...:
+                if canSwipeToDismiss {
+                    return newOffset
+                } else {
+                    return minOffset(containerHeight: containerHeight)
+                }
+
+            default:
+                return newOffset
+            }
+        }
+
         // MARK: Value Fixing
         func withFixedValues(containerHeight: CGFloat) -> Self {
             let maxFixed: AbsoluteFractionMeasurement = max

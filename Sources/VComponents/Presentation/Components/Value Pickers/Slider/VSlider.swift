@@ -72,18 +72,11 @@ public struct VSlider: View {
 
         self._progress = Binding(
             get: {
-                let value: Double = .init(value.wrappedValue)
-
-                guard
-                    value.isFinite,
-                    range.lowerBound.isFinite,
-                    range.upperBound.isFinite,
-                    range.upperBound > range.lowerBound
-                else {
-                    return range.lowerBound
-                }
-
-                return value.clamped(to: range, step: step)
+                VSliderValueMath.boundProgress(
+                    Double(value.wrappedValue),
+                    range: range,
+                    step: step
+                )
             },
             set: {
                 value.wrappedValue = V($0)
@@ -228,26 +221,7 @@ public struct VSlider: View {
     }
 
     private func onChangeDrag(_ dragValue: DragGesture.Value) {
-        let value: Double = dragValue.location.coordinate(isX: appearance.direction.isHorizontal)
-
-        guard
-            let width: CGFloat = sliderSize
-                .dimension(isWidth: appearance.direction.isHorizontal)
-                .nonZero
-        else {
-            return
-        }
-
-        // Drag coordinates are physical, and only horizontal directions mirror in RTL
-        let isReversed: Bool =
-            appearance.direction.isReversed !=
-            (appearance.direction.isHorizontal && layoutDirection.isReversed)
-
-        // Ratio is inverted, as inverting value breaks a non-zero `range.lowerBound`
-        let ratio: Double = (value / width).invertedFromMax(1, if: isReversed)
-
-        let progress: Double = (ratio * range.boundRange + range.lowerBound)
-            .clamped(to: range, step: step)
+        guard let progress: Double = valueMath.progress(dragLocation: dragValue.location) else { return }
 
         setProgress(progress: progress)
 
@@ -259,29 +233,23 @@ public struct VSlider: View {
     }
 
     // MARK: Helpers
-    // Progress Width
-    private var progressWidth: CGFloat {
-        let progress: CGFloat = progress - range.lowerBound
-
-        guard let boundRange: Double = range.boundRange.nonZero else {
-            return 0
-        }
-
-        let width: CGFloat = sliderSize.dimension(isWidth: appearance.direction.isHorizontal)
-
-        let value: CGFloat = (progress / boundRange) * width
-        guard value.isFinite else { return 0 } // Guards against a non-finite `range`
-
-        return value
+    private var valueMath: VSliderValueMath {
+        .init(
+            range: range,
+            step: step,
+            size: sliderSize,
+            thumbSize: appearance.thumbSize,
+            direction: appearance.direction,
+            layoutDirection: layoutDirection
+        )
     }
 
-    // Thumb Offset
-    private var thumbOffset: CGFloat {
-        let thumbWidth: CGFloat = appearance.thumbSize.dimension(
-            isWidth: appearance.direction.isHorizontal
-        )
+    private var progressWidth: CGFloat {
+        valueMath.progressWidth(progress: progress)
+    }
 
-        return progressWidth - thumbWidth/2
+    private var thumbOffset: CGFloat {
+        valueMath.thumbOffset(progress: progress)
     }
 }
 

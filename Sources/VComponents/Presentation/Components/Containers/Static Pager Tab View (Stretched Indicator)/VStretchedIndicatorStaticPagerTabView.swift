@@ -347,34 +347,21 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
         let tabViewMinX: CGFloat = geometryProxy.frame(in: .global).minX // Accounts for `TabView` padding
         let tabViewWidth: CGFloat = geometryProxy.size.width
 
-        selectedTabIndicatorGeometry.width =
-            tabViewWidth / CGFloat(data.count) -
-            2 * appearance.selectedTabIndicatorMarginHorizontal
+        let indicatorMath: VStretchedIndicatorStaticPagerTabViewIndicatorMath = .init(
+            count: data.count,
+            tabViewWidth: tabViewWidth,
+            tabViewMinX: tabViewMinX,
+            marginHorizontal: appearance.selectedTabIndicatorMarginHorizontal,
+            bounces: appearance.selectedTabIndicatorBounces,
+            layoutDirection: layoutDirection
+        )
 
-        selectedTabIndicatorGeometry.offset = {
-            guard let selectedIndexInt else { return 0 }
+        selectedTabIndicatorGeometry.width = indicatorMath.width
 
-            var contentOffset: CGFloat = {
-                let accumulatedOffset: CGFloat = tabViewWidth * CGFloat(selectedIndexInt)
-
-                if layoutDirection.isReversed {
-                    return accumulatedOffset + interstitialOffset - tabViewMinX // Frame of reference begins on the right side
-                } else {
-                    return accumulatedOffset - interstitialOffset + tabViewMinX
-                }
-            }()
-
-            if !appearance.selectedTabIndicatorBounces {
-                contentOffset.clamp(
-                    min: 0,
-                    max: tabViewWidth * CGFloat(data.count-1)
-                )
-            }
-
-            return
-                contentOffset / CGFloat(data.count) +
-                appearance.selectedTabIndicatorMarginHorizontal
-        }()
+        selectedTabIndicatorGeometry.offset = indicatorMath.offset(
+            selectedIndex: selectedIndexInt,
+            interstitialOffset: interstitialOffset
+        )
 
         if !isTabIndicatorAnimationEnabled {
             Task {

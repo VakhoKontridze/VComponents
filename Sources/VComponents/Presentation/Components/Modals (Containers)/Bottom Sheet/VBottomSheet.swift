@@ -253,22 +253,11 @@ struct VBottomSheet<Content>: View where Content: View {
         let containerHeight: CGFloat = modalPresenterContext.containerSize.height
 
         withAnimation(.linear(duration: 0.1)) { // Gets rid of stuttering
-            _offset = {
-                switch newOffset {
-                case ...currentHeights.maxOffset(containerHeight: containerHeight):
-                    return currentHeights.maxOffset(containerHeight: containerHeight)
-
-                case currentHeights.minOffset(containerHeight: containerHeight)...:
-                    if appearance.dismissType.contains(.swipe) {
-                        return newOffset
-                    } else {
-                        return currentHeights.minOffset(containerHeight: containerHeight)
-                    }
-
-                default:
-                    return newOffset
-                }
-            }()
+            _offset = currentHeights.draggedOffset(
+                newOffset,
+                containerHeight: containerHeight,
+                canSwipeToDismiss: appearance.dismissType.contains(.swipe)
+            )
         }
     }
 

@@ -80,22 +80,10 @@ public struct VRangeSlider: View {
 
         self._progress = Binding(
             get: {
-                let valueLower: Double = .init(value.wrappedValue.lowerBound)
-                let valueUpper: Double = .init(value.wrappedValue.upperBound)
-
-                guard
-                    valueLower.isFinite,
-                    valueUpper.isFinite,
-                    range.lowerBound.isFinite,
-                    range.upperBound.isFinite,
-                    range.upperBound > range.lowerBound
-                else {
-                    return range
-                }
-
-                return ClosedRange( // Step rounding is left to dragging, as rounding both bounds here can collapse their difference
-                    lower: valueLower.clamped(to: range),
-                    upper: valueUpper.clamped(to: range)
+                VRangeSliderValueMath.boundProgress(
+                    lower: Double(value.wrappedValue.lowerBound),
+                    upper: Double(value.wrappedValue.upperBound),
+                    range: range
                 )
             },
             set: {
@@ -236,52 +224,14 @@ public struct VRangeSlider: View {
 
     // MARK: Gestures
     private func onChangeDrag(_ dragValue: DragGesture.Value, thumb: VRangeSliderThumb) {
-        let dragValue: Double = dragValue.location.coordinate(isX: appearance.direction.isHorizontal)
-
         guard
-            let width: CGFloat = sliderSize
-                .dimension(isWidth: appearance.direction.isHorizontal)
-                .nonZero
+            let progress: Double = valueMath.progress(
+                dragLocation: dragValue.location,
+                thumb: thumb,
+                currentProgress: self.progress
+            )
         else {
             return
-        }
-
-        // Drag coordinates are physical, and only horizontal directions mirror in RTL
-        let isReversed: Bool =
-            appearance.direction.isReversed !=
-            (appearance.direction.isHorizontal && layoutDirection.isReversed)
-
-        // Ratio is inverted, as inverting value breaks a non-zero `range.lowerBound`
-        let ratio: Double = (dragValue / width).invertedFromMax(1, if: isReversed)
-
-        var progress: Double = range.lowerBound + ratio * range.boundRange
-
-        switch thumb {
-        case .low:
-            let maxProgress: Double = min(
-                (self.progress.upperBound - difference)
-                    .roundedDownWithStep(step, base: range.lowerBound),
-                range.upperBound
-            )
-
-            progress.clamp(
-                min: range.lowerBound,
-                max: max(maxProgress, range.lowerBound), // Guards against an inverted clamping range
-                step: step
-            )
-
-        case .high:
-            let minProgress: Double = max(
-                (self.progress.lowerBound + difference)
-                    .roundedUpWithStep(step, base: range.lowerBound),
-                range.lowerBound
-            )
-
-            progress.clamp(
-                min: min(minProgress, range.upperBound), // Guards against an inverted clamping range
-                max: range.upperBound,
-                step: step
-            )
         }
 
         switch thumb {
@@ -297,52 +247,24 @@ public struct VRangeSlider: View {
     }
 
     // MARK: Helpers
-    // Progress Width
-    private func progressWidth(_ thumb: VRangeSliderThumb) -> CGFloat {
-        let value: CGFloat = {
-            switch thumb {
-            case .low: progress.lowerBound - range.lowerBound
-            case .high: progress.upperBound - range.lowerBound
-            }
-        }()
-
-        guard let boundRange: Double = range.boundRange.nonZero else {
-            return 0
-        }
-
-        let width: CGFloat = sliderSize.dimension(isWidth: appearance.direction.isHorizontal)
-
-        let progressWidth: CGFloat = {
-            switch thumb {
-            case .low: (value / boundRange) * width
-            case .high: ((boundRange - value) / boundRange) * width
-            }
-        }()
-
-        guard progressWidth.isFinite else { return 0 } // Guards against a non-finite `range`
-
-        return progressWidth
+    private var valueMath: VRangeSliderValueMath {
+        .init(
+            range: range,
+            difference: difference,
+            step: step,
+            size: sliderSize,
+            thumbSize: appearance.thumbSize,
+            direction: appearance.direction,
+            layoutDirection: layoutDirection
+        )
     }
 
-    // Thumb Offset
+    private func progressWidth(_ thumb: VRangeSliderThumb) -> CGFloat {
+        valueMath.progressWidth(thumb: thumb, progress: progress)
+    }
+
     private func thumbOffset(_ thumb: VRangeSliderThumb) -> CGFloat {
-        let progressWidth: CGFloat = progressWidth(thumb)
-
-        guard
-            let thumbWidth: CGFloat = appearance
-                .thumbSize
-                .dimension(isWidth: appearance.direction.isHorizontal)
-                .nonZero
-        else {
-            return 0
-        }
-
-        let width: CGFloat = sliderSize.dimension(isWidth: appearance.direction.isHorizontal)
-
-        switch thumb {
-        case .low: return progressWidth - thumbWidth / 2
-        case .high: return width - progressWidth - thumbWidth / 2
-        }
+        valueMath.thumbOffset(thumb: thumb, progress: progress)
     }
 
     // Validation
@@ -366,25 +288,6 @@ public struct VRangeSlider: View {
             Logger.default.critical("'step' cannot be '0' in 'VRangeSlider'")
             fatalError()
         }
-    }
-}
-
-nonisolated extension Double {
-    // `base` anchors the step grid to `range.lowerBound`, matching `clamped(to:step:)`
-    fileprivate func roundedUpWithStep(_ step: Double?, base: Double) -> Double {
-        guard let step else { return self }
-
-        let roundedValue: Double = base + ceil((self - base) / step) * step
-
-        return roundedValue
-    }
-
-    fileprivate func roundedDownWithStep(_ step: Double?, base: Double) -> Double {
-        guard let step else { return self }
-
-        let roundedValue: Double = base + floor((self - base) / step) * step
-
-        return roundedValue
     }
 }
 

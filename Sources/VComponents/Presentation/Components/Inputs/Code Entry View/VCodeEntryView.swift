@@ -50,20 +50,24 @@ public struct VCodeEntryView: View {
     @FocusState private var isFocused: Bool
 
     private func internalState(_ index: Int) -> VCodeEntryViewInternalState {
-        let isEditingCurrentCharacter: Bool =
-            index == text.count ||
-            (index + 1 == text.count && text.count == appearance.length)
-
-        return VCodeEntryViewInternalState(
+        VCodeEntryViewInternalState(
             isEnabled: isEnabled,
-            isFocused: isFocused && isEditingCurrentCharacter,
-            isFilled: index < text.count
+            isFocused: isFocused && textRules.isEditingCurrentCharacter(index: index),
+            isFilled: textRules.isPopulated(index: index)
         )
     }
 
     // MARK: Properties - Texts
     private let placeholder: Character?
     @Binding private var text: String
+
+    private var textRules: VCodeEntryViewTextRules {
+        .init(
+            text: text,
+            length: appearance.length,
+            placeholder: placeholder
+        )
+    }
 
     // MARK: Initializers
     /// Initializes `VCodeEntryView` with text.
@@ -151,9 +155,9 @@ public struct VCodeEntryView: View {
     private func characterView(index: Int) -> some View {
         let internalState: VCodeEntryViewInternalState = internalState(index)
 
-        return Text(character(index: index))
+        return Text(textRules.character(index: index))
             .textConfiguration(
-                isPopulated(index: index) ? appearance.textConfiguration : appearance.placeholderTextConfiguration,
+                textRules.isPopulated(index: index) ? appearance.textConfiguration : appearance.placeholderTextConfiguration,
                 state: internalState
             )
 
@@ -189,30 +193,20 @@ public struct VCodeEntryView: View {
 
     // MARK: Actions
     private func onChangeText(_ newValue: String) {
-        text = String(newValue.prefix(appearance.length))
+        let newTextRules: VCodeEntryViewTextRules = .init(
+            text: newValue,
+            length: appearance.length,
+            placeholder: placeholder
+        )
+
+        text = newTextRules.truncatedText
 
         if
             appearance.submitsWhenLastCharacterIsEntered,
             isFocused,
-            text.count == appearance.length
+            textRules.isFull
         {
             isFocused = false
-        }
-    }
-
-    // MARK: Helpers
-    // Text Processing
-    private func isPopulated(index: Int) -> Bool {
-        index < text.count
-    }
-
-    private func character(index: Int) -> String {
-        if isPopulated(index: index) {
-            String(text[index]) // Unsafe (checked above)
-        } else if let placeholder {
-            String(placeholder)
-        } else {
-            ""
         }
     }
 }

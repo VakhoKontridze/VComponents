@@ -374,19 +374,19 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
         let contentOffset: CGFloat = {
             guard let selectedIndexInt else { return 0 }
 
-            let accumulatedOffset: CGFloat = tabViewWidth * CGFloat(selectedIndexInt)
-
-            if layoutDirection.isReversed {
-                return accumulatedOffset + interstitialOffset - tabViewMinX // Frame of reference begins on the right side
-            } else {
-                return accumulatedOffset - interstitialOffset + tabViewMinX
-            }
+            return StaticPagerTabViewMath.contentOffset(
+                selectedIndex: selectedIndexInt,
+                tabViewWidth: tabViewWidth,
+                tabViewMinX: tabViewMinX,
+                interstitialOffset: interstitialOffset,
+                layoutDirection: layoutDirection
+            )
         }()
 
         let tabContentOffsets: [CGFloat] = (0..<data.count)
             .compactMap { CGFloat($0) * tabViewWidth }
 
-        if let value: CGFloat = linearInterpolation(
+        if let value: CGFloat = VWrappedIndicatorStaticPagerTabViewIndicatorMath.linearInterpolation(
             dataSource: data.compactMap { tabBarItemWidths[$0.hashValue] },
             contentOffset: contentOffset,
             tabContentOffsets: tabContentOffsets
@@ -394,7 +394,7 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
             selectedTabIndicatorGeometry.width = value
         }
 
-        if let value: CGFloat = linearInterpolation(
+        if let value: CGFloat = VWrappedIndicatorStaticPagerTabViewIndicatorMath.linearInterpolation(
             dataSource: data.compactMap { tabBarItemPositions[$0.hashValue] },
             contentOffset: contentOffset,
             tabContentOffsets: tabContentOffsets
@@ -408,51 +408,6 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
                 isTabIndicatorAnimationEnabled = true
             }
         }
-    }
-
-    private func linearInterpolation(
-        dataSource: [CGFloat],
-        contentOffset: CGFloat,
-        tabContentOffsets: [CGFloat]
-    ) -> CGFloat? {
-        guard dataSource.count == tabContentOffsets.count else {
-            Logger.default.fault("Failed to interpolate tab indicator, as data source count '\(dataSource.count)' differs from tab content offset count '\(tabContentOffsets.count)' in 'VWrappedIndicatorStaticPagerTabView'")
-            return nil
-        }
-
-        if contentOffset <= tabContentOffsets[0] { // Unsafe (checked above), as `body` checks non-emptiness
-            // Clamping to min
-            return dataSource[0] // Unsafe (checked above)
-
-        } else if
-            let index: Int = (1..<dataSource.count)
-                .first(where: { contentOffset < tabContentOffsets[$0] }) // Unsafe (checked above)
-        {
-            return contentOffset
-                .linearInterpolation(
-                    x1: tabContentOffsets[index-1], y1: dataSource[index-1], // Unsafe (checked above)
-                    x2: tabContentOffsets[index], y2: dataSource[index] // Unsafe (checked above)
-                )
-
-        } else {
-            // Clamping to max
-            return dataSource[dataSource.count-1] // Unsafe (checked above)
-        }
-    }
-}
-
-nonisolated extension FloatingPoint {
-    fileprivate func linearInterpolation(
-        x1: Self,
-        y1: Self,
-        x2: Self,
-        y2: Self
-    ) -> Self {
-        let denominator: Self = y2 - y1
-        let numerator: Self = x2 - x1
-        let interpolatedValue: Self = y1 + (denominator / numerator) * (self - x1)
-
-        return interpolatedValue
     }
 }
 

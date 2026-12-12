@@ -1,0 +1,24 @@
+{
+  "completed": [
+    "Mapped standalone logic in VComponents; wrote Documentation/Sessions/2026-12-12-tests/Research.md with 8 A gaps, 10 B gaps, Skipped, Existing Tests (none), 4 possible bugs, checks",
+    "Read swift-testing skill whole"
+  ],
+  "files": [
+    "Documentation/Sessions/2026-12-12-tests/Research.md"
+  ],
+  "leftUndone": [
+    "Unreviewed: VBottomSheet body, VSideBar, VModal, VNotification beyond its VToast shape, the non-stretched static pager tab view, VDynamicPagerTabView scrolling, most of VTextField",
+    "Bugs are by reading, none run",
+    "Product/user decision: adding a test target, plan, and scheme, and the [extract] production edits (slider math, compact page indicator geometry, progress ratio, code entry rules)"
+  ],
+  "notesForNext": [
+    "No test target exists; VCore resolves remotely by branch",
+    "CLAUDE.md line 'The library has no tests' must change with the target",
+    "Reachable now: VCarouselInfiniteScrollDataSourceManager (public), VRollingCounterFactory, VBottomSheetDragEndAction, VBottomSheetAppearance.Heights, VAlertButtonBuilder.process (internal, @testable)"
+  ],
+  "commandsResult": [],
+  "rulings": [
+    "Treated each component's internalState as a forward to the generic state, so tested once through the generic state table -- avoids dozens of trivial tests -- cost: VCodeEntryView's own rule needs an extract"
+  ],
+  "skillQuestions": []
+}

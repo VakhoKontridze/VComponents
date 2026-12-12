@@ -45,6 +45,20 @@ let package: Package = .init(
                 .enableUpcomingFeature("InternalImportsByDefault"),
                 .enableUpcomingFeature("MemberImportVisibility")
             ]
+        ),
+        .testTarget(
+            name: "VComponentsTests",
+            dependencies: [
+                "VComponents",
+                "VCore"
+            ],
+            swiftSettings: [
+                .defaultIsolation(MainActor.self),
+                .enableUpcomingFeature("ApproachableConcurrency"),
+                .enableUpcomingFeature("ExistentialAny"),
+                .enableUpcomingFeature("InternalImportsByDefault"),
+                .enableUpcomingFeature("MemberImportVisibility")
+            ]
         )
     ],
 

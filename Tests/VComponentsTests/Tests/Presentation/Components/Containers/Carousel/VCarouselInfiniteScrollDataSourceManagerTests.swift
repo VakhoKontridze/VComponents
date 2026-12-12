@@ -1,0 +1,127 @@
+//
+//  VCarouselInfiniteScrollDataSourceManagerTests.swift
+//  VComponentsTests
+//
+//  Created by Vakhtang Kontridze on 12.12.26.
+//
+
+#if !os(tvOS)
+
+import Testing
+@testable import VComponents
+
+struct VCarouselInfiniteScrollDataSourceManagerTests {
+    // MARK: Tests - Inflation
+    @Test
+    func repeatsDataForEveryGroup() {
+        let manager: VCarouselInfiniteScrollDataSourceManager<Int> = Self.makeManager()
+
+        #expect(manager.count == 3)
+        #expect(manager.countInflated == 9)
+        #expect(manager.dataInflated == [1, 2, 3, 1, 2, 3, 1, 2, 3])
+    }
+
+    @Test
+    func givesNoInflatedDataForEmptyData() {
+        let manager: VCarouselInfiniteScrollDataSourceManager<Int> = Self.makeManager(data: [])
+
+        #expect(manager.countInflated == 0)
+        #expect(manager.dataInflated.isEmpty)
+    }
+
+    // MARK: Tests - Selection
+    @Test
+    func startsInInitialGroupAtIndexOfInitialSelection() {
+        let manager: VCarouselInfiniteScrollDataSourceManager<Int> = Self.makeManager(
+            initialGroupIndex: 1,
+            initialSelection: 2
+        )
+
+        #expect(manager.selectedIndexInflated == 4)
+        #expect(manager.selectedIndex == 1)
+        #expect(manager.selection == 2)
+    }
+
+    @Test
+    func startsAtFirstElementOfInitialGroupWhenInitialSelectionIsMissing() {
+        let manager: VCarouselInfiniteScrollDataSourceManager<Int> = Self.makeManager(
+            initialGroupIndex: 2,
+            initialSelection: 99
+        )
+
+        #expect(manager.selectedIndexInflated == 6)
+        #expect(manager.selectedIndex == 0)
+        #expect(manager.selection == 1)
+    }
+
+    @Test
+    func givesZeroSelectedIndexForEmptyData() {
+        let manager: VCarouselInfiniteScrollDataSourceManager<Int> = Self.makeManager(data: [])
+
+        #expect(manager.selectedIndex == 0)
+    }
+
+    @Test(
+        arguments: [
+            (
+                indexInflated: -4,
+                expectedIndex: 2,
+                expectedElement: 3
+            ),
+            (
+                indexInflated: -1,
+                expectedIndex: 2,
+                expectedElement: 3
+            ),
+            (
+                indexInflated: 0,
+                expectedIndex: 0,
+                expectedElement: 1
+            ),
+            (
+                indexInflated: 3,
+                expectedIndex: 0,
+                expectedElement: 1
+            ),
+            (
+                indexInflated: 7,
+                expectedIndex: 1,
+                expectedElement: 2
+            ),
+            (
+                indexInflated: 100,
+                expectedIndex: 1,
+                expectedElement: 2
+            )
+        ]
+    )
+    func wrapsInflatedIndexIntoOriginalData(
+        indexInflated: Int,
+        expectedIndex: Int,
+        expectedElement: Int
+    ) {
+        let manager: VCarouselInfiniteScrollDataSourceManager<Int> = Self.makeManager()
+
+        manager.selectedIndexInflated = indexInflated
+
+        #expect(manager.selectedIndex == expectedIndex)
+        #expect(manager.selection == expectedElement)
+        #expect(manager.element(atInflatedIndex: indexInflated) == expectedElement)
+    }
+
+    // MARK: Helpers
+    private static func makeManager(
+        data: [Int] = [1, 2, 3],
+        initialGroupIndex: Int = 1,
+        initialSelection: Int = 1
+    ) -> VCarouselInfiniteScrollDataSourceManager<Int> {
+        .init(
+            data: data,
+            numberOfDuplicateGroups: 3,
+            initialGroupIndex: initialGroupIndex,
+            initialSelection: initialSelection
+        )
+    }
+}
+
+#endif

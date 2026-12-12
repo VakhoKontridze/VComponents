@@ -143,63 +143,15 @@ struct VSideBar<Content>: View where Content: View {
 
     // Presentation Edge Dismiss
     private func isDraggedInCorrectDirection(_ dragValue: DragGesture.Value) -> Bool {
-        switch appearance.presentationEdge {
-        case .leading:
-            switch layoutDirection {
-            case .leftToRight:
-                return dragValue.translation.width <= 0
-
-            case .rightToLeft:
-                return dragValue.translation.width >= 0
-
-            @unknown default:
-                Logger.default.fault(
-                    "Unhandled 'LayoutDirection' '\(String(describing: layoutDirection))' in 'VSideBar'"
-                )
-                return false
-            }
-
-        case .trailing:
-            switch layoutDirection {
-            case .leftToRight:
-                return dragValue.translation.width >= 0
-
-            case .rightToLeft:
-                return dragValue.translation.width <= 0
-
-            @unknown default:
-                Logger.default.fault(
-                    "Unhandled 'LayoutDirection' '\(String(describing: layoutDirection))' in 'VSideBar'"
-                )
-                return false
-            }
-
-        case .top:
-            return dragValue.translation.height <= 0
-
-        case .bottom:
-            return dragValue.translation.height >= 0
-        }
+        presentationMath.isDraggedInCorrectDirection(translation: dragValue.translation)
     }
 
     private func didExceedSwipeDismissDistance(_ dragValue: DragGesture.Value) -> Bool {
-        switch appearance.presentationEdge {
-        case .leading:
-            abs(dragValue.translation.width) >=
-            appearance.swipeDismissDistance(containerDimension: currentWidth)
-
-        case .trailing:
-            abs(dragValue.translation.width) >=
-            appearance.swipeDismissDistance(containerDimension: currentWidth)
-
-        case .top:
-            abs(dragValue.translation.height) >=
-            appearance.swipeDismissDistance(containerDimension: currentHeight)
-
-        case .bottom:
-            abs(dragValue.translation.height) >=
-            appearance.swipeDismissDistance(containerDimension: currentHeight)
-        }
+        presentationMath.didExceedSwipeDismissDistance(
+            translation: dragValue.translation,
+            horizontalDistance: appearance.swipeDismissDistance(containerDimension: currentWidth),
+            verticalDistance: appearance.swipeDismissDistance(containerDimension: currentHeight)
+        )
     }
 
     // MARK: Presentation
@@ -226,28 +178,18 @@ struct VSideBar<Content>: View where Content: View {
 
     // MARK: Helpers
     // Presentation Edge Offsets
+    private var presentationMath: VSideBarPresentationMath {
+        .init(
+            presentationEdge: appearance.presentationEdge,
+            layoutDirection: layoutDirection
+        )
+    }
+
     private var initialOffset: CGSize {
-        let x: CGFloat = {
-            switch appearance.presentationEdge {
-            case .leading: -(currentWidth + modalPresenterContext.safeAreaInsets.leading)
-            case .trailing: currentWidth + modalPresenterContext.safeAreaInsets.trailing
-            case .top: 0
-            case .bottom: 0
-            }
-        }()
-
-        let y: CGFloat = {
-            switch appearance.presentationEdge {
-            case .leading: 0
-            case .trailing: 0
-            case .top: -(currentHeight + modalPresenterContext.safeAreaInsets.top)
-            case .bottom: currentHeight + modalPresenterContext.safeAreaInsets.bottom
-            }
-        }()
-
-        return CGSize(
-            width: x,
-            height: y
+        presentationMath.initialOffset(
+            width: currentWidth,
+            height: currentHeight,
+            safeAreaInsets: modalPresenterContext.safeAreaInsets
         )
     }
 }

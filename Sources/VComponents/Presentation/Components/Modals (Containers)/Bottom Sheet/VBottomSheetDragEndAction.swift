@@ -11,7 +11,7 @@ import SwiftUI
 @available(tvOS, unavailable)
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
-nonisolated enum VBottomSheetDragEndAction {
+nonisolated enum VBottomSheetDragEndAction: Equatable {
     // MARK: Cases
     case dismiss
     case snap(CGFloat)

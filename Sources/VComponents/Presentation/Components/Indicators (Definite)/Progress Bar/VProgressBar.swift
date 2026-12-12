@@ -40,19 +40,7 @@ public struct VProgressBar: View {
     {
         self.appearance = appearance
 
-        let ratio: Double = {
-            guard
-                total > 0,
-                total.isFinite,
-                value.isFinite
-            else {
-                return 0
-            }
-
-            return Double(value) / Double(total)
-        }()
-
-        self.progress = ratio.clamped(to: 0...1)
+        self.progress = VProgressBarValueMath.progress(value: value, total: total)
     }
 
     // MARK: Body

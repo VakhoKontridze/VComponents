@@ -261,10 +261,7 @@ struct VNotification<CustomContent>: View where CustomContent: View {
 
     // Presentation Edge Dismiss
     private func isDraggedInCorrectDirection(_ dragValue: DragGesture.Value) -> Bool {
-        switch appearance.presentationEdge {
-        case .top: dragValue.translation.height <= 0
-        case .bottom: dragValue.translation.height >= 0
-        }
+        presentationMath.isDraggedInCorrectDirection(translationHeight: dragValue.translation.height)
     }
 
     private func didExceedSwipeDismissDistance(_ dragValue: DragGesture.Value) -> Bool {
@@ -307,25 +304,21 @@ struct VNotification<CustomContent>: View where CustomContent: View {
 
     // MARK: Helpers
     // Offsets
+    private var presentationMath: NotificationPresentationMath {
+        .init(presentationEdge: appearance.presentationEdge)
+    }
+
     private var initialOffset: CGFloat {
-        switch appearance.presentationEdge {
-        case .top: -height
-        case .bottom: height
-        }
+        presentationMath.initialOffset(height: height)
     }
 
     private var presentedOffset: CGFloat {
-        switch appearance.presentationEdge {
-        case .top:
-            modalPresenterContext.safeAreaInsets.top + appearance.marginPresentedEdge
-
-        case .bottom:
-            -(
-                modalPresenterContext.safeAreaInsets.bottom +
-                keyboardInset +
-                appearance.marginPresentedEdge
-            )
-        }
+        presentationMath.presentedOffset(
+            safeAreaInsetTop: modalPresenterContext.safeAreaInsets.top,
+            safeAreaInsetBottom: modalPresenterContext.safeAreaInsets.bottom,
+            keyboardInset: keyboardInset,
+            marginPresentedEdge: appearance.marginPresentedEdge
+        )
     }
 
     private var keyboardInset: CGFloat {

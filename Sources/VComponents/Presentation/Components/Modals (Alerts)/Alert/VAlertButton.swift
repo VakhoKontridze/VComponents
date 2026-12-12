@@ -16,7 +16,7 @@ public struct VAlertButton: VAlertButtonProtocol {
     // MARK: Properties
     private var isEnabled: Bool = true
     private let action: (() -> Void)?
-    private let title: String
+    let title: String
     let role: Role
 
     // MARK: Initializers

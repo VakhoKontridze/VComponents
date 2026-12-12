@@ -1,0 +1,21 @@
+{
+  "configurations" : [
+    {
+      "id" : "5B1F3C0E-7A24-4D6B-9E58-3C2A8F4D1B67",
+      "name" : "Configuration 1",
+      "options" : {}
+    }
+  ],
+  "defaultOptions" : {},
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "VComponentsTests",
+        "name" : "VComponentsTests"
+      }
+    }
+  ],
+  "version" : 1
+}
