@@ -31,6 +31,7 @@ VCarousel
 - Issue where `VCarouselInfiniteScrollDataSourceManager.element(atInflatedIndex:)` crashes on a negative index is fixed, as it now wraps around `data`
 - `VCarouselInfiniteScrollDataSourceManager` now logs an error when `initialSelection` isn't contained in `data`
 - Issue where `VCarouselInfiniteScrollDataSourceManager` crashes when `numberOfDuplicateGroups` is negative is fixed, as it's now treated as `0`
+- Issue where `VCarouselInfiniteScrollDataSourceManager` starts at an index that no item has when `initialGroupIndex` is negative or past the last group is fixed, as it's now treated as the first or the last group
 
 VNotification
 

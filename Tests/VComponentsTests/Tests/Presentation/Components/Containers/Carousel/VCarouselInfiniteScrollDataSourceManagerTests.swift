@@ -8,7 +8,7 @@
 #if !os(tvOS)
 
 import Testing
-@testable import VComponents
+import VComponents
 
 struct VCarouselInfiniteScrollDataSourceManagerTests {
     // MARK: Tests - Inflation
@@ -85,6 +85,60 @@ struct VCarouselInfiniteScrollDataSourceManagerTests {
         #expect(manager.selectedIndexInflated == 6)
         #expect(manager.selectedIndex == 0)
         #expect(manager.selection == 1)
+    }
+
+    @Test(
+        arguments: [
+            (
+                initialGroupIndex: -5,
+                expectedIndexInflated: 1
+            ),
+            (
+                initialGroupIndex: -1,
+                expectedIndexInflated: 1
+            ),
+            (
+                initialGroupIndex: 2,
+                expectedIndexInflated: 7
+            ),
+            (
+                initialGroupIndex: 3,
+                expectedIndexInflated: 7
+            ),
+            (
+                initialGroupIndex: Int.max,
+                expectedIndexInflated: 7
+            )
+        ]
+    )
+    func startsInNearestGroupWhenInitialGroupIndexIsOutOfBounds(
+        initialGroupIndex: Int,
+        expectedIndexInflated: Int
+    ) {
+        let manager: VCarouselInfiniteScrollDataSourceManager<Int> = Self.makeManager(
+            initialGroupIndex: initialGroupIndex,
+            initialSelection: 2
+        )
+
+        #expect(manager.selectedIndexInflated == expectedIndexInflated)
+        #expect(manager.selection == 2)
+    }
+
+    @Test(
+        arguments: [
+            -2,
+            0
+        ]
+    )
+    func startsInFirstGroupWhenThereAreNoGroups(numberOfDuplicateGroups: Int) {
+        let manager: VCarouselInfiniteScrollDataSourceManager<Int> = Self.makeManager(
+            numberOfDuplicateGroups: numberOfDuplicateGroups,
+            initialGroupIndex: 1,
+            initialSelection: 2
+        )
+
+        #expect(manager.selectedIndexInflated == 1)
+        #expect(manager.selection == 2)
     }
 
     @Test

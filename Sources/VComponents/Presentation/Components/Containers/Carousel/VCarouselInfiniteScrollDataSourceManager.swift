@@ -7,6 +7,7 @@
 
 public import Foundation
 import OSLog
+import VCore
 
 /// Object that inflates data source to create an illusion of infinite scroll when using `VCarousel`.
 ///
@@ -108,6 +109,8 @@ public final class VCarouselInfiniteScrollDataSourceManager<Element> where Eleme
 
     // MARK: Initializers
     /// Initializes `VCarouselInfiniteScrollDataSourceManager` with data and inflation parameters.
+    ///
+    /// Negative `initialGroupIndex` is treated as `0`, and one past the last group as the last.
     public init(
         data: [Element],
         numberOfDuplicateGroups: Int,
@@ -116,11 +119,12 @@ public final class VCarouselInfiniteScrollDataSourceManager<Element> where Eleme
     ) {
         self.data = data
 
-        self._numberOfDuplicateGroups = Self.nonNegativeNumberOfDuplicateGroups(numberOfDuplicateGroups)
+        let numberOfDuplicateGroups: Int = Self.nonNegativeNumberOfDuplicateGroups(numberOfDuplicateGroups)
+        self._numberOfDuplicateGroups = numberOfDuplicateGroups
 
         self.selectedIndexInflated = Self.indexInflated(
             count: data.count,
-            groupIndex: initialGroupIndex,
+            groupIndex: initialGroupIndex.clamped(to: 0...max(0, numberOfDuplicateGroups-1)), // Keeps the start on an item
             index: {
                 guard let index: Int = data.firstIndex(of: initialSelection) else {
                     Logger.default.error("Initial selection isn't contained in data in 'VCarouselInfiniteScrollDataSourceManager'")
