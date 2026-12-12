@@ -74,6 +74,8 @@ VCompactPageIndicator
 VRollingCounter
 
 - Issue where component crashes when value is infinite is fixed, as it now shows nothing, as it does for `nan`
+- Issue where component shows nothing for a negative value is fixed, as it now shows the minus sign, drawn with digit text configuration
+- Issue where digits are laid out right to left in a right-to-left layout direction is fixed, as the digits' row is now always left to right
 - Issue where component crashes when value's formatted string gets shorter while keeping its leading characters, such as `100` to `10`, is fixed
 - Issue where component crashes when value's formatted string grows by more than one character, such as `1` to `100`, is fixed
 - Issue where component crashes when a non-highlightable separator appears past the old value's length, such as `9` to `1,000`, is fixed

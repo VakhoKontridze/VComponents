@@ -21,15 +21,21 @@ public struct VRollingCounterAppearance {
 
     // MARK: Properties - Digit Text
     /// Digit text configuration.
+    ///
+    /// Also applies to the minus sign of a negative value.
     public var digitTextConfiguration: TextConfiguration = .init(
         color: .primary,
         font: .body.bold()
     )
 
     /// Digit text margins.
+    ///
+    /// Also applies to the minus sign of a negative value.
     public var digitTextMargins: EdgeInsets = .init()
 
     /// Digit text `Y` offset relative to other components.
+    ///
+    /// Also applies to the minus sign of a negative value.
     public var digitTextOffsetY: CGFloat = 0
 
     /// Digit text increment rolling edge.

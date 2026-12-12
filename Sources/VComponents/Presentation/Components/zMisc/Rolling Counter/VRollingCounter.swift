@@ -9,7 +9,7 @@ import OSLog
 public import SwiftUI
 import VCore
 
-/// Text component that highlights change in a floating-absolute number.
+/// Text component that highlights change in a floating-point number.
 ///
 ///     @State private var value: Double = 10_000
 ///
@@ -92,7 +92,7 @@ public struct VRollingCounter: View {
     @State private var components: [any VRollingCounterComponentProtocol]?
 
     // MARK: Properties - Operation
-    @State private var operation: Operation = .none
+    @State private var operation: VRollingCounterOperation = .none
 
     // MARK: Initializers
     /// Initializes `VRollingCounter` with value.
@@ -127,6 +127,7 @@ public struct VRollingCounter: View {
                         content: digitView
                     )
                 }
+                .environment(\.layoutDirection, .leftToRight) // Like native `ProgressView`, forces LTR, as digits read left to right in any layout direction
                 .clipped() // Prevents clipping from animations
             }
         }
@@ -169,6 +170,17 @@ public struct VRollingCounter: View {
                         .identity
                     }
                 }())
+
+        case let sign as VRollingCounterSignComponent:
+            Text(sign.stringRepresentation)
+                .textConfiguration(
+                    appearance
+                        .digitTextConfiguration
+                        .withColor(sign.isHighlighted ? highlightedColor : nil)
+                )
+                .padding(appearance.digitTextMargins)
+                .offset(y: appearance.digitTextOffsetY)
+                .transition(.identity)
 
         case let groupingSeparator as VRollingCounterGroupingSeparatorComponent:
             Text(groupingSeparator.stringRepresentation)
@@ -228,7 +240,7 @@ public struct VRollingCounter: View {
             {
                 components = newComponents
 
-                operation = Operation(oldValue: oldValue, newValue: newValue)
+                operation = VRollingCounterOperation(oldValue: oldValue, newValue: newValue)
             },
             completion: {
                 withAnimation(appearance.dehighlightAnimation) {
@@ -242,27 +254,6 @@ public struct VRollingCounter: View {
                 }
             }
         )
-    }
-
-    // MARK: Types
-    nonisolated private enum Operation {
-        // MARK: Cases
-        case none
-        case decrement
-        case increment
-
-        // MARK: Initializers
-        init(oldValue: CGFloat, newValue: CGFloat) {
-            self = {
-                if newValue > oldValue {
-                    .increment
-                } else if newValue < oldValue {
-                    .decrement
-                } else {
-                    .none
-                }
-            }()
-        }
     }
 }
 

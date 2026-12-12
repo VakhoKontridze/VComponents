@@ -67,6 +67,11 @@ struct VRollingCounterFactory {
                     )
                 }
 
+            } else if charStr == numberFormatter.minusSign {
+                components.append(
+                    VRollingCounterSignComponent(id: nil, value: charStr)
+                )
+
             } else {
                 Logger.default.error("Invalid 'Character' '\(char)' used in 'VRollingCounter'")
                 return nil
@@ -213,6 +218,29 @@ struct VRollingCounterFactory {
                         )
                     )
                 }
+
+            } else if charStr == numberFormatter.minusSign {
+                let isHighlighted: Bool = {
+                    if appearance.highlightsOnlyTheAffectedCharacters {
+                        i >= firstChangedIndex
+                    } else {
+                        true
+                    }
+                }()
+
+                components.append(
+                    VRollingCounterSignComponent(
+                        id: {
+                            if isHighlighted {
+                                nil
+                            } else {
+                                oldComponents[safe: i]?.id
+                            }
+                        }(),
+                        value: charStr,
+                        isHighlighted: isHighlighted
+                    )
+                )
 
             } else {
                 Logger.default.error("Invalid 'Character' '\(char)' used in 'VRollingCounter'")

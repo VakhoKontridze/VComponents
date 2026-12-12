@@ -1,0 +1,107 @@
+{
+  "completed": [
+    "D22: VRollingCounterFactory now builds a new VRollingCounterSignComponent from the formatter's own minus sign (NumberFormatter.minusSign) in both components functions; the diff variant highlights and reuses ids for it like a digit, so 5 to -5 highlights every digit with fresh ids, -1,234.5 to -1,235.5 keeps the sign and its id, and the sign draws with the digit text configuration, margins, and offset and a .identity transition. nan and infinity still give nil. VRollingCounter gets the sign case; the Appearance docs say the digit configuration also covers the sign; the type doc 'floating-absolute' is now 'floating-point'",
+    "D22 (C3): the private Operation enum moved out of VRollingCounter into the internal VRollingCounterOperation (own file, Double inputs), tested across zero; roll direction follows the value, so -1 to 1 increments and 1 to -1 decrements",
+    "D23: VCompactPageIndicatorGeometry scale step is (1 - edgeDotScale) / side, so the scale at index i from the outermost is edgeDotScale + i * (1 - edgeDotScale) / side and reaches 1 at index side; 0.5 draws as before. Start (mirrors the end helper), center, and end all go through that one helper; the Appearance doc for edgeDotScale now states the even run, and the [0.5, 0.75, 1, 1, 1, 0.75, 0.5] example still holds",
+    "D23 tests: the 0.25 expectations changed from 0.375 to 0.625 (they pinned the old step), plus new tests for side 3 (visible 9) in all three regions, edgeDotScale 0 and 1",
+    "C2: the three all-caps labels in VCompactPageIndicatorGeometry are now '// MARK: Scale - Start Edge', 'Scale - Center', and 'Scale - End Edge', under the Scale section those helpers already sat in; a grep of Sources and Tests for any other all-caps comment found none (TODO, FIXME, acronyms, and 'Unsafe (DEBUG)' notes aside)",
+    "C1: grepped Sources, Tests, and Package.swift for Swift., Swift::, SwiftUI., VCore., Foundation., and any Module::name qualifier, in code and docs: no hit, so nothing to change",
+    "D25: a negative total acts as 0 in VPageIndicator (new internal VPageIndicatorMath, clamped in its init, builds the index list the body iterates) and in VCompactPageIndicator (VCompactPageIndicatorGeometry's new init clamps total; the view reads geometry.total for its range, the total > visible check, and the standard indicator it hands to); a negative length acts as 0 in VCodeEntryView (VCodeEntryViewTextRules' new init clamps length; the view's ForEach and spacer check read textRules.length, and prefix(length) no longer traps); a negative numberOfDuplicateGroups acts as 0 in VCarouselInfiniteScrollDataSourceManager, at init and at every later set. Zero is safe in each: empty index lists, an empty ForEach, empty dataInflated and countInflated 0, and selection still wraps",
+    "D25 docs: 'Negative total is treated as 0' on the four page indicator initializers, on VCodeEntryViewAppearance.length, and on numberOfDuplicateGroups",
+    "D3: moved nothing",
+    "Tests added or changed (VRollingCounterOperationTests is the exception, see the finding 6 line, and fails-without-fix was shown by reasoning for the others and by the verifier's probes): VRollingCounterFactoryTests (sign for -1,234.5, -7 without fractions, sign kept between negatives, crossing zero both ways), VRollingCounterOperationTests (new), VCompactPageIndicatorGeometryTests (even scale run, 0 and 1 edges, negative and zero total), VPageIndicatorMathTests (new), VCodeEntryViewTextRulesTests (negative and zero length, empty text full at zero length), VCarouselInfiniteScrollDataSourceManagerTests (negative and zero groups at init, negative later)",
+    "CHANGELOG.md entries under the open 9.3.0(85): VPageIndicator, VCompactPageIndicator (even edge scale, negative total), VCodeEntryView, VRollingCounter (negative value), and VCarousel (negative numberOfDuplicateGroups)",
+    "Lint pass on every touched Swift file: swiftlint --fix (no changes), the ten audit rules (no violations), build warnings read (none in touched files)",
+    "Skills read from ~/.claude/skills: swift-view (Math Types), swift-code-organization, swift-idioms, swift-lint, plus the packet's list as they bore on the edits",
+    "Verify finding 1 held on the trace (center window starts at current - (side+1), the drawn dots at current - middle, equal only for centerDots 3): VCompactPageIndicatorGeometry.centerVisibleIndex now uses current - middle. New test scalesTheVisibleWindowAroundTheCurrentPageForAnyCenterDots covers centerDots 1, 3, and 5 at edgeDotScale 0, 0.5, and 1 (nine rows, 7 visible, tolerance compare for the thirds); CHANGELOG line added under VCompactPageIndicator",
+    "Finding 2: the digits' HStack in VRollingCounter takes .environment(\\.layoutDirection, .leftToRight), as VContinuousSpinner does; only that row is pinned, the ZStack and the component's own frame still follow the parent's layout direction. CHANGELOG line added under VRollingCounter. Not testable (a view), traced only",
+    "Finding 3: the carousel backing property is now _numberOfDuplicateGroups with no blank line between it and its accessor",
+    "Finding 4: VCompactPageIndicator.geometry moved from Properties - Parameters to Helpers, beside isValid",
+    "Finding 5: looked at every view that builds a math type from this and the previous test session (VSlider, VRangeSlider, VSideBar, VNotification, VToast, VPageIndicator, VCompactPageIndicator, VCodeEntryView, the two pagers, VProgressBar): all but VCodeEntryView already build it under Helpers or call a static function. VCodeEntryView.textRules moved from Properties - Texts to a new Helpers section after Actions",
+    "Finding 6: corrected the claim below -- VRollingCounterOperationTests passes with the sign fix removed, as the enum moved with its logic unchanged; it pins the extraction and the roll direction across zero, and is not a fails-without-fix test. The five sign tests in VRollingCounterFactoryTests are the ones that fail without the D22 fix",
+    "Finding 7 left alone: CHANGELOG.md's ### headings are the orchestrator's"
+  ],
+  "files": [
+    "CHANGELOG.md",
+    "Documentation/Sessions/2026-12-12-review-fixes/Handoffs/3-library.json",
+    "Sources/VComponents/Presentation/Components/Containers/Carousel/VCarouselInfiniteScrollDataSourceManager.swift",
+    "Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicator.swift",
+    "Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicatorAppearance.swift",
+    "Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicatorGeometry.swift",
+    "Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator/VPageIndicator.swift",
+    "Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator/VPageIndicatorMath.swift",
+    "Sources/VComponents/Presentation/Components/Inputs/Code Entry View/VCodeEntryView.swift",
+    "Sources/VComponents/Presentation/Components/Inputs/Code Entry View/VCodeEntryViewAppearance.swift",
+    "Sources/VComponents/Presentation/Components/Inputs/Code Entry View/VCodeEntryViewTextRules.swift",
+    "Sources/VComponents/Presentation/Components/zMisc/Rolling Counter/VRollingCounter.swift",
+    "Sources/VComponents/Presentation/Components/zMisc/Rolling Counter/VRollingCounterAppearance.swift",
+    "Sources/VComponents/Presentation/Components/zMisc/Rolling Counter/VRollingCounterComponent.swift",
+    "Sources/VComponents/Presentation/Components/zMisc/Rolling Counter/VRollingCounterFactory.swift",
+    "Sources/VComponents/Presentation/Components/zMisc/Rolling Counter/VRollingCounterOperation.swift",
+    "Tests/VComponentsTests/Tests/Presentation/Components/Containers/Carousel/VCarouselInfiniteScrollDataSourceManagerTests.swift",
+    "Tests/VComponentsTests/Tests/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicatorGeometryTests.swift",
+    "Tests/VComponentsTests/Tests/Presentation/Components/Indicators (Definite)/Page Indicator/VPageIndicatorMathTests.swift",
+    "Tests/VComponentsTests/Tests/Presentation/Components/Inputs/Code Entry View/VCodeEntryViewTextRulesTests.swift",
+    "Tests/VComponentsTests/Tests/Presentation/Components/zMisc/Rolling Counter/VRollingCounterFactoryTests.swift",
+    "Tests/VComponentsTests/Tests/Presentation/Components/zMisc/Rolling Counter/VRollingCounterOperationTests.swift"
+  ],
+  "leftUndone": [
+    "Other public counts with the same trap, reported and not fixed: VCompactPageIndicatorAppearance.visibleDots and centerDots (validation only checks odd and visible > center, so visibleDots -1 with centerDots -3 passes it, then the geometry's windows build ranges from negative bounds and the body would trap); VRollingCounterAppearance.minFractionDigits and maxFractionDigits (a negative count goes straight to NumberFormatter, not checked); VCompactPageIndicator's current is not clamped and a negative current with a total over visible reaches the region switch's 0..<middle+1 and total-middle-1..<total patterns (they don't trap, but the scale lookups for it were not walked); VCarouselInfiniteScrollDataSourceManager's initialGroupIndex can be negative, which gives a negative selectedIndexInflated that selectedIndex and selection already wrap; VProgressBar total is already guarded by its init (total > 0)",
+    "VRollingCounter shows the formatter's own text for a value that rounds to zero from below, such as -0.001 at two fraction digits, which NumberFormatter prints as -0.00, so the counter shows a minus sign before zeros. Left as the formatter's output, per the task; a product call if it should show 0.00",
+    "The sign's look (digit text configuration, no roll transition) is a default I chose; a separate signTextConfiguration on the Appearance would be new public API, not added",
+    "Not run: tvOS, watchOS, and visionOS builds, since CLAUDE.md names only the macOS and iOS Simulator ones"
+  ],
+  "notesForNext": [
+    "Test counts come from runs started after 22:31 on 2026-12-12, in the scratchpad folder vcomponents-fixes/ (own derived data), after the window the coordinator named (21:51 to 22:05) -- macOS 306 test cases passed, iOS 146 tests in 21 suites passed on iPhone 18 Pro, third try is not needed as the first passed; both builds clean. HEAD was 81b7741f (README only) at the time",
+    "Proposed commit split, one theme each, in this order. CHANGELOG.md holds hunks for all three, so stage it per commit with git add -p (or edit the entries into place)",
+    "Commit 1 -- 'Show the minus sign of a negative value in VRollingCounter' -- files: R+zMisc/Rolling Counter/ (VRollingCounter.swift, VRollingCounterAppearance.swift, VRollingCounterComponent.swift, VRollingCounterFactory.swift, new VRollingCounterOperation.swift), T+zMisc/Rolling Counter/ (VRollingCounterFactoryTests.swift, new VRollingCounterOperationTests.swift), and the CHANGELOG hunk under VRollingCounter ('Issue where component shows nothing for a negative value...')",
+    "Commit 2 -- 'Scale VCompactPageIndicator's edge dots evenly up to full size' -- files: VCompactPageIndicatorGeometry.swift (the step formula and the three MARKs; its init hunk belongs to commit 3, so stage with git add -p, or commit the geometry file here whole and note the init in the message), VCompactPageIndicatorAppearance.swift (edgeDotScale doc), VCompactPageIndicatorGeometryTests.swift (the 0.625 and new scale tests; its negative-total test belongs to commit 3), and the CHANGELOG bullet 'Issue where edge dots reach full size only when edgeDotScale is 0.5...'. The C2 MARK change can ride in this commit, as it is the same file, or be its own tiny commit 'Name VCompactPageIndicatorGeometry's groups with MARKs'",
+    "Commit 3 -- 'Treat a negative total, length, or group count as zero' -- files: VPageIndicator.swift, new VPageIndicatorMath.swift, VCompactPageIndicator.swift, VCompactPageIndicatorGeometry.swift (init hunk), VCodeEntryView.swift, VCodeEntryViewAppearance.swift, VCodeEntryViewTextRules.swift, VCarouselInfiniteScrollDataSourceManager.swift, T+Indicators (Definite)/Page Indicator/VPageIndicatorMathTests.swift, the geometry test's negative-total hunk, VCodeEntryViewTextRulesTests.swift, VCarouselInfiniteScrollDataSourceManagerTests.swift, and the CHANGELOG bullets for VPageIndicator, VCompactPageIndicator (total), VCodeEntryView, and VCarousel",
+    "Documentation/Sessions/2026-12-12-review-fixes/ is the orchestrator's; commit it with the session or leave it out as the repo's habit goes",
+    "What to test by hand: VRollingCounter in its preview with a value stepping across zero (the minus sign appears, no crash, digits roll and highlight, the sign doesn't roll); VCompactPageIndicator with edgeDotScale 0.25 and then 0.5 (0.5 looks as before; 0.25 shows dots at 0.25, 0.625, then full size); VPageIndicator and VCompactPageIndicator with total -3 (nothing shows, no crash); VCodeEntryView with length -2 (nothing shows, no crash); a carousel manager given numberOfDuplicateGroups -1. Device-only: none",
+    "Debugging note for future work: an @Observable stored property with a didSet that assigns to itself recurses forever (the macro's setter calls the observer, which calls the setter again), and it crashed the whole test process at first; the carousel property is now a computed one over a private stored value",
+    "Commit split update: the center-window fix (current - middle) and its test belong to commit 2 (compact page indicator scale) with its CHANGELOG bullet 'Issue where center edge dots are scaled from the wrong position...'; the VRollingCounter RTL pin and its CHANGELOG bullet go to commit 1 or a commit of its own, 'Lay out VRollingCounter digits left to right in any layout direction'; the Helpers moves in VCompactPageIndicator.swift (commit 3 holds that file) and VCodeEntryView.swift (commit 3) ride with commit 3"
+  ],
+  "commandsResult": [
+    {
+      "command": "xcodebuild -scheme VComponents -destination 'platform=macOS' test (own derived data, started 22:31)",
+      "exitCode": 0,
+      "summary": "TEST SUCCEEDED, 306 test cases passed, 0 failed, no warnings in touched files"
+    },
+    {
+      "command": "xcodebuild -scheme VComponents -destination 'platform=iOS Simulator,name=iPhone 18 Pro' -parallel-testing-enabled NO test (started 22:32)",
+      "exitCode": 0,
+      "summary": "TEST SUCCEEDED, 146 tests in 21 suites passed, 0 failed (earlier tries failed on simulator infrastructure shared with other agents -- channel disconnected, device prepare, signal kill -- and are not counted)"
+    },
+    {
+      "command": "xcodebuild -scheme VComponents -destination 'platform=macOS' build",
+      "exitCode": 0,
+      "summary": "build succeeded, 0 warnings in touched files"
+    },
+    {
+      "command": "xcodebuild -scheme VComponents -destination 'generic/platform=iOS Simulator' build",
+      "exitCode": 0,
+      "summary": "build succeeded, 0 warnings in touched files"
+    },
+    {
+      "command": "swiftlint --fix, then the ten audit rules, over the touched Swift files",
+      "exitCode": 0,
+      "summary": "no fixes applied, 0 violations"
+    }
+  ],
+  "rulings": [
+    "Added VRollingCounterSignComponent, drawn with the digit text configuration, margins, and offset and an identity transition -- the Appearance has no sign slot and a new public property would be API the task didn't ask for -- if the user wants its own look, add signTextConfiguration to the Appearance and one more case in the view",
+    "The sign is read from NumberFormatter.minusSign and highlighted by the digit rule (index at or after the first changed character) -- keeps the formatter's output the one source and the roll highlight consistent -- if a locale put the sign elsewhere (a suffix or U+2212 mark), the branch still matches the formatter's own string, as the factory pins locale en",
+    "Moved the rolling counter's private Operation to the internal VRollingCounterOperation with a test -- C3 for a view this change touched, and the zero-crossing direction is the only logic the 'digit transitions across zero' item leaves to pin -- costs one more small file; the old enum took CGFloat, the new one takes Double, the same call site",
+    "VPageIndicator gets its own VPageIndicatorMath (clamp and the index list) rather than sharing with the compact geometry -- the plain indicator had no math type and a view isn't tested, so the clamp had to live where a test reaches it -- two one-line max(0, total) clamps, one per component, instead of one shared helper",
+    "VCodeEntryView clamps in VCodeEntryViewTextRules' init and the view reads textRules.length, rather than clamping the Appearance property -- one clamp covers both the text truncation and the character count, and it is testable -- appearance.length itself still reads raw if someone reads it outside the view",
+    "numberOfDuplicateGroups became a computed property over a private stored value, with a private static clamp used by the init and the setter -- a didSet on an @Observable property recurses -- if the Observation macro changes how it treats private stored properties, readers of the public one may stop updating (tests read it, not observe it)",
+    "Put the three geometry MARKs under 'Scale - ...' rather than 'Helpers - ...' -- the helpers already sat under the Scale section, and the packet said to match it -- none",
+    "Moved the new initializers after the Properties sections in VCodeEntryViewTextRules and VCompactPageIndicatorGeometry -- swift-code-organization order (Properties, then Initializers) -- none",
+    "The RTL pin sits on the digits' HStack, not on the ZStack or the component -- the verify finding asked for the digits' row only, so the parent's alignment still applies -- if a parent relies on the whole counter mirroring, it no longer does for the digits",
+    "Test tolerance 0.00001 for the centerDots 1 rows -- thirds are not exact in CGFloat -- a wrong scale closer than 0.00001 would pass"
+  ],
+  "skillQuestions": [
+    "swift-view's Math Types says a type that works out where parts sit takes the Geometry suffix, and a math type holds shared inputs. It doesn't say where a clamp of a public count belongs when the view itself isn't tested and several components share the same trap (page indicators, code entry view, carousel manager). I put it in each component's math type or initializer; a rule saying so, or naming a shared helper, would settle it"
+  ]
+}

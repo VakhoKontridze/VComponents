@@ -90,3 +90,24 @@ nonisolated struct VRollingCounterDecimalSeparatorComponent: VRollingCounterComp
         self.isHighlighted = isHighlighted
     }
 }
+
+nonisolated struct VRollingCounterSignComponent: VRollingCounterComponentProtocol {
+    // MARK: Properties
+    let id: String
+
+    let value: String
+    var stringRepresentation: String { value }
+
+    var isHighlighted: Bool
+
+    // MARK: Initializers
+    init(
+        id: String?, // If `nil`, new one will be generated
+        value: String,
+        isHighlighted: Bool = false
+    ) {
+        self.id = id ?? Self.generateID()
+        self.value = value
+        self.isHighlighted = isHighlighted
+    }
+}

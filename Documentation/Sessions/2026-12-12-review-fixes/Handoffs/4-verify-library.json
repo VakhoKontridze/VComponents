@@ -1,0 +1,64 @@
+{
+  "completed": [
+    "Rolling counter, locales: the factory pins Locale(identifier: \"en\") (VRollingCounterFactory.swift:258), so the sign is always the one Character U+002D, in every device locale. A negative value never silently shows nothing. Without the pin it would: ar, ar_EG, he, fa, and ur give a two-Character minusSign (U+200E or U+061C beside the sign), which no single Character equals, while sv and nb give U+2212, which matches",
+    "Rolling counter, styles: currency and percent in en keep '-' as the sign, currencyAccounting gives parentheses and a custom negativePrefix its own text, which the branch would miss. None is reachable, as the formatter is private, .decimal, and the Appearance exposes only digits and separators",
+    "Rolling counter, changes: 5 to -5, -5 to 5, 5 to -1,234.5 and back, -9 to -10 and back, -999 to -1,000 and back, 1,000,000 to -1 and back, -999.995 to 0: right text, no crash, unique ids, right operation. -0.0 gives 0.00. -0.001 gives -0.00, see leftUndone",
+    "Page indicator scales at edgeDotScale 0, 0.3, 0.5, and 1, at start, center, and end, for visible/center 7/3, 7/5, 5/3, 5/1, 9/3, 9/5, 7/1. Start and end are right in all. Center is right only for centerDots 3, see the first finding",
+    "numberOfDuplicateGroups: observation fires through numberOfDuplicateGroups, countInflated, and dataInflated, +=, a @Bindable binding, and a negative set all work, and the public signature is unchanged",
+    "Negative and zero counts: walked each view's body. VPageIndicator, VCompactPageIndicator, and VCodeEntryView read only the clamped count, and VCarousel gets 0..<0. None of the touched components declares an accessibility value, so there is none to break",
+    "VPageIndicatorMath is worth its type: swift-view's Math Types moves math out once it can be wrong where a preview doesn't show it, and names clamping and an empty range. Three initializers would otherwise repeat the clamp, where no test reaches it",
+    "Tests without their fix: the five sign tests, the four changed or new scale tests, and every negative-count test fail or trap. VRollingCounterOperationTests passes, see the findings",
+    "CHANGELOG: every new entry is true, except the even edge scale one, which doesn't hold in the center for centerDots other than 3, see the first finding",
+    "C1 and C2: grepped Sources and Tests, no module qualifier and no all-caps label left. D3: nothing moved",
+    "Skills read: swift-view through Text Styling with Math Types whole, swift-component through A Stateful Appearance, and swift-code-organization, swift-testing, swift-comments, swift-naming, swift-idioms, swift-spacing, swift-formatting, swift-explicit-types, swift-control-flow, swift-safety, swift-logging, and swift-lint, the last few pages of some left out"
+  ],
+  "files": [
+    "Documentation/Sessions/2026-12-12-review-fixes/Handoffs/4-verify-library.json"
+  ],
+  "leftUndone": [
+    "Product question: a value that rounds to zero from below, such as -0.001, now shows -0.00, and crossing from 0 to it highlights every digit. Before this change it showed nothing. Should it show 0.00?",
+    "The real package wasn't built or tested here, as the machine's load average was about 450. The changed logic and its test files ran in a scratch package with stubbed Appearances and VCore helpers. The builder's xcodebuild results are taken as claimed, and no view was rendered"
+  ],
+  "notesForNext": [
+    "[adjacent] Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicatorGeometry.swift:170 -- the center window starts at current - (side+1), while the dots on screen start at current - middle, and the two agree only for centerDots 3. With visibleDots 7, centerDots 5, and edgeDotScale 0.5 the center draws [1, 0.5, 1, 1, 1, 1, 1], and with 5 and 1 [0.75, 1, 0.75, 0.5, 1] -- D23 and the CHANGELOG line it adds, 'scale evenly from edgeDotScale at the outermost dot', and the edgeDotScale doc. The line predates the change -- use current - middle, which gave the right scales for 7/3, 7/5, 5/1, 9/5, and 7/1, and add a center test with centerDots other than 3, since every scale test uses 3",
+    "[adjacent] Sources/VComponents/Presentation/Components/zMisc/Rolling Counter/VRollingCounter.swift:123 -- the digits sit in an HStack, which mirrors in a right-to-left layout, so in Arabic or Hebrew 1,234.50 reads 05.432,1 and the new sign lands on the right, as 00.5-. Traced with an HStack probe, not by rendering the component -- wrong result, D22 shows the negative number -- force .environment(\\.layoutDirection, .leftToRight) on the HStack, as VContinuousSpinner.swift:48 does",
+    "Sources/VComponents/Presentation/Components/Containers/Carousel/VCarouselInfiniteScrollDataSourceManager.swift:84 -- backing storage is named storedNumberOfDuplicateGroups -- a leading _ marks backing storage, as _value behind value (swift-naming), and the repo does so in VBottomSheet and VTextField -- _numberOfDuplicateGroups, which compiles and observes under @Observable",
+    "Sources/VComponents/Presentation/Components/Containers/Carousel/VCarouselInfiniteScrollDataSourceManager.swift:83 -- a blank line parts the accessor from its backing property -- a backing property hugs the multi-line accessor that wraps it (swift-spacing) -- remove the blank line",
+    "[adjacent] Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicator.swift:78 -- geometry sits under Properties - Parameters -- a view builds its math type in one computed property under // MARK: Helpers (swift-view, Math Types), as VPageIndicator.swift:216 does -- move it beside isValid",
+    "Documentation/Sessions/2026-12-12-review-fixes/Handoffs/3-library.json, 'Tests added or changed, each of which fails without its fix' -- VRollingCounterOperationTests passes with the sign fix removed, as the enum moved with its logic unchanged -- the packet's claim -- keep the test, which pins the extraction, and drop it from the claim",
+    "[adjacent] CHANGELOG.md:3 -- 85 version headings are ### -- a Markdown file takes #, ##, and #### headings, never ### (global CLAUDE.md, Workflow) -- a commit of its own if the user wants it, not this sweep"
+  ],
+  "commandsResult": [
+    {
+      "command": "swift fmt.swift (NumberFormatter in 8 locales, 4 styles, and near-zero values)",
+      "exitCode": 0,
+      "summary": "output as in completed"
+    },
+    {
+      "command": "swift test in a scratch package with the changed logic files, their test files, and probes",
+      "exitCode": 0,
+      "summary": "59 tests passed, 0 failed, 4 of them probes"
+    },
+    {
+      "command": "the same suites with each fix removed, by filter",
+      "exitCode": 1,
+      "summary": "every new fix test failed or trapped, VRollingCounterOperationTests passed"
+    },
+    {
+      "command": "swift test in the scratch package with current - middle and _numberOfDuplicateGroups",
+      "exitCode": 0,
+      "summary": "56 tests passed, 0 failed, and the center scales are right"
+    },
+    {
+      "command": "swiftlint lint with the ten audit rules over the touched Swift files, no --fix",
+      "exitCode": 0,
+      "summary": "0 violations"
+    }
+  ],
+  "rulings": [
+    "Ran the changed logic in a scratch package rather than the repo -- other repos were building -- a break only the real Appearances or VCore would show is not covered here"
+  ],
+  "skillQuestions": [
+    "swift-code-organization contradicts itself: the all-caps label rule gives // MARK: Helpers - Start Edge as its example, while Use the Standard Names says Helpers takes no suffix. The builder's Scale - Start Edge fits the second. The example should change, as to // MARK: Scale - Start Edge"
+  ]
+}

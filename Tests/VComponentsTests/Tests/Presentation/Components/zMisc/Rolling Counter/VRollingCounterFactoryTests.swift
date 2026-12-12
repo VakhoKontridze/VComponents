@@ -125,6 +125,42 @@ struct VRollingCounterFactoryTests {
     }
 
     @Test
+    func buildsMinusSignBeforeDigitsOfNegativeValue() throws {
+        let output: [any VRollingCounterComponentProtocol] = try #require(
+            VRollingCounterFactory.components(
+                value: -1_234.5,
+                appearance: VRollingCounterAppearance()
+            )
+        )
+
+        #expect(
+            Self.descriptions(output) == [
+                "sign -",
+                "digit 1",
+                "grouping ,",
+                "digit 2",
+                "digit 3",
+                "digit 4",
+                "decimal .",
+                "fraction 5",
+                "fraction 0"
+            ]
+        )
+    }
+
+    @Test
+    func buildsMinusSignForNegativeValueWithoutFractionDigits() throws {
+        let output: [any VRollingCounterComponentProtocol] = try #require(
+            VRollingCounterFactory.components(
+                value: -7,
+                appearance: VRollingCounterAppearance { $0.hasFractionDigits = false }
+            )
+        )
+
+        #expect(Self.descriptions(output) == ["sign -", "digit 7"])
+    }
+
+    @Test
     func startsWithNoHighlightedComponents() throws {
         let output: [any VRollingCounterComponentProtocol] = try #require(
             VRollingCounterFactory.components(
@@ -203,6 +239,104 @@ struct VRollingCounterFactoryTests {
         let reusesIDs: [Bool] = zip(output, oldComponents).map { $0.id == $1.id }
 
         #expect(reusesIDs == [true, true, true, true, false, true, false, false])
+    }
+
+    @Test
+    func keepsMinusSignAndHighlightsOnlyChangedDigitsBetweenNegativeValues() throws {
+        let appearance: VRollingCounterAppearance = .init()
+
+        let oldComponents: [any VRollingCounterComponentProtocol] = try #require(
+            VRollingCounterFactory.components(value: -1_234.5, appearance: appearance)
+        )
+
+        let output: [any VRollingCounterComponentProtocol] = try #require(
+            VRollingCounterFactory.components(
+                oldValue: -1_234.5,
+                oldComponents: oldComponents,
+                newValue: -1_235.5,
+                appearance: appearance
+            )
+        )
+
+        let reusesIDs: [Bool] = zip(output, oldComponents).map { $0.id == $1.id }
+
+        #expect(
+            Self.descriptions(output) == [
+                "sign -",
+                "digit 1",
+                "grouping ,",
+                "digit 2",
+                "digit 3",
+                "digit 5",
+                "decimal .",
+                "fraction 5",
+                "fraction 0"
+            ]
+        )
+
+        #expect(output.map { $0.isHighlighted } == [false, false, false, false, false, true, false, true, true])
+        #expect(reusesIDs == [true, true, true, true, true, false, true, false, false])
+    }
+
+    @Test
+    func highlightsEveryDigitWhenValueBecomesNegative() throws {
+        let appearance: VRollingCounterAppearance = .init()
+
+        let oldComponents: [any VRollingCounterComponentProtocol] = try #require(
+            VRollingCounterFactory.components(value: 5, appearance: appearance)
+        )
+
+        let output: [any VRollingCounterComponentProtocol] = try #require(
+            VRollingCounterFactory.components(
+                oldValue: 5,
+                oldComponents: oldComponents,
+                newValue: -5,
+                appearance: appearance
+            )
+        )
+
+        #expect(
+            Self.descriptions(output) == [
+                "sign -",
+                "digit 5",
+                "decimal .",
+                "fraction 0",
+                "fraction 0"
+            ]
+        )
+
+        #expect(output.map { $0.isHighlighted } == [true, true, false, true, true])
+        #expect(Set(output.map { $0.id }).count == output.count)
+    }
+
+    @Test
+    func highlightsEveryDigitWhenValueBecomesPositive() throws {
+        let appearance: VRollingCounterAppearance = .init()
+
+        let oldComponents: [any VRollingCounterComponentProtocol] = try #require(
+            VRollingCounterFactory.components(value: -5, appearance: appearance)
+        )
+
+        let output: [any VRollingCounterComponentProtocol] = try #require(
+            VRollingCounterFactory.components(
+                oldValue: -5,
+                oldComponents: oldComponents,
+                newValue: 5,
+                appearance: appearance
+            )
+        )
+
+        #expect(
+            Self.descriptions(output) == [
+                "digit 5",
+                "decimal .",
+                "fraction 0",
+                "fraction 0"
+            ]
+        )
+
+        #expect(output.map { $0.isHighlighted } == [true, false, true, true])
+        #expect(Set(output.map { $0.id }).count == output.count)
     }
 
     @Test
@@ -356,6 +490,7 @@ struct VRollingCounterFactoryTests {
         components.map { component in
             let kind: String = {
                 switch component {
+                case is VRollingCounterSignComponent: "sign"
                 case is VRollingCounterDigitComponent: "digit"
                 case is VRollingCounterFractionDigitComponent: "fraction"
                 case is VRollingCounterGroupingSeparatorComponent: "grouping"
