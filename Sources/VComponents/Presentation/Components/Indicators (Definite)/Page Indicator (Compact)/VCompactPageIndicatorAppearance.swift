@@ -11,6 +11,21 @@ public import VCore
 /// Model that describes appearance.
 public struct VCompactPageIndicatorAppearance {
     // MARK: Properties - Global
+    var standardPageIndicatorAppearance: VPageIndicatorAppearance {
+        .init(
+            direction: direction,
+            spacing: spacing,
+            dotWidths: VPageIndicatorAppearance.DotStateOptionalDimensions(dotWidth),
+            dotHeights: VPageIndicatorAppearance.DotStateDimensions(dotHeight),
+            dotCornerRadii: dotCornerRadii,
+            dotColors: dotColors,
+            dotBorderWidths: dotBorderWidths,
+            dotBorderColors: dotBorderColors,
+            appliesTransitionAnimation: appliesTransitionAnimation,
+            transitionAnimation: transitionAnimation
+        )
+    }
+
     /// Direction.
     ///
     /// Changing this property conditionally will cause view state to be reset.
@@ -164,22 +179,6 @@ public struct VCompactPageIndicatorAppearance {
 
     /// Transition animation.
     public var transitionAnimation: Animation? = .linear(duration: 0.15)
-
-    // MARK: Properties - Derived
-    var standardPageIndicatorAppearance: VPageIndicatorAppearance {
-        .init(
-            direction: direction,
-            spacing: spacing,
-            dotWidths: VPageIndicatorAppearance.DotStateOptionalDimensions(dotWidth),
-            dotHeights: VPageIndicatorAppearance.DotStateDimensions(dotHeight),
-            dotCornerRadii: dotCornerRadii,
-            dotColors: dotColors,
-            dotBorderWidths: dotBorderWidths,
-            dotBorderColors: dotBorderColors,
-            appliesTransitionAnimation: appliesTransitionAnimation,
-            transitionAnimation: transitionAnimation
-        )
-    }
 
     // MARK: Initializers
     /// Initializes appearance with default values.

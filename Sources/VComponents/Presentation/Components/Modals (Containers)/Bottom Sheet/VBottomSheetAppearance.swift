@@ -14,6 +14,13 @@ public import VCore
 @available(visionOS, unavailable)
 public struct VBottomSheetAppearance {
     // MARK: Properties - Global
+    var modalPresenterLinkAppearance: ModalPresenterLinkAppearance {
+        .init {
+            $0.alignment = .top
+            $0.preferredDimmingViewColor = preferredDimmingViewColor
+        }
+    }
+
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
 
@@ -46,9 +53,43 @@ public struct VBottomSheetAppearance {
 #endif
     }()
 
+    /// Calculates bottom sheet height that wraps content.
+    ///
+    /// It's important to ensure that large content doesn't overflow beyond the container edges.
+    /// Use `ScrollView` or `List` whenever appropriate.
+    public func contentWrappingHeight(
+        contentHeight: CGFloat,
+        safeAreaInsets: EdgeInsets
+    ) -> CGFloat {
+        let dragIndicatorHeight: CGFloat = {
+            if dragIndicatorSize.height > 0 {
+                dragIndicatorSize.height + dragIndicatorMargins.verticalSum
+            } else {
+                0
+            }
+        }()
+
+        let contentSafeAreaEdgesVerticalSum: CGFloat = {
+            var result: CGFloat = 0
+            if contentSafeAreaEdges.contains(.top) { result += safeAreaInsets.top }
+            if contentSafeAreaEdges.contains(.bottom) { result += safeAreaInsets.bottom }
+            return result
+        }()
+
+        return
+            dragIndicatorHeight +
+            contentMargins.verticalSum +
+            contentSafeAreaEdgesVerticalSum +
+            contentHeight
+    }
+
     // MARK: Properties - Corners
     /// Corner radius.
     public var cornerRadius: CGFloat = 15
+
+    var cornerRadii: RectangleCornerRadii {
+        .init(topCorners: cornerRadius)
+    }
 
     // MARK: Properties - Background
     /// Background surface style.
@@ -63,6 +104,17 @@ public struct VBottomSheetAppearance {
         fatalError()
 #endif
     }()
+
+    var groupBoxAppearance: VGroupBoxAppearance {
+        .init {
+            $0.cornerRadii = cornerRadii
+            $0.reversesHorizontalCornersForRTLLanguages = false // No need
+
+            $0.backgroundSurfaceStyle = backgroundSurfaceStyle
+
+            $0.contentMargins = EdgeInsets()
+        }
+    }
 
     // MARK: Properties - Drag Indicator
     /// Drag indicator size.
@@ -119,6 +171,10 @@ public struct VBottomSheetAppearance {
     /// Has no effect unless `dismissType` includes `swipe`.
     public var swipeDismissDistanceMinHeightRatio: CGFloat = 0.1
 
+    func swipeDismissDistance(containerHeight: CGFloat, heights: Heights) -> CGFloat {
+        swipeDismissDistanceMinHeightRatio * heights.min.toAbsolute(dimension: containerHeight)
+    }
+
     /// Swipe dismiss animation.
     ///
     /// Has no effect unless `dismissType` includes `swipe`.
@@ -149,63 +205,6 @@ public struct VBottomSheetAppearance {
 
     /// Shadow offset.
     public var shadowOffset: CGPoint = .zero
-
-    // MARK: Properties - Derived
-    var modalPresenterLinkAppearance: ModalPresenterLinkAppearance {
-        .init {
-            $0.alignment = .top
-            $0.preferredDimmingViewColor = preferredDimmingViewColor
-        }
-    }
-
-    var cornerRadii: RectangleCornerRadii {
-        .init(topCorners: cornerRadius)
-    }
-
-    var groupBoxAppearance: VGroupBoxAppearance {
-        .init {
-            $0.cornerRadii = cornerRadii
-            $0.reversesHorizontalCornersForRTLLanguages = false // No need
-
-            $0.backgroundSurfaceStyle = backgroundSurfaceStyle
-
-            $0.contentMargins = EdgeInsets()
-        }
-    }
-
-    func swipeDismissDistance(containerHeight: CGFloat, heights: Heights) -> CGFloat {
-        swipeDismissDistanceMinHeightRatio * heights.min.toAbsolute(dimension: containerHeight)
-    }
-
-    /// Calculates bottom sheet height that wraps content.
-    ///
-    /// It's important to ensure that large content doesn't overflow beyond the container edges.
-    /// Use `ScrollView` or `List` whenever appropriate.
-    public func contentWrappingHeight(
-        contentHeight: CGFloat,
-        safeAreaInsets: EdgeInsets
-    ) -> CGFloat {
-        let dragIndicatorHeight: CGFloat = {
-            if dragIndicatorSize.height > 0 {
-                dragIndicatorSize.height + dragIndicatorMargins.verticalSum
-            } else {
-                0
-            }
-        }()
-
-        let contentSafeAreaEdgesVerticalSum: CGFloat = {
-            var result: CGFloat = 0
-            if contentSafeAreaEdges.contains(.top) { result += safeAreaInsets.top }
-            if contentSafeAreaEdges.contains(.bottom) { result += safeAreaInsets.bottom }
-            return result
-        }()
-
-        return
-            dragIndicatorHeight +
-            contentMargins.verticalSum +
-            contentSafeAreaEdgesVerticalSum +
-            contentHeight
-    }
 
     // MARK: Initializers
     /// Initializes appearance with default values.

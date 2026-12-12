@@ -13,6 +13,15 @@ public import VCore
 @available(visionOS, unavailable)
 public struct VToggleAppearance {
     // MARK: Properties - Global
+    var baseButtonAppearance: SwiftUIBaseButtonAppearance {
+        .init {
+            // This flag is what makes the component possible.
+            // Animation can be handled within the component,
+            // at a cost of sacrificing tap animation.
+            $0.animatesStateChange = false
+        }
+    }
+
     /// Toggle size.
     public var size: CGSize = {
 #if os(iOS)
@@ -38,6 +47,9 @@ public struct VToggleAppearance {
         fatalError()
 #endif
     }()
+
+    // MARK: Properties - Corners
+    var cornerRadius: CGFloat { size.height }
 
     // MARK: Properties - Fill
     /// Fill colors.
@@ -224,18 +236,6 @@ public struct VToggleAppearance {
         fatalError()
 #endif
     }()
-
-    // MARK: Properties - Derived
-    var baseButtonAppearance: SwiftUIBaseButtonAppearance {
-        .init {
-            // This flag is what makes the component possible.
-            // Animation can be handled within the component,
-            // at a cost of sacrificing tap animation.
-            $0.animatesStateChange = false
-        }
-    }
-
-    var cornerRadius: CGFloat { size.height }
 
     // MARK: Initializers
     /// Initializes appearance with default values.

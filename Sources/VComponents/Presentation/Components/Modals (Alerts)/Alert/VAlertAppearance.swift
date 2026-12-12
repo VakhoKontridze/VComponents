@@ -14,6 +14,12 @@ public import VCore
 @available(visionOS, unavailable)
 public struct VAlertAppearance {
     // MARK: Properties - Global
+    var modalPresenterLinkAppearance: ModalPresenterLinkAppearance {
+        .init {
+            $0.preferredDimmingViewColor = preferredDimmingViewColor
+        }
+    }
+
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
 
@@ -67,6 +73,20 @@ public struct VAlertAppearance {
         fatalError()
 #endif
     }()
+
+    var groupBoxAppearance: VGroupBoxAppearance {
+        .init {
+            $0.cornerRadii = cornerRadii
+            $0.reversesHorizontalCornersForRTLLanguages = reversesHorizontalCornersForRTLLanguages
+
+            $0.backgroundSurfaceStyle = backgroundSurfaceStyle
+
+            $0.borderWidth = borderWidth
+            $0.borderColor = borderColor
+
+            $0.contentMargins = EdgeInsets()
+        }
+    }
 
     // MARK: Properties - Border
     /// Border width.
@@ -324,27 +344,6 @@ public struct VAlertAppearance {
 
     /// Shadow offset.
     public var shadowOffset: CGPoint = .zero
-
-    // MARK: Properties - Derived
-    var modalPresenterLinkAppearance: ModalPresenterLinkAppearance {
-        .init {
-            $0.preferredDimmingViewColor = preferredDimmingViewColor
-        }
-    }
-
-    var groupBoxAppearance: VGroupBoxAppearance {
-        .init {
-            $0.cornerRadii = cornerRadii
-            $0.reversesHorizontalCornersForRTLLanguages = reversesHorizontalCornersForRTLLanguages
-
-            $0.backgroundSurfaceStyle = backgroundSurfaceStyle
-
-            $0.borderWidth = borderWidth
-            $0.borderColor = borderColor
-
-            $0.contentMargins = EdgeInsets()
-        }
-    }
 
     // MARK: Initializers
     /// Initializes appearance with default values.

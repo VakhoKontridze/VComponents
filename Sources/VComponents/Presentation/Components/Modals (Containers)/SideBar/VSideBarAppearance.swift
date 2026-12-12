@@ -14,6 +14,13 @@ public import VCore
 @available(visionOS, unavailable)
 public struct VSideBarAppearance {
     // MARK: Properties - Global
+    var modalPresenterLinkAppearance: ModalPresenterLinkAppearance {
+        .init {
+            $0.alignment = presentationEdge.toAlignment
+            $0.preferredDimmingViewColor = preferredDimmingViewColor
+        }
+    }
+
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
 
@@ -81,6 +88,17 @@ public struct VSideBarAppearance {
 #endif
     }()
 
+    var groupBoxAppearance: VGroupBoxAppearance {
+        .init {
+            $0.cornerRadii = cornerRadii
+            $0.reversesHorizontalCornersForRTLLanguages = reversesHorizontalCornersForRTLLanguages
+
+            $0.backgroundSurfaceStyle = backgroundSurfaceStyle
+
+            $0.contentMargins = EdgeInsets()
+        }
+    }
+
     // MARK: Properties - Content
     /// Content margins.
     public var contentMargins: EdgeInsets = .init()
@@ -110,6 +128,10 @@ public struct VSideBarAppearance {
     /// Has no effect unless `dismissType` includes `swipe`.
     public var swipeDismissDistanceRatio: CGFloat = 0.1
 
+    func swipeDismissDistance(containerDimension: CGFloat) -> CGFloat {
+        swipeDismissDistanceRatio * containerDimension
+    }
+
     /// Swipe dismiss animation.
     ///
     /// Transition is non-interactive. Threshold has to be passed for dismiss to occur.
@@ -130,29 +152,6 @@ public struct VSideBarAppearance {
 
     /// Shadow offset.
     public var shadowOffset: CGPoint = .zero
-
-    // MARK: Properties - Derived
-    var modalPresenterLinkAppearance: ModalPresenterLinkAppearance {
-        .init {
-            $0.alignment = presentationEdge.toAlignment
-            $0.preferredDimmingViewColor = preferredDimmingViewColor
-        }
-    }
-
-    var groupBoxAppearance: VGroupBoxAppearance {
-        .init {
-            $0.cornerRadii = cornerRadii
-            $0.reversesHorizontalCornersForRTLLanguages = reversesHorizontalCornersForRTLLanguages
-
-            $0.backgroundSurfaceStyle = backgroundSurfaceStyle
-
-            $0.contentMargins = EdgeInsets()
-        }
-    }
-
-    func swipeDismissDistance(containerDimension: CGFloat) -> CGFloat {
-        swipeDismissDistanceRatio * containerDimension
-    }
 
     // MARK: Initializers
     /// Initializes appearance with default values.

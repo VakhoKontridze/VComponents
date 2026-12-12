@@ -15,6 +15,13 @@ public import VCore
 @available(visionOS, unavailable)
 public struct VToastAppearance {
     // MARK: Properties - Global
+    var modalPresenterLinkAppearance: ModalPresenterLinkAppearance {
+        .init {
+            $0.alignment = presentationEdge.toAlignment
+            $0.preferredDimmingViewColor = preferredDimmingViewColor
+        }
+    }
+
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
 
@@ -101,6 +108,10 @@ public struct VToastAppearance {
     /// Has no effect unless `dismissType` includes `swipe`.
     public var swipeDismissDistanceHeightRatio: CGFloat = 0.2
 
+    func swipeDismissDistance(containerDimension: CGFloat) -> CGFloat {
+        swipeDismissDistanceHeightRatio * containerDimension
+    }
+
     /// Swipe dismiss animation.
     ///
     /// Transition is non-interactive. Threshold has to be passed for dismiss to occur.
@@ -123,18 +134,6 @@ public struct VToastAppearance {
     ///
     /// Changing this property conditionally will cause view state to be reset.
     public var sensoryFeedback: SensoryFeedback?
-
-    // MARK: Properties - Derived
-    var modalPresenterLinkAppearance: ModalPresenterLinkAppearance {
-        .init {
-            $0.alignment = presentationEdge.toAlignment
-            $0.preferredDimmingViewColor = preferredDimmingViewColor
-        }
-    }
-
-    func swipeDismissDistance(containerDimension: CGFloat) -> CGFloat {
-        swipeDismissDistanceHeightRatio * containerDimension
-    }
 
     // MARK: Initializers
     /// Initializes appearance with default values.

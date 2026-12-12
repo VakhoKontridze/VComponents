@@ -12,6 +12,12 @@ public import VCore
 @available(watchOS, unavailable)
 public struct VModalAppearance {
     // MARK: Properties - Global
+    var modalPresenterLinkAppearance: ModalPresenterLinkAppearance {
+        .init {
+            $0.preferredDimmingViewColor = preferredDimmingViewColor
+        }
+    }
+
     /// Preferred dimming color, that overrides a shared color from `ModalPresenterRootAppearance`, when only this modal is presented.
     public var preferredDimmingViewColor: Color?
 
@@ -66,6 +72,14 @@ public struct VModalAppearance {
 #endif
     }()
 
+    /// Calculates modal height that wraps content.
+    ///
+    /// It's important to ensure that large content doesn't overflow beyond the container edges.
+    /// Use `ScrollView` or `List` whenever appropriate.
+    public func contentWrappingHeight(contentHeight: CGFloat) -> CGFloat {
+        contentMargins.verticalSum + contentHeight
+    }
+
     // MARK: Properties - Corners
     /// Corner radii.
     public var cornerRadii: RectangleCornerRadii = .init(15)
@@ -90,6 +104,20 @@ public struct VModalAppearance {
         fatalError()
 #endif
     }()
+
+    var groupBoxAppearance: VGroupBoxAppearance {
+        .init {
+            $0.cornerRadii = cornerRadii
+            $0.reversesHorizontalCornersForRTLLanguages = reversesHorizontalCornersForRTLLanguages
+
+            $0.backgroundSurfaceStyle = backgroundSurfaceStyle
+
+            $0.borderWidth = borderWidth
+            $0.borderColor = borderColor
+
+            $0.contentMargins = EdgeInsets()
+        }
+    }
 
     // MARK: Properties - Border
     /// Border width.
@@ -133,35 +161,6 @@ public struct VModalAppearance {
 
     /// Shadow offset.
     public var shadowOffset: CGPoint = .zero
-
-    // MARK: Properties - Derived
-    var modalPresenterLinkAppearance: ModalPresenterLinkAppearance {
-        .init {
-            $0.preferredDimmingViewColor = preferredDimmingViewColor
-        }
-    }
-
-    var groupBoxAppearance: VGroupBoxAppearance {
-        .init {
-            $0.cornerRadii = cornerRadii
-            $0.reversesHorizontalCornersForRTLLanguages = reversesHorizontalCornersForRTLLanguages
-
-            $0.backgroundSurfaceStyle = backgroundSurfaceStyle
-
-            $0.borderWidth = borderWidth
-            $0.borderColor = borderColor
-
-            $0.contentMargins = EdgeInsets()
-        }
-    }
-
-    /// Calculates modal height that wraps content.
-    ///
-    /// It's important to ensure that large content doesn't overflow beyond the container edges.
-    /// Use `ScrollView` or `List` whenever appropriate.
-    public func contentWrappingHeight(contentHeight: CGFloat) -> CGFloat {
-        contentMargins.verticalSum + contentHeight
-    }
 
     // MARK: Initializers
     /// Initializes appearance with default values.

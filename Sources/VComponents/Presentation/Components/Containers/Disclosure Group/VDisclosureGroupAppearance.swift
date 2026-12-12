@@ -13,6 +13,15 @@ public import VCore
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
 public struct VDisclosureGroupAppearance {
+    // MARK: Properties - Global
+    var plainDisclosureGroupAppearance: PlainDisclosureGroupAppearance {
+        .init {
+            $0.backgroundColor = .clear // Color is handled in `groupBoxAppearance`
+
+            $0.expandCollapseAnimation = expandCollapseAnimation
+        }
+    }
+
     // MARK: Properties - Corners
     /// Corner radii.
     public var cornerRadii: RectangleCornerRadii = .init(15)
@@ -33,6 +42,20 @@ public struct VDisclosureGroupAppearance {
         fatalError()
 #endif
     }()
+
+    func groupBoxAppearance(internalState: VDisclosureGroupInternalState) -> VGroupBoxAppearance {
+        .init {
+            $0.cornerRadii = cornerRadii
+            $0.reversesHorizontalCornersForRTLLanguages = reversesHorizontalCornersForRTLLanguages
+
+            $0.backgroundSurfaceStyle = backgroundSurfaceStyle
+
+            $0.borderWidth = borderWidth
+            $0.borderColor = borderColors.value(for: internalState)
+
+            $0.contentMargins = EdgeInsets()
+        }
+    }
 
     // MARK: Properties - Border
     /// Border width.
@@ -164,29 +187,6 @@ public struct VDisclosureGroupAppearance {
 
     /// Expand and collapse animation.
     public var expandCollapseAnimation: Animation? = .default
-
-    // MARK: Properties - Derived
-    var plainDisclosureGroupAppearance: PlainDisclosureGroupAppearance {
-        .init {
-            $0.backgroundColor = .clear // Color is handled in `groupBoxAppearance`
-
-            $0.expandCollapseAnimation = expandCollapseAnimation
-        }
-    }
-
-    func groupBoxAppearance(internalState: VDisclosureGroupInternalState) -> VGroupBoxAppearance {
-        .init {
-            $0.cornerRadii = cornerRadii
-            $0.reversesHorizontalCornersForRTLLanguages = reversesHorizontalCornersForRTLLanguages
-
-            $0.backgroundSurfaceStyle = backgroundSurfaceStyle
-
-            $0.borderWidth = borderWidth
-            $0.borderColor = borderColors.value(for: internalState)
-
-            $0.contentMargins = EdgeInsets()
-        }
-    }
 
     // MARK: Initializers
     /// Initializes appearance with default values.

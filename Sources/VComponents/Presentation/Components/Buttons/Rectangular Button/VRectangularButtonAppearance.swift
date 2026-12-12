@@ -13,6 +13,12 @@ public import VCore
 @available(visionOS, unavailable)
 public struct VRectangularButtonAppearance {
     // MARK: Properties - Global
+    var baseButtonAppearance: SwiftUIBaseButtonAppearance {
+        .init {
+            $0.animatesStateChange = animatesStateChange
+        }
+    }
+
     /// Size.
     public var size: CGSize = {
 #if os(iOS)
@@ -136,13 +142,6 @@ public struct VRectangularButtonAppearance {
     ///
     /// Changing this property conditionally will cause view state to be reset.
     public var sensoryFeedback: SensoryFeedback?
-
-    // MARK: Properties - Derived
-    var baseButtonAppearance: SwiftUIBaseButtonAppearance {
-        .init {
-            $0.animatesStateChange = animatesStateChange
-        }
-    }
 
     // MARK: Initializers
     /// Initializes appearance with default values.

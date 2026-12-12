@@ -13,6 +13,15 @@ public import VCore
 @available(visionOS, unavailable)
 public struct VRectangularToggleButtonAppearance {
     // MARK: Properties - Global
+    var baseButtonAppearance: SwiftUIBaseButtonAppearance {
+        .init {
+            // This flag is what makes the component possible.
+            // Animation can be handled within the component,
+            // at a cost of sacrificing tap animation.
+            $0.animatesStateChange = false
+        }
+    }
+
     /// Size.
     public var size: CGSize = {
 #if os(iOS)
@@ -194,16 +203,6 @@ public struct VRectangularToggleButtonAppearance {
         fatalError()
 #endif
     }()
-
-    // MARK: Properties - Derived
-    var baseButtonAppearance: SwiftUIBaseButtonAppearance {
-        .init {
-            // This flag is what makes the component possible.
-            // Animation can be handled within the component,
-            // at a cost of sacrificing tap animation.
-            $0.animatesStateChange = false
-        }
-    }
 
     // MARK: Initializers
     /// Initializes appearance with default values.

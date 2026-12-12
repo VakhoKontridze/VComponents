@@ -12,6 +12,13 @@ public import VCore
 @available(tvOS, unavailable)
 @available(visionOS, unavailable)
 public struct VPlainButtonAppearance {
+    // MARK: Properties - Global
+    var baseButtonAppearance: SwiftUIBaseButtonAppearance {
+        .init {
+            $0.animatesStateChange = animatesStateChange
+        }
+    }
+
     // MARK: Properties - Label
     /// Label text and label image placement.
     public var labelTextAndLabelImagePlacement: TextAndImagePlacement = .imageAndText
@@ -80,13 +87,6 @@ public struct VPlainButtonAppearance {
     ///
     /// Changing this property conditionally will cause view state to be reset.
     public var sensoryFeedback: SensoryFeedback?
-
-    // MARK: Properties - Derived
-    var baseButtonAppearance: SwiftUIBaseButtonAppearance {
-        .init {
-            $0.animatesStateChange = animatesStateChange
-        }
-    }
 
     // MARK: Initializers
     /// Initializes appearance with default values.

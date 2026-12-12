@@ -13,6 +13,12 @@ public import VCore
 @available(visionOS, unavailable)
 public struct VStretchedButtonAppearance {
     // MARK: Properties - Global
+    var baseButtonAppearance: SwiftUIBaseButtonAppearance {
+        .init {
+            $0.animatesStateChange = animatesStateChange
+        }
+    }
+
     /// Height.
     public var height: CGFloat = {
 #if os(iOS)
@@ -154,13 +160,6 @@ public struct VStretchedButtonAppearance {
         fatalError()
 #endif
     }()
-
-    // MARK: Properties - Derived
-    var baseButtonAppearance: SwiftUIBaseButtonAppearance {
-        .init {
-            $0.animatesStateChange = animatesStateChange
-        }
-    }
 
     // MARK: Initializers
     /// Initializes appearance with default values.
