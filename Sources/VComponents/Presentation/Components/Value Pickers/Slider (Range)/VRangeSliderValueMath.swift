@@ -23,6 +23,25 @@ nonisolated struct VRangeSliderValueMath {
     let direction: LayoutDirectionOmni
     let layoutDirection: LayoutDirection
 
+    // MARK: Initializers
+    init(
+        range: ClosedRange<Double>,
+        difference: Double,
+        step: Double?,
+        size: CGSize,
+        thumbSize: CGSize,
+        direction: LayoutDirectionOmni,
+        layoutDirection: LayoutDirection
+    ) {
+        self.range = range
+        self.difference = max(0, difference) // Negative difference acts as `0`, as thumbs can't cross
+        self.step = step.map { abs($0) } // Negative step makes the same grid, but rounds limits past the other thumb
+        self.size = size
+        self.thumbSize = thumbSize
+        self.direction = direction
+        self.layoutDirection = layoutDirection
+    }
+
     // MARK: Bound Progress
     static func boundProgress(
         lower: Double,

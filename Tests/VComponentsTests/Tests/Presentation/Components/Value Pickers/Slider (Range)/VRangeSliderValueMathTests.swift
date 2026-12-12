@@ -159,7 +159,76 @@ nonisolated struct VRangeSliderValueMathTests {
         #expect(output == 100)
     }
 
+    @Test(
+        arguments: [
+            (
+                thumb: VRangeSliderThumb.low,
+                x: CGFloat(90),
+                expectedOutput: 75.0
+            ),
+            (
+                thumb: VRangeSliderThumb.high,
+                x: CGFloat(10),
+                expectedOutput: 25.0
+            )
+        ]
+    )
+    func keepsThumbsFromCrossingForNegativeDifference(
+        thumb: VRangeSliderThumb,
+        x: CGFloat,
+        expectedOutput: Double
+    ) {
+        let math: VRangeSliderValueMath = Self.makeMath(difference: -25)
+
+        let output: Double? = math.progress(
+            dragLocation: CGPoint(
+                x: x,
+                y: 0
+            ),
+            thumb: thumb,
+            currentProgress: 25...75
+        )
+
+        #expect(output == expectedOutput)
+    }
+
     // MARK: Tests - Drag - Step
+    @Test(
+        arguments: [
+            (
+                thumb: VRangeSliderThumb.low,
+                x: CGFloat(90),
+                expectedOutput: 70.0
+            ),
+            (
+                thumb: VRangeSliderThumb.high,
+                x: CGFloat(10),
+                expectedOutput: 30.0
+            )
+        ]
+    )
+    func keepsThumbsFromCrossingForNegativeStep(
+        thumb: VRangeSliderThumb,
+        x: CGFloat,
+        expectedOutput: Double
+    ) {
+        let math: VRangeSliderValueMath = Self.makeMath(
+            difference: 0,
+            step: -10
+        )
+
+        let output: Double? = math.progress(
+            dragLocation: CGPoint(
+                x: x,
+                y: 0
+            ),
+            thumb: thumb,
+            currentProgress: 25...75
+        )
+
+        #expect(output == expectedOutput)
+    }
+
     @Test
     func roundsLowThumbLimitDownToStep() {
         let math: VRangeSliderValueMath = Self.makeMath(

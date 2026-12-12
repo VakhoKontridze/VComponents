@@ -52,6 +52,8 @@ public struct VRangeSlider: View {
 
     // MARK: Initializers
     /// Initializes `VRangeSlider` with difference, and low and high values.
+    ///
+    /// Negative `difference` is treated as `0`, and negative `step` as a positive one.
     public init<V>(
         appearance: VRangeSliderAppearance = .init(),
         range: ClosedRange<V> = 0...1,

@@ -69,6 +69,11 @@ VContinuousSpinner
 - Issue where spinner with `appearanceDelay` appears after being hidden, when it's hidden just as the delay ends, is fixed
 
 VPageIndicator
+VRangeSlider
+
+- Issue where component crashes when a thumb is dragged past the other one with a negative `difference` is fixed, as it's now treated as `0`
+- Issue where component crashes when a thumb is dragged up to the other one with a negative `step` is fixed, as it's now treated as a positive one
+
 
 - Issue where component crashes when `total` is negative is fixed, as it's now treated as `0`
 
