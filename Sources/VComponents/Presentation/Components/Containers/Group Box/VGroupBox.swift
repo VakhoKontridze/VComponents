@@ -43,7 +43,7 @@ public struct VGroupBox<Content>: View where Content: View {
             .horizontalCornersReversed(
                 if:
                     appearance.reversesHorizontalCornersForRTLLanguages &&
-                    layoutDirection.isRightToLeft
+                    layoutDirection.isReversed
             )
     }
 

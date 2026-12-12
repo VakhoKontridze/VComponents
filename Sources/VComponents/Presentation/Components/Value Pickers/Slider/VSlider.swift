@@ -241,7 +241,7 @@ public struct VSlider: View {
         // Drag coordinates are physical, and only horizontal directions mirror in RTL
         let isReversed: Bool =
             appearance.direction.isReversed !=
-            (appearance.direction.isHorizontal && layoutDirection.isRightToLeft)
+            (appearance.direction.isHorizontal && layoutDirection.isReversed)
 
         // Ratio is inverted, as inverting value breaks a non-zero `range.lowerBound`
         let ratio: Double = (value / width).invertedFromMax(1, if: isReversed)

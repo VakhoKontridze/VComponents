@@ -357,7 +357,7 @@ public struct VStretchedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel
             var contentOffset: CGFloat = {
                 let accumulatedOffset: CGFloat = tabViewWidth * CGFloat(selectedIndexInt)
 
-                if layoutDirection.isRightToLeft {
+                if layoutDirection.isReversed {
                     return accumulatedOffset + interstitialOffset - tabViewMinX // Frame of reference begins on the right side
                 } else {
                     return accumulatedOffset - interstitialOffset + tabViewMinX

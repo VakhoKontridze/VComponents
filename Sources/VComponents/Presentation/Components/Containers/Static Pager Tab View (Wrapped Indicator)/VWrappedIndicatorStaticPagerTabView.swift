@@ -267,7 +267,7 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
                 tabBarItemWidths[element.hashValue] = frame.size.width
 
                 tabBarItemPositions[element.hashValue] = {
-                    if layoutDirection.isRightToLeft {
+                    if layoutDirection.isReversed {
                         // `min` and `max` start from left side of the screen, regardless of layout direction.
                         // So, mapping is required.
                         tabBarWidth - frame.maxX
@@ -376,7 +376,7 @@ public struct VWrappedIndicatorStaticPagerTabView<Data, ID, CustomTabItemLabel, 
 
             let accumulatedOffset: CGFloat = tabViewWidth * CGFloat(selectedIndexInt)
 
-            if layoutDirection.isRightToLeft {
+            if layoutDirection.isReversed {
                 return accumulatedOffset + interstitialOffset - tabViewMinX // Frame of reference begins on the right side
             } else {
                 return accumulatedOffset - interstitialOffset + tabViewMinX
