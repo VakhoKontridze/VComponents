@@ -313,7 +313,7 @@ For additional info, refer to the [CHANGELOG](https://github.com/VakhoKontridze/
 
 #### Code Style
 
-Match the style of the surrounding code. Package doesn't include tests, so PRs shouldn't add them. Changes may be adjusted before merging.
+Match the style of the surrounding code. A change to logic, such as layout math or a state's rules, should add or update its tests in the same PR, while views themselves aren't tested. Changes may be adjusted before merging.
 
 ## Contact
 
