@@ -16,6 +16,11 @@ struct VRollingCounterFactory {
         value: Double,
         appearance: VRollingCounterAppearance
     ) -> [any VRollingCounterComponentProtocol]? {
+        guard value.isFinite else {
+            Logger.default.error("Non-finite value used in 'VRollingCounter'")
+            return nil
+        }
+
         let numberFormatter: NumberFormatter = numberFormatter(appearance: appearance)
 
         guard let valueString: String = numberFormatter.string(fromDouble: value) else {
@@ -77,6 +82,14 @@ struct VRollingCounterFactory {
         newValue: Double,
         appearance: VRollingCounterAppearance
     ) -> [any VRollingCounterComponentProtocol]? {
+        guard
+            oldValue.isFinite,
+            newValue.isFinite
+        else {
+            Logger.default.error("Non-finite value used in 'VRollingCounter'")
+            return nil
+        }
+
         let numberFormatter: NumberFormatter = numberFormatter(appearance: appearance)
 
         guard
