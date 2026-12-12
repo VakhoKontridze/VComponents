@@ -1,0 +1,203 @@
+//
+//  VCompactPageIndicatorGeometry.swift
+//  VComponents
+//
+//  Created by Vakhtang Kontridze on 12.12.26.
+//
+
+import SwiftUI
+import VCore
+
+nonisolated struct VCompactPageIndicatorGeometry {
+    // MARK: Properties
+    let current: Int
+    let total: Int
+
+    let visible: Int
+    let center: Int
+    let side: Int
+    let middle: Int
+
+    let dotWidth: CGFloat
+    let spacing: CGFloat
+    let edgeDotScale: CGFloat
+
+    let direction: LayoutDirectionOmni
+
+    // MARK: Properties - Region
+    var region: Region {
+        switch current {
+        case 0..<middle+1: .start
+        case total-middle-1..<total: .end
+        default: .center
+        }
+    }
+
+    // MARK: Properties - Widths
+    var visibleWidth: CGFloat {
+        let dots: CGFloat = CGFloat(visible) * dotWidth
+        let spacings: CGFloat = CGFloat(visible - 1) * spacing
+        return dots + spacings
+    }
+
+    var totalWidth: CGFloat {
+        let dots: CGFloat = CGFloat(total) * dotWidth
+        let spacings: CGFloat = CGFloat(total - 1) * spacing
+        return dots + spacings
+    }
+
+    // MARK: Properties - Offset
+    var offset: CGFloat {
+        let rawOffset: CGFloat = (totalWidth - visibleWidth) / 2
+
+        let directionalOffset: CGFloat = {
+            switch region {
+            case .start:
+                return rawOffset
+
+            case .center:
+                let incrementalOffset: CGFloat = -CGFloat(current - middle) * (dotWidth + spacing)
+                return rawOffset + incrementalOffset
+
+            case .end:
+                return -rawOffset
+            }
+        }()
+
+        return directionalOffset
+            .withOppositeSign(direction.isReversed)
+    }
+
+    // MARK: Properties - Validation
+    var validationFailure: ValidationFailure? {
+        if visible % 2 == 0 {
+            .visibleIsEven
+
+        } else if center % 2 == 0 {
+            .centerIsEven
+
+        } else if visible <= center {
+            .visibleIsNotGreaterThanCenter
+
+        } else {
+            nil
+        }
+    }
+
+    // MARK: Scale
+    func scale(index: Int) -> CGFloat {
+        switch region {
+        case .start:
+            guard
+                let startEdgeVisibleIndex: Int = startEdgeVisibleIndex(index: index),
+                let startEdgeEndSideIndex: Int = startEdgeEndSideIndex(index: startEdgeVisibleIndex)
+            else {
+                return 1
+            }
+
+            return startEdgeEndSideScale(index: startEdgeEndSideIndex)
+
+        case .center:
+            guard
+                let visibleIndex: Int = centerVisibleIndex(index: index),
+                let centerIndexAbsolute: Int = centerIndexAbsolute(index: visibleIndex)
+            else {
+                return 1
+            }
+
+            return centerScale(index: centerIndexAbsolute)
+
+        case .end:
+            guard
+                let endEdgeVisibleIndex: Int = endEdgeVisibleIndex(index: index),
+                let endEdgeStartSideIndex: Int = endEdgeStartSideIndex(index: endEdgeVisibleIndex)
+            else {
+                return 1
+            }
+
+            return endEdgeStartSideScale(index: endEdgeStartSideIndex)
+        }
+    }
+
+    // START
+    private func startEdgeVisibleIndex(index: Int) -> Int? {
+        if (0..<visible).contains(index) {
+            index
+        } else {
+            nil
+        }
+    }
+
+    private func startEdgeEndSideIndex(index: Int) -> Int? {
+        if (visible-side..<visible).contains(index) {
+            side + index - visible // Maps (5 6) to (0 1)
+        } else {
+            nil
+        }
+    }
+
+    private func startEdgeEndSideScale(index: Int) -> CGFloat {
+        endEdgeStartSideScale(index: side - 1 - index) // Mirrors the end edge, so that the outermost dot is `edgeDotScale`
+    }
+
+    // CENTER
+    private func centerVisibleIndex(index: Int) -> Int? {
+        let offset: Int = current - (side+1)
+
+        if (offset..<visible+offset).contains(index) {
+            return index - offset
+        } else {
+            return nil
+        }
+    }
+
+    private func centerIndexAbsolute(index: Int) -> Int? {
+        // Maps (0 1 2 3 4 5 6) to (0 1 _ _ _ 1 0)
+        switch index {
+        case 0..<side: index
+        case visible-side..<visible: visible - index - 1
+        default: nil
+        }
+    }
+
+    private func centerScale(index: Int) -> CGFloat {
+        endEdgeStartSideScale(index: index)
+    }
+
+    // END
+    private func endEdgeVisibleIndex(index: Int) -> Int? {
+        if (total-visible..<total).contains(index) {
+            visible - total + index
+        } else {
+            nil
+        }
+    }
+
+    private func endEdgeStartSideIndex(index: Int) -> Int? {
+        if (0..<side).contains(index) {
+            index // Maps (0 1) to (0 1)
+        } else {
+            nil
+        }
+    }
+
+    private func endEdgeStartSideScale(index: Int) -> CGFloat {
+        let scaleStep: CGFloat = edgeDotScale / CGFloat(side)
+        let scale: CGFloat = edgeDotScale + CGFloat(index) * scaleStep
+
+        return scale
+    }
+
+    // MARK: Types
+    nonisolated enum Region {
+        case start
+        case center
+        case end
+    }
+
+    nonisolated enum ValidationFailure {
+        case visibleIsEven
+        case centerIsEven
+        case visibleIsNotGreaterThanCenter
+    }
+}

@@ -74,15 +74,19 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     private let total: Int
 
     private var visible: Int { appearance.visibleDots }
-    private var center: Int { appearance.centerDots }
-    private var side: Int { appearance.sideDots }
-    private var middle: Int { appearance.middleDots }
 
-    private var region: Region {
+    private var geometry: VCompactPageIndicatorGeometry {
         .init(
             current: current,
             total: total,
-            middle: middle
+            visible: appearance.visibleDots,
+            center: appearance.centerDots,
+            side: appearance.sideDots,
+            middle: appearance.middleDots,
+            dotWidth: appearance.dotWidth,
+            spacing: appearance.spacing,
+            edgeDotScale: appearance.edgeDotScale,
+            direction: appearance.direction
         )
     }
 
@@ -142,7 +146,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     }
 
     private var compactBody: some View {
-        let size: CGSize = .init(width: visibleWidth, height: appearance.dotHeight)
+        let size: CGSize = .init(width: geometry.visibleWidth, height: appearance.dotHeight)
             .withReversedDimensions(appearance.direction.isVertical)
 
         let range: [Int] = (0..<total)
@@ -161,8 +165,8 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
         }
         .frame(size: size)
         .offset(
-            x: appearance.direction.isHorizontal ? offset : 0,
-            y: appearance.direction.isHorizontal ? 0 : offset
+            x: appearance.direction.isHorizontal ? geometry.offset : 0,
+            y: appearance.direction.isHorizontal ? 0 : geometry.offset
         )
         .clipped() // Clips off-bound dots
         .applyIf(appearance.appliesTransitionAnimation) { $0.animation(appearance.transitionAnimation, value: current) }
@@ -193,198 +197,28 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
             width: appearance.direction.isHorizontal ? appearance.dotWidth : appearance.dotHeight,
             height: appearance.direction.isHorizontal ? appearance.dotHeight : appearance.dotWidth
         )
-        .scaleEffect(scale(index: index))
+        .scaleEffect(geometry.scale(index: index))
     }
 
     // MARK: Helpers
-    // Widths
-    private var visibleWidth: CGFloat {
-        let dots: CGFloat = CGFloat(visible) * appearance.dotWidth
-        let spacings: CGFloat = CGFloat(visible - 1) * appearance.spacing
-        return dots + spacings
-    }
-
-    private var totalWidth: CGFloat {
-        let dots: CGFloat = CGFloat(total) * appearance.dotWidth
-        let spacings: CGFloat = CGFloat(total - 1) * appearance.spacing
-        return dots + spacings
-    }
-
-    // Offset
-    private var offset: CGFloat {
-        let rawOffset: CGFloat = (totalWidth - visibleWidth) / 2
-
-        let directionalOffset: CGFloat = {
-            switch region {
-            case .start:
-                return rawOffset
-
-            case .center:
-                let incrementalOffset: CGFloat = -CGFloat(current - middle) * (appearance.dotWidth + appearance.spacing)
-                return rawOffset + incrementalOffset
-
-            case .end:
-                return -rawOffset
-            }
-        }()
-
-        return directionalOffset
-            .withOppositeSign(appearance.direction.isReversed)
-    }
-
-    // Scale
-    private func scale(index: Int) -> CGFloat {
-        switch region {
-        case .start:
-            guard
-                let startEdgeVisibleIndex: Int = startEdgeVisibleIndex(index: index),
-                let startEdgeEndSideIndex: Int = startEdgeEndSideIndex(index: startEdgeVisibleIndex)
-            else {
-                return 1
-            }
-
-            return startEdgeEndSideScale(index: startEdgeEndSideIndex)
-
-        case .center:
-            guard
-                let visibleIndex: Int = centerVisibleIndex(index: index),
-                let centerIndexAbsolute: Int = centerIndexAbsolute(index: visibleIndex)
-            else {
-                return 1
-            }
-
-            return centerScale(index: centerIndexAbsolute)
-
-        case .end:
-            guard
-                let endEdgeVisibleIndex: Int = endEdgeVisibleIndex(index: index),
-                let endEdgeStartSideIndex: Int = endEdgeStartSideIndex(index: endEdgeVisibleIndex)
-            else {
-                return 1
-            }
-
-            return endEdgeStartSideScale(index: endEdgeStartSideIndex)
-        }
-    }
-
-    // START
-    private func startEdgeVisibleIndex(index: Int) -> Int? {
-        if (0..<visible).contains(index) {
-            index
-        } else {
-            nil
-        }
-    }
-
-    private func startEdgeEndSideIndex(index: Int) -> Int? {
-        if (visible-side..<visible).contains(index) {
-            side + index - visible // Maps (5 6) to (0 1)
-        } else {
-            nil
-        }
-    }
-
-    private func startEdgeEndSideScale(index: Int) -> CGFloat {
-        let scaleStep: CGFloat = appearance.edgeDotScale / CGFloat(side)
-        let incrementalScale: CGFloat = CGFloat(index + 1) * scaleStep
-        return 1 - incrementalScale
-    }
-
-    // CENTER
-    private func centerVisibleIndex(index: Int) -> Int? {
-        let offset: Int = current - (side+1)
-
-        if (offset..<visible+offset).contains(index) {
-            return index - offset
-        } else {
-            return nil
-        }
-    }
-
-    private func centerIndexAbsolute(index: Int) -> Int? {
-        // Maps (0 1 2 3 4 5 6) to (0 1 _ _ _ 1 0)
-        switch index {
-        case 0..<side: index
-        case visible-side..<visible: visible - index - 1
-        default: nil
-        }
-    }
-
-    private func centerScale(index: Int) -> CGFloat {
-        endEdgeStartSideScale(index: index)
-    }
-
-    // END
-    private func endEdgeVisibleIndex(index: Int) -> Int? {
-        if (total-visible..<total).contains(index) {
-            visible - total + index
-        } else {
-            nil
-        }
-    }
-
-    private func endEdgeStartSideIndex(index: Int) -> Int? {
-        if (0..<side).contains(index) {
-            index // Maps (0 1) to (0 1)
-        } else {
-            nil
-        }
-    }
-
-    private func endEdgeStartSideScale(index: Int) -> CGFloat {
-        let scaleStep: CGFloat = appearance.edgeDotScale / CGFloat(side)
-        let scale: CGFloat = appearance.edgeDotScale + CGFloat(index) * scaleStep
-
-        return scale
-    }
-
-    // Validation
     private var isValid: Bool {
-        guard appearance.visibleDots.isOdd else {
+        switch geometry.validationFailure {
+        case nil:
+            return true
+
+        case .visibleIsEven:
             Logger.default.error("'visible' count must be odd in 'VCompactPageIndicator'")
             return false
-        }
 
-        guard appearance.centerDots.isOdd else {
+        case .centerIsEven:
             Logger.default.error("'center' count must be odd in 'VCompactPageIndicator'")
             return false
-        }
 
-        guard appearance.visibleDots > appearance.centerDots else {
+        case .visibleIsNotGreaterThanCenter:
             Logger.default.error("'visible' must be greater than 'center' in 'VCompactPageIndicator'")
             return false
         }
-
-        return true
     }
-
-    // MARK: Types
-    nonisolated private enum Region {
-        // MARK: Cases
-        case start
-        case center
-        case end
-
-        // MARK: Initializers
-        init(
-            current: Int,
-            total: Int,
-            middle: Int
-        ) {
-            self = {
-                switch current {
-                case 0..<middle+1: .start
-                case total-middle-1..<total: .end
-                default: .center
-                }
-            }()
-        }
-    }
-}
-
-nonisolated extension Int {
-    fileprivate var isEven: Bool { self % 2 == 0 }
-    fileprivate var isOdd: Bool { !isEven }
 }
 
 #if DEBUG

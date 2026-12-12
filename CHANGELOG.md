@@ -67,6 +67,10 @@ VContinuousSpinner
 - Issue where spinner with `appearanceDelay` appears after being hidden, when its parameters change during the delay, is fixed
 - Issue where spinner with `appearanceDelay` appears after being hidden, when it's hidden just as the delay ends, is fixed
 
+VCompactPageIndicator
+
+- Issue where edge dots at the start are scaled by `1 - edgeDotScale` rather than `edgeDotScale`, which differs from the center and end edge dots unless `edgeDotScale` is `0.5`, is fixed
+
 VRollingCounter
 
 - Issue where component crashes when value is infinite is fixed, as it now shows nothing, as it does for `nan`
