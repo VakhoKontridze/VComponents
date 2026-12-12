@@ -70,6 +70,8 @@ VContinuousSpinner
 VCompactPageIndicator
 
 - Issue where edge dots at the start are scaled by `1 - edgeDotScale` rather than `edgeDotScale`, which differs from the center and end edge dots unless `edgeDotScale` is `0.5`, is fixed
+- Issue where edge dots reach full size only when `edgeDotScale` is `0.5` is fixed, as they now scale evenly from `edgeDotScale` at the outermost dot to `1` at the first full-size one
+- Issue where center edge dots are scaled from the wrong position when `centerDots` isn't `3` is fixed
 
 VRollingCounter
 

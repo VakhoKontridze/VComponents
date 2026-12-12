@@ -186,11 +186,129 @@ struct VCompactPageIndicatorGeometryTests {
         let center: VCompactPageIndicatorGeometry = Self.makeGeometry(current: 4, edgeDotScale: 0.25)
         let end: VCompactPageIndicatorGeometry = Self.makeGeometry(current: 9, edgeDotScale: 0.25)
 
-        #expect(Self.scales(start) == [1, 1, 1, 1, 1, 0.375, 0.25, 1, 1, 1])
-        #expect(Self.scales(center) == [1, 0.25, 0.375, 1, 1, 1, 0.375, 0.25, 1, 1])
-        #expect(Self.scales(end) == [1, 1, 1, 0.25, 0.375, 1, 1, 1, 1, 1])
+        #expect(Self.scales(start) == [1, 1, 1, 1, 1, 0.625, 0.25, 1, 1, 1])
+        #expect(Self.scales(center) == [1, 0.25, 0.625, 1, 1, 1, 0.625, 0.25, 1, 1])
+        #expect(Self.scales(end) == [1, 1, 1, 0.25, 0.625, 1, 1, 1, 1, 1])
     }
 
+    @Test
+    func scalesEdgeDotsEvenlyFromEdgeDotScaleUpToFullSize() {
+        let start: VCompactPageIndicatorGeometry = Self.makeGeometry(
+            current: 0,
+            total: 20,
+            visible: 9,
+            edgeDotScale: 0.25
+        )
+
+        let center: VCompactPageIndicatorGeometry = Self.makeGeometry(
+            current: 10,
+            total: 20,
+            visible: 9,
+            edgeDotScale: 0.25
+        )
+
+        let end: VCompactPageIndicatorGeometry = Self.makeGeometry(
+            current: 19,
+            total: 20,
+            visible: 9,
+            edgeDotScale: 0.25
+        )
+
+        #expect(Self.scales(start) == Self.ones(6) + [0.75, 0.5, 0.25] + Self.ones(11))
+        #expect(Self.scales(center) == Self.ones(6) + [0.25, 0.5, 0.75, 1, 1, 1, 0.75, 0.5, 0.25] + Self.ones(5))
+        #expect(Self.scales(end) == Self.ones(11) + [0.25, 0.5, 0.75] + Self.ones(6))
+    }
+
+    @Test(
+        arguments: [
+            (
+                center: 5,
+                edgeDotScale: CGFloat(0),
+                expectedWindow: [0, 1, 1, 1, 1, 1, 0]
+            ),
+            (
+                center: 5,
+                edgeDotScale: CGFloat(0.5),
+                expectedWindow: [0.5, 1, 1, 1, 1, 1, 0.5]
+            ),
+            (
+                center: 5,
+                edgeDotScale: CGFloat(1),
+                expectedWindow: [1, 1, 1, 1, 1, 1, 1]
+            ),
+            (
+                center: 3,
+                edgeDotScale: CGFloat(0),
+                expectedWindow: [0, 0.5, 1, 1, 1, 0.5, 0]
+            ),
+            (
+                center: 3,
+                edgeDotScale: CGFloat(0.5),
+                expectedWindow: [0.5, 0.75, 1, 1, 1, 0.75, 0.5]
+            ),
+            (
+                center: 3,
+                edgeDotScale: CGFloat(1),
+                expectedWindow: [1, 1, 1, 1, 1, 1, 1]
+            ),
+            (
+                center: 1,
+                edgeDotScale: CGFloat(0),
+                expectedWindow: [0, 0.333_333, 0.666_667, 1, 0.666_667, 0.333_333, 0]
+            ),
+            (
+                center: 1,
+                edgeDotScale: CGFloat(0.5),
+                expectedWindow: [0.5, 0.666_667, 0.833_333, 1, 0.833_333, 0.666_667, 0.5]
+            ),
+            (
+                center: 1,
+                edgeDotScale: CGFloat(1),
+                expectedWindow: [1, 1, 1, 1, 1, 1, 1]
+            )
+        ]
+    )
+    func scalesTheVisibleWindowAroundTheCurrentPageForAnyCenterDots(
+        center: Int,
+        edgeDotScale: CGFloat,
+        expectedWindow: [CGFloat]
+    ) {
+        let geometry: VCompactPageIndicatorGeometry = Self.makeGeometry(
+            current: 10,
+            total: 20,
+            visible: 7,
+            center: center,
+            edgeDotScale: edgeDotScale
+        )
+
+        let output: [CGFloat] = Self.scales(geometry)
+        let expectedOutput: [CGFloat] = Self.ones(7) + expectedWindow + Self.ones(6)
+
+        #expect(output.count == expectedOutput.count)
+        #expect(zip(output, expectedOutput).allSatisfy { abs($0 - $1) < 0.000001 })
+    }
+
+    @Test
+    func reachesFullSizeAtTheInnermostEdgeDotWhenEdgeDotScaleIsZero() {
+        let geometry: VCompactPageIndicatorGeometry = Self.makeGeometry(
+            current: 4,
+            edgeDotScale: 0
+        )
+
+        #expect(Self.scales(geometry) == [1, 0, 0.5, 1, 1, 1, 0.5, 0, 1, 1])
+    }
+
+    @Test
+    func keepsEveryDotFullSizeWhenEdgeDotScaleIsOne() {
+        let geometry: VCompactPageIndicatorGeometry = Self.makeGeometry(
+            current: 4,
+            edgeDotScale: 1
+        )
+
+        #expect(Self.scales(geometry) == Self.ones(10))
+    }
+
+    // MARK: Tests - Total
     // MARK: Tests - Validation
     @Test(
         arguments: [
@@ -270,6 +388,10 @@ struct VCompactPageIndicatorGeometryTests {
             edgeDotScale: appearance.edgeDotScale,
             direction: appearance.direction
         )
+    }
+
+    private static func ones(_ count: Int) -> [CGFloat] {
+        .init(repeating: 1, count: count)
     }
 
     private static func scales(_ geometry: VCompactPageIndicatorGeometry) -> [CGFloat] {

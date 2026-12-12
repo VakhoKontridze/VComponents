@@ -119,7 +119,7 @@ nonisolated struct VCompactPageIndicatorGeometry {
         }
     }
 
-    // START
+    // MARK: Scale - Start Edge
     private func startEdgeVisibleIndex(index: Int) -> Int? {
         if (0..<visible).contains(index) {
             index
@@ -140,9 +140,9 @@ nonisolated struct VCompactPageIndicatorGeometry {
         endEdgeStartSideScale(index: side - 1 - index) // Mirrors the end edge, so that the outermost dot is `edgeDotScale`
     }
 
-    // CENTER
+    // MARK: Scale - Center
     private func centerVisibleIndex(index: Int) -> Int? {
-        let offset: Int = current - (side+1)
+        let offset: Int = current - middle
 
         if (offset..<visible+offset).contains(index) {
             return index - offset
@@ -164,7 +164,7 @@ nonisolated struct VCompactPageIndicatorGeometry {
         endEdgeStartSideScale(index: index)
     }
 
-    // END
+    // MARK: Scale - End Edge
     private func endEdgeVisibleIndex(index: Int) -> Int? {
         if (total-visible..<total).contains(index) {
             visible - total + index
@@ -182,7 +182,7 @@ nonisolated struct VCompactPageIndicatorGeometry {
     }
 
     private func endEdgeStartSideScale(index: Int) -> CGFloat {
-        let scaleStep: CGFloat = edgeDotScale / CGFloat(side)
+        let scaleStep: CGFloat = (1 - edgeDotScale) / CGFloat(side) // Reaches `1` at the first full-size dot
         let scale: CGFloat = edgeDotScale + CGFloat(index) * scaleStep
 
         return scale

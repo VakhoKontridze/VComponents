@@ -101,6 +101,7 @@ public struct VCompactPageIndicatorAppearance {
 
     /// Scale of dot at the edge.
     ///
+    /// Dots scale evenly from this value at the outermost dot to `1` at the first full-size one.
     /// If there are `7` visible dots, and `3` center dots, resulting dot scales would be `[0.5, 0.75, 1, 1, 1, 0.75, 0.5]`.
     public var edgeDotScale: CGFloat = 0.5
 
