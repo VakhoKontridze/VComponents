@@ -55,8 +55,8 @@ public struct VAlertButtonBuilder {
         var result: [any VAlertButtonProtocol] = []
 
         for button in buttons {
-            if (button as? VAlertButton)?.role.isCancel == true {
-                result.removeAll { ($0 as? VAlertButton)?.role.isCancel == true }
+            if (button as? VAlertButton)?.role == .cancel {
+                result.removeAll { ($0 as? VAlertButton)?.role == .cancel }
             }
 
             result.append(button)
@@ -64,7 +64,7 @@ public struct VAlertButtonBuilder {
 
         if
             let cancelButtonIndex: Int = result.firstIndex(
-                where: { ($0 as? VAlertButton)?.role.isCancel == true }
+                where: { ($0 as? VAlertButton)?.role == .cancel }
             )
         {
             result.append(result.remove(at: cancelButtonIndex))

@@ -249,15 +249,6 @@ public struct VLoadingStretchedButtonAppearance {
         /// Trailing.
         case trailing
 
-        // MARK: Properties
-        var isCenter: Bool {
-            if case .center = self {
-                true
-            } else {
-                false
-            }
-        }
-
         // MARK: Initializers
         /// Default value.
         public static var `default`: Self {

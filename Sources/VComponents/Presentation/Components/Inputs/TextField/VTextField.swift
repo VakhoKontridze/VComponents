@@ -140,7 +140,7 @@ public struct VTextField: View {
     @State private var isSecureTextFieldContentRevealed: Bool = false
 
     private var isTextFieldSecure: Bool {
-        appearance.style.isSecure &&
+        appearance.style == .secure &&
         !isSecureTextFieldContentRevealed
     }
 
@@ -171,7 +171,7 @@ public struct VTextField: View {
         .background { backgroundView }
 
         .onChange(of: appearance.style) { (_, newValue) in // No need for initial checks, as secure field is always hidden by default
-            if !newValue.isSecure {
+            if newValue != .secure {
                 isSecureTextFieldContentRevealed = false
             }
         }

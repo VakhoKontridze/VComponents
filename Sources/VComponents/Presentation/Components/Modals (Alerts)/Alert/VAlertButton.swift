@@ -75,14 +75,5 @@ public struct VAlertButton: VAlertButtonProtocol {
 
         /// Cancel.
         case cancel
-
-        // MARK: Properties
-        var isCancel: Bool {
-            if case .cancel = self {
-                true
-            } else {
-                false
-            }
-        }
     }
 }

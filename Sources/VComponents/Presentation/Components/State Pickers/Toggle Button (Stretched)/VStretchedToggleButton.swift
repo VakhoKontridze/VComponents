@@ -156,7 +156,7 @@ public struct VStretchedToggleButton<CustomLabel>: View where CustomLabel: View 
 
                     .overlay { borderView(internalState: internalState) }
 
-                    .scaleEffect(internalState.isPressedOffPressedOn ? appearance.pressedScale : 1)
+                    .scaleEffect(internalState.isPressed ? appearance.pressedScale : 1)
 
                     // One shadow rather than one per label child,
                     // and skipped for Liquid Glass, which renders the content behind it
@@ -239,7 +239,7 @@ public struct VStretchedToggleButton<CustomLabel>: View where CustomLabel: View 
 @available(watchOS, unavailable)
 @available(visionOS, unavailable)
 nonisolated extension VStretchedToggleButtonInternalState {
-    fileprivate var isPressedOffPressedOn: Bool {
+    fileprivate var isPressed: Bool {
         switch self {
         case .off: false
         case .on: false
