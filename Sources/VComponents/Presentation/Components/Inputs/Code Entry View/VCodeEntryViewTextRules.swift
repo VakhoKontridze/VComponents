@@ -22,6 +22,17 @@ nonisolated struct VCodeEntryViewTextRules {
         text.count == length
     }
 
+    // MARK: Initializers
+    init(
+        text: String,
+        length: Int,
+        placeholder: Character?
+    ) {
+        self.text = text
+        self.length = max(0, length) // Negative length acts as `0`
+        self.placeholder = placeholder
+    }
+
     // MARK: Characters
     func isPopulated(index: Int) -> Bool {
         index < text.count

@@ -125,6 +125,8 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
 
     // MARK: Initializers - Public
     /// Initializes `VPageIndicator` with total and current index.
+    ///
+    /// Negative `total` is treated as `0`.
     public init(
         appearance: VPageIndicatorAppearance = .init(),
         current: Int,
@@ -139,6 +141,8 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
     }
 
     /// Initializes `VPageIndicator` with current index, total number, and custom dot content.
+    ///
+    /// Negative `total` is treated as `0`.
     public init(
         appearance: VPageIndicatorAppearance = .init(),
         current: Int,
@@ -153,8 +157,7 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
 
     // MARK: Body
     public var body: some View {
-        let range: [Int] = (0..<total)
-            .reversedArray(appearance.direction.isReversed)
+        let range: [Int] = math.indices(isReversed: appearance.direction.isReversed)
 
         let layout: AnyLayout = appearance
             .direction
@@ -208,6 +211,9 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
             }()
         )
     }
+
+    // MARK: Helpers
+    private var math: VPageIndicatorMath { .init(total: total) }
 }
 
 #if DEBUG

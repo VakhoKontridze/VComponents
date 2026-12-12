@@ -309,6 +309,23 @@ struct VCompactPageIndicatorGeometryTests {
     }
 
     // MARK: Tests - Total
+    @Test(
+        arguments: [
+            -5,
+            -1,
+            0
+        ]
+    )
+    func treatsNegativeAndZeroTotalAsNoDots(total: Int) {
+        let geometry: VCompactPageIndicatorGeometry = Self.makeGeometry(
+            current: 0,
+            total: total
+        )
+
+        #expect(geometry.total == 0)
+        #expect(Self.scales(geometry).isEmpty)
+    }
+
     // MARK: Tests - Validation
     @Test(
         arguments: [

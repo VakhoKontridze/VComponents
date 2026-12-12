@@ -61,14 +61,6 @@ public struct VCodeEntryView: View {
     private let placeholder: Character?
     @Binding private var text: String
 
-    private var textRules: VCodeEntryViewTextRules {
-        .init(
-            text: text,
-            length: appearance.length,
-            placeholder: placeholder
-        )
-    }
-
     // MARK: Initializers
     /// Initializes `VCodeEntryView` with text.
     public init(
@@ -139,12 +131,12 @@ public struct VCodeEntryView: View {
                 }
             }()
         ) {
-            ForEach(0..<appearance.length, id: \.self) { index in
+            ForEach(0..<textRules.length, id: \.self) { index in
                 characterView(index: index)
 
                 if
                     appearance.spacingType.hasFlexibleSpace,
-                    index != appearance.length-1
+                    index != textRules.length-1
                 {
                     Spacer(minLength: 0)
                 }
@@ -208,6 +200,15 @@ public struct VCodeEntryView: View {
         {
             isFocused = false
         }
+    }
+
+    // MARK: Helpers
+    private var textRules: VCodeEntryViewTextRules {
+        .init(
+            text: text,
+            length: appearance.length,
+            placeholder: placeholder
+        )
     }
 }
 

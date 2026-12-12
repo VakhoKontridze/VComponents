@@ -46,6 +46,26 @@ nonisolated struct VCodeEntryViewTextRulesTests {
         #expect(!Self.makeRules(text: "").isFull)
     }
 
+    @Test(
+        arguments: [
+            -4,
+            -1,
+            0
+        ]
+    )
+    func treatsNegativeAndZeroLengthAsNoCharacters(length: Int) {
+        let rules: VCodeEntryViewTextRules = Self.makeRules(text: "1234", length: length)
+
+        #expect(rules.length == 0)
+        #expect(rules.truncatedText == "")
+    }
+
+    @Test
+    func treatsEmptyTextAsFullForZeroLength() {
+        #expect(Self.makeRules(text: "", length: 0).isFull)
+        #expect(Self.makeRules(text: "", length: -3).isFull)
+    }
+
     // MARK: Tests - Characters
     @Test
     func populatesOnlyIndicesBeforeTextEnd() {
@@ -102,11 +122,12 @@ nonisolated struct VCodeEntryViewTextRulesTests {
     // MARK: Helpers
     private static func makeRules(
         text: String,
+        length: Int = 4,
         placeholder: Character? = nil
     ) -> VCodeEntryViewTextRules {
         .init(
             text: text,
-            length: 4,
+            length: length,
             placeholder: placeholder
         )
     }

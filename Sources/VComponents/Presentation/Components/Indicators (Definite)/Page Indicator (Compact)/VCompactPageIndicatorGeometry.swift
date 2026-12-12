@@ -84,6 +84,31 @@ nonisolated struct VCompactPageIndicatorGeometry {
         }
     }
 
+    // MARK: Initializers
+    init(
+        current: Int,
+        total: Int,
+        visible: Int,
+        center: Int,
+        side: Int,
+        middle: Int,
+        dotWidth: CGFloat,
+        spacing: CGFloat,
+        edgeDotScale: CGFloat,
+        direction: LayoutDirectionOmni
+    ) {
+        self.current = current
+        self.total = max(0, total) // Negative total acts as `0`
+        self.visible = visible
+        self.center = center
+        self.side = side
+        self.middle = middle
+        self.dotWidth = dotWidth
+        self.spacing = spacing
+        self.edgeDotScale = edgeDotScale
+        self.direction = direction
+    }
+
     // MARK: Scale
     func scale(index: Int) -> CGFloat {
         switch region {

@@ -74,7 +74,13 @@ public final class VCarouselInfiniteScrollDataSourceManager<Element> where Eleme
     }
 
     /// Number of duplicate groups.
-    public var numberOfDuplicateGroups: Int
+    ///
+    /// Negative value is treated as `0`.
+    public var numberOfDuplicateGroups: Int {
+        get { _numberOfDuplicateGroups }
+        set { _numberOfDuplicateGroups = Self.nonNegativeNumberOfDuplicateGroups(newValue) }
+    }
+    private var _numberOfDuplicateGroups: Int
 
     // MARK: Properties - Count
     /// Count of original data.
@@ -110,7 +116,7 @@ public final class VCarouselInfiniteScrollDataSourceManager<Element> where Eleme
     ) {
         self.data = data
 
-        self.numberOfDuplicateGroups = numberOfDuplicateGroups
+        self._numberOfDuplicateGroups = Self.nonNegativeNumberOfDuplicateGroups(numberOfDuplicateGroups)
 
         self.selectedIndexInflated = Self.indexInflated(
             count: data.count,
@@ -138,6 +144,10 @@ public final class VCarouselInfiniteScrollDataSourceManager<Element> where Eleme
     }
 
     // MARK: Helpers
+    private static func nonNegativeNumberOfDuplicateGroups(_ numberOfDuplicateGroups: Int) -> Int {
+        max(0, numberOfDuplicateGroups)
+    }
+
     private static func countInflated(count: Int, numberOfDuplicateGroups: Int) -> Int {
         count * numberOfDuplicateGroups
     }

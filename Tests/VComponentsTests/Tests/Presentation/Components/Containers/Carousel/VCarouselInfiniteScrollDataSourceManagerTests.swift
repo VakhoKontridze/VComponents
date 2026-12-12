@@ -29,6 +29,39 @@ struct VCarouselInfiniteScrollDataSourceManagerTests {
         #expect(manager.dataInflated.isEmpty)
     }
 
+    @Test(
+        arguments: [
+            -5,
+            -1,
+            0
+        ]
+    )
+    func treatsNegativeAndZeroNumberOfDuplicateGroupsAsNoGroups(numberOfDuplicateGroups: Int) {
+        let manager: VCarouselInfiniteScrollDataSourceManager<Int> = Self.makeManager(
+            numberOfDuplicateGroups: numberOfDuplicateGroups
+        )
+
+        #expect(manager.numberOfDuplicateGroups == 0)
+        #expect(manager.countInflated == 0)
+        #expect(manager.dataInflated.isEmpty)
+    }
+
+    @Test
+    func treatsNegativeNumberOfDuplicateGroupsSetLaterAsNoGroups() {
+        let manager: VCarouselInfiniteScrollDataSourceManager<Int> = Self.makeManager()
+
+        manager.numberOfDuplicateGroups = -2
+
+        #expect(manager.numberOfDuplicateGroups == 0)
+        #expect(manager.countInflated == 0)
+        #expect(manager.dataInflated.isEmpty)
+
+        manager.numberOfDuplicateGroups = 2
+
+        #expect(manager.countInflated == 6)
+        #expect(manager.dataInflated == [1, 2, 3, 1, 2, 3])
+    }
+
     // MARK: Tests - Selection
     @Test
     func startsInInitialGroupAtIndexOfInitialSelection() {
@@ -112,12 +145,13 @@ struct VCarouselInfiniteScrollDataSourceManagerTests {
     // MARK: Helpers
     private static func makeManager(
         data: [Int] = [1, 2, 3],
+        numberOfDuplicateGroups: Int = 3,
         initialGroupIndex: Int = 1,
         initialSelection: Int = 1
     ) -> VCarouselInfiniteScrollDataSourceManager<Int> {
         .init(
             data: data,
-            numberOfDuplicateGroups: 3,
+            numberOfDuplicateGroups: numberOfDuplicateGroups,
             initialGroupIndex: initialGroupIndex,
             initialSelection: initialSelection
         )

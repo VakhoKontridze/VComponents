@@ -30,6 +30,7 @@ VCarousel
 - Issue where `VCarouselInfiniteScrollDataSourceManager.selectedIndex` crashes when `data` is empty is fixed
 - Issue where `VCarouselInfiniteScrollDataSourceManager.element(atInflatedIndex:)` crashes on a negative index is fixed, as it now wraps around `data`
 - `VCarouselInfiniteScrollDataSourceManager` now logs an error when `initialSelection` isn't contained in `data`
+- Issue where `VCarouselInfiniteScrollDataSourceManager` crashes when `numberOfDuplicateGroups` is negative is fixed, as it's now treated as `0`
 
 VNotification
 
@@ -67,11 +68,20 @@ VContinuousSpinner
 - Issue where spinner with `appearanceDelay` appears after being hidden, when its parameters change during the delay, is fixed
 - Issue where spinner with `appearanceDelay` appears after being hidden, when it's hidden just as the delay ends, is fixed
 
+VPageIndicator
+
+- Issue where component crashes when `total` is negative is fixed, as it's now treated as `0`
+
 VCompactPageIndicator
 
 - Issue where edge dots at the start are scaled by `1 - edgeDotScale` rather than `edgeDotScale`, which differs from the center and end edge dots unless `edgeDotScale` is `0.5`, is fixed
 - Issue where edge dots reach full size only when `edgeDotScale` is `0.5` is fixed, as they now scale evenly from `edgeDotScale` at the outermost dot to `1` at the first full-size one
 - Issue where center edge dots are scaled from the wrong position when `centerDots` isn't `3` is fixed
+- Issue where component crashes when `total` is negative is fixed, as it's now treated as `0`
+
+VCodeEntryView
+
+- Issue where component crashes when `length` is negative is fixed, as it's now treated as `0`
 
 VRollingCounter
 

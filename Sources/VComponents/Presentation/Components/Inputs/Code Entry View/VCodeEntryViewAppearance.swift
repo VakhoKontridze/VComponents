@@ -16,6 +16,8 @@ public import VCore
 public struct VCodeEntryViewAppearance {
     // MARK: Properties - Global
     /// Code length.
+    ///
+    /// Negative value is treated as `0`.
     public var length: Int = 6
 
     /// Spacing type.

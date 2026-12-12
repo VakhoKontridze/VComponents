@@ -75,26 +75,13 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
 
     private var visible: Int { appearance.visibleDots }
 
-    private var geometry: VCompactPageIndicatorGeometry {
-        .init(
-            current: current,
-            total: total,
-            visible: appearance.visibleDots,
-            center: appearance.centerDots,
-            side: appearance.sideDots,
-            middle: appearance.middleDots,
-            dotWidth: appearance.dotWidth,
-            spacing: appearance.spacing,
-            edgeDotScale: appearance.edgeDotScale,
-            direction: appearance.direction
-        )
-    }
-
     // MARK: Properties - Dot Content
     private let dotContent: VCompactPageIndicatorDotContent<CustomDotContent>
 
     // MARK: Initializers
     /// Initializes `VCompactPageIndicator` with total and current index.
+    ///
+    /// Negative `total` is treated as `0`.
     public init(
         appearance: VCompactPageIndicatorAppearance = .init(),
         current: Int,
@@ -109,6 +96,8 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     }
 
     /// Initializes `VCompactPageIndicator` with current index, total number, and custom dot content.
+    ///
+    /// Negative `total` is treated as `0`.
     public init(
         appearance: VCompactPageIndicatorAppearance = .init(),
         current: Int,
@@ -126,14 +115,14 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
         if isValid {
             // `VPageIndicator` is needed, because if total number of dots are not more that visible,
             // `0`-sized dots would offset the page indicator
-            if total > visible {
+            if geometry.total > visible {
                 compactBody
 
             } else {
                 VPageIndicator<CustomDotContent>(
                     appearance: appearance.standardPageIndicatorAppearance,
                     current: current,
-                    total: total,
+                    total: geometry.total,
                     dotContent: {
                         switch dotContent {
                         case .standard: .standard
@@ -149,7 +138,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
         let size: CGSize = .init(width: geometry.visibleWidth, height: appearance.dotHeight)
             .withReversedDimensions(appearance.direction.isVertical)
 
-        let range: [Int] = (0..<total)
+        let range: [Int] = (0..<geometry.total)
             .reversedArray(appearance.direction.isReversed)
 
         let layout: AnyLayout = appearance
@@ -201,6 +190,21 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
     }
 
     // MARK: Helpers
+    private var geometry: VCompactPageIndicatorGeometry {
+        .init(
+            current: current,
+            total: total,
+            visible: appearance.visibleDots,
+            center: appearance.centerDots,
+            side: appearance.sideDots,
+            middle: appearance.middleDots,
+            dotWidth: appearance.dotWidth,
+            spacing: appearance.spacing,
+            edgeDotScale: appearance.edgeDotScale,
+            direction: appearance.direction
+        )
+    }
+
     private var isValid: Bool {
         switch geometry.validationFailure {
         case nil:
