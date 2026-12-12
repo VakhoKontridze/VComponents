@@ -77,6 +77,7 @@ VRangeSlider
 
 - Issue where component crashes when `total` is negative is fixed, as it's now treated as `0`
 
+- `current` that's negative or past the last index now selects the first or the last dot, instead of none, so that shrinking `total` to `current` or below it is animated
 VCompactPageIndicator
 
 - Issue where edge dots at the start are scaled by `1 - edgeDotScale` rather than `edgeDotScale`, which differs from the center and end edge dots unless `edgeDotScale` is `0.5`, is fixed

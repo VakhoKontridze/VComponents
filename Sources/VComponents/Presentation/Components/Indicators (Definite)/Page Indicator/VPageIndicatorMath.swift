@@ -9,11 +9,13 @@ import VCore
 
 nonisolated struct VPageIndicatorMath {
     // MARK: Properties
+    let current: Int
     let total: Int
 
     // MARK: Initializers
-    init(total: Int) {
+    init(current: Int, total: Int) {
         self.total = max(0, total) // Negative total acts as `0`
+        self.current = current.clamped(to: 0...max(0, self.total-1)) // Index out of bounds acts as the nearest one
     }
 
     // MARK: Indices

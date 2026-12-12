@@ -26,7 +26,7 @@ nonisolated struct VPageIndicatorMathTests {
         isReversed: Bool,
         expectedIndices: [Int]
     ) {
-        let math: VPageIndicatorMath = .init(total: 4)
+        let math: VPageIndicatorMath = .init(current: 0, total: 4)
 
         #expect(math.indices(isReversed: isReversed) == expectedIndices)
     }
@@ -40,10 +40,33 @@ nonisolated struct VPageIndicatorMathTests {
         ]
     )
     func treatsNegativeAndZeroTotalAsNoIndices(total: Int) {
-        let math: VPageIndicatorMath = .init(total: total)
+        let math: VPageIndicatorMath = .init(current: 0, total: total)
 
         #expect(math.total == 0)
         #expect(math.indices(isReversed: false).isEmpty)
         #expect(math.indices(isReversed: true).isEmpty)
+    }
+
+    // MARK: Tests - Current
+    @Test(
+        arguments: [
+            (current: -5, total: 4, expectedCurrent: 0),
+            (current: -1, total: 4, expectedCurrent: 0),
+            (current: 0, total: 4, expectedCurrent: 0),
+            (current: 3, total: 4, expectedCurrent: 3),
+            (current: 4, total: 4, expectedCurrent: 3),
+            (current: 9, total: 4, expectedCurrent: 3),
+            (current: 2, total: 0, expectedCurrent: 0),
+            (current: 2, total: -1, expectedCurrent: 0)
+        ]
+    )
+    func treatsCurrentOutOfBoundsAsTheNearestIndex(
+        current: Int,
+        total: Int,
+        expectedCurrent: Int
+    ) {
+        let math: VPageIndicatorMath = .init(current: current, total: total)
+
+        #expect(math.current == expectedCurrent)
     }
 }

@@ -100,7 +100,7 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
 
     // MARK: Properties - State
     private func dotInternalState(_ index: Int) -> VPageIndicatorDotInternalState {
-        .init(isSelected: index == current)
+        .init(isSelected: index == math.current)
     }
 
     // MARK: Properties - Parameters
@@ -127,6 +127,7 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
     /// Initializes `VPageIndicator` with total and current index.
     ///
     /// Negative `total` is treated as `0`.
+    /// Negative `current` is treated as the first index, and one past the last as the last.
     public init(
         appearance: VPageIndicatorAppearance = .init(),
         current: Int,
@@ -143,6 +144,7 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
     /// Initializes `VPageIndicator` with current index, total number, and custom dot content.
     ///
     /// Negative `total` is treated as `0`.
+    /// Negative `current` is treated as the first index, and one past the last as the last.
     public init(
         appearance: VPageIndicatorAppearance = .init(),
         current: Int,
@@ -170,7 +172,7 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
                 content: dotContentView
             )
         }
-        .applyIf(appearance.appliesTransitionAnimation) { $0.animation(appearance.transitionAnimation, value: current) }
+        .applyIf(appearance.appliesTransitionAnimation) { $0.animation(appearance.transitionAnimation, value: math.current) }
     }
 
     private func dotContentView(index: Int) -> some View {
@@ -213,7 +215,12 @@ public struct VPageIndicator<CustomDotContent>: View where CustomDotContent: Vie
     }
 
     // MARK: Helpers
-    private var math: VPageIndicatorMath { .init(total: total) }
+    private var math: VPageIndicatorMath {
+        .init(
+            current: current,
+            total: total
+        )
+    }
 }
 
 #if DEBUG
