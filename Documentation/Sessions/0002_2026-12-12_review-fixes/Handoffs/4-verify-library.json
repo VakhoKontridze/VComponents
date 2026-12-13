@@ -13,7 +13,7 @@
     "Skills read: swift-view through Text Styling with Math Types whole, swift-component through A Stateful Appearance, and swift-code-organization, swift-testing, swift-comments, swift-naming, swift-idioms, swift-spacing, swift-formatting, swift-explicit-types, swift-control-flow, swift-safety, swift-logging, and swift-lint, the last few pages of some left out"
   ],
   "files": [
-    "Documentation/Sessions/2026-12-12-review-fixes/Handoffs/4-verify-library.json"
+    "Documentation/Sessions/0002_2026-12-12_review-fixes/Handoffs/4-verify-library.json"
   ],
   "leftUndone": [
     "Product question: a value that rounds to zero from below, such as -0.001, now shows -0.00, and crossing from 0 to it highlights every digit. Before this change it showed nothing. Should it show 0.00?",
@@ -25,7 +25,7 @@
     "Sources/VComponents/Presentation/Components/Containers/Carousel/VCarouselInfiniteScrollDataSourceManager.swift:84 -- backing storage is named storedNumberOfDuplicateGroups -- a leading _ marks backing storage, as _value behind value (swift-naming), and the repo does so in VBottomSheet and VTextField -- _numberOfDuplicateGroups, which compiles and observes under @Observable",
     "Sources/VComponents/Presentation/Components/Containers/Carousel/VCarouselInfiniteScrollDataSourceManager.swift:83 -- a blank line parts the accessor from its backing property -- a backing property hugs the multi-line accessor that wraps it (swift-spacing) -- remove the blank line",
     "[adjacent] Sources/VComponents/Presentation/Components/Indicators (Definite)/Page Indicator (Compact)/VCompactPageIndicator.swift:78 -- geometry sits under Properties - Parameters -- a view builds its math type in one computed property under // MARK: Helpers (swift-view, Math Types), as VPageIndicator.swift:216 does -- move it beside isValid",
-    "Documentation/Sessions/2026-12-12-review-fixes/Handoffs/3-library.json, 'Tests added or changed, each of which fails without its fix' -- VRollingCounterOperationTests passes with the sign fix removed, as the enum moved with its logic unchanged -- the packet's claim -- keep the test, which pins the extraction, and drop it from the claim",
+    "Documentation/Sessions/0002_2026-12-12_review-fixes/Handoffs/3-library.json, 'Tests added or changed, each of which fails without its fix' -- VRollingCounterOperationTests passes with the sign fix removed, as the enum moved with its logic unchanged -- the packet's claim -- keep the test, which pins the extraction, and drop it from the claim",
     "[adjacent] CHANGELOG.md:3 -- 85 version headings are ### -- a Markdown file takes #, ##, and #### headings, never ### (global CLAUDE.md, Workflow) -- a commit of its own if the user wants it, not this sweep"
   ],
   "commandsResult": [

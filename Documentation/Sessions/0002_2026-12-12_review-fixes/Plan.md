@@ -1,10 +1,10 @@
-# Plan: 2026-12-12-review-fixes
+# Plan: 0002_2026-12-12_review-fixes
 
 Task: In words: component fixes from the test review | Shape: solo -- one area per item, one builder, one verifier | Status: running
 
 ## 1. Context
 
-The fixes the user approved after reviewing the tests, with their tests, and the sweeps for three rules the review added. Nothing else changes. The previous session on the area is `Documentation/Sessions/2026-12-12-tests/`, when the repo has one.
+The fixes the user approved after reviewing the tests, with their tests, and the sweeps for three rules the review added. Nothing else changes. The previous session on the area is `Documentation/Sessions/0001_2026-12-12_tests/`, when the repo has one.
 
 ## 2. Decisions
 
@@ -26,7 +26,7 @@ None.
 
 ## 4. File Ownership
 
-Every file the items touch, the builder's. `Documentation/Sessions/2026-12-12-review-fixes/Plan.md`, the orchestrator's.
+Every file the items touch, the builder's. `Documentation/Sessions/0002_2026-12-12_review-fixes/Plan.md`, the orchestrator's.
 
 ## 5. Units
 

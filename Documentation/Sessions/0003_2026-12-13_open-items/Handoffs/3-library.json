@@ -38,7 +38,7 @@
     "Sources/VComponents/Presentation/Components/zMisc/Rolling Counter/VRollingCounterFractionDigitLimits.swift",
     "Tests/VComponentsTests/Tests/Presentation/Components/zMisc/Rolling Counter/VRollingCounterFactoryTests.swift",
     "Tests/VComponentsTests/Tests/Presentation/Components/zMisc/Rolling Counter/VRollingCounterFractionDigitLimitsTests.swift",
-    "Documentation/Sessions/2026-12-13-open-items/Handoffs/3-library.json"
+    "Documentation/Sessions/0003_2026-12-13_open-items/Handoffs/3-library.json"
   ],
   "leftUndone": [
     "Not run: tvOS and visionOS builds, as CLAUDE.md names only macOS and iOS. The verifier built both before these fixes. The test target was built for watchOS, and not run there.",

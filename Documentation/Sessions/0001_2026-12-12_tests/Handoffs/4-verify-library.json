@@ -10,7 +10,7 @@
     "No sleeps, clocks, locale, time zone, random values, or network in the tests; rolling counter ids are compared only for inequality of fresh UUIDs"
   ],
   "files": [
-    "Documentation/Sessions/2026-12-12-tests/Handoffs/4-verify-library.json"
+    "Documentation/Sessions/0001_2026-12-12_tests/Handoffs/4-verify-library.json"
   ],
   "leftUndone": [
     "Did not build or run anything, per the packet; the tvOS, watchOS, and visionOS compile of the test target was reasoned about, not run",

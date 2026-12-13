@@ -1,10 +1,10 @@
 {
   "completed": [
-    "Mapped standalone logic in VComponents; wrote Documentation/Sessions/2026-12-12-tests/Research.md with 8 A gaps, 10 B gaps, Skipped, Existing Tests (none), 4 possible bugs, checks",
+    "Mapped standalone logic in VComponents; wrote Documentation/Sessions/0001_2026-12-12_tests/Research.md with 8 A gaps, 10 B gaps, Skipped, Existing Tests (none), 4 possible bugs, checks",
     "Read swift-testing skill whole"
   ],
   "files": [
-    "Documentation/Sessions/2026-12-12-tests/Research.md"
+    "Documentation/Sessions/0001_2026-12-12_tests/Research.md"
   ],
   "leftUndone": [
     "Unreviewed: VBottomSheet body, VSideBar, VModal, VNotification beyond its VToast shape, the non-stretched static pager tab view, VDynamicPagerTabView scrolling, most of VTextField",
