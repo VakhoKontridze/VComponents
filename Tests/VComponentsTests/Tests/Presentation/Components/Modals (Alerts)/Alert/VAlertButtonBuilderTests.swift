@@ -65,7 +65,7 @@ struct VAlertButtonBuilderTests {
         _ title: String,
         _ role: VAlertButton.Role
     ) -> VAlertButton {
-        VAlertButton(
+        .init(
             action: nil,
             title: title,
             role: role

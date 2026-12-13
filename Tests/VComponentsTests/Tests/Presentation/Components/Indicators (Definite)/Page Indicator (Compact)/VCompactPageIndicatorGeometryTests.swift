@@ -473,7 +473,7 @@ struct VCompactPageIndicatorGeometryTests {
             $0.edgeDotScale = edgeDotScale
         }
 
-        return .init(
+        return VCompactPageIndicatorGeometry(
             current: current,
             total: total,
             visible: appearance.visibleDots,

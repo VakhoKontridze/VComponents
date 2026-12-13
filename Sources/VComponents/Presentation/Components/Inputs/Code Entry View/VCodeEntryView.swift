@@ -50,7 +50,7 @@ public struct VCodeEntryView: View {
     @FocusState private var isFocused: Bool
 
     private func internalState(_ index: Int) -> VCodeEntryViewInternalState {
-        VCodeEntryViewInternalState(
+        .init(
             isEnabled: isEnabled,
             isFocused: isFocused && textRules.isEditingCurrentCharacter(index: index),
             isFilled: textRules.isPopulated(index: index)

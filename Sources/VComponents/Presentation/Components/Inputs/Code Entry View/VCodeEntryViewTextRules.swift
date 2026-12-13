@@ -15,7 +15,7 @@ nonisolated struct VCodeEntryViewTextRules {
 
     // MARK: Properties - Text
     var truncatedText: String {
-        String(text.prefix(length))
+        .init(text.prefix(length))
     }
 
     var isFull: Bool {
