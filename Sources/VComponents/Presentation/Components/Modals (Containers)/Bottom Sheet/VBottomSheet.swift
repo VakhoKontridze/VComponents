@@ -389,7 +389,7 @@ struct VBottomSheet<Content>: View where Content: View {
     MinIdealMaxContentView()
 }
 
-// Macros aren't allowed in Preview macro
+// Outside the preview, as a macro's members aren't visible inside one
 private struct MinIdealMaxContentView: View {
     // MARK: Properties
     @State private var isPresented: Bool = true
@@ -425,7 +425,7 @@ private struct MinIdealMaxContentView: View {
     MinIdealContentView()
 }
 
-// Macros aren't allowed in Preview macro
+// Outside the preview, as a macro's members aren't visible inside one
 private struct MinIdealContentView: View {
     // MARK: Properties
     @State private var isPresented: Bool = true
@@ -461,7 +461,7 @@ private struct MinIdealContentView: View {
     IdealMaxContentView()
 }
 
-// Macros aren't allowed in Preview macro
+// Outside the preview, as a macro's members aren't visible inside one
 private struct IdealMaxContentView: View {
     // MARK: Properties
     @State private var isPresented: Bool = true
@@ -497,7 +497,7 @@ private struct IdealMaxContentView: View {
     IdealSmallContentView()
 }
 
-// Macros aren't allowed in Preview macro
+// Outside the preview, as a macro's members aren't visible inside one
 private struct IdealSmallContentView: View {
     // MARK: Properties
     @State private var isPresented: Bool = true
@@ -533,7 +533,7 @@ private struct IdealSmallContentView: View {
     IdealLargeContentView()
 }
 
-// Macros aren't allowed in Preview macro
+// Outside the preview, as a macro's members aren't visible inside one
 private struct IdealLargeContentView: View {
     // MARK: Properties
     @State private var isPresented: Bool = true
@@ -571,7 +571,7 @@ private struct IdealLargeContentView: View {
     ContentAutoresizingContentView()
 }
 
-// Macros aren't allowed in Preview macro
+// Outside the preview, as a macro's members aren't visible inside one
 private struct ContentAutoresizingContentView: View {
     // MARK: Properties
     @State private var isPresented: Bool = true
