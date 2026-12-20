@@ -207,7 +207,7 @@ struct VModal<Content>: View where Content: View {
     ContentView()
 }
 
-// Macros aren't allowed in Preview macro
+// Outside the preview, as a macro's members aren't visible inside one
 private struct ContentView: View {
     // MARK: Properties
     @State private var isPresented: Bool = true
