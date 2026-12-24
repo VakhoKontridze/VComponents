@@ -224,7 +224,10 @@ public struct VTextField: View {
             }
             // Occupies full height to prevent touches from accidentally focusing the `TextField`
             .frame(maxHeight: .infinity)
-            .background { Color.clear.contentShape(.rect) }
+            .background {
+                Color.clear
+                    .contentShape(.rect)
+            }
         }
     }
 
@@ -240,7 +243,10 @@ public struct VTextField: View {
             }
             // Occupies full height to prevent touches from accidentally focusing the `TextField`
             .frame(maxHeight: .infinity)
-            .background { Color.clear.contentShape(.rect) }
+            .background {
+                Color.clear
+                    .contentShape(.rect)
+            }
         }
     }
 

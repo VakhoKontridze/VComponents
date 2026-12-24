@@ -11,7 +11,7 @@ public import VCore
 
 /// Container component that switches between child views and is attributed with static pager with wrapped rectangular indicator.
 ///
-/// Best suited for `2` – `5` items.
+/// Best suited for `2` - `5` items.
 ///
 ///     nonisolated private enum RGBColor: Int, Hashable, Identifiable, CaseIterable {
 ///         case red, green, blue

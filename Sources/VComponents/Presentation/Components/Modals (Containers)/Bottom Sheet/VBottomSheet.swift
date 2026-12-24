@@ -95,6 +95,7 @@ struct VBottomSheet<Content>: View where Content: View {
         let offset: CGFloat = {
             if isPresentedInternally {
                 offset
+
             } else {
                 currentHeights.hiddenOffset(
                     containerHeight: modalPresenterContext.containerSize.height
