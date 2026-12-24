@@ -63,7 +63,6 @@ public struct VAlertButton: VAlertButtonProtocol {
     // MARK: Types
     /// Model that describes the purpose of a button.
     nonisolated public enum Role: Int, Sendable, CaseIterable { // TODO: VComponents 10.0 - Remove the unused `Int` raw value
-        // MARK: Cases
         /// Primary.
         case primary
 
