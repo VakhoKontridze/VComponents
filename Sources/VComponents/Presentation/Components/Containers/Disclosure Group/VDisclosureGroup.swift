@@ -210,7 +210,8 @@ nonisolated private func exclusiveOr(_ lhs: Bool, _ rhs: Bool) -> Bool {
 
     PreviewContainer {
         VDisclosureGroup(state: $state, headerTitle: "Lorem Ipsum") {
-            Color.blue.frame(height: 100)
+            Color.blue
+                .frame(height: 100)
         }
         .padding(.horizontal)
     }
@@ -240,7 +241,8 @@ nonisolated private func exclusiveOr(_ lhs: Bool, _ rhs: Bool) -> Bool {
                 state: .constant(.collapsed),
                 headerTitle: "Lorem Ipsum"
             ) {
-                Color.blue.frame(height: 100)
+                Color.blue
+                    .frame(height: 100)
             }
             .padding(.horizontal)
         }
@@ -251,7 +253,8 @@ nonisolated private func exclusiveOr(_ lhs: Bool, _ rhs: Bool) -> Bool {
                 state: .constant(.expanded),
                 headerTitle: "Lorem Ipsum"
             ) {
-                Color.blue.frame(height: 100)
+                Color.blue
+                    .frame(height: 100)
             }
             .padding(.horizontal)
         }
@@ -283,7 +286,8 @@ private struct StatesContentView: View {
                     state: .constant(.collapsed),
                     headerTitle: "Lorem Ipsum"
                 ) {
-                    Color.blue.frame(height: 100)
+                    Color.blue
+                        .frame(height: 100)
                 }
                 .padding(.horizontal)
             }
@@ -294,7 +298,8 @@ private struct StatesContentView: View {
                     state: .constant(.expanded),
                     headerTitle: "Lorem Ipsum"
                 ) {
-                    Color.blue.frame(height: 100)
+                    Color.blue
+                        .frame(height: 100)
                 }
                 .padding(.horizontal)
             }
@@ -314,7 +319,8 @@ private struct StatesContentView: View {
                     state: .constant(.collapsed),
                     headerTitle: "Lorem Ipsum"
                 ) {
-                    Color.blue.frame(height: 100)
+                    Color.blue
+                        .frame(height: 100)
                 }
                 .padding(.horizontal)
             }
@@ -334,7 +340,8 @@ private struct StatesContentView: View {
                     state: .constant(.expanded),
                     headerTitle: "Lorem Ipsum"
                 ) {
-                    Color.blue.frame(height: 100)
+                    Color.blue
+                        .frame(height: 100)
                 }
                 .disabled(true)
                 .padding(.horizontal)
