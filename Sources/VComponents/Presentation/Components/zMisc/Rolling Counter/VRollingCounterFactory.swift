@@ -307,7 +307,9 @@ nonisolated extension NumberFormatter {
     fileprivate func string(fromDouble double: Double) -> String? {
         let decimal: Decimal = .init(double)
 
-        guard let valueString: String = string(from: NSDecimalNumber(decimal: decimal)) else { return nil }
+        guard let valueString: String = string(from: NSDecimalNumber(decimal: decimal)) else {
+            return nil
+        }
 
         let roundsToZero: Bool = {
             if decimal.isNaN { // `Decimal` can hold neither a huge value nor a tiny one

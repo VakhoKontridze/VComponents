@@ -221,7 +221,9 @@ public struct VSlider: View {
     }
 
     private func onChangeDrag(_ dragValue: DragGesture.Value) {
-        guard let progress: Double = valueMath.progress(dragLocation: dragValue.location) else { return }
+        guard let progress: Double = valueMath.progress(dragLocation: dragValue.location) else {
+            return
+        }
 
         setProgress(progress: progress)
 
