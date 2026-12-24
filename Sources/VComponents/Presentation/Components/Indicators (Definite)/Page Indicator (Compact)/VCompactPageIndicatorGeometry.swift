@@ -73,13 +73,10 @@ nonisolated struct VCompactPageIndicatorGeometry {
     var validationFailure: ValidationFailure? {
         if visible % 2 == 0 {
             .visibleIsEven
-
         } else if center % 2 == 0 {
             .centerIsEven
-
         } else if visible <= center {
             .visibleIsNotGreaterThanCenter
-
         } else {
             nil
         }
