@@ -6,7 +6,10 @@
       "options" : {}
     }
   ],
-  "defaultOptions" : {},
+  "defaultOptions" : {
+    "language" : "en",
+    "region" : "US"
+  },
   "testTargets" : [
     {
       "parallelizable" : true,
