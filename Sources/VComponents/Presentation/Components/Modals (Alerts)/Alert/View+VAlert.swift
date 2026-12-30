@@ -58,18 +58,17 @@ extension View {
                 appearance: appearance.modalPresenterLinkAppearance,
                 isPresented: isPresented,
                 onPresent: onPresent,
-                onDismiss: onDismiss,
-                content: {
-                    VAlert<Never>(
-                        appearance: appearance,
-                        isPresented: isPresented,
-                        title: title,
-                        message: message,
-                        content: .empty,
-                        buttons: buttons()
-                    )
-                }
-            )
+                onDismiss: onDismiss
+            ) {
+                VAlert<Never>(
+                    appearance: appearance,
+                    isPresented: isPresented,
+                    title: title,
+                    message: message,
+                    content: .empty,
+                    buttons: buttons()
+                )
+            }
     }
 
     /// Modal component that presents alert with actions and hosts content.
@@ -94,18 +93,17 @@ extension View {
                 appearance: appearance.modalPresenterLinkAppearance,
                 isPresented: isPresented,
                 onPresent: onPresent,
-                onDismiss: onDismiss,
-                content: {
-                    VAlert<Content>(
-                        appearance: appearance,
-                        isPresented: isPresented,
-                        title: title,
-                        message: message,
-                        content: .content(content: content),
-                        buttons: buttons()
-                    )
-                }
-            )
+                onDismiss: onDismiss
+            ) {
+                VAlert<Content>(
+                    appearance: appearance,
+                    isPresented: isPresented,
+                    title: title,
+                    message: message,
+                    content: .content(content: content),
+                    buttons: buttons()
+                )
+            }
     }
 }
 
@@ -143,18 +141,17 @@ extension View {
                         appearance: appearance.modalPresenterLinkAppearance,
                         isPresented: isPresented,
                         onPresent: onPresent,
-                        onDismiss: onDismiss,
-                        content: {
-                            VAlert<Never>(
-                                appearance: appearance,
-                                isPresented: isPresented,
-                                title: item.flatMap(title) ?? "",
-                                message: item.flatMap(message) ?? "",
-                                content: .empty,
-                                buttons: item.map(buttons) ?? []
-                            )
-                        }
-                    )
+                        onDismiss: onDismiss
+                    ) {
+                        VAlert<Never>(
+                            appearance: appearance,
+                            isPresented: isPresented,
+                            title: item.flatMap(title) ?? "",
+                            message: item.flatMap(message) ?? "",
+                            content: .empty,
+                            buttons: item.map(buttons) ?? []
+                        )
+                    }
             }
     }
 
@@ -191,20 +188,19 @@ extension View {
                         appearance: appearance.modalPresenterLinkAppearance,
                         isPresented: isPresented,
                         onPresent: onPresent,
-                        onDismiss: onDismiss,
-                        content: {
-                            VAlert(
-                                appearance: appearance,
-                                isPresented: isPresented,
-                                title: item.flatMap(title) ?? "",
-                                message: item.flatMap(message) ?? "",
-                                content:
-                                    item.map { item in .content(content: { content(item) }) } ??
-                                    .empty,
-                                buttons: item.map(buttons) ?? []
-                            )
-                        }
-                    )
+                        onDismiss: onDismiss
+                    ) {
+                        VAlert(
+                            appearance: appearance,
+                            isPresented: isPresented,
+                            title: item.flatMap(title) ?? "",
+                            message: item.flatMap(message) ?? "",
+                            content:
+                                item.map { item in .content(content: { content(item) }) } ??
+                                .empty,
+                            buttons: item.map(buttons) ?? []
+                        )
+                    }
             }
     }
 }
@@ -244,18 +240,17 @@ extension View {
                         appearance: appearance.modalPresenterLinkAppearance,
                         isPresented: isPresented,
                         onPresent: onPresent,
-                        onDismiss: onDismiss,
-                        content: {
-                            VAlert<Never>(
-                                appearance: appearance,
-                                isPresented: isPresented,
-                                title: error.flatMap(title) ?? "",
-                                message: error.flatMap(message) ?? "",
-                                content: .empty,
-                                buttons: error.map(buttons) ?? []
-                            )
-                        }
-                    )
+                        onDismiss: onDismiss
+                    ) {
+                        VAlert<Never>(
+                            appearance: appearance,
+                            isPresented: isPresented,
+                            title: error.flatMap(title) ?? "",
+                            message: error.flatMap(message) ?? "",
+                            content: .empty,
+                            buttons: error.map(buttons) ?? []
+                        )
+                    }
             }
     }
 
@@ -293,20 +288,19 @@ extension View {
                         appearance: appearance.modalPresenterLinkAppearance,
                         isPresented: isPresented,
                         onPresent: onPresent,
-                        onDismiss: onDismiss,
-                        content: {
-                            VAlert(
-                                appearance: appearance,
-                                isPresented: isPresented,
-                                title: error.flatMap(title) ?? "",
-                                message: error.flatMap(message) ?? "",
-                                content:
-                                    error.map { error in .content(content: { content(error) }) } ??
-                                    .empty,
-                                buttons: error.map(buttons) ?? []
-                            )
-                        }
-                    )
+                        onDismiss: onDismiss
+                    ) {
+                        VAlert(
+                            appearance: appearance,
+                            isPresented: isPresented,
+                            title: error.flatMap(title) ?? "",
+                            message: error.flatMap(message) ?? "",
+                            content:
+                                error.map { error in .content(content: { content(error) }) } ??
+                                .empty,
+                            buttons: error.map(buttons) ?? []
+                        )
+                    }
             }
     }
 }

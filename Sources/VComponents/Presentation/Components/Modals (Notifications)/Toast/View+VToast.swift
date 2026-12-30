@@ -54,15 +54,14 @@ extension View {
                 appearance: appearance.modalPresenterLinkAppearance,
                 isPresented: isPresented,
                 onPresent: onPresent,
-                onDismiss: onDismiss,
-                content: {
-                    VToast(
-                        appearance: appearance,
-                        isPresented: isPresented,
-                        text: text
-                    )
-                }
-            )
+                onDismiss: onDismiss
+            ) {
+                VToast(
+                    appearance: appearance,
+                    isPresented: isPresented,
+                    text: text
+                )
+            }
     }
 }
 
@@ -100,15 +99,14 @@ extension View {
                         appearance: appearance.modalPresenterLinkAppearance,
                         isPresented: isPresented,
                         onPresent: onPresent,
-                        onDismiss: onDismiss,
-                        content: {
-                            VToast(
-                                appearance: appearance,
-                                isPresented: isPresented,
-                                text: text
-                            )
-                        }
-                    )
+                        onDismiss: onDismiss
+                    ) {
+                        VToast(
+                            appearance: appearance,
+                            isPresented: isPresented,
+                            text: text
+                        )
+                    }
             }
     }
 }
@@ -148,15 +146,14 @@ extension View {
                         appearance: appearance.modalPresenterLinkAppearance,
                         isPresented: isPresented,
                         onPresent: onPresent,
-                        onDismiss: onDismiss,
-                        content: {
-                            VToast(
-                                appearance: appearance,
-                                isPresented: isPresented,
-                                text: text
-                            )
-                        }
-                    )
+                        onDismiss: onDismiss
+                    ) {
+                        VToast(
+                            appearance: appearance,
+                            isPresented: isPresented,
+                            text: text
+                        )
+                    }
             }
     }
 }
