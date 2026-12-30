@@ -124,7 +124,7 @@ public struct VSlider: View {
                     }
                 }()
             )
-            .cornersAdjustedForDirection(appearance.direction)
+                .cornersAdjustedForDirection(appearance.direction)
         )
         .frame(
             width: appearance.direction.isHorizontal ? progressWidth : nil,
