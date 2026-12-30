@@ -81,14 +81,15 @@ extension View {
                 appearance: appearance.modalPresenterLinkAppearance,
                 isPresented: isPresented,
                 onPresent: onPresent,
-                onDismiss: onDismiss
-            ) {
-                VSideBar<Content>(
-                    appearance: appearance,
-                    isPresented: isPresented,
-                    content: content
-                )
-            }
+                onDismiss: onDismiss,
+                content: {
+                    VSideBar<Content>(
+                        appearance: appearance,
+                        isPresented: isPresented,
+                        content: content
+                    )
+                }
+            )
     }
 }
 
@@ -126,14 +127,15 @@ extension View {
                         appearance: appearance.modalPresenterLinkAppearance,
                         isPresented: isPresented,
                         onPresent: onPresent,
-                        onDismiss: onDismiss
-                    ) {
-                        VSideBar(
-                            appearance: appearance,
-                            isPresented: isPresented,
-                            content: { item.map(content) }
-                        )
-                    }
+                        onDismiss: onDismiss,
+                        content: {
+                            VSideBar(
+                                appearance: appearance,
+                                isPresented: isPresented,
+                                content: { item.map(content) }
+                            )
+                        }
+                    )
             }
     }
 }

@@ -189,14 +189,15 @@ extension View {
                 appearance: appearance.modalPresenterLinkAppearance,
                 isPresented: isPresented,
                 onPresent: onPresent,
-                onDismiss: onDismiss
-            ) {
-                VBottomSheet<Content>(
-                    appearance: appearance,
-                    isPresented: isPresented,
-                    content: content
-                )
-            }
+                onDismiss: onDismiss,
+                content: {
+                    VBottomSheet<Content>(
+                        appearance: appearance,
+                        isPresented: isPresented,
+                        content: content
+                    )
+                }
+            )
     }
 }
 
@@ -236,14 +237,15 @@ extension View {
                         appearance: appearance.modalPresenterLinkAppearance,
                         isPresented: isPresented,
                         onPresent: onPresent,
-                        onDismiss: onDismiss
-                    ) {
-                        VBottomSheet(
-                            appearance: appearance,
-                            isPresented: isPresented,
-                            content: { item.map(content) }
-                        )
-                    }
+                        onDismiss: onDismiss,
+                        content: {
+                            VBottomSheet(
+                                appearance: appearance,
+                                isPresented: isPresented,
+                                content: { item.map(content) }
+                            )
+                        }
+                    )
             }
     }
 }

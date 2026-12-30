@@ -58,14 +58,15 @@ extension View {
                 appearance: appearance.modalPresenterLinkAppearance,
                 isPresented: isPresented,
                 onPresent: onPresent,
-                onDismiss: onDismiss
-            ) {
-                VNotification<Never>(
-                    appearance: appearance,
-                    isPresented: isPresented,
-                    content: .imageAndTitleAndMessage(image: image, title: title, message: message)
-                )
-            }
+                onDismiss: onDismiss,
+                content: {
+                    VNotification<Never>(
+                        appearance: appearance,
+                        isPresented: isPresented,
+                        content: .imageAndTitleAndMessage(image: image, title: title, message: message)
+                    )
+                }
+            )
     }
 
     /// Modal component that presents notification.
@@ -87,14 +88,15 @@ extension View {
                 appearance: appearance.modalPresenterLinkAppearance,
                 isPresented: isPresented,
                 onPresent: onPresent,
-                onDismiss: onDismiss
-            ) {
-                VNotification(
-                    appearance: appearance,
-                    isPresented: isPresented,
-                    content: .custom(builder: customContent)
-                )
-            }
+                onDismiss: onDismiss,
+                content: {
+                    VNotification(
+                        appearance: appearance,
+                        isPresented: isPresented,
+                        content: .custom(builder: customContent)
+                    )
+                }
+            )
     }
 }
 
@@ -135,18 +137,19 @@ extension View {
                         appearance: appearance.modalPresenterLinkAppearance,
                         isPresented: isPresented,
                         onPresent: onPresent,
-                        onDismiss: onDismiss
-                    ) {
-                        VNotification<Never>(
-                            appearance: appearance,
-                            isPresented: isPresented,
-                            content: .imageAndTitleAndMessage(
-                                image: item.flatMap(image),
-                                title: item.flatMap(title),
-                                message: item.flatMap(message)
+                        onDismiss: onDismiss,
+                        content: {
+                            VNotification<Never>(
+                                appearance: appearance,
+                                isPresented: isPresented,
+                                content: .imageAndTitleAndMessage(
+                                    image: item.flatMap(image),
+                                    title: item.flatMap(title),
+                                    message: item.flatMap(message)
+                                )
                             )
-                        )
-                    }
+                        }
+                    )
             }
     }
 
@@ -182,14 +185,15 @@ extension View {
                         appearance: appearance.modalPresenterLinkAppearance,
                         isPresented: isPresented,
                         onPresent: onPresent,
-                        onDismiss: onDismiss
-                    ) {
-                        VNotification(
-                            appearance: appearance,
-                            isPresented: isPresented,
-                            content: .custom(builder: { Group { item.map { customContent($0) } } })
-                        )
-                    }
+                        onDismiss: onDismiss,
+                        content: {
+                            VNotification(
+                                appearance: appearance,
+                                isPresented: isPresented,
+                                content: .custom(builder: { Group { item.map { customContent($0) } } })
+                            )
+                        }
+                    )
             }
     }
 }
