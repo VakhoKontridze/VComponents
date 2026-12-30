@@ -48,7 +48,6 @@ public struct BasicTextConfiguration {
 }
 
 // Needs to be extended on `Text` and to return `Text` to keep identity for `TextField`
-
 extension Text {
     /// Applies `TextConfiguration`.
     ///
