@@ -102,7 +102,7 @@ public struct VCompactPageIndicator<CustomDotContent>: View where CustomDotConte
         appearance: VCompactPageIndicatorAppearance = .init(),
         current: Int,
         total: Int,
-        @ViewBuilder dotContent customDotContent: @escaping (VCompactPageIndicatorDotInternalState, Int) -> CustomDotContent
+        @ViewBuilder dotContent customDotContent: @escaping (_ internalState: VCompactPageIndicatorDotInternalState, _ index: Int) -> CustomDotContent
     ) {
         self.appearance = appearance
         self.current = current
