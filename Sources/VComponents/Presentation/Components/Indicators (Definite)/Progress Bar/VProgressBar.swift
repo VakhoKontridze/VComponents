@@ -82,7 +82,7 @@ public struct VProgressBar: View {
             cornerRadii: RectangleCornerRadii(
                 trailingCorners: appearance.roundsProgressViewTrailingCorners ? appearance.cornerRadius : 0
             )
-            .cornersAdjustedForDirection(appearance.direction)
+                .cornersAdjustedForDirection(appearance.direction)
         )
         .frame(
             width: appearance.direction.isHorizontal ? progressWidth : nil,
