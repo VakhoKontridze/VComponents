@@ -123,15 +123,14 @@ extension View {
                 appearance: appearance.modalPresenterLinkAppearance,
                 isPresented: isPresented,
                 onPresent: onPresent,
-                onDismiss: onDismiss,
-                content: {
-                    VModal<Content>(
-                        appearance: appearance,
-                        isPresented: isPresented,
-                        content: content
-                    )
-                }
-            )
+                onDismiss: onDismiss
+            ) {
+                VModal<Content>(
+                    appearance: appearance,
+                    isPresented: isPresented,
+                    content: content
+                )
+            }
     }
 }
 
@@ -166,15 +165,14 @@ extension View {
                         appearance: appearance.modalPresenterLinkAppearance,
                         isPresented: isPresented,
                         onPresent: onPresent,
-                        onDismiss: onDismiss,
-                        content: {
-                            VModal(
-                                appearance: appearance,
-                                isPresented: isPresented,
-                                content: { item.map(content) }
-                            )
-                        }
-                    )
+                        onDismiss: onDismiss
+                    ) {
+                        VModal(
+                            appearance: appearance,
+                            isPresented: isPresented,
+                            content: { item.map(content) }
+                        )
+                    }
             }
     }
 }
