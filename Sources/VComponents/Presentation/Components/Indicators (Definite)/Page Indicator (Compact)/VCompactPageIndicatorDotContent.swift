@@ -9,5 +9,5 @@ import SwiftUI
 
 enum VCompactPageIndicatorDotContent<CustomDotContent> where CustomDotContent: View {
     case standard
-    case custom(builder: (VCompactPageIndicatorDotInternalState, Int) -> CustomDotContent)
+    case custom(builder: (_ internalState: VCompactPageIndicatorDotInternalState, _ index: Int) -> CustomDotContent)
 }

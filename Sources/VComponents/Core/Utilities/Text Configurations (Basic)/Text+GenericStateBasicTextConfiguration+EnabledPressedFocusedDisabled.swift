@@ -9,7 +9,6 @@ public import SwiftUI
 public import VCore
 
 // Needs to be extended on `Text` and to return `Text` to keep identity for `TextField`
-
 extension Text {
     /// Applies `GenericStateBasicTextConfiguration`.
     ///

@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import os
 
 /// Object that manages localization in the package.
 ///
@@ -23,19 +24,20 @@ nonisolated public final class VComponentsLocalizationManager: @unchecked Sendab
     // MARK: Properties - Localization
     /// Localization provider.
     public var localizationProvider: any VComponentsLocalizationProvider {
-        get { queue.sync { _localizationProvider } }
-        set { queue.sync(flags: .barrier) { _localizationProvider = newValue } }
+        get { lock.withLockUnchecked { $0.localizationProvider } }
+        set { lock.withLockUnchecked { $0.localizationProvider = newValue } }
     }
-    private var _localizationProvider: any VComponentsLocalizationProvider = DefaultVComponentsLocalizationProvider()
 
-    // MARK: Properties - Queue
-    private let queue: DispatchQueue = .init(
-        label: "com.vakhtang-kontridze.vcomponents.vcomponents-localization-manager",
-        attributes: .concurrent
-    )
+    // MARK: Properties - Lock
+    private let lock: OSAllocatedUnfairLock<State> = .init(uncheckedState: State()) // Unchecked, as `VComponentsLocalizationProvider` isn't `Sendable`
 
     // MARK: Initializers
     private init() {}
+
+    // MARK: Types
+    nonisolated private struct State {
+        var localizationProvider: any VComponentsLocalizationProvider = DefaultVComponentsLocalizationProvider()
+    }
 }
 
 /// Localization provider in package.

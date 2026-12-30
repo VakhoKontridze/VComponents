@@ -82,7 +82,6 @@ public struct ImageConfiguration {
 }
 
 // Needs to be extended on `Image` for several modifiers to work
-
 extension Image {
     /// Applies `ImageConfiguration`.
     ///
