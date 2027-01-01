@@ -328,6 +328,16 @@ nonisolated extension VStretchedToggleButtonInternalState {
     }
 }
 
+#Preview("Long Title") {
+    PreviewContainer {
+        VStretchedToggleButton(
+            state: .constant(.on),
+            title: "Lorem ipsum dolor sit amet, consectetur adipiscing elit"
+        )
+        .stretchedButtonFrame()
+    }
+}
+
 @available(anyAppleOS 26.0, *)
 #Preview("Glass") {
     @Previewable @State var state: VStretchedToggleButtonState = .off

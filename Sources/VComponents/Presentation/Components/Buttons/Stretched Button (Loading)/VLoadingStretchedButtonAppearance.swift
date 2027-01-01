@@ -85,6 +85,10 @@ public struct VLoadingStretchedButtonAppearance {
     // MARK: Properties - Label - Text
     /// Label text configuration.
     public var labelTextConfiguration: StateTextConfiguration = .init(
+        lineType: .multiLine(
+            alignment: .center,
+            lineLimit: 1...2
+        ),
         colors: StateColors(.white),
         font: {
 #if os(iOS)

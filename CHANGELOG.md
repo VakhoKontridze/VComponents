@@ -4,10 +4,12 @@
 
 VStretchedButton
 
+- Title now takes up to two lines by default, instead of one, before it scales down
 - `applyGlassBackgroundStyle()` now clears `shadowColors`, as Liquid Glass draws its own depth
 
 VLoadingStretchedButton
 
+- Title now takes up to two lines by default, instead of one, before it scales down
 - `applyGlassBackgroundStyle()` now clears `shadowColors`, as Liquid Glass draws its own depth
 
 VWrappedButton
@@ -23,6 +25,10 @@ VRectangularCaptionButton
 - Issue where rectangle's interactive Liquid Glass doesn't react to touches across its whole area is fixed
 - `applyGlassRectangleStyle()`'s disabled tint is now derived from the accent color at half opacity, and follows dark mode
 - `applyGlassRectangleStyle()` now clears `shadowColors`, as Liquid Glass draws its own depth
+
+VStretchedToggleButton
+
+- Title now takes up to two lines by default, instead of one, before it scales down
 
 VCarousel
 
