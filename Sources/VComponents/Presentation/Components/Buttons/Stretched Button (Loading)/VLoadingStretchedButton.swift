@@ -328,6 +328,17 @@ public struct VLoadingStretchedButton<CustomLabel>: View where CustomLabel: View
     }
 }
 
+#Preview("Long Title") {
+    PreviewContainer {
+        VLoadingStretchedButton(
+            isLoading: false,
+            action: {},
+            title: "Lorem ipsum dolor sit amet, consectetur adipiscing elit"
+        )
+        .stretchedButtonFrame()
+    }
+}
+
 @available(anyAppleOS 26.0, *)
 #Preview("Glass") {
     PreviewContainer(layer: .checkered) {

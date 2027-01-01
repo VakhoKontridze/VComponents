@@ -100,6 +100,10 @@ public struct VStretchedToggleButtonAppearance {
     // MARK: Properties - Label - Text
     /// Label text configuration.
     public var labelTextConfiguration: StateTextConfiguration = .init(
+        lineType: .multiLine(
+            alignment: .center,
+            lineLimit: 1...2
+        ),
         colors: StateColors(
             off: .primary,
             on: .white,
